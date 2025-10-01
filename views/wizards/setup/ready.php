@@ -4,7 +4,7 @@
  *
  * @since 2.0.0
  */
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 ?>
 <div class="wu-bg-white wu-p-4 wu--mx-6 wu-flex wu-content-center" style="height: 400px;">
 
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<p class="wu-text-lg wu-text-gray-600 wu-my-4">
 		<?php // translators: %s support page link ?>
-		<?php printf(esc_html__('Paid support is available. Go to %s to find an expert who can assist in setting up Ultimate Multisite or custom development.', 'ultimate-multisite'), sprintf('<a href="https://multisiteultimate.com/support" target="_blank">%s</a>', esc_html__('The Support Page', 'ultimate-multisite'))); ?>
+		<?php printf(esc_html__('Paid support is available. Go to %s to find an expert who can assist in setting up Ultimate Multisite or custom development.', 'ultimate-multisite'), sprintf('<a href="https://ultimatemultisite.com/support" target="_blank">%s</a>', esc_html__('The Support Page', 'ultimate-multisite'))); ?>
 	</p>
 
 	<p class="wu-text-lg wu-text-gray-600 wu-my-4">

@@ -2,6 +2,12 @@
 
 namespace WP_Ultimo;
 
+/**
+ * Addon Repository class for handling addon downloads and updates.
+ *
+ * This class manages the authentication and download process for
+ * premium addons from the WP Ultimo repository.
+ */
 class Addon_Repository {
 
 	private string $authorization_header = '';
@@ -149,7 +155,7 @@ class Addon_Repository {
 	 * @param \WP_Upgrader $upgrader The WP_Upgrader instance.
 	 * @param array        $hook_extra Extra arguments passed to hooked filters.
 	 */
-	public function upgrader_pre_download(bool $reply, $package, \WP_Upgrader $upgrader, $hook_extra) {
+	public function upgrader_pre_download(bool $reply, $package, \WP_Upgrader $upgrader, $hook_extra) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
 		if (str_starts_with($package, MULTISITE_ULTIMATE_UPDATE_URL)) {
 			$access_token = $this->get_access_token();
 
@@ -220,7 +226,7 @@ class Addon_Repository {
 			set_transient('wu-access-token', $response['access_token'], $response['expires_in']);
 			wu_save_option('wu-refresh-token', $response['refresh_token']);
 			wp_admin_notice(
-				__('Successfully connected your site to MultisiteUltimate.com.', 'ultimate-multisite'),
+				__('Successfully connected your site to UltimateMultisite.com.', 'ultimate-multisite'),
 				[
 					'type'        => 'success',
 					'dismissible' => true,
@@ -228,7 +234,7 @@ class Addon_Repository {
 			);
 		} else {
 			wp_admin_notice(
-				__('Failed to authenticate with MultisiteUltimate.com.', 'ultimate-multisite'),
+				__('Failed to authenticate with UltimateMultisite.com.', 'ultimate-multisite'),
 				[
 					'type'        => 'error',
 					'dismissible' => true,

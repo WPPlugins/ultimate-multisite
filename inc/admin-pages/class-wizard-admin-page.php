@@ -163,7 +163,7 @@ abstract class Wizard_Admin_Page extends Base_Admin_Page {
 	 */
 	public function output_default_widget_body() {
 
-    	echo '<div class="wu-p-4" data-testid="wizard-content-body">';
+		echo '<div class="wu-p-4" data-testid="wizard-content-body">';
 
 		$view = $this->current_section['view'] ?? [$this, 'default_view'];
 
@@ -344,6 +344,7 @@ abstract class Wizard_Admin_Page extends Base_Admin_Page {
 					'views'                 => 'admin-pages/fields',
 					'classes'               => 'wu-widget-list wu-striped wu-m-0 wu-mt-2 wu--mb-6 wu--mx-6',
 					'field_wrapper_classes' => 'wu-w-full wu-box-border wu-items-center wu-flex wu-justify-between wu-px-6 wu-py-4 wu-m-0 wu-border-t wu-border-l-0 wu-border-r-0 wu-border-b-0 wu-border-gray-300 wu-border-solid',
+					'html_attr'             => $section['html_attr'] ?? [],
 				]
 			);
 

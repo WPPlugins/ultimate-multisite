@@ -34,6 +34,14 @@ final class WP_Ultimo {
 	const VERSION = '2.4.4';
 
 	/**
+	 * Core log handle for Ultimate Multisite.
+	 *
+	 * @since 2.4.4
+	 * @var string
+	 */
+	const LOG_HANDLE = 'ultimate-multisite-core';
+
+	/**
 	 * Version of the Plugin.
 	 *
 	 * @deprecated use the const version instead.
@@ -145,7 +153,9 @@ final class WP_Ultimo {
 		 */
 		$this->settings = WP_Ultimo\Settings::get_instance();
 
+		// These must be loaded here so the settings are in the setup wizard.
 		WP_Ultimo\Newsletter::get_instance();
+		\WP_Ultimo\Credits::get_instance();
 
 		/*
 		 * Check if the Ultimate Multisite requirements are present.
@@ -211,6 +221,7 @@ final class WP_Ultimo {
 
 		/**
 		 * Loads admin pages
+		 *
 		 * @todo: Move this to a manager in the future?
 		 */
 		$this->load_admin_pages();
@@ -563,6 +574,11 @@ final class WP_Ultimo {
 		\WP_Ultimo\Dashboard_Statistics::get_instance();
 
 		/*
+		 * Network Plugins/Themes usage columns
+		 */
+		\WP_Ultimo\Admin\Network_Usage_Columns::get_instance();
+
+		/*
 		 * Loads User Switching
 		 */
 		\WP_Ultimo\User_Switching::get_instance();
@@ -614,6 +630,12 @@ final class WP_Ultimo {
 		 *  Admin Themes Compatibility for Ultimate Multisite
 		 */
 		\WP_Ultimo\Admin_Themes_Compatibility::get_instance();
+
+		add_filter(
+			'action_scheduler_lock_class',
+			// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+			fn ($class_name) => \WP_Ultimo\Compat\ActionScheduler_OptionLock_UM::class
+		);
 
 		/*
 		 * Cron Schedules
@@ -902,6 +924,15 @@ final class WP_Ultimo {
 		WP_Ultimo\Views::get_instance();
 	}
 
+	/**
+	 * Gets the addon repository instance.
+	 *
+	 * Returns a singleton instance of the Addon_Repository class that manages
+	 * addon installations and updates for WP Ultimo.
+	 *
+	 * @since 2.0.0
+	 * @return Addon_Repository The addon repository instance.
+	 */
 	public function get_addon_repository(): Addon_Repository {
 		if (! isset($this->addon_repository)) {
 			$this->addon_repository = new Addon_Repository();

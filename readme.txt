@@ -1,42 +1,78 @@
 === Ultimate Multisite ===
-Contributors: aanduque, superdav42 
+Contributors: aanduque, superdav42, vvwb, surferking
 Donate link: https://github.com/sponsors/superdav42/
 Tags: multisite, waas, membership, domain-mapping, subscription
 Requires at least: 5.3
-
 Requires PHP: 7.4.30
 Tested up to: 6.8
-Stable tag: 2.4.4
+Stable tag: 2.4.5
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-
 The Complete Network Solution for transforming your WordPress Multisite into a Website as a Service (WaaS) platform.
 
 == Description ==
 
-**Ultimate Multisite** helps you transform your WordPress Multisite installation into a powerful Website as a Service (WaaS) platform. This plugin enables you to offer website creation, hosting, and management services to your customers through a streamlined interface.
+**Ultimate Multisite** turns your WordPress Multisite into a full WaaS (Website as a Service) platform—so you can sell plans, provision new sites from templates, map custom domains, and manage customers and billing with confidence.
 
-This plugin was formerly known as WP Ultimo and is now community maintained.
+Launch niche site builders, productized services, or large, branded networks without stitching together dozens of tools. From checkout to provisioning to ongoing management, Ultimate Multisite gives you the building blocks to create a modern, scalable website platform on top of WordPress.
+
+Formerly known as WP Ultimo, now community‑maintained and actively improved.
 
 = Key Features =
 
-* **Site Creation** - Allow customers to create their own sites in your network
-* **Domain Mapping** - Support for custom domains with automated DNS verification
-* **Payment Processing** - Integrations with popular payment gateways like Stripe and PayPal
-* **Plan Management** - Create and manage subscription plans with different features and limitations
-* **Template Sites** - Easily clone and use template sites for new customer websites
-* **Customer Dashboard** - Provide a professional management interface for your customers
-* **White Labeling** - Brand the platform as your own
-* **Hosting Integrations** - Connect with popular hosting control panels like cPanel, RunCloud, and more
+Build, sell, and scale with a feature set designed for WaaS operators:
+
+- **Fast Site Creation** – Self‑serve signup that provisions new sites instantly from templates
+- **Domain Mapping** – Custom domains with automated DNS verification and clear guidance
+- **Payments & Subscriptions** – Stripe and PayPal support for recurring plans and one‑time fees
+- **Flexible Plans & Limits** – Package features and enforce quotas/limitations across your network
+- **Template Library** – Create high‑converting templates your customers can launch in minutes
+- **Customer Dashboard** – Clean, branded UI for managing billing, sites, domains, and settings
+- **White‑Label Ready** – Rename, rebrand, and tailor the experience to your business
+- **Hosting Integrations** – Cloudflare, GridPane, Cloudways, WPMU DEV, and more
+- **Developer‑Friendly** – Hooks, filters, and an add‑on system for deep customization
+
+= Who Is It For? =
+
+- Agencies productizing WordPress into packages and recurring plans
+- Creators launching niche site builders (local business sites, portfolios, courses, communities)
+- Hosts and MSPs offering white‑label WordPress at scale
+- Franchises, universities, and multi‑location brands with many similar sites
+- Internal teams rolling out microsites and campaigns on shared infrastructure
+
+= Popular Use Cases =
+
+- Productized website services with recurring billing and templates
+- Franchise and multi‑location networks with brand‑consistent starter sites
+- “Site builder” offerings for a specific industry or niche
+- Private networks for internal departments, events, or communities
+- Educational institutions provisioning class, club, or program sites
+
+= Why Ultimate Multisite =
+
+- **Open & Community‑Maintained** – Transparent development, active updates
+- **WordPress‑Native** – Built specifically for Multisite; no heavy SaaS lock‑in
+- **Proven Architecture** – Templates, plans, and domain mapping built‑in
+- **Extensible** – Add‑on system, actions/filters, and hosting integrations
+- **Owned Infrastructure** – Run your WaaS on your stack, your way
+
+= Try It In Minutes =
+
+1. Enable WordPress Multisite on a staging site
+2. Install and Network Activate Ultimate Multisite
+3. Run the setup wizard, create a plan, and add a template
+4. Share your signup page and start selling
+
+Ready to build your WaaS? Install the plugin and launch your first customer site today.
 
 = Where to find help =
 
-* [Issue Tracker](https://github.com/superdav42/wp-multisite-waas/issues)
+* [Issue Tracker](https://github.com/Multisite-Ultimate/multisite-ultimate/issues)
 * Paid support at [the official Ultimate Multisite website](https://ultimatemultisite.com)
 
 = Contributing =
 
-We welcome contributions to Ultimate Multisite! To contribute see the [GitHub repository](https://github.com/superdav42/wp-multisite-waas).
+We welcome contributions to Ultimate Multisite! To contribute see the [GitHub repository](https://github.com/Multisite-Ultimate/multisite-ultimate).
 
 == Requirements ==
 
@@ -60,7 +96,7 @@ The plugin supports multiple payment gateways including Stripe, PayPal, and manu
 
 = Can I migrate from WP Ultimo to this plugin? =
 
-Yes, Ultimate Multisite is a community-maintained fork of WP Ultimo. The plugin includes migration tools to help you transition from WP Ultimo.
+Yes, Ultimate Multisite is a community-maintained fork of WP Ultimo. Migration will happen automatically from WP Ultimo 2.X when this plugin is activated.
 
 == External Services ==
 
@@ -91,11 +127,11 @@ This plugin connects to several external services to provide its functionality. 
 = Plugin Updates and Add-ons =
 
 **Ultimate Multisite Update Server**
-- Service: Official update server for the plugin and its add-ons (multisiteultimate.com)
+- Service: Official update server for the plugin and its add-ons (ultimatemultisite.com)
 - Data sent: Site URL, plugin version, license keys, authentication tokens
 - When: During plugin/add-on updates and license checks
-- Terms of Service: https://multisiteultimate.com/terms-of-service/
-- Privacy Policy: https://multisiteultimate.com/privacy-policy/
+- Terms of Service: https://ultimatemultisite.com/terms-of-service/
+- Privacy Policy: https://ultimatemultisite.com/privacy-policy/
 
 = Payment Processing Services =
 
@@ -165,23 +201,22 @@ This plugin connects to several external services to provide its functionality. 
 = Newsletter and Analytics =
 
 **Ultimate Multisite Newsletter Service**
-- Service: Newsletter subscription for product updates (multisiteultimate.com)
+- Service: Newsletter subscription for product updates (ultimatemultisite.com)
 - Data sent: Company email, name, country information
 - When: During initial plugin setup (optional)
 - This is our own service for providing plugin updates and announcements
 - You can opt out of this service during setup
-- Terms of Service: https://multisiteultimate.com/terms-of-service/
-- Privacy Policy: https://multisiteultimate.com/privacy-policy/
+- Terms of Service: https://ultimatemultisite.com/terms-of-service/
+- Privacy Policy: https://ultimatemultisite.com/privacy-policy/
 
 All external service connections are clearly disclosed to users during setup, and most services are optional or can be configured based on your chosen hosting provider and payment methods.
 
 == Screenshots ==
 
-1. Dashboard overview with key metrics
-2. Subscription plans management
-3. Customer management interface
-4. Site creation workflow
-5. Domain mapping settings
+1. One of many settings pages.
+2. Setting up products and plans.
+3. Listing sites on the network.
+4. Registration Form builder.
 
 == Support ==
 
@@ -192,6 +227,19 @@ For support, please open an issue on the [GitHub repository](https://github.com/
 We recommend running this in a staging environment before updating your production environment.
 
 == Changelog ==
+
+Version [2.4.5] - Released on 2025-09-30
+- Fixed: Custom domain check when downgrading.
+- Fixed: Bug in Action Scheduler.
+- Fixed: Hosting integration wizard freezing during setup.
+- Improved: More robust handling for login URL obfuscation when 404 template unavailable.
+- Improved: Better error messaging for installer with sanitized HTML display.
+- Added: Recommended plugins installer functionality.
+- Added: New end-to-end testing framework.
+- Added: Option to include a "Powered by..." message in the footer of customer sites.
+- Added: Install recommended "user-switching" plugin during setup wizard.
+- Improved: Autogeneration of site urls and usernames to be more human friendly.
+- Improved: Code style and return type consistency across codebase.
 
 Version [2.4.4] - Released on 2025-09-17
 - Fixed: Saving email templates without stripping html
