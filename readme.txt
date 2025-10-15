@@ -5,7 +5,7 @@ Tags: multisite, waas, membership, domain-mapping, subscription
 Requires at least: 5.3
 Requires PHP: 7.4.30
 Tested up to: 6.8
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 The Complete Network Solution for transforming your WordPress Multisite into a Website as a Service (WaaS) platform.
@@ -228,6 +228,17 @@ We recommend running this in a staging environment before updating your producti
 
 == Changelog ==
 
+Version [2.4.6] - Released on 2025-10-15
+- Fixed: Toggle switches in RTL languages.
+- Fixed: Rendering admin pages for legacy addons.
+- Fixed: Some Stripe API errors.
+- Improved: Better site URL autogeneration and added preview option.
+- Fixed: Escaping too much HTML.
+- Fixed: Saving HTML in credits field.
+- Improved: Type safety in code.
+- Fixed: Downgrading during a trial extending the trial period.
+
+
 Version [2.4.5] - Released on 2025-09-30
 - Fixed: Custom domain check when downgrading.
 - Fixed: Bug in Action Scheduler.
@@ -288,11 +299,11 @@ Version [2.4.0] - Released on 2025-07-07
 - Fixed: i18n deprecation notice for translating too early
 - Improved: Put all scripts in footer and load async
 - Improved: Add discounts to thank you page
-- Improved: Prevent downgrading a plan if it the post type could would be over the limit
+- Improved: Prevent downgrading a plan if the post type would be over the limit
 - Fixed: Styles on thank you page of legacy checkout
 
 Version [2.3.4] - Released on 2024-01-31
-- Fixed: Unable to checkout with any payment gateway
+- Fixed: Unable to check out with any payment gateway
 - Fixed: Warning Undefined global variable $pagenow
 
 Version [2.3.3] - Released on 2024-01-29
