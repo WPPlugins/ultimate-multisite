@@ -5,7 +5,7 @@ Tags: multisite, waas, membership, domain-mapping, subscription
 Requires at least: 5.3
 Requires PHP: 7.4.30
 Tested up to: 6.8
-Stable tag: 2.4.6
+Stable tag: 2.4.7
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 The Complete Network Solution for transforming your WordPress Multisite into a Website as a Service (WaaS) platform.
@@ -227,6 +227,14 @@ For support, please open an issue on the [GitHub repository](https://github.com/
 We recommend running this in a staging environment before updating your production environment.
 
 == Changelog ==
+
+Version [2.4.7] - Released on 2025-10-31
+- Fixed: Conflict with YesCookie plugin.
+- Improved: Thumbnail image quality on template selection in the checkout.
+- Fixed: Redirect from secondary domains to primary domain.
+- Fixed: Choosing templates for checkout form builder.
+- Fixed: Extra domain creation with subdirectory installation.
+- Improved: Allow html in custom domain instructions.
 
 Version [2.4.6] - Released on 2025-10-15
 - Fixed: Toggle switches in RTL languages.
