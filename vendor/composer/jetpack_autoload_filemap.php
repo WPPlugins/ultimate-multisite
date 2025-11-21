@@ -7,11 +7,11 @@ $baseDir   = dirname($vendorDir);
 
 return array(
 	'e8aa6e4b5a1db2f56ae794f1505391a8' => array(
-		'version' => '2.6.4.0',
+		'version' => '2.6.5.0',
 		'path'    => $vendorDir . '/amphp/amp/lib/functions.php'
 	),
 	'76cd0796156622033397994f25b0d8fc' => array(
-		'version' => '2.6.4.0',
+		'version' => '2.6.5.0',
 		'path'    => $vendorDir . '/amphp/amp/lib/Internal/functions.php'
 	),
 	'6cd5651c4fef5ed6b63e8d8b8ffbf3cc' => array(
@@ -31,7 +31,7 @@ return array(
 		'path'    => $vendorDir . '/amphp/sync/src/ConcurrentIterator/functions.php'
 	),
 	'a4a119a56e50fbb293281d9a48007e0e' => array(
-		'version' => '1.32.0.0',
+		'version' => '1.33.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/bootstrap.php'
 	),
 	'8dc56fe697ca93c4b40d876df1c94584' => array(
@@ -83,7 +83,7 @@ return array(
 		'path'    => $vendorDir . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php'
 	),
 	'0d59ee240a4cd96ddbb4ff164fccea4d' => array(
-		'version' => '1.32.0.0',
+		'version' => '1.33.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php73/bootstrap.php'
 	),
 	'77e5a577434e31d19d8dd6aeceac1ff4' => array(
@@ -91,23 +91,27 @@ return array(
 		'path'    => $vendorDir . '/amphp/http-client/src/Internal/functions.php'
 	),
 	'db356362850385d08a5381de2638b5fd' => array(
-		'version' => '8.2.5.0',
+		'version' => '8.2.6.0',
 		'path'    => $vendorDir . '/mpdf/mpdf/src/functions.php'
 	),
 	'23c18046f52bef3eea034657bafda50f' => array(
-		'version' => '1.32.0.0',
+		'version' => '1.33.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php81/bootstrap.php'
 	),
 	'5897ea0ac4cccf14d323035e65887801' => array(
-		'version' => '1.32.0.0',
+		'version' => '1.33.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/bootstrap.php'
 	),
 	'662a729f963d39afe703c9d9b7ab4a8c' => array(
-		'version' => '1.32.0.0',
+		'version' => '1.33.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/bootstrap.php'
 	),
 	'9d2b9fc6db0f153a0a149fefb182415e' => array(
-		'version' => '1.32.0.0',
+		'version' => '1.33.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/bootstrap.php'
+	),
+	'2d223b650b5c56928c1affa16ee5cfe2' => array(
+		'version' => '0.1.1.0',
+		'path'    => $vendorDir . '/wordpress/abilities-api/includes/bootstrap.php'
 	),
 );

@@ -36,7 +36,7 @@ class Validator {
 	 * Holds an instance of the validator object.
 	 *
 	 * @since 2.0.0
-	 * @var Rakit\Validation\Validator
+	 * @var \Rakit\Validation\Validator
 	 */
 	protected $validator;
 
@@ -44,7 +44,7 @@ class Validator {
 	 * Holds an instance of the validation being performed.
 	 *
 	 * @since 2.0.0
-	 * @var Rakit\Validation\Validation
+	 * @var \Rakit\Validation\Validation
 	 */
 	protected $validation;
 
@@ -83,7 +83,9 @@ class Validator {
 				// translators: %s is the field identifier
 				'lowercase'        => sprintf(__('The %s must be lowercase', 'ultimate-multisite'), ':attribute'),
 				// translators: %s is the field identifier
-				'integer'          => sprintf(__('The %s must be integer', 'ultimate-multisite'), ':attribute'),
+				'integer'          => sprintf(__('The %s must be an integer', 'ultimate-multisite'), ':attribute'),
+				// translators: %1Password confirmation$s is the field name; %2$s is the 2nd field name.
+				'same'             => sprintf(__('Oops! Your %1$s and %2$s don’t match.', 'ultimate-multisite'), ':attribute', ':field'),
 			],
 			$this
 		);
@@ -181,7 +183,7 @@ class Validator {
 	 * Get holds an instance of the validation being performed.
 	 *
 	 * @since 2.0.0
-	 * @return Rakit\Validation\Validation
+	 * @return \Rakit\Validation\Validation
 	 */
 	public function get_validation() {
 

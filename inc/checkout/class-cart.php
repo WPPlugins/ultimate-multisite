@@ -10,6 +10,7 @@
 namespace WP_Ultimo\Checkout;
 
 use WP_Ultimo\Database\Memberships\Membership_Status;
+use WP_Ultimo\Database\Payments\Payment_Status;
 use Arrch\Arrch as Array_Search;
 
 // Exit if accessed directly
@@ -475,11 +476,16 @@ class Cart implements \JsonSerializable {
 
 		if (is_array($this->attributes->products)) {
 			/*
-			 * Otherwise, we add the products to build the cart.
-			 */
+			* Otherwise, we add the products to build the cart.
+			*/
 			foreach ($this->attributes->products as $product_id) {
 				$this->add_product($product_id);
 			}
+
+			/*
+			* Cancel conflicting pending payments for new checkouts.
+			*/
+			$this->cancel_conflicting_pending_payments();
 		}
 	}
 
@@ -1581,6 +1587,13 @@ class Cart implements \JsonSerializable {
 			return false;
 		}
 
+		// Check if this product is already in the cart (prevents duplicates when building from payment/membership)
+		foreach ($this->products as $existing_product) {
+			if ($existing_product->get_id() === $product->get_id()) {
+				return true; // Silently skip duplicate
+			}
+		}
+
 		// Here we check if the product is recurring and if so, get the correct variation
 		if ($product->is_recurring() && ! empty($this->duration) && ($product->get_duration() !== $this->duration || $product->get_duration_unit() !== $this->duration_unit)) {
 			$product = $product->get_as_variation($this->duration, $this->duration_unit);
@@ -1596,15 +1609,21 @@ class Cart implements \JsonSerializable {
 
 		if ($product->get_type() === 'plan') {
 			/*
-			 * If we already have a plan, we can't add
-			 * another one. Bail.
+			 * If we already have a plan, we can't add another one
+			 * unless it's the same plan (which can happen when
+			 * building from payment/membership and products are passed).
 			 */
-			if ( ! empty($this->plan_id)) {
-				$message = __('Theres already a plan in this membership.', 'ultimate-multisite');
+			if ( ! empty($this->plan_id) && $this->plan_id !== $product->get_id()) {
+				$message = __("There's already a plan in this membership.", 'ultimate-multisite');
 
 				$this->errors->add('plan-already-added', $message);
 
 				return false;
+			}
+
+			// If it's the same plan, just skip adding it again
+			if ($this->plan_id === $product->get_id()) {
+				return true;
 			}
 
 			$this->plan_id        = $product->get_id();
@@ -2770,5 +2789,51 @@ class Cart implements \JsonSerializable {
 			],
 			$base_url
 		);
+	}
+
+	/**
+	 * Cancels conflicting pending payments for new checkouts.
+	 *
+	 * @since 2.4.8
+	 * @return void
+	 */
+	protected function cancel_conflicting_pending_payments(): void {
+
+		if ('new' !== $this->cart_type || ! $this->customer) {
+			return;
+		}
+
+		$pending_payments = wu_get_payments(
+			[
+				'customer_id' => $this->customer->get_id(),
+				'status'      => Payment_Status::PENDING,
+			]
+		);
+
+		foreach ($pending_payments as $payment) {
+			$current_line_items  = $this->get_line_items();
+			$existing_line_items = $payment->get_line_items();
+
+			$product_count  = 0;
+			$products_found = 0;
+			foreach ($current_line_items as $current_line_item) {
+				if ($current_line_item->get_type() === 'product') {
+					++$product_count;
+					foreach ($existing_line_items as $existing_line_item) {
+						if ($current_line_item->get_product_id() === $existing_line_item->get_product_id()) {
+							++$products_found;
+						}
+					}
+				}
+			}
+
+			if ($product_count !== $products_found) {
+				// Customer selected different products. Cancel pending payment.
+				$payment->set_status(Payment_Status::CANCELLED);
+				$payment->save();
+				$payment->get_membership()->cancel();
+			}
+			// Pending payment is the same. Nothing to do, Let the form element show the pay pending payment message.
+		}
 	}
 }

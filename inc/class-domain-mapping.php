@@ -10,7 +10,6 @@
 namespace WP_Ultimo;
 
 use WP_Ultimo\Models\Domain;
-use WP_Ultimo\Models\Site;
 
 // Exit if accessed directly
 defined('ABSPATH') || exit;
@@ -28,7 +27,7 @@ class Domain_Mapping {
 	 * Keeps a copy of the current mapping.
 	 *
 	 * @since 2.0.0
-	 * @var \WP_Ultimo\Models\Domain
+	 * @var Domain
 	 */
 	public $current_mapping = null;
 
@@ -53,6 +52,13 @@ class Domain_Mapping {
 		} else {
 			$this->maybe_startup();
 		}
+
+		/*
+		 * Allow redirects to any host that belongs to this network
+		 * (either a mapped domain or a site's original domain).
+		 * Always run this to allow wp_safe_redirect in any context.
+		 */
+		add_filter('allowed_redirect_hosts', [$this, 'allow_network_redirect_hosts'], 20, 2);
 	}
 
 	/**
@@ -150,7 +156,7 @@ class Domain_Mapping {
 					[
 						'active'        => true,
 						'blog_id'       => $site_id,
-						'stage__not_in' => \WP_Ultimo\Models\Domain::INACTIVE_STAGES,
+						'stage__not_in' => Domain::INACTIVE_STAGES,
 						'fields'        => 'domain',
 					]
 				);
@@ -201,6 +207,69 @@ class Domain_Mapping {
 	}
 
 	/**
+	 * Extend allowed redirect hosts with any host present in the network.
+	 *
+	 * - If `$host` is already allowed, return as-is.
+	 * - Otherwise, allow when `$host` matches a mapped domain (including www/no-www variants),
+	 *   or when there is a site registered on the network using `$host` as its domain.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @param string[] $allowed_hosts Currently allowed hosts.
+	 * @param string   $host          Host being validated.
+	 * @return string[] Updated list of allowed hosts.
+	 */
+	public function allow_network_redirect_hosts($allowed_hosts, $host) {
+
+		// Basic sanity checks
+		if (empty($host)) {
+			return $allowed_hosts;
+		}
+
+		$host = strtolower($host);
+
+		// If already allowed, bail early
+		if (in_array($host, (array) $allowed_hosts, true)) {
+			return $allowed_hosts;
+		}
+
+		// 1) Check mapped domains (including www/no-www variants)
+		$domains_to_check = $this->get_www_and_nowww_versions($host);
+		$mapping          = Domain::get_by_domain($domains_to_check);
+
+		if ($mapping && ! is_wp_error($mapping)) {
+			$allowed_hosts[] = $host;
+			return array_values(array_unique($allowed_hosts));
+		}
+
+		// 2) Check if any site is registered with this domain on the network
+		$site = function_exists('get_site_by_path') ? get_site_by_path($host, '/') : null;
+
+		if ($site instanceof \WP_Site) {
+			$allowed_hosts[] = $host;
+			return array_values(array_unique($allowed_hosts));
+		}
+
+		// Fallback: try a lightweight site query by domain (if available in this context)
+		if (function_exists('get_sites')) {
+			$maybe = get_sites(
+				[
+					'number' => 1,
+					'domain' => $host,
+					'fields' => 'ids',
+				]
+			);
+
+			if (! empty($maybe)) {
+				$allowed_hosts[] = $host;
+				return array_values(array_unique($allowed_hosts));
+			}
+		}
+
+		return $allowed_hosts;
+	}
+
+	/**
 	 * Fixes the SSO target site in cases of domain mapping.
 	 *
 	 * @since 2.0.0
@@ -212,7 +281,7 @@ class Domain_Mapping {
 	public function fix_sso_target_site($target_site, $domain) {
 
 		if ( ! $target_site || ! $target_site->blog_id) {
-			$mapping = \WP_Ultimo\Models\Domain::get_by_domain($domain);
+			$mapping = Domain::get_by_domain($domain);
 
 			if ($mapping) {
 				$target_site = get_site($mapping->get_site_id());
@@ -316,7 +385,7 @@ class Domain_Mapping {
 		 * be mapped too, simply filter here.
 		 *
 		 * @param boolean $is_active Should the mapping be treated as active?
-		 * @param \WP_Ultimo\Models\Domain $mapping Mapping that we're inspecting
+		 * @param Domain $mapping Mapping that we're inspecting
 		 * @param string $domain
 		 */
 		$is_active = apply_filters('wu_use_domain_mapping', $mapping->is_active(), $mapping, $domain);
@@ -325,6 +394,9 @@ class Domain_Mapping {
 		if ( ! $is_active) {
 			return $site;
 		}
+
+		// Store the mapping for later use
+		$this->current_mapping = $mapping;
 
 		// Fetch the actual data for the site
 		$mapped_site = $mapping->get_site();
@@ -484,11 +556,11 @@ class Domain_Mapping {
 	/**
 	 * Replaces the URL.
 	 *
-	 * @since 2.0.0
+	 * @param string      $url URL to replace.
+	 * @param null|Domain $current_mapping The current mapping.
 	 *
-	 * @param string                        $url URL to replace.
-	 * @param null|\WP_Ultimo\Models\Domain $current_mapping The current mapping.
 	 * @return string
+	 * @since 2.0.0
 	 */
 	public function replace_url($url, $current_mapping = null) {
 

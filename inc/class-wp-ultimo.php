@@ -31,7 +31,7 @@ final class WP_Ultimo {
 	 * @since 2.1.0
 	 * @var string
 	 */
-	const VERSION = '2.4.7';
+	const VERSION = '2.4.8';
 
 	/**
 	 * Core log handle for Ultimate Multisite.
@@ -218,11 +218,10 @@ final class WP_Ultimo {
 	 * @return void
 	 */
 	public function after_init() {
-
 		/**
 		 * Loads admin pages
 		 *
-		 * @todo: Move this to a manager in the future?
+		 * @todo: move this to a manager in the future?
 		 */
 		$this->load_admin_pages();
 
@@ -423,6 +422,11 @@ final class WP_Ultimo {
 		 */
 		if (is_admin()) {
 			require_once wu_path('inc/functions/admin.php');
+
+			/*
+			 * Configuration Checker for multisite setup issues
+			 */
+			\WP_Ultimo\Admin\Configuration_Checker::get_instance();
 		}
 	}
 
@@ -437,6 +441,8 @@ final class WP_Ultimo {
 		 * SSO Functionality
 		 */
 		WP_Ultimo\SSO\SSO::get_instance();
+
+		WP_Ultimo\SSO\Magic_Link::get_instance();
 
 		/*
 		 * Loads the debugger tools
@@ -569,11 +575,6 @@ final class WP_Ultimo {
 		);
 
 		/*
-		 * Dashboard Statistics
-		 */
-		\WP_Ultimo\Dashboard_Statistics::get_instance();
-
-		/*
 		 * Network Plugins/Themes usage columns
 		 */
 		\WP_Ultimo\Admin\Network_Usage_Columns::get_instance();
@@ -642,6 +643,8 @@ final class WP_Ultimo {
 		 * Cron Schedules
 		 */
 		\WP_Ultimo\Cron::get_instance();
+
+		\WP_Ultimo\MCP_Adapter::get_instance();
 	}
 
 	/**
@@ -665,6 +668,11 @@ final class WP_Ultimo {
 		 * The top admin navigation bar.
 		 */
 		new WP_Ultimo\Admin_Pages\Top_Admin_Nav_Menu();
+
+		/*
+		 * Initialize magic links for admin bar My Sites menu.
+		 */
+		\WP_Ultimo\SSO\Admin_Bar_Magic_Links::get_instance();
 
 		/*
 		 * Loads the Checkout Form admin page.

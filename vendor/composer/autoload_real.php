@@ -31,6 +31,7 @@ class ComposerAutoloaderInit230080190a3968d4856a2879371108a7
         require __DIR__ . '/autoload_static.php';
         call_user_func(\Composer\Autoload\ComposerStaticInit230080190a3968d4856a2879371108a7::getInitializer($loader));
 
+        $loader->setClassMapAuthoritative(true);
         $loader->register(true);
 
         $filesToLoad = \Composer\Autoload\ComposerStaticInit230080190a3968d4856a2879371108a7::$files;

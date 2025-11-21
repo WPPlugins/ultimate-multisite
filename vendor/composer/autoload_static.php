@@ -33,27 +33,29 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         '5897ea0ac4cccf14d323035e65887801' => __DIR__ . '/..' . '/symfony/polyfill-php82/bootstrap.php',
         '662a729f963d39afe703c9d9b7ab4a8c' => __DIR__ . '/..' . '/symfony/polyfill-php83/bootstrap.php',
         '9d2b9fc6db0f153a0a149fefb182415e' => __DIR__ . '/..' . '/symfony/polyfill-php84/bootstrap.php',
+        '2d223b650b5c56928c1affa16ee5cfe2' => __DIR__ . '/..' . '/wordpress/abilities-api/includes/bootstrap.php',
     );
 
     public static $prefixLengthsPsr4 = array (
-        's' => 
+        's' =>
         array (
             'setasign\\Fpdi\\' => 14,
         ),
-        'p' => 
+        'p' =>
         array (
             'phpDocumentor\\Reflection\\' => 25,
         ),
-        'c' => 
+        'c' =>
         array (
             'cweagans\\Composer\\' => 18,
         ),
-        'W' => 
+        'W' =>
         array (
             'Webmozart\\Assert\\' => 17,
             'WP_Ultimo\\Composer\\' => 19,
+            'WP\\MCP\\' => 7,
         ),
-        'S' => 
+        'S' =>
         array (
             'Symfony\\Polyfill\\Php84\\' => 23,
             'Symfony\\Polyfill\\Php83\\' => 23,
@@ -72,12 +74,12 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
             'Spatie\\Dns\\' => 11,
             'ScssPhp\\ScssPhp\\' => 16,
         ),
-        'R' => 
+        'R' =>
         array (
             'RemotelyLiving\\PHPDNS\\' => 22,
             'Rakit\\Validation\\' => 17,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psr\\SimpleCache\\' => 16,
             'Psr\\Log\\' => 8,
@@ -88,56 +90,56 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
             'Psr\\Cache\\' => 10,
             'PHPStan\\PhpDocParser\\' => 21,
         ),
-        'N' => 
+        'N' =>
         array (
             'Nyholm\\Psr7\\' => 12,
         ),
-        'M' => 
+        'M' =>
         array (
             'Mpdf\\PsrLogAwareTrait\\' => 22,
             'Mpdf\\PsrHttpMessageShim\\' => 24,
             'Mpdf\\' => 5,
         ),
-        'L' => 
+        'L' =>
         array (
             'LibDNS\\' => 7,
             'League\\Uri\\' => 11,
         ),
-        'K' => 
+        'K' =>
         array (
             'Kelunik\\Certificate\\' => 20,
         ),
-        'J' => 
+        'J' =>
         array (
             'Jasny\\SSO\\' => 10,
             'Jasny\\Immutable\\' => 16,
         ),
-        'I' => 
+        'I' =>
         array (
             'Ifsnop\\' => 7,
         ),
-        'H' => 
+        'H' =>
         array (
             'Hashids\\' => 8,
         ),
-        'G' => 
+        'G' =>
         array (
             'GuzzleHttp\\Psr7\\' => 16,
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
         ),
-        'D' => 
+        'D' =>
         array (
             'Doctrine\\Deprecations\\' => 22,
             'Delight\\Http\\' => 13,
             'Delight\\Cookie\\' => 15,
             'DeepCopy\\' => 9,
         ),
-        'B' => 
+        'B' =>
         array (
             'BerlinDB\\' => 9,
         ),
-        'A' => 
+        'A' =>
         array (
             'Automattic\\Jetpack\\Autoloader\\' => 30,
             'Amp\\WindowsRegistry\\' => 20,
@@ -156,270 +158,274 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
     );
 
     public static $prefixDirsPsr4 = array (
-        'setasign\\Fpdi\\' => 
+        'setasign\\Fpdi\\' =>
         array (
             0 => __DIR__ . '/..' . '/setasign/fpdi/src',
         ),
-        'phpDocumentor\\Reflection\\' => 
+        'phpDocumentor\\Reflection\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
             1 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
             2 => __DIR__ . '/..' . '/phpdocumentor/reflection-common/src',
         ),
-        'cweagans\\Composer\\' => 
+        'cweagans\\Composer\\' =>
         array (
             0 => __DIR__ . '/..' . '/cweagans/composer-patches/src',
         ),
-        'Webmozart\\Assert\\' => 
+        'Webmozart\\Assert\\' =>
         array (
             0 => __DIR__ . '/..' . '/webmozart/assert/src',
         ),
-        'WP_Ultimo\\Composer\\' => 
+        'WP_Ultimo\\Composer\\' =>
         array (
             0 => __DIR__ . '/..' . '/wp-ultimo/autoloader-plugin/src',
         ),
-        'Symfony\\Polyfill\\Php84\\' => 
+        'WP\\MCP\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes',
+        ),
+        'Symfony\\Polyfill\\Php84\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php84',
         ),
-        'Symfony\\Polyfill\\Php83\\' => 
+        'Symfony\\Polyfill\\Php83\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php83',
         ),
-        'Symfony\\Polyfill\\Php82\\' => 
+        'Symfony\\Polyfill\\Php82\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php82',
         ),
-        'Symfony\\Polyfill\\Php81\\' => 
+        'Symfony\\Polyfill\\Php81\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php81',
         ),
-        'Symfony\\Polyfill\\Php80\\' => 
+        'Symfony\\Polyfill\\Php80\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Symfony\\Polyfill\\Php73\\' => 
+        'Symfony\\Polyfill\\Php73\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php73',
         ),
-        'Symfony\\Contracts\\Service\\' => 
+        'Symfony\\Contracts\\Service\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
-        'Symfony\\Contracts\\EventDispatcher\\' => 
+        'Symfony\\Contracts\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts',
         ),
-        'Symfony\\Contracts\\Cache\\' => 
+        'Symfony\\Contracts\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/cache-contracts',
         ),
-        'Symfony\\Component\\VarExporter\\' => 
+        'Symfony\\Component\\VarExporter\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/var-exporter',
         ),
-        'Symfony\\Component\\Process\\' => 
+        'Symfony\\Component\\Process\\' =>
         array (
             0 => __DIR__ . '/..' . '/wp-cli/process',
         ),
-        'Symfony\\Component\\EventDispatcher\\' => 
+        'Symfony\\Component\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher',
         ),
-        'Symfony\\Component\\Cache\\' => 
+        'Symfony\\Component\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/cache',
         ),
-        'Stripe\\' => 
+        'Stripe\\' =>
         array (
             0 => __DIR__ . '/..' . '/stripe/stripe-php/lib',
         ),
-        'Spatie\\Dns\\' => 
+        'Spatie\\Dns\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/dns/src',
         ),
-        'ScssPhp\\ScssPhp\\' => 
+        'ScssPhp\\ScssPhp\\' =>
         array (
             0 => __DIR__ . '/..' . '/scssphp/scssphp/src',
         ),
-        'RemotelyLiving\\PHPDNS\\' => 
+        'RemotelyLiving\\PHPDNS\\' =>
         array (
             0 => __DIR__ . '/..' . '/remotelyliving/php-dns/src',
         ),
-        'Rakit\\Validation\\' => 
+        'Rakit\\Validation\\' =>
         array (
             0 => __DIR__ . '/..' . '/rakit/validation/src',
         ),
-        'Psr\\SimpleCache\\' => 
+        'Psr\\SimpleCache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' => 
+        'Psr\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'Psr\\EventDispatcher\\' => 
+        'Psr\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/event-dispatcher/src',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'Psr\\Cache\\' => 
+        'Psr\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/cache/src',
         ),
-        'PHPStan\\PhpDocParser\\' => 
+        'PHPStan\\PhpDocParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpstan/phpdoc-parser/src',
         ),
-        'Nyholm\\Psr7\\' => 
+        'Nyholm\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7/src',
         ),
-        'Mpdf\\PsrLogAwareTrait\\' => 
+        'Mpdf\\PsrLogAwareTrait\\' =>
         array (
             0 => __DIR__ . '/..' . '/mpdf/psr-log-aware-trait/src',
         ),
-        'Mpdf\\PsrHttpMessageShim\\' => 
+        'Mpdf\\PsrHttpMessageShim\\' =>
         array (
             0 => __DIR__ . '/..' . '/mpdf/psr-http-message-shim/src',
         ),
-        'Mpdf\\' => 
+        'Mpdf\\' =>
         array (
             0 => __DIR__ . '/..' . '/mpdf/mpdf/src',
         ),
-        'LibDNS\\' => 
+        'LibDNS\\' =>
         array (
             0 => __DIR__ . '/..' . '/daverandom/libdns/src',
         ),
-        'League\\Uri\\' => 
+        'League\\Uri\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/uri/src',
             1 => __DIR__ . '/..' . '/league/uri-parser/src',
             2 => __DIR__ . '/..' . '/league/uri-interfaces/src',
         ),
-        'Kelunik\\Certificate\\' => 
+        'Kelunik\\Certificate\\' =>
         array (
             0 => __DIR__ . '/..' . '/kelunik/certificate/src',
         ),
-        'Jasny\\SSO\\' => 
+        'Jasny\\SSO\\' =>
         array (
             0 => __DIR__ . '/..' . '/jasny/sso/src',
         ),
-        'Jasny\\Immutable\\' => 
+        'Jasny\\Immutable\\' =>
         array (
             0 => __DIR__ . '/..' . '/jasny/immutable/src',
         ),
-        'Ifsnop\\' => 
+        'Ifsnop\\' =>
         array (
             0 => __DIR__ . '/..' . '/ifsnop/mysqldump-php/src/Ifsnop',
         ),
-        'Hashids\\' => 
+        'Hashids\\' =>
         array (
             0 => __DIR__ . '/..' . '/hashids/hashids/src',
         ),
-        'GuzzleHttp\\Psr7\\' => 
+        'GuzzleHttp\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'GuzzleHttp\\Promise\\' => 
+        'GuzzleHttp\\Promise\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
-        'GuzzleHttp\\' => 
+        'GuzzleHttp\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
         ),
-        'Doctrine\\Deprecations\\' => 
+        'Doctrine\\Deprecations\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/deprecations/src',
         ),
-        'Delight\\Http\\' => 
+        'Delight\\Http\\' =>
         array (
             0 => __DIR__ . '/..' . '/delight-im/http/src',
         ),
-        'Delight\\Cookie\\' => 
+        'Delight\\Cookie\\' =>
         array (
             0 => __DIR__ . '/..' . '/delight-im/cookie/src',
         ),
-        'DeepCopy\\' => 
+        'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),
-        'BerlinDB\\' => 
+        'BerlinDB\\' =>
         array (
             0 => __DIR__ . '/..' . '/berlindb/core/src',
         ),
-        'Automattic\\Jetpack\\Autoloader\\' => 
+        'Automattic\\Jetpack\\Autoloader\\' =>
         array (
             0 => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src',
         ),
-        'Amp\\WindowsRegistry\\' => 
+        'Amp\\WindowsRegistry\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/windows-registry/lib',
         ),
-        'Amp\\Sync\\' => 
+        'Amp\\Sync\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/sync/src',
         ),
-        'Amp\\Socket\\' => 
+        'Amp\\Socket\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/socket/src',
         ),
-        'Amp\\Serialization\\' => 
+        'Amp\\Serialization\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/serialization/src',
         ),
-        'Amp\\Process\\' => 
+        'Amp\\Process\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/process/lib',
         ),
-        'Amp\\Parser\\' => 
+        'Amp\\Parser\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/parser/src',
         ),
-        'Amp\\Http\\Client\\' => 
+        'Amp\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/http-client/src',
         ),
-        'Amp\\Http\\' => 
+        'Amp\\Http\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/http/src',
             1 => __DIR__ . '/..' . '/amphp/hpack/src',
         ),
-        'Amp\\Dns\\' => 
+        'Amp\\Dns\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/dns/lib',
         ),
-        'Amp\\Cache\\' => 
+        'Amp\\Cache\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/cache/lib',
         ),
-        'Amp\\ByteStream\\' => 
+        'Amp\\ByteStream\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/byte-stream/lib',
         ),
-        'Amp\\' => 
+        'Amp\\' =>
         array (
             0 => __DIR__ . '/..' . '/amphp/amp/lib',
         ),
     );
 
     public static $prefixesPsr0 = array (
-        'A' => 
+        'A' =>
         array (
-            'Arrch' => 
+            'Arrch' =>
             array (
                 0 => __DIR__ . '/..' . '/rpnzl/arrch/src',
             ),
@@ -1372,6 +1378,7 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Random\\Engine\\Secure' => __DIR__ . '/..' . '/symfony/polyfill-php82/Resources/stubs/Random/Engine/Secure.php',
         'Random\\RandomError' => __DIR__ . '/..' . '/symfony/polyfill-php82/Resources/stubs/Random/RandomError.php',
         'Random\\RandomException' => __DIR__ . '/..' . '/symfony/polyfill-php82/Resources/stubs/Random/RandomException.php',
+        'ReflectionConstant' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/ReflectionConstant.php',
         'RemotelyLiving\\PHPDNS\\Entities\\CAAData' => __DIR__ . '/..' . '/remotelyliving/php-dns/src/Entities/CAAData.php',
         'RemotelyLiving\\PHPDNS\\Entities\\CNAMEData' => __DIR__ . '/..' . '/remotelyliving/php-dns/src/Entities/CNAMEData.php',
         'RemotelyLiving\\PHPDNS\\Entities\\DNSRecord' => __DIR__ . '/..' . '/remotelyliving/php-dns/src/Entities/DNSRecord.php',
@@ -1982,10 +1989,45 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Symfony\\Polyfill\\Php84\\Php84' => __DIR__ . '/..' . '/symfony/polyfill-php84/Php84.php',
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
+        'WP\\MCP\\Autoloader' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Autoloader.php',
+        'WP\\MCP\\Core\\McpAdapter' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Core/McpAdapter.php',
+        'WP\\MCP\\Core\\McpServer' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Core/McpServer.php',
+        'WP\\MCP\\Domain\\Prompts\\Contracts\\McpPromptBuilderInterface' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Prompts/Contracts/McpPromptBuilderInterface.php',
+        'WP\\MCP\\Domain\\Prompts\\McpPrompt' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Prompts/McpPrompt.php',
+        'WP\\MCP\\Domain\\Prompts\\McpPromptBuilder' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Prompts/McpPromptBuilder.php',
+        'WP\\MCP\\Domain\\Prompts\\McpPromptValidator' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Prompts/McpPromptValidator.php',
+        'WP\\MCP\\Domain\\Prompts\\RegisterAbilityAsMcpPrompt' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Prompts/RegisterAbilityAsMcpPrompt.php',
+        'WP\\MCP\\Domain\\Resources\\McpResource' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Resources/McpResource.php',
+        'WP\\MCP\\Domain\\Resources\\McpResourceValidator' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Resources/McpResourceValidator.php',
+        'WP\\MCP\\Domain\\Resources\\RegisterAbilityAsMcpResource' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Resources/RegisterAbilityAsMcpResource.php',
+        'WP\\MCP\\Domain\\Tools\\McpTool' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Tools/McpTool.php',
+        'WP\\MCP\\Domain\\Tools\\McpToolValidator' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Tools/McpToolValidator.php',
+        'WP\\MCP\\Domain\\Tools\\RegisterAbilityAsMcpTool' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Domain/Tools/RegisterAbilityAsMcpTool.php',
+        'WP\\MCP\\Handlers\\Initialize\\InitializeHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Handlers/Initialize/InitializeHandler.php',
+        'WP\\MCP\\Handlers\\Prompts\\PromptsHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Handlers/Prompts/PromptsHandler.php',
+        'WP\\MCP\\Handlers\\Resources\\ResourcesHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Handlers/Resources/ResourcesHandler.php',
+        'WP\\MCP\\Handlers\\System\\SystemHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Handlers/System/SystemHandler.php',
+        'WP\\MCP\\Handlers\\Tools\\ToolsHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Handlers/Tools/ToolsHandler.php',
+        'WP\\MCP\\Infrastructure\\ErrorHandling\\Contracts\\McpErrorHandlerInterface' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/ErrorHandling/Contracts/McpErrorHandlerInterface.php',
+        'WP\\MCP\\Infrastructure\\ErrorHandling\\ErrorLogMcpErrorHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/ErrorHandling/ErrorLogMcpErrorHandler.php',
+        'WP\\MCP\\Infrastructure\\ErrorHandling\\McpErrorFactory' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/ErrorHandling/McpErrorFactory.php',
+        'WP\\MCP\\Infrastructure\\ErrorHandling\\NullMcpErrorHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/ErrorHandling/NullMcpErrorHandler.php',
+        'WP\\MCP\\Infrastructure\\Observability\\Contracts\\McpObservabilityHandlerInterface' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/Observability/Contracts/McpObservabilityHandlerInterface.php',
+        'WP\\MCP\\Infrastructure\\Observability\\ErrorLogMcpObservabilityHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/Observability/ErrorLogMcpObservabilityHandler.php',
+        'WP\\MCP\\Infrastructure\\Observability\\McpObservabilityHelperTrait' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/Observability/McpObservabilityHelperTrait.php',
+        'WP\\MCP\\Infrastructure\\Observability\\NullMcpObservabilityHandler' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Infrastructure/Observability/NullMcpObservabilityHandler.php',
+        'WP\\MCP\\Plugin' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Plugin.php',
+        'WP\\MCP\\Transport\\Contracts\\McpTransportInterface' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Contracts/McpTransportInterface.php',
+        'WP\\MCP\\Transport\\Http\\RestTransport' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Http/RestTransport.php',
+        'WP\\MCP\\Transport\\Http\\StreamableTransport' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Http/StreamableTransport.php',
+        'WP\\MCP\\Transport\\Infrastructure\\McpRequestRouter' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/McpRequestRouter.php',
+        'WP\\MCP\\Transport\\Infrastructure\\McpTransportContext' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/McpTransportContext.php',
+        'WP\\MCP\\Transport\\Infrastructure\\McpTransportHelperTrait' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/McpTransportHelperTrait.php',
         'WP_Ultimo' => __DIR__ . '/../..' . '/inc/class-wp-ultimo.php',
         'WP_Ultimo\\API' => __DIR__ . '/../..' . '/inc/class-api.php',
-        'WP_Ultimo\\API\\Register_Endpoint' => __DIR__ . '/../..' . '/inc/api/class-register-endpoint.php',
+        'WP_Ultimo\\API\\Register_Endpoint' => __DIR__ . '/../..' . '/inc/apis/class-register-endpoint.php',
         'WP_Ultimo\\Addon_Repository' => __DIR__ . '/../..' . '/inc/class-addon-repository.php',
+        'WP_Ultimo\\Admin\\Configuration_Checker' => __DIR__ . '/../..' . '/inc/admin/class-configuration-checker.php',
         'WP_Ultimo\\Admin\\Network_Usage_Columns' => __DIR__ . '/../..' . '/inc/admin/class-network-usage-columns.php',
         'WP_Ultimo\\Admin_Notices' => __DIR__ . '/../..' . '/inc/class-admin-notices.php',
         'WP_Ultimo\\Admin_Pages\\Addons_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-addons-admin-page.php',
@@ -2042,8 +2084,9 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Admin_Pages\\Wizard_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-wizard-admin-page.php',
         'WP_Ultimo\\Admin_Themes_Compatibility' => __DIR__ . '/../..' . '/inc/class-admin-themes-compatibility.php',
         'WP_Ultimo\\Ajax' => __DIR__ . '/../..' . '/inc/class-ajax.php',
-        'WP_Ultimo\\Apis\\Rest_Api' => __DIR__ . '/../..' . '/inc/api/trait-rest-api.php',
-        'WP_Ultimo\\Apis\\WP_CLI' => __DIR__ . '/../..' . '/inc/api/trait-wp-cli.php',
+        'WP_Ultimo\\Apis\\MCP_Abilities' => __DIR__ . '/../..' . '/inc/apis/trait-mcp-abilities.php',
+        'WP_Ultimo\\Apis\\Rest_Api' => __DIR__ . '/../..' . '/inc/apis/trait-rest-api.php',
+        'WP_Ultimo\\Apis\\WP_CLI' => __DIR__ . '/../..' . '/inc/apis/trait-wp-cli.php',
         'WP_Ultimo\\Async_Calls' => __DIR__ . '/../..' . '/inc/class-async-calls.php',
         'WP_Ultimo\\Autoloader' => __DIR__ . '/../..' . '/inc/class-autoloader.php',
         'WP_Ultimo\\Builders\\Block_Editor\\Block_Editor_Widget_Manager' => __DIR__ . '/../..' . '/inc/builders/block-editor/class-block-editor-widget-manager.php',
@@ -2145,12 +2188,9 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Database\\Domains\\Domains_Schema' => __DIR__ . '/../..' . '/inc/database/domains/class-domains-schema.php',
         'WP_Ultimo\\Database\\Domains\\Domains_Table' => __DIR__ . '/../..' . '/inc/database/domains/class-domains-table.php',
         'WP_Ultimo\\Database\\Emails\\Email_Query' => __DIR__ . '/../..' . '/inc/database/emails/class-email-query.php',
-        'WP_Ultimo\\Database\\Engine\\Base' => __DIR__ . '/../..' . '/inc/database/engine/class-base.php',
         'WP_Ultimo\\Database\\Engine\\Column' => __DIR__ . '/../..' . '/inc/database/engine/class-column.php',
-        'WP_Ultimo\\Database\\Engine\\Compare' => __DIR__ . '/../..' . '/inc/database/engine/class-compare.php',
-        'WP_Ultimo\\Database\\Engine\\Date' => __DIR__ . '/../..' . '/inc/database/engine/class-date.php',
         'WP_Ultimo\\Database\\Engine\\Enum' => __DIR__ . '/../..' . '/inc/database/engine/class-enum.php',
-        'WP_Ultimo\\Database\\Engine\\Meta' => __DIR__ . '/../..' . '/inc/database/engine/class-meta.php',
+        'WP_Ultimo\\Database\\Engine\\Network_Prefix' => __DIR__ . '/../..' . '/inc/database/engine/traits/trait-network-prefix.php',
         'WP_Ultimo\\Database\\Engine\\Query' => __DIR__ . '/../..' . '/inc/database/engine/class-query.php',
         'WP_Ultimo\\Database\\Engine\\Row' => __DIR__ . '/../..' . '/inc/database/engine/class-row.php',
         'WP_Ultimo\\Database\\Engine\\Schema' => __DIR__ . '/../..' . '/inc/database/engine/class-schema.php',
@@ -2237,7 +2277,9 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Integrations\\Host_Providers\\Closte_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-closte-host-provider.php',
         'WP_Ultimo\\Integrations\\Host_Providers\\Cloudflare_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-cloudflare-host-provider.php',
         'WP_Ultimo\\Integrations\\Host_Providers\\Cloudways_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-cloudways-host-provider.php',
+        'WP_Ultimo\\Integrations\\Host_Providers\\Enhance_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-enhance-host-provider.php',
         'WP_Ultimo\\Integrations\\Host_Providers\\Gridpane_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-gridpane-host-provider.php',
+        'WP_Ultimo\\Integrations\\Host_Providers\\Hestia_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-hestia-host-provider.php',
         'WP_Ultimo\\Integrations\\Host_Providers\\Runcloud_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-runcloud-host-provider.php',
         'WP_Ultimo\\Integrations\\Host_Providers\\ServerPilot_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-serverpilot-host-provider.php',
         'WP_Ultimo\\Integrations\\Host_Providers\\WPEngine_Host_Provider' => __DIR__ . '/../..' . '/inc/integrations/host-providers/class-wpengine-host-provider.php',
@@ -2297,6 +2339,7 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\List_Tables\\Webhook_List_Table' => __DIR__ . '/../..' . '/inc/list-tables/class-webhook-list-table.php',
         'WP_Ultimo\\Loaders\\Table_Loader' => __DIR__ . '/../..' . '/inc/loaders/class-table-loader.php',
         'WP_Ultimo\\Logger' => __DIR__ . '/../..' . '/inc/class-logger.php',
+        'WP_Ultimo\\MCP_Adapter' => __DIR__ . '/../..' . '/inc/class-mcp-adapter.php',
         'WP_Ultimo\\Maintenance_Mode' => __DIR__ . '/../..' . '/inc/class-maintenance-mode.php',
         'WP_Ultimo\\Managers\\Base_Manager' => __DIR__ . '/../..' . '/inc/managers/class-base-manager.php',
         'WP_Ultimo\\Managers\\Block_Manager' => __DIR__ . '/../..' . '/inc/managers/class-block-manager.php',
@@ -2350,8 +2393,10 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Orphaned_Tables_Manager' => __DIR__ . '/../..' . '/inc/class-orphaned-tables-manager.php',
         'WP_Ultimo\\Orphaned_Users_Manager' => __DIR__ . '/../..' . '/inc/class-orphaned-users-manager.php',
         'WP_Ultimo\\Requirements' => __DIR__ . '/../..' . '/inc/class-requirements.php',
+        'WP_Ultimo\\SSO\\Admin_Bar_Magic_Links' => __DIR__ . '/../..' . '/inc/sso/class-admin-bar-magic-links.php',
         'WP_Ultimo\\SSO\\Exception\\SSO_Exception' => __DIR__ . '/../..' . '/inc/sso/exception/class-sso-exception.php',
         'WP_Ultimo\\SSO\\Exception\\SSO_Session_Exception' => __DIR__ . '/../..' . '/inc/sso/exception/class-sso-session-exception.php',
+        'WP_Ultimo\\SSO\\Magic_Link' => __DIR__ . '/../..' . '/inc/sso/class-magic-link.php',
         'WP_Ultimo\\SSO\\SSO' => __DIR__ . '/../..' . '/inc/sso/class-sso.php',
         'WP_Ultimo\\SSO\\SSO_Broker' => __DIR__ . '/../..' . '/inc/sso/class-sso-broker.php',
         'WP_Ultimo\\SSO\\SSO_Session_Handler' => __DIR__ . '/../..' . '/inc/sso/class-sso-session-handler.php',
@@ -2499,12 +2544,17 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'phpDocumentor\\Reflection\\PseudoTypes\\ArrayShape' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ArrayShape.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ArrayShapeItem' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ArrayShapeItem.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\CallableString' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/CallableString.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\Conditional' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/Conditional.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\ConditionalForParameter' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ConditionalForParameter.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ConstExpression' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ConstExpression.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\False_' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/False_.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\FloatValue' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/FloatValue.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\HtmlEscapedString' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/HtmlEscapedString.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\IntMask' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/IntMask.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\IntMaskOf' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/IntMaskOf.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\IntegerRange' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/IntegerRange.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\IntegerValue' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/IntegerValue.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\KeyOf' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/KeyOf.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ListShape' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ListShape.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ListShapeItem' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ListShapeItem.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\List_' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/List_.php',
@@ -2519,11 +2569,13 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'phpDocumentor\\Reflection\\PseudoTypes\\Numeric_' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/Numeric_.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ObjectShape' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ObjectShape.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ObjectShapeItem' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ObjectShapeItem.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\OffsetAccess' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/OffsetAccess.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\PositiveInteger' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/PositiveInteger.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\ShapeItem' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ShapeItem.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\StringValue' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/StringValue.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\TraitString' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/TraitString.php',
         'phpDocumentor\\Reflection\\PseudoTypes\\True_' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/True_.php',
+        'phpDocumentor\\Reflection\\PseudoTypes\\ValueOf' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/PseudoTypes/ValueOf.php',
         'phpDocumentor\\Reflection\\Type' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/Type.php',
         'phpDocumentor\\Reflection\\TypeResolver' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/TypeResolver.php',
         'phpDocumentor\\Reflection\\Types\\AbstractList' => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src/Types/AbstractList.php',
