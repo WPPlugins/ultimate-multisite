@@ -91,7 +91,7 @@ return array(
 		'path'    => $vendorDir . '/amphp/http-client/src/Internal/functions.php'
 	),
 	'db356362850385d08a5381de2638b5fd' => array(
-		'version' => '8.2.6.0',
+		'version' => '8.2.7.0',
 		'path'    => $vendorDir . '/mpdf/mpdf/src/functions.php'
 	),
 	'23c18046f52bef3eea034657bafda50f' => array(
