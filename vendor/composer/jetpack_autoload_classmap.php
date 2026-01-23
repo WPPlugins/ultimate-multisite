@@ -10,319 +10,319 @@ $baseDir   = dirname($vendorDir);
 
 return array(
 	'Alchemy\\Zippy\\Adapter\\AbstractAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/AbstractAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\AbstractBinaryAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/AbstractBinaryAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\AbstractTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/AbstractTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\AdapterContainer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/AdapterContainer.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\AdapterInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/AdapterInterface.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\BSDTar\\TarBSDTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/BSDTar/TarBSDTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\BSDTar\\TarBz2BSDTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/BSDTar/TarBz2BSDTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\BSDTar\\TarGzBSDTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/BSDTar/TarGzBSDTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\BinaryAdapterInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/BinaryAdapterInterface.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\GNUTar\\TarBz2GNUTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/GNUTar/TarBz2GNUTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\GNUTar\\TarGNUTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/GNUTar/TarGNUTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\GNUTar\\TarGzGNUTarAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/GNUTar/TarGzGNUTarAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\Resource\\FileResource' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/Resource/FileResource.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\Resource\\ResourceInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/Resource/ResourceInterface.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\Resource\\ZipArchiveResource' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/Resource/ZipArchiveResource.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\VersionProbe\\AbstractTarVersionProbe' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/VersionProbe/AbstractTarVersionProbe.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\VersionProbe\\BSDTarVersionProbe' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/VersionProbe/BSDTarVersionProbe.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\VersionProbe\\GNUTarVersionProbe' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/VersionProbe/GNUTarVersionProbe.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\VersionProbe\\VersionProbeInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/VersionProbe/VersionProbeInterface.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\VersionProbe\\ZipExtensionVersionProbe' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/VersionProbe/ZipExtensionVersionProbe.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\VersionProbe\\ZipVersionProbe' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/VersionProbe/ZipVersionProbe.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\ZipAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/ZipAdapter.php'
 	),
 	'Alchemy\\Zippy\\Adapter\\ZipExtensionAdapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Adapter/ZipExtensionAdapter.php'
 	),
 	'Alchemy\\Zippy\\Archive\\Archive' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Archive/Archive.php'
 	),
 	'Alchemy\\Zippy\\Archive\\ArchiveInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Archive/ArchiveInterface.php'
 	),
 	'Alchemy\\Zippy\\Archive\\Member' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Archive/Member.php'
 	),
 	'Alchemy\\Zippy\\Archive\\MemberInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Archive/MemberInterface.php'
 	),
 	'Alchemy\\Zippy\\Exception\\ExceptionInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/ExceptionInterface.php'
 	),
 	'Alchemy\\Zippy\\Exception\\FormatNotSupportedException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/FormatNotSupportedException.php'
 	),
 	'Alchemy\\Zippy\\Exception\\IOException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/IOException.php'
 	),
 	'Alchemy\\Zippy\\Exception\\InvalidArgumentException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/InvalidArgumentException.php'
 	),
 	'Alchemy\\Zippy\\Exception\\NoAdapterOnPlatformException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/NoAdapterOnPlatformException.php'
 	),
 	'Alchemy\\Zippy\\Exception\\NotSupportedException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/NotSupportedException.php'
 	),
 	'Alchemy\\Zippy\\Exception\\RuntimeException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/RuntimeException.php'
 	),
 	'Alchemy\\Zippy\\Exception\\TargetLocatorException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Exception/TargetLocatorException.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\AbstractFileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/AbstractFileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\FileStrategyInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/FileStrategyInterface.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\TB2FileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/TB2FileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\TBz2FileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/TBz2FileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\TGzFileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/TGzFileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\TarBz2FileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/TarBz2FileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\TarFileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/TarFileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\TarGzFileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/TarGzFileStrategy.php'
 	),
 	'Alchemy\\Zippy\\FileStrategy\\ZipFileStrategy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/FileStrategy/ZipFileStrategy.php'
 	),
 	'Alchemy\\Zippy\\Parser\\BSDTarOutputParser' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Parser/BSDTarOutputParser.php'
 	),
 	'Alchemy\\Zippy\\Parser\\GNUTarOutputParser' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Parser/GNUTarOutputParser.php'
 	),
 	'Alchemy\\Zippy\\Parser\\ParserFactory' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Parser/ParserFactory.php'
 	),
 	'Alchemy\\Zippy\\Parser\\ParserInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Parser/ParserInterface.php'
 	),
 	'Alchemy\\Zippy\\Parser\\ZipOutputParser' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Parser/ZipOutputParser.php'
 	),
 	'Alchemy\\Zippy\\ProcessBuilder\\ProcessBuilderFactory' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/ProcessBuilder/ProcessBuilderFactory.php'
 	),
 	'Alchemy\\Zippy\\ProcessBuilder\\ProcessBuilderFactoryInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/ProcessBuilder/ProcessBuilderFactoryInterface.php'
 	),
 	'Alchemy\\Zippy\\Resource\\PathUtil' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/PathUtil.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Reader\\Guzzle\\GuzzleReader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Reader/Guzzle/GuzzleReader.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Reader\\Guzzle\\GuzzleReaderFactory' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Reader/Guzzle/GuzzleReaderFactory.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Reader\\Guzzle\\LegacyGuzzleReader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Reader/Guzzle/LegacyGuzzleReader.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Reader\\Guzzle\\LegacyGuzzleReaderFactory' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Reader/Guzzle/LegacyGuzzleReaderFactory.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Reader\\Stream\\StreamReader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Reader/Stream/StreamReader.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Reader\\Stream\\StreamReaderFactory' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Reader/Stream/StreamReaderFactory.php'
 	),
 	'Alchemy\\Zippy\\Resource\\RequestMapper' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/RequestMapper.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Resource' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Resource.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceCollection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceCollection.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceLocator' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceLocator.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceManager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceManager.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceReader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceReader.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceReaderFactory' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceReaderFactory.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\ResourceWriter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/ResourceWriter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\TargetLocator' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/TargetLocator.php'
 	),
 	'Alchemy\\Zippy\\Resource\\TeleporterContainer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/TeleporterContainer.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\AbstractTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/AbstractTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\GenericTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/GenericTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\GuzzleTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/GuzzleTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\LegacyGuzzleTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/LegacyGuzzleTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\LocalTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/LocalTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\StreamTeleporter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/StreamTeleporter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Teleporter\\TeleporterInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Teleporter/TeleporterInterface.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Writer\\FilesystemWriter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Writer/FilesystemWriter.php'
 	),
 	'Alchemy\\Zippy\\Resource\\Writer\\StreamWriter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Resource/Writer/StreamWriter.php'
 	),
 	'Alchemy\\Zippy\\Zippy' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/alchemy/zippy/src/Zippy.php'
 	),
 	'AllowDynamicProperties' => array(
@@ -1346,19 +1346,19 @@ return array(
 		'path'    => $vendorDir . '/symfony/polyfill-php81/Resources/stubs/CURLStringFile.php'
 	),
 	'ComposerAutoloaderInit48bb0ae60f64f81a05bf7792108baa14' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/composer/autoload_real.php'
 	),
 	'Composer\\Autoload\\ClassLoader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/composer/ClassLoader.php'
 	),
 	'Composer\\Autoload\\ComposerStaticInit48bb0ae60f64f81a05bf7792108baa14' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/composer/autoload_static.php'
 	),
 	'Composer\\InstalledVersions' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/composer/InstalledVersions.php'
 	),
 	'Container' => array(
@@ -1522,63 +1522,63 @@ return array(
 		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Deprecated.php'
 	),
 	'Doctrine\\Common\\Collections\\AbstractLazyCollection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/AbstractLazyCollection.php'
 	),
 	'Doctrine\\Common\\Collections\\ArrayCollection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/ArrayCollection.php'
 	),
 	'Doctrine\\Common\\Collections\\Collection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Collection.php'
 	),
 	'Doctrine\\Common\\Collections\\Criteria' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Criteria.php'
 	),
 	'Doctrine\\Common\\Collections\\Expr\\ClosureExpressionVisitor' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Expr/ClosureExpressionVisitor.php'
 	),
 	'Doctrine\\Common\\Collections\\Expr\\Comparison' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Expr/Comparison.php'
 	),
 	'Doctrine\\Common\\Collections\\Expr\\CompositeExpression' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Expr/CompositeExpression.php'
 	),
 	'Doctrine\\Common\\Collections\\Expr\\Expression' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Expr/Expression.php'
 	),
 	'Doctrine\\Common\\Collections\\Expr\\ExpressionVisitor' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Expr/ExpressionVisitor.php'
 	),
 	'Doctrine\\Common\\Collections\\Expr\\Value' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Expr/Value.php'
 	),
 	'Doctrine\\Common\\Collections\\ExpressionBuilder' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/ExpressionBuilder.php'
 	),
 	'Doctrine\\Common\\Collections\\ReadableCollection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/ReadableCollection.php'
 	),
 	'Doctrine\\Common\\Collections\\Selectable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/collections/lib/Doctrine/Common/Collections/Selectable.php'
 	),
 	'Doctrine\\Deprecations\\Deprecation' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/deprecations/lib/Doctrine/Deprecations/Deprecation.php'
 	),
 	'Doctrine\\Deprecations\\PHPUnit\\VerifyDeprecations' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/doctrine/deprecations/lib/Doctrine/Deprecations/PHPUnit/VerifyDeprecations.php'
 	),
 	'GuzzleHttp\\BodySummarizer' => array(
@@ -2438,27 +2438,27 @@ return array(
 		'path'    => $vendorDir . '/daverandom/libdns/src/Records/Types/Types.php'
 	),
 	'MUCD_Data' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/duplication/data.php'
 	),
 	'MUCD_Duplicate' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/duplication/duplicate.php'
 	),
 	'MUCD_Files' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/duplication/files.php'
 	),
 	'MUCD_Functions' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/duplication/functions.php'
 	),
 	'MUCD_Log' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/duplication/log.php'
 	),
 	'MUCD_Option' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/duplication/option.php'
 	),
 	'Manifest_Reader' => array(
@@ -2466,7 +2466,7 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-manifest-reader.php'
 	),
 	'Mercator\\Mapping' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/mercator.php'
 	),
 	'Mexitek\\PHPColors\\Color' => array(
@@ -4278,7 +4278,7 @@ return array(
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/RandomException.php'
 	),
 	'Rector\\Tests\\TypeDeclaration\\Rector\\YodaConditionsRector\\YodaConditionsRectorTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/utils/rector/tests/Rector/YodaConditionsRector/YodaConditionsRectorTest.php'
 	),
 	'ReflectionConstant' => array(
@@ -6522,147 +6522,147 @@ return array(
 		'path'    => $vendorDir . '/symfony/event-dispatcher/LegacyEventDispatcherProxy.php'
 	),
 	'Symfony\\Component\\Filesystem\\Exception\\ExceptionInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Exception/ExceptionInterface.php'
 	),
 	'Symfony\\Component\\Filesystem\\Exception\\FileNotFoundException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Exception/FileNotFoundException.php'
 	),
 	'Symfony\\Component\\Filesystem\\Exception\\IOException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Exception/IOException.php'
 	),
 	'Symfony\\Component\\Filesystem\\Exception\\IOExceptionInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Exception/IOExceptionInterface.php'
 	),
 	'Symfony\\Component\\Filesystem\\Filesystem' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Filesystem.php'
 	),
 	'Symfony\\Component\\Filesystem\\LockHandler' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/LockHandler.php'
 	),
 	'Symfony\\Component\\Filesystem\\Tests\\ExceptionTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Tests/ExceptionTest.php'
 	),
 	'Symfony\\Component\\Filesystem\\Tests\\FilesystemTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Tests/FilesystemTest.php'
 	),
 	'Symfony\\Component\\Filesystem\\Tests\\FilesystemTestCase' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Tests/FilesystemTestCase.php'
 	),
 	'Symfony\\Component\\Filesystem\\Tests\\Fixtures\\MockStream\\MockStream' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Tests/Fixtures/MockStream/MockStream.php'
 	),
 	'Symfony\\Component\\Filesystem\\Tests\\LockHandlerTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/filesystem/Tests/LockHandlerTest.php'
 	),
 	'Symfony\\Component\\Process\\Exception\\ExceptionInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Exception/ExceptionInterface.php'
 	),
 	'Symfony\\Component\\Process\\Exception\\InvalidArgumentException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Exception/InvalidArgumentException.php'
 	),
 	'Symfony\\Component\\Process\\Exception\\LogicException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Exception/LogicException.php'
 	),
 	'Symfony\\Component\\Process\\Exception\\ProcessFailedException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Exception/ProcessFailedException.php'
 	),
 	'Symfony\\Component\\Process\\Exception\\ProcessTimedOutException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Exception/ProcessTimedOutException.php'
 	),
 	'Symfony\\Component\\Process\\Exception\\RuntimeException' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Exception/RuntimeException.php'
 	),
 	'Symfony\\Component\\Process\\ExecutableFinder' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/ExecutableFinder.php'
 	),
 	'Symfony\\Component\\Process\\InputStream' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/InputStream.php'
 	),
 	'Symfony\\Component\\Process\\PhpExecutableFinder' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/PhpExecutableFinder.php'
 	),
 	'Symfony\\Component\\Process\\PhpProcess' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/PhpProcess.php'
 	),
 	'Symfony\\Component\\Process\\Pipes\\AbstractPipes' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Pipes/AbstractPipes.php'
 	),
 	'Symfony\\Component\\Process\\Pipes\\PipesInterface' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Pipes/PipesInterface.php'
 	),
 	'Symfony\\Component\\Process\\Pipes\\UnixPipes' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Pipes/UnixPipes.php'
 	),
 	'Symfony\\Component\\Process\\Pipes\\WindowsPipes' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Pipes/WindowsPipes.php'
 	),
 	'Symfony\\Component\\Process\\Process' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Process.php'
 	),
 	'Symfony\\Component\\Process\\ProcessBuilder' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/ProcessBuilder.php'
 	),
 	'Symfony\\Component\\Process\\ProcessUtils' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/ProcessUtils.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\ExecutableFinderTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/ExecutableFinderTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\NonStringifiable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/ProcessTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\PhpExecutableFinderTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/PhpExecutableFinderTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\PhpProcessTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/PhpProcessTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\ProcessBuilderTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/ProcessBuilderTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\ProcessFailedExceptionTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/ProcessFailedExceptionTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\ProcessTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/ProcessTest.php'
 	),
 	'Symfony\\Component\\Process\\Tests\\ProcessUtilsTest' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/process/Tests/ProcessUtilsTest.php'
 	),
 	'Symfony\\Component\\VarExporter\\Exception\\ClassNotFoundException' => array(
@@ -6770,7 +6770,7 @@ return array(
 		'path'    => $vendorDir . '/symfony/service-contracts/Test/ServiceLocatorTestCase.php'
 	),
 	'Symfony\\Polyfill\\Mbstring\\Mbstring' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/vendor/symfony/polyfill-mbstring/Mbstring.php'
 	),
 	'Symfony\\Polyfill\\Php73\\Php73' => array(
@@ -6818,7 +6818,7 @@ return array(
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php'
 	),
 	'Utils\\Rector\\Rector\\YodaConditionsRector' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/utils/rector/src/Rector/YodaConditionsRector.php'
 	),
 	'ValueError' => array(
@@ -6970,1763 +6970,1787 @@ return array(
 		'path'    => $vendorDir . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/McpTransportHelperTrait.php'
 	),
 	'WP_Ultimo' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-wp-ultimo.php'
 	),
 	'WP_Ultimo\\API' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-api.php'
 	),
 	'WP_Ultimo\\API\\Register_Endpoint' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/apis/class-register-endpoint.php'
 	),
 	'WP_Ultimo\\Addon_Repository' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-addon-repository.php'
 	),
 	'WP_Ultimo\\Admin\\Configuration_Checker' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin/class-configuration-checker.php'
 	),
 	'WP_Ultimo\\Admin\\Network_Usage_Columns' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin/class-network-usage-columns.php'
 	),
 	'WP_Ultimo\\Admin_Notices' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-admin-notices.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Addons_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-addons-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Base_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-base-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Base_Customer_Facing_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-base-customer-facing-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Broadcast_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-broadcast-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Broadcast_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-broadcast-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Checkout_Form_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-checkout-form-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Checkout_Form_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-checkout-form-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-customer-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-customer-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_Panel\\Account_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/customer-panel/class-account-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_Panel\\Add_New_Site_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/customer-panel/class-add-new-site-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_Panel\\Checkout_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/customer-panel/class-checkout-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_Panel\\My_Sites_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/customer-panel/class-my-sites-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customer_Panel\\Template_Switching_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/customer-panel/class-template-switching-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Customizer_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-customizer-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Dashboard_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-dashboard-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Debug\\Debug_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/debug/class-debug-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Discount_Code_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-discount-code-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Discount_Code_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-discount-code-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Domain_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-domain-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Domain_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-domain-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Email_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-email-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Email_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-email-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Email_Template_Customize_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-email-template-customize-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Event_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-event-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Event_View_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-event-view-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Hosting_Integration_Wizard_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-hosting-integration-wizard-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Invoice_Template_Customize_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-invoice-template-customize-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Jobs_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-jobs-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Membership_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-membership-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Membership_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-membership-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Migration_Alert_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-migration-alert-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Payment_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-payment-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Payment_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-payment-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Placeholders_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-placeholders-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Product_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-product-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Product_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-product-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Settings_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-settings-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Setup_Wizard_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-setup-wizard-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Shortcodes_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-shortcodes-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Site_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-site-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Site_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-site-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\System_Info_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-system-info-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Tax_Rates_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-tax-rates-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Template_Previewer_Customize_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-template-previewer-customize-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Top_Admin_Nav_Menu' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-top-admin-nav-menu.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\View_Logs_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-view-logs-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Webhook_Edit_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-webhook-edit-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Webhook_List_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-webhook-list-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Pages\\Wizard_Admin_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-wizard-admin-page.php'
 	),
 	'WP_Ultimo\\Admin_Themes_Compatibility' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-admin-themes-compatibility.php'
 	),
 	'WP_Ultimo\\Ajax' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-ajax.php'
 	),
 	'WP_Ultimo\\Apis\\MCP_Abilities' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/apis/trait-mcp-abilities.php'
 	),
 	'WP_Ultimo\\Apis\\Rest_Api' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/apis/trait-rest-api.php'
 	),
 	'WP_Ultimo\\Apis\\WP_CLI' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/apis/trait-wp-cli.php'
 	),
 	'WP_Ultimo\\Async_Calls' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-async-calls.php'
 	),
 	'WP_Ultimo\\Autoloader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-autoloader.php'
 	),
 	'WP_Ultimo\\Builders\\Block_Editor\\Block_Editor_Widget_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/builders/block-editor/class-block-editor-widget-manager.php'
 	),
 	'WP_Ultimo\\Checkout\\Cart' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/class-cart.php'
 	),
 	'WP_Ultimo\\Checkout\\Checkout' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/class-checkout.php'
 	),
 	'WP_Ultimo\\Checkout\\Checkout_Pages' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/class-checkout-pages.php'
 	),
 	'WP_Ultimo\\Checkout\\Legacy_Checkout' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/class-legacy-checkout.php'
 	),
 	'WP_Ultimo\\Checkout\\Line_Item' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/class-line-item.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Base_Signup_Field' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-base-signup-field.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Base_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/class-base-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Order_Bump\\Simple_Order_Bump_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/order-bump/class-simple-order-bump-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Order_Summary\\Clean_Order_Summary_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/order-summary/class-clean-order-summary-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Period_Selection\\Clean_Period_Selection_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/period-selection/class-clean-period-selection-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Period_Selection\\Legacy_Period_Selection_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/period-selection/class-legacy-period-selection-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Pricing_Table\\Legacy_Pricing_Table_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/pricing-table/class-legacy-pricing-table-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Pricing_Table\\List_Pricing_Table_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/pricing-table/class-list-pricing-table-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Steps\\Clean_Steps_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/steps/class-clean-steps-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Steps\\Legacy_Steps_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/steps/class-legacy-steps-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Steps\\Minimal_Steps_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/steps/class-minimal-steps-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Template_Selection\\Clean_Template_Selection_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/template-selection/class-clean-template-selection-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Template_Selection\\Legacy_Template_Selection_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/template-selection/class-legacy-template-selection-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Field_Templates\\Template_Selection\\Minimal_Template_Selection_Field_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/field-templates/template-selection/class-minimal-template-selection-field-template.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Billing_Address' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-billing-address.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Checkbox' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-checkbox.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Color' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-color.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Discount_Code' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-discount-code.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Email' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-email.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Hidden' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-hidden.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Order_Bump' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-order-bump.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Order_Summary' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-order-summary.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Password' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-password.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Payment' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-payment.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Period_Selection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-period-selection.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Pricing_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-pricing-table.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Products' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-products.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Select' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-select.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Shortcode' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-shortcode.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Site_Title' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-site-title.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Site_Url' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-site-url.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Steps' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-steps.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Submit_Button' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-submit-button.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Template_Selection' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-template-selection.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Terms_Of_Use' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-terms-of-use.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Text' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-text.php'
 	),
 	'WP_Ultimo\\Checkout\\Signup_Fields\\Signup_Field_Username' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/checkout/signup-fields/class-signup-field-username.php'
 	),
 	'WP_Ultimo\\Compat\\AS_Admin_View' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-as-admin-view.php'
 	),
 	'WP_Ultimo\\Compat\\ActionScheduler_OptionLock_UM' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-actionscheduler-optionlock-um.php'
 	),
 	'WP_Ultimo\\Compat\\Auto_Delete_Users_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-auto-delete-users-compat.php'
 	),
 	'WP_Ultimo\\Compat\\Edit_Users_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-edit-users-compat.php'
 	),
 	'WP_Ultimo\\Compat\\Elementor_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-elementor-compat.php'
 	),
 	'WP_Ultimo\\Compat\\General_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-general-compat.php'
 	),
 	'WP_Ultimo\\Compat\\Gutenberg_Support' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-gutenberg-support.php'
 	),
 	'WP_Ultimo\\Compat\\Honeypot_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-honeypot-compat.php'
 	),
 	'WP_Ultimo\\Compat\\Legacy_Shortcodes' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-legacy-shortcodes.php'
 	),
 	'WP_Ultimo\\Compat\\Login_WP_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-login-wp-compat.php'
 	),
 	'WP_Ultimo\\Compat\\Multiple_Accounts_Compat' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/compat/class-multiple-accounts-compat.php'
+	),
+	'WP_Ultimo\\Compat\\WooCommerce_Subscriptions_Compat' => array(
+		'version' => '2.4.10.0',
+		'path'    => $baseDir . '/inc/compat/class-woocommerce-subscriptions-compat.php'
 	),
 	'WP_Ultimo\\Composer\\WP_Ultimo_Autoloader_Plugin' => array(
 		'version' => 'dev-main',
 		'path'    => $vendorDir . '/wp-ultimo/autoloader-plugin/src/WP_Ultimo_Autoloader_Plugin.php'
 	),
 	'WP_Ultimo\\Contracts\\Session' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/contracts/Session.php'
 	),
 	'WP_Ultimo\\Country\\Country' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country.php'
 	),
 	'WP_Ultimo\\Country\\Country_BR' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-br.php'
 	),
 	'WP_Ultimo\\Country\\Country_CA' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-ca.php'
 	),
 	'WP_Ultimo\\Country\\Country_CN' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-cn.php'
 	),
 	'WP_Ultimo\\Country\\Country_DE' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-de.php'
 	),
 	'WP_Ultimo\\Country\\Country_Default' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-default.php'
 	),
 	'WP_Ultimo\\Country\\Country_ES' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-es.php'
 	),
 	'WP_Ultimo\\Country\\Country_FR' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-fr.php'
 	),
 	'WP_Ultimo\\Country\\Country_GB' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-gb.php'
 	),
 	'WP_Ultimo\\Country\\Country_IN' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-in.php'
 	),
 	'WP_Ultimo\\Country\\Country_JP' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-jp.php'
 	),
 	'WP_Ultimo\\Country\\Country_MX' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-mx.php'
 	),
 	'WP_Ultimo\\Country\\Country_MY' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-my.php'
 	),
 	'WP_Ultimo\\Country\\Country_NE' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-ne.php'
 	),
 	'WP_Ultimo\\Country\\Country_NL' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-nl.php'
 	),
 	'WP_Ultimo\\Country\\Country_RU' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-ru.php'
 	),
 	'WP_Ultimo\\Country\\Country_SG' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-sg.php'
 	),
 	'WP_Ultimo\\Country\\Country_TR' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-tr.php'
 	),
 	'WP_Ultimo\\Country\\Country_US' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-us.php'
 	),
 	'WP_Ultimo\\Country\\Country_ZA' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/country/class-country-za.php'
 	),
 	'WP_Ultimo\\Credits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-credits.php'
 	),
 	'WP_Ultimo\\Cron' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-cron.php'
 	),
 	'WP_Ultimo\\Current' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-current.php'
 	),
 	'WP_Ultimo\\Dashboard_Statistics' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-dashboard-statistics.php'
 	),
 	'WP_Ultimo\\Dashboard_Widgets' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-dashboard-widgets.php'
 	),
 	'WP_Ultimo\\Database\\Broadcasts\\Broadcast_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/broadcasts/class-broadcast-query.php'
 	),
 	'WP_Ultimo\\Database\\Checkout_Forms\\Checkout_Form_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/checkout-forms/class-checkout-form-query.php'
 	),
 	'WP_Ultimo\\Database\\Checkout_Forms\\Checkout_Forms_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/checkout-forms/class-checkout-forms-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Checkout_Forms\\Checkout_Forms_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/checkout-forms/class-checkout-forms-schema.php'
 	),
 	'WP_Ultimo\\Database\\Checkout_Forms\\Checkout_Forms_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/checkout-forms/class-checkout-forms-table.php'
 	),
 	'WP_Ultimo\\Database\\Customers\\Customer_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/customers/class-customer-query.php'
 	),
 	'WP_Ultimo\\Database\\Customers\\Customers_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/customers/class-customers-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Customers\\Customers_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/customers/class-customers-schema.php'
 	),
 	'WP_Ultimo\\Database\\Customers\\Customers_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/customers/class-customers-table.php'
 	),
 	'WP_Ultimo\\Database\\Discount_Codes\\Discount_Code_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/discount-codes/class-discount-code-query.php'
 	),
 	'WP_Ultimo\\Database\\Discount_Codes\\Discount_Codes_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/discount-codes/class-discount-codes-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Discount_Codes\\Discount_Codes_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/discount-codes/class-discount-codes-schema.php'
 	),
 	'WP_Ultimo\\Database\\Discount_Codes\\Discount_Codes_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/discount-codes/class-discount-codes-table.php'
 	),
 	'WP_Ultimo\\Database\\Domains\\Domain_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/domains/class-domain-query.php'
 	),
 	'WP_Ultimo\\Database\\Domains\\Domain_Stage' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/domains/class-domain-stage.php'
 	),
 	'WP_Ultimo\\Database\\Domains\\Domains_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/domains/class-domains-schema.php'
 	),
 	'WP_Ultimo\\Database\\Domains\\Domains_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/domains/class-domains-table.php'
 	),
 	'WP_Ultimo\\Database\\Emails\\Email_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/emails/class-email-query.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Column' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/class-column.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Enum' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/class-enum.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Network_Prefix' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/traits/trait-network-prefix.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/class-query.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Row' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/class-row.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/class-schema.php'
 	),
 	'WP_Ultimo\\Database\\Engine\\Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/engine/class-table.php'
 	),
 	'WP_Ultimo\\Database\\Events\\Event_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/events/class-event-query.php'
 	),
 	'WP_Ultimo\\Database\\Events\\Events_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/events/class-events-schema.php'
 	),
 	'WP_Ultimo\\Database\\Events\\Events_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/events/class-events-table.php'
 	),
 	'WP_Ultimo\\Database\\Memberships\\Membership_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/memberships/class-membership-query.php'
 	),
 	'WP_Ultimo\\Database\\Memberships\\Membership_Status' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/memberships/class-membership-status.php'
 	),
 	'WP_Ultimo\\Database\\Memberships\\Memberships_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/memberships/class-memberships-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Memberships\\Memberships_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/memberships/class-memberships-schema.php'
 	),
 	'WP_Ultimo\\Database\\Memberships\\Memberships_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/memberships/class-memberships-table.php'
 	),
 	'WP_Ultimo\\Database\\Payments\\Payment_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/payments/class-payment-query.php'
 	),
 	'WP_Ultimo\\Database\\Payments\\Payment_Status' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/payments/class-payment-status.php'
 	),
 	'WP_Ultimo\\Database\\Payments\\Payments_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/payments/class-payments-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Payments\\Payments_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/payments/class-payments-schema.php'
 	),
 	'WP_Ultimo\\Database\\Payments\\Payments_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/payments/class-payments-table.php'
 	),
 	'WP_Ultimo\\Database\\Posts\\Post_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/posts/class-post-query.php'
 	),
 	'WP_Ultimo\\Database\\Posts\\Posts_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/posts/class-posts-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Posts\\Posts_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/posts/class-posts-schema.php'
 	),
 	'WP_Ultimo\\Database\\Posts\\Posts_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/posts/class-posts-table.php'
 	),
 	'WP_Ultimo\\Database\\Products\\Product_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/products/class-product-query.php'
 	),
 	'WP_Ultimo\\Database\\Products\\Product_Type' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/products/class-product-type.php'
 	),
 	'WP_Ultimo\\Database\\Products\\Products_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/products/class-products-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Products\\Products_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/products/class-products-schema.php'
 	),
 	'WP_Ultimo\\Database\\Products\\Products_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/products/class-products-table.php'
 	),
 	'WP_Ultimo\\Database\\Sites\\Site_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/sites/class-site-query.php'
 	),
 	'WP_Ultimo\\Database\\Sites\\Site_Type' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/sites/class-site-type.php'
 	),
 	'WP_Ultimo\\Database\\Sites\\Sites_Meta_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/sites/class-sites-meta-table.php'
 	),
 	'WP_Ultimo\\Database\\Sites\\Sites_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/sites/class-sites-schema.php'
 	),
 	'WP_Ultimo\\Database\\Sites\\Sites_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/sites/class-sites-table.php'
 	),
 	'WP_Ultimo\\Database\\Webhooks\\Webhook_Query' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/webhooks/class-webhook-query.php'
 	),
 	'WP_Ultimo\\Database\\Webhooks\\Webhooks_Schema' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/webhooks/class-webhooks-schema.php'
 	),
 	'WP_Ultimo\\Database\\Webhooks\\Webhooks_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/database/webhooks/class-webhooks-table.php'
 	),
 	'WP_Ultimo\\Debug\\Debug' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/debug/class-debug.php'
 	),
 	'WP_Ultimo\\Development\\Query_Monitor\\Collectors\\Collector_Overview' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/development/query-monitor/collectors/class-collector-overview.php'
 	),
 	'WP_Ultimo\\Development\\Query_Monitor\\Panel\\Overview' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/development/query-monitor/panel/class-overview.php'
 	),
 	'WP_Ultimo\\Development\\Toolkit' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/development/class-toolkit.php'
 	),
 	'WP_Ultimo\\Documentation' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-documentation.php'
 	),
 	'WP_Ultimo\\Domain_Mapping' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-domain-mapping.php'
 	),
 	'WP_Ultimo\\Domain_Mapping\\Helper' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/domain-mapping/class-helper.php'
 	),
 	'WP_Ultimo\\Domain_Mapping\\Primary_Domain' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/domain-mapping/class-primary-domain.php'
 	),
 	'WP_Ultimo\\Domain_Mapping\\SSO\\SSO' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/domain-mapping/class-sso.php'
 	),
 	'WP_Ultimo\\Exception\\Runtime_Exception' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/exception/class-runtime-exception.php'
 	),
 	'WP_Ultimo\\Faker' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-faker.php'
 	),
 	'WP_Ultimo\\Gateways\\Base_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-base-gateway.php'
 	),
 	'WP_Ultimo\\Gateways\\Base_Stripe_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-base-stripe-gateway.php'
 	),
 	'WP_Ultimo\\Gateways\\Free_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-free-gateway.php'
 	),
 	'WP_Ultimo\\Gateways\\Ignorable_Exception' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-ignorable-exception.php'
 	),
 	'WP_Ultimo\\Gateways\\Manual_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-manual-gateway.php'
 	),
 	'WP_Ultimo\\Gateways\\PayPal_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-paypal-gateway.php'
 	),
 	'WP_Ultimo\\Gateways\\Stripe_Checkout_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-stripe-checkout-gateway.php'
 	),
 	'WP_Ultimo\\Gateways\\Stripe_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/gateways/class-stripe-gateway.php'
 	),
 	'WP_Ultimo\\Geolocation' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-geolocation.php'
 	),
 	'WP_Ultimo\\Helper' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-helper.php'
 	),
 	'WP_Ultimo\\Helpers\\Arr' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-arr.php'
 	),
 	'WP_Ultimo\\Helpers\\Hash' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-hash.php'
 	),
 	'WP_Ultimo\\Helpers\\Screenshot' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-screenshot.php'
 	),
 	'WP_Ultimo\\Helpers\\Sender' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-sender.php'
 	),
 	'WP_Ultimo\\Helpers\\Site_Duplicator' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-site-duplicator.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Checkout_Steps' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-checkout-steps.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\City' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-city.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Country' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-country.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Domain' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-domain.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Exists' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-exists.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Price_Variations' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-price-variations.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Products' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-products.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Site_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-site-template.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\State' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-state.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Unique' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-unique.php'
 	),
 	'WP_Ultimo\\Helpers\\Validation_Rules\\Unique_Site' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/validation-rules/class-unique-site.php'
 	),
 	'WP_Ultimo\\Helpers\\Validator' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-validator.php'
 	),
 	'WP_Ultimo\\Helpers\\WP_Config' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-wp-config.php'
 	),
 	'WP_Ultimo\\Helpers\\WooCommerce_API_Client' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/helpers/class-woocommerce-api-client.php'
 	),
 	'WP_Ultimo\\Hooks' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-hooks.php'
 	),
 	'WP_Ultimo\\Installers\\Base_Installer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/installers/class-base-installer.php'
 	),
 	'WP_Ultimo\\Installers\\Core_Installer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/installers/class-core-installer.php'
 	),
 	'WP_Ultimo\\Installers\\Default_Content_Installer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/installers/class-default-content-installer.php'
 	),
 	'WP_Ultimo\\Installers\\Migrator' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/installers/class-migrator.php'
 	),
 	'WP_Ultimo\\Installers\\Recommended_Plugins_Installer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/installers/class-recommended-plugins-installer.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Base_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-base-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\CPanel_API\\CPanel_API' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/cpanel-api/class-cpanel-api.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\CPanel_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-cpanel-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Closte_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-closte-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Cloudflare_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-cloudflare-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Cloudways_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-cloudways-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Enhance_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-enhance-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Gridpane_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-gridpane-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Hestia_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-hestia-host-provider.php'
 	),
+	'WP_Ultimo\\Integrations\\Host_Providers\\Rocket_Host_Provider' => array(
+		'version' => '2.4.10.0',
+		'path'    => $baseDir . '/inc/integrations/host-providers/class-rocket-host-provider.php'
+	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\Runcloud_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-runcloud-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\ServerPilot_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-serverpilot-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\WPEngine_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-wpengine-host-provider.php'
 	),
 	'WP_Ultimo\\Integrations\\Host_Providers\\WPMUDEV_Host_Provider' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/integrations/host-providers/class-wpmudev-host-provider.php'
 	),
 	'WP_Ultimo\\Interfaces\\Singleton' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/interfaces/interface-singleton.php'
 	),
 	'WP_Ultimo\\Internal\\Memory_Trap' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/internal/class-memory-trap.php'
 	),
 	'WP_Ultimo\\Invoices\\Invoice' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/invoices/class-invoice.php'
 	),
 	'WP_Ultimo\\License' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-license.php'
 	),
 	'WP_Ultimo\\Light_Ajax' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-light-ajax.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Customer_User_Role' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-customer-user-role.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Disk_Space' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-disk-space.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Domain_Mapping' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-domain-mapping.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Hide_Footer_Credits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-hide-footer-credits.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Plugins' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-plugins.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Post_Types' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-post-types.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Site_Templates' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-site-templates.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Sites' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-sites.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Subtype' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-subtype.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Themes' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-themes.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Users' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-users.php'
 	),
 	'WP_Ultimo\\Limitations\\Limit_Visits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limitations/class-limit-visits.php'
 	),
 	'WP_Ultimo\\Limits\\Customer_User_Role_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-customer-user-role-limits.php'
 	),
 	'WP_Ultimo\\Limits\\Disk_Space_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-disk-space-limits.php'
 	),
 	'WP_Ultimo\\Limits\\Plugin_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-plugin-limits.php'
 	),
 	'WP_Ultimo\\Limits\\Post_Type_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-post-type-limits.php'
 	),
 	'WP_Ultimo\\Limits\\Site_Template_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-site-template-limits.php'
 	),
 	'WP_Ultimo\\Limits\\Theme_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-theme-limits.php'
 	),
 	'WP_Ultimo\\Limits\\Trial_Limits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/limits/class-trial-limits.php'
 	),
 	'WP_Ultimo\\List_Tables\\Base_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-base-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Broadcast_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-broadcast-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Checkout_Form_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-checkout-form-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customer_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-customer-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customer_Panel\\Invoice_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/customer-panel/class-invoice-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customer_Panel\\Product_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/customer-panel/class-product-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customer_Panel\\Site_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/customer-panel/class-site-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customers_Membership_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-customers-membership-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customers_Payment_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-customers-payment-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Customers_Site_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-customers-site-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Discount_Code_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-discount-code-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Domain_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-domain-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Email_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-email-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Event_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-event-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Inside_Events_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-inside-events-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Line_Item_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-line-item-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Membership_Line_Item_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-membership-line-item-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Membership_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-membership-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Membership_List_Table_Widget' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-membership-list-table-widget.php'
 	),
 	'WP_Ultimo\\List_Tables\\Memberships_Site_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-memberships-site-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Payment_Line_Item_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-payment-line-item-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Payment_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-payment-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Payment_List_Table_Widget' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-payment-list-table-widget.php'
 	),
 	'WP_Ultimo\\List_Tables\\Product_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-product-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Site_Customer_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-site-customer-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Site_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-site-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Sites_Domain_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-sites-domain-list-table.php'
 	),
 	'WP_Ultimo\\List_Tables\\Webhook_List_Table' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/list-tables/class-webhook-list-table.php'
 	),
 	'WP_Ultimo\\Loaders\\Table_Loader' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/loaders/class-table-loader.php'
 	),
 	'WP_Ultimo\\Logger' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-logger.php'
 	),
 	'WP_Ultimo\\MCP_Adapter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-mcp-adapter.php'
 	),
 	'WP_Ultimo\\Maintenance_Mode' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-maintenance-mode.php'
 	),
 	'WP_Ultimo\\Managers\\Base_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-base-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Block_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-block-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Broadcast_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-broadcast-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Cache_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-cache-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Checkout_Form_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-checkout-form-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Customer_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-customer-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Discount_Code_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-discount-code-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Domain_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-domain-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Email_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-email-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Event_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-event-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Field_Templates_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-field-templates-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Form_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-form-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Gateway_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-gateway-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Job_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-job-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Limitation_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-limitation-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Membership_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-membership-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Notes_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-notes-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Notification_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-notification-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Payment_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-payment-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Product_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-product-manager.php'
 	),
+	'WP_Ultimo\\Managers\\Rating_Notice_Manager' => array(
+		'version' => '2.4.10.0',
+		'path'    => $baseDir . '/inc/managers/class-rating-notice-manager.php'
+	),
 	'WP_Ultimo\\Managers\\Signup_Fields_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-signup-fields-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Site_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-site-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Visits_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-visits-manager.php'
 	),
 	'WP_Ultimo\\Managers\\Webhook_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/managers/class-webhook-manager.php'
 	),
 	'WP_Ultimo\\Models\\Base_Model' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-base-model.php'
 	),
 	'WP_Ultimo\\Models\\Broadcast' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-broadcast.php'
 	),
 	'WP_Ultimo\\Models\\Checkout_Form' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-checkout-form.php'
 	),
 	'WP_Ultimo\\Models\\Customer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-customer.php'
 	),
 	'WP_Ultimo\\Models\\Discount_Code' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-discount-code.php'
 	),
 	'WP_Ultimo\\Models\\Domain' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-domain.php'
 	),
 	'WP_Ultimo\\Models\\Email' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-email.php'
 	),
 	'WP_Ultimo\\Models\\Event' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-event.php'
 	),
 	'WP_Ultimo\\Models\\Interfaces\\Billable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/interfaces/interface-billable.php'
 	),
 	'WP_Ultimo\\Models\\Interfaces\\Limitable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/interfaces/interface-limitable.php'
 	),
 	'WP_Ultimo\\Models\\Interfaces\\Notable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/interfaces/interface-notable.php'
 	),
 	'WP_Ultimo\\Models\\Membership' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-membership.php'
 	),
 	'WP_Ultimo\\Models\\Payment' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-payment.php'
 	),
 	'WP_Ultimo\\Models\\Post_Base_Model' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-post-base-model.php'
 	),
 	'WP_Ultimo\\Models\\Product' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-product.php'
 	),
 	'WP_Ultimo\\Models\\Site' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-site.php'
 	),
 	'WP_Ultimo\\Models\\Traits\\Billable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/traits/trait-billable.php'
 	),
 	'WP_Ultimo\\Models\\Traits\\Limitable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/traits/trait-limitable.php'
 	),
 	'WP_Ultimo\\Models\\Traits\\Notable' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/traits/trait-notable.php'
 	),
 	'WP_Ultimo\\Models\\Webhook' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/models/class-webhook.php'
 	),
 	'WP_Ultimo\\Newsletter' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-newsletter.php'
 	),
 	'WP_Ultimo\\Objects\\Billing_Address' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/objects/class-billing-address.php'
 	),
 	'WP_Ultimo\\Objects\\Limitations' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/objects/class-limitations.php'
 	),
 	'WP_Ultimo\\Objects\\Note' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/objects/class-note.php'
 	),
 	'WP_Ultimo\\Objects\\Visits' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/objects/class-visits.php'
 	),
 	'WP_Ultimo\\Orphaned_Tables_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-orphaned-tables-manager.php'
 	),
 	'WP_Ultimo\\Orphaned_Users_Manager' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-orphaned-users-manager.php'
 	),
 	'WP_Ultimo\\Requirements' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-requirements.php'
 	),
 	'WP_Ultimo\\SSO\\Admin_Bar_Magic_Links' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/class-admin-bar-magic-links.php'
 	),
 	'WP_Ultimo\\SSO\\Exception\\SSO_Exception' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/exception/class-sso-exception.php'
 	),
 	'WP_Ultimo\\SSO\\Exception\\SSO_Session_Exception' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/exception/class-sso-session-exception.php'
 	),
 	'WP_Ultimo\\SSO\\Magic_Link' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/class-magic-link.php'
 	),
+	'WP_Ultimo\\SSO\\Nav_Menu_Subsite_Links' => array(
+		'version' => '2.4.10.0',
+		'path'    => $baseDir . '/inc/sso/class-nav-menu-subsite-links.php'
+	),
 	'WP_Ultimo\\SSO\\SSO' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/class-sso.php'
 	),
 	'WP_Ultimo\\SSO\\SSO_Broker' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/class-sso-broker.php'
 	),
 	'WP_Ultimo\\SSO\\SSO_Session_Handler' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/sso/class-sso-session-handler.php'
 	),
 	'WP_Ultimo\\Scripts' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-scripts.php'
 	),
 	'WP_Ultimo\\Session_Cookie' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-session-cookie.php'
 	),
 	'WP_Ultimo\\Settings' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-settings.php'
 	),
 	'WP_Ultimo\\Site_Templates\\Template_Placeholders' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/site-templates/class-template-placeholders.php'
 	),
 	'WP_Ultimo\\Sunrise' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-sunrise.php'
 	),
 	'WP_Ultimo\\Tax\\Dashboard_Taxes_Tab' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/tax/class-dashboard-taxes-tab.php'
 	),
 	'WP_Ultimo\\Tax\\Tax' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/tax/class-tax.php'
 	),
+	'WP_Ultimo\\Tracker' => array(
+		'version' => '2.4.10.0',
+		'path'    => $baseDir . '/inc/class-tracker.php'
+	),
 	'WP_Ultimo\\Traits\\Singleton' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-singleton.php'
 	),
 	'WP_Ultimo\\Traits\\WP_Ultimo_Coupon_Deprecated' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-wp-ultimo-coupon-deprecated.php'
 	),
 	'WP_Ultimo\\Traits\\WP_Ultimo_Deprecated' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-wp-ultimo-deprecated.php'
 	),
 	'WP_Ultimo\\Traits\\WP_Ultimo_Plan_Deprecated' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-wp-ultimo-plan-deprecated.php'
 	),
 	'WP_Ultimo\\Traits\\WP_Ultimo_Settings_Deprecated' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-wp-ultimo-settings-deprecated.php'
 	),
 	'WP_Ultimo\\Traits\\WP_Ultimo_Site_Deprecated' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-wp-ultimo-site-deprecated.php'
 	),
 	'WP_Ultimo\\Traits\\WP_Ultimo_Subscription_Deprecated' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/traits/trait-wp-ultimo-subscription-deprecated.php'
 	),
 	'WP_Ultimo\\UI\\Account_Summary_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-account-summary-element.php'
 	),
 	'WP_Ultimo\\UI\\Base_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-base-element.php'
 	),
 	'WP_Ultimo\\UI\\Billing_Info_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-billing-info-element.php'
 	),
 	'WP_Ultimo\\UI\\Checkout_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-checkout-element.php'
 	),
 	'WP_Ultimo\\UI\\Current_Membership_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-current-membership-element.php'
 	),
 	'WP_Ultimo\\UI\\Current_Site_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-current-site-element.php'
 	),
 	'WP_Ultimo\\UI\\Domain_Mapping_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-domain-mapping-element.php'
 	),
 	'WP_Ultimo\\UI\\Field' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-field.php'
 	),
 	'WP_Ultimo\\UI\\Form' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-form.php'
 	),
 	'WP_Ultimo\\UI\\Invoices_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-invoices-element.php'
 	),
 	'WP_Ultimo\\UI\\Jumper' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-jumper.php'
 	),
 	'WP_Ultimo\\UI\\Limits_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-limits-element.php'
 	),
 	'WP_Ultimo\\UI\\Login_Form_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-login-form-element.php'
 	),
+	'WP_Ultimo\\UI\\Magic_Link_Url_Element' => array(
+		'version' => '2.4.10.0',
+		'path'    => $baseDir . '/inc/ui/class-magic-link-url-element.php'
+	),
 	'WP_Ultimo\\UI\\Mocked_Signup' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-mocked-signup.php'
 	),
 	'WP_Ultimo\\UI\\My_Sites_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-my-sites-element.php'
 	),
 	'WP_Ultimo\\UI\\Payment_Methods_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-payment-methods-element.php'
 	),
 	'WP_Ultimo\\UI\\Simple_Text_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-simple-text-element.php'
 	),
 	'WP_Ultimo\\UI\\Site_Actions_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-site-actions-element.php'
 	),
 	'WP_Ultimo\\UI\\Site_Maintenance_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-site-maintenance-element.php'
 	),
 	'WP_Ultimo\\UI\\Template_Previewer' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-template-previewer.php'
 	),
 	'WP_Ultimo\\UI\\Template_Switching_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-template-switching-element.php'
 	),
 	'WP_Ultimo\\UI\\Thank_You_Element' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-thank-you-element.php'
 	),
 	'WP_Ultimo\\UI\\Toolbox' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-toolbox.php'
 	),
 	'WP_Ultimo\\UI\\Tours' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/ui/class-tours.php'
 	),
 	'WP_Ultimo\\User_Switching' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-user-switching.php'
 	),
 	'WP_Ultimo\\Views' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-views.php'
 	),
 	'WP_Ultimo\\Whitelabel' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/class-whitelabel.php'
 	),
 	'WU_Coupon' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Deprecated_Model' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Domain_Mapping' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/early-deprecated.php'
 	),
 	'WU_Gateway' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Help_Pointers' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Links' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Logger' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Mail' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Multi_Network' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Page' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Plan' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Plans' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Settings' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Signup' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Site' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Site_Hooks' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Site_Owner' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Site_Template' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Site_Templates' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Subscription' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Transactions' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'WU_Util' => array(
-		'version' => '2.4.9.0',
+		'version' => '2.4.10.0',
 		'path'    => $baseDir . '/inc/deprecated/deprecated.php'
 	),
 	'Webmozart\\Assert\\Assert' => array(
