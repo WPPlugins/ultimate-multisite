@@ -459,6 +459,8 @@ class SSO {
 		}
 
 		if ('jsonp' === $response_type) {
+			header('Content-Type: application/javascript; charset=utf-8');
+
 			printf(
 				'wu.sso(%s, %d);',
 				wp_json_encode(
@@ -519,7 +521,14 @@ class SSO {
 
 		if ($verify_code) {
 			if ('invalid' === $verify_code) {
-				return;
+				setcookie('wu_sso_denied', '1', time() + 300, COOKIEPATH, COOKIE_DOMAIN);
+				$_COOKIE['wu_sso_denied'] = '1';
+
+				$return_url = $this->input('return_url', get_home_url());
+
+				wp_safe_redirect($return_url, 302, 'WP-Ultimo-SSO');
+
+				exit;
 			}
 			$broker->verify($verify_code);
 
@@ -556,6 +565,8 @@ class SSO {
 		}
 
 		if ('jsonp' === $response_type) {
+			header('Content-Type: application/javascript; charset=utf-8');
+
 			echo '// Nothing to see here.';
 
 			exit;
@@ -753,7 +764,7 @@ class SSO {
 			'expiration_in_days' => 5 / (24 * 60), // cookie expires in 5 mins.
 			'filtered_url'       => remove_query_arg($removable_query_args, $this->get_current_url()),
 			'img_folder'         => dirname((string) wu_get_asset('img', 'img')),
-			'use_overlay'        => $this->get_setting('enable_sso_loading_overlay', true),
+			'use_overlay'        => $this->get_setting('enable_sso_loading_overlay', false),
 		];
 
 		wp_localize_script('wu-sso', 'wu_sso_config', $options);

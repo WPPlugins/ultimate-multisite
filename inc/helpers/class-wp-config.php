@@ -44,7 +44,15 @@ class WP_Config {
 
 		$line = $this->find_injected_line($config, $constant);
 
-		$content = str_pad(sprintf("define( '%s', '%s' );", $constant, $value), 50) . '// Automatically injected by Ultimate Multisite;';
+		if (is_bool($value)) {
+			$formatted_value = $value ? 'true' : 'false';
+		} elseif (is_int($value)) {
+			$formatted_value = (string) $value;
+		} else {
+			$formatted_value = "'{$value}'";
+		}
+
+		$content = str_pad(sprintf("define( '%s', %s );", $constant, $formatted_value), 50) . '// Automatically injected by Ultimate Multisite;';
 
 		if (false === $line) {
 
@@ -105,8 +113,16 @@ class WP_Config {
 		} elseif (@file_exists(dirname(ABSPATH) . '/wp-config.php') && ! @file_exists(dirname(ABSPATH) . '/wp-settings.php')) {
 			return (dirname(ABSPATH) . '/wp-config.php');
 		} elseif (defined('WP_TESTS_MULTISITE') && constant('WP_TESTS_MULTISITE') === true) {
-			return '/tmp/wordpress-tests-lib/wp-tests-config.php';
+			$tests_dir = getenv('WP_TESTS_DIR');
+
+			if (! $tests_dir) {
+				$tests_dir = rtrim(sys_get_temp_dir(), '/\\') . '/wordpress-tests-lib';
+			}
+
+			return $tests_dir . '/wp-tests-config.php';
 		}
+
+		return ABSPATH . 'wp-config.php';
 	}
 
 	/**

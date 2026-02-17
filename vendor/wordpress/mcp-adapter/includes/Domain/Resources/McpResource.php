@@ -10,7 +10,6 @@ declare( strict_types=1 );
 namespace WP\MCP\Domain\Resources;
 
 use WP\MCP\Core\McpServer;
-use WP_Ability;
 
 /**
  * Represents an MCP resource according to the Model Context Protocol specification.
@@ -82,9 +81,9 @@ class McpResource {
 	/**
 	 * The MCP server instance this resource belongs to.
 	 *
-	 * @var \WP\MCP\Core\McpServer
+	 * @var \WP\MCP\Core\McpServer|null
 	 */
-	private McpServer $mcp_server;
+	private ?McpServer $mcp_server = null;
 
 	/**
 	 * Constructor for McpResource.
@@ -184,10 +183,21 @@ class McpResource {
 	/**
 	 * Get the ability name.
 	 *
-	 * @return \WP_Ability|null
+	 * @return \WP_Ability|\WP_Error WP_Ability instance on success, WP_Error on failure.
 	 */
-	public function get_ability(): ?WP_Ability {
-		return wp_get_ability( $this->ability );
+	public function get_ability() {
+		$ability = wp_get_ability( $this->ability );
+		if ( ! $ability ) {
+			return new \WP_Error(
+				'ability_not_found',
+				sprintf(
+					/* translators: %s: ability name */
+					esc_html__( "WordPress ability '%s' does not exist.", 'mcp-adapter' ),
+					esc_html( $this->ability )
+				)
+			);
+		}
+		return $ability;
 	}
 
 	/**
@@ -297,7 +307,22 @@ class McpResource {
 	 * @return \WP\MCP\Core\McpServer
 	 */
 	public function get_mcp_server(): McpServer {
+		if ( null === $this->mcp_server ) {
+			throw new \RuntimeException( 'MCP server has not been set on this resource instance.' );
+		}
+
 		return $this->mcp_server;
+	}
+
+	/**
+	 * Set the MCP server instance this resource belongs to.
+	 *
+	 * @param \WP\MCP\Core\McpServer $mcp_server The MCP server instance.
+	 *
+	 * @return void
+	 */
+	public function set_mcp_server( McpServer $mcp_server ): void {
+		$this->mcp_server = $mcp_server;
 	}
 
 	/**
@@ -344,7 +369,8 @@ class McpResource {
 	 * @return string
 	 */
 	public function to_json(): string {
-		return wp_json_encode( $this->to_array() );
+		$json = wp_json_encode( $this->to_array() );
+		return false !== $json ? $json : '{}';
 	}
 
 	/**
@@ -353,10 +379,9 @@ class McpResource {
 	 * @param array     $data Array containing resource data.
 	 * @param \WP\MCP\Core\McpServer $mcp_server The MCP server instance.
 	 *
-	 * @return self
-	 * @throws \InvalidArgumentException If required fields are missing or validation fails.
+	 * @return self|\WP_Error Returns a new McpResource instance or WP_Error if validation fails.
 	 */
-	public static function from_array( array $data, McpServer $mcp_server ): self {
+	public static function from_array( array $data, McpServer $mcp_server ) {
 		$resource = new self(
 			$data['ability'] ?? '',
 			$data['uri'] ?? '',
@@ -396,17 +421,26 @@ class McpResource {
 	 *
 	 * @param string $context Optional context for error messages.
 	 *
-	 * @return \WP\MCP\Domain\Resources\McpResource
-	 * @throws \InvalidArgumentException If validation fails.
+	 * @return \WP\MCP\Domain\Resources\McpResource|\WP_Error Resource instance on success, WP_Error on failure.
 	 */
-	public function validate( string $context = '' ): self {
+	public function validate( string $context = '' ) {
+		if ( null === $this->mcp_server ) {
+			return new \WP_Error(
+				'resource_missing_mcp_server',
+				esc_html__( 'MCP server must be set before validating a resource.', 'mcp-adapter' )
+			);
+		}
+
 		if ( ! $this->mcp_server->is_mcp_validation_enabled() ) {
 			return $this;
 		}
 
-		$context_to_use = $context ?: "McpResource::{$this->name}";
+		$context_to_use    = $context ?: "McpResource::{$this->name}";
+		$validation_result = McpResourceValidator::validate_resource_instance( $this, $context_to_use );
 
-		McpResourceValidator::validate_resource_instance( $this, $context_to_use );
+		if ( is_wp_error( $validation_result ) ) {
+			return $validation_result;
+		}
 
 		return $this;
 	}

@@ -554,7 +554,23 @@ class Settings_Admin_Page extends Wizard_Admin_Page {
 
 		WP_Ultimo()->settings->save_settings($filtered_data);
 
-		wp_safe_redirect(add_query_arg('updated', 1, wu_get_current_url()));
+		$redirect_url = add_query_arg('updated', 1, wu_get_current_url());
+
+		/**
+		 * Filters the redirect URL after settings are saved.
+		 *
+		 * Allows gateways or other components to redirect elsewhere
+		 * after a settings save (e.g. to initiate an OAuth flow).
+		 *
+		 * @since 2.x.x
+		 *
+		 * @param string $redirect_url The default redirect URL.
+		 * @param array  $filtered_data The saved settings data.
+		 * @return string
+		 */
+		$redirect_url = apply_filters('wu_settings_save_redirect', $redirect_url, $filtered_data);
+
+		wp_safe_redirect($redirect_url);
 
 		exit;
 	}
@@ -573,7 +589,7 @@ class Settings_Admin_Page extends Wizard_Admin_Page {
 
 		$section = $this->current_section;
 
-		$fields = array_filter($section['fields'], fn($item) => current_user_can($item['capability']));
+		$fields = array_filter($section['fields'] ?? [], fn($item) => current_user_can($item['capability']));
 
 		uasort($fields, 'wu_sort_by_order');
 
@@ -779,32 +795,32 @@ class Settings_Admin_Page extends Wizard_Admin_Page {
 				throw new Runtime_Exception('invalid_json');
 			}
 
-		// Validate structure
-		if ( ! isset($data['plugin']) || 'ultimate-multisite' !== $data['plugin']) {
-			throw new Runtime_Exception('invalid_format');
+			// Validate structure
+			if ( ! isset($data['plugin']) || 'ultimate-multisite' !== $data['plugin']) {
+				throw new Runtime_Exception('invalid_format');
+			}
+
+			if ( ! isset($data['settings']) || ! is_array($data['settings'])) {
+				throw new Runtime_Exception('invalid_structure');
+			}
+		} catch ( Runtime_Exception $e ) {
+			wp_send_json_error(new \WP_Error($e->getMessage(), __('Something is wrong with the uploaded file.', 'ultimate-multisite')));
 		}
 
-		if ( ! isset($data['settings']) || ! is_array($data['settings'])) {
-			throw new Runtime_Exception('invalid_structure');
+		// Validate imported settings against allowed fields (same as default_handler)
+		$sections       = WP_Ultimo()->settings->get_sections();
+		$allowed_fields = [];
+		foreach ($sections as $section) {
+			if (isset($section['fields'])) {
+				$allowed_fields = array_merge($allowed_fields, array_keys($section['fields']));
+			}
 		}
-	} catch ( Runtime_Exception $e ) {
-		wp_send_json_error(new \WP_Error($e->getMessage(), __('Something is wrong with the uploaded file.', 'ultimate-multisite')));
-	}
 
-	// Validate imported settings against allowed fields (same as default_handler)
-	$sections       = WP_Ultimo()->settings->get_sections();
-	$allowed_fields = [];
-	foreach ($sections as $section) {
-		if (isset($section['fields'])) {
-			$allowed_fields = array_merge($allowed_fields, array_keys($section['fields']));
-		}
-	}
+		$filtered_settings = array_intersect_key($data['settings'], array_flip($allowed_fields));
 
-	$filtered_settings = array_intersect_key($data['settings'], array_flip($allowed_fields));
+		WP_Ultimo()->settings->save_settings($filtered_settings);
 
-	WP_Ultimo()->settings->save_settings($filtered_settings);
-
-	do_action('wu_settings_imported', $data['settings'], $data);
+		do_action('wu_settings_imported', $data['settings'], $data);
 
 		do_action('wu_settings_imported', $data['settings'], $data);
 

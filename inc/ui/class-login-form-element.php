@@ -302,6 +302,9 @@ class Login_Form_Element extends Base_Element {
 
 		wp_enqueue_style('wu-admin');
 
+		// Enqueue checkout form normalization styles.
+		wp_enqueue_style('wu-checkout');
+
 		// Enqueue password styles (includes dashicons as dependency).
 		wp_enqueue_style('wu-password');
 
@@ -771,12 +774,18 @@ class Login_Form_Element extends Base_Element {
 					'title'       => $atts['label_username'],
 					'placeholder' => $atts['placeholder_username'],
 					'tooltip'     => '',
+					'html_attr'   => [
+						'autocomplete' => 'username',
+					],
 				],
 				'pwd' => [
 					'type'        => 'password',
 					'title'       => $atts['label_password'],
 					'placeholder' => $atts['placeholder_password'],
 					'tooltip'     => '',
+					'html_attr'   => [
+						'autocomplete' => 'current-password',
+					],
 				],
 			];
 

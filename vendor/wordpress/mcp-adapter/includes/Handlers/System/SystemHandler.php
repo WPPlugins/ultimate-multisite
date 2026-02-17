@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace WP\MCP\Handlers\System;
 
-use WP\MCP\Core\McpServer;
 use WP\MCP\Infrastructure\ErrorHandling\McpErrorFactory;
 
 /**
@@ -17,27 +16,11 @@ use WP\MCP\Infrastructure\ErrorHandling\McpErrorFactory;
  */
 class SystemHandler {
 	/**
-	 * The WordPress MCP instance.
+	 * Handles the ping request.
 	 *
-	 * @var \WP\MCP\Core\McpServer
-	 */
-	private McpServer $mcp;
-
-	/**
-	 * Constructor.
+	 * @param int $request_id Optional. The request ID for JSON-RPC. Default 0.
 	 *
-	 * @param \WP\MCP\Core\McpServer $mcp The WordPress MCP instance.
-	 */
-	public function __construct( McpServer $mcp ) {
-		$this->mcp = $mcp;
-	}
-
-	/**
-	 * Handle the ping request.
-	 *
-	 * @param int $request_id The request ID for JSON-RPC.
-	 *
-	 * @return array
+	 * @return array Empty result array per MCP specification.
 	 */
 	public function ping( int $request_id = 0 ): array {
 		// According to MCP specification, ping returns an empty result.
@@ -45,12 +28,12 @@ class SystemHandler {
 	}
 
 	/**
-	 * Handle the logging/setLevel request.
+	 * Handles the logging/setLevel request.
 	 *
 	 * @param array $params     Request parameters.
-	 * @param int   $request_id The request ID for JSON-RPC.
+	 * @param int   $request_id Optional. The request ID for JSON-RPC. Default 0.
 	 *
-	 * @return array
+	 * @return array Response with error if level parameter is missing, empty array otherwise.
 	 */
 	public function set_logging_level( array $params, int $request_id = 0 ): array {
 		if ( ! isset( $params['params']['level'] ) && ! isset( $params['level'] ) ) {
@@ -59,32 +42,28 @@ class SystemHandler {
 
 		// @todo: Implement logging level setting logic here.
 
-		return array(
-			'success' => true,
-		);
+		return array();
 	}
 
 	/**
-	 * Handle the completion/complete request.
+	 * Handles the completion/complete request.
 	 *
-	 * @param int $request_id The request ID for JSON-RPC.
+	 * @param int $request_id Optional. The request ID for JSON-RPC. Default 0.
 	 *
-	 * @return array
+	 * @return array Completion response array.
 	 */
 	public function complete( int $request_id = 0 ): array {
 		// Implement completion logic here.
 
-		return array(
-			'success' => true,
-		);
+		return array();
 	}
 
 	/**
-	 * Handle the roots/list request.
+	 * Handles the roots/list request.
 	 *
-	 * @param int $request_id The request ID for JSON-RPC.
+	 * @param int $request_id Optional. The request ID for JSON-RPC. Default 0.
 	 *
-	 * @return array
+	 * @return array Response with roots list.
 	 */
 	public function list_roots( int $request_id = 0 ): array {
 		// Implement roots listing logic here.
@@ -96,12 +75,12 @@ class SystemHandler {
 	}
 
 	/**
-	 * Handle method not found errors.
+	 * Handles method not found errors.
 	 *
 	 * @param array $params     Request parameters.
-	 * @param int   $request_id The request ID for JSON-RPC.
+	 * @param int   $request_id Optional. The request ID for JSON-RPC. Default 0.
 	 *
-	 * @return array
+	 * @return array Response with method not found error.
 	 */
 	public function method_not_found( array $params, int $request_id = 0 ): array {
 		$method = $params['method'] ?? 'unknown';

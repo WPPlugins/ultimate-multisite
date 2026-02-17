@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace WP\MCP\Domain\Tools;
 
+use WP\MCP\Domain\Utils\McpValidator;
 use stdClass;
 
 /**
@@ -27,10 +28,9 @@ class McpToolValidator {
 	 * @param array  $tool_data The tool data to validate.
 	 * @param string $context Optional context for error messages.
 	 *
-	 * @return void
-	 * @throws \InvalidArgumentException If validation fails.
+	 * @return bool|\WP_Error True if valid, WP_Error if validation fails.
 	 */
-	public static function validate_tool_data( array $tool_data, string $context = '' ): void {
+	public static function validate_tool_data( array $tool_data, string $context = '' ) {
 		$validation_errors = self::get_validation_errors( $tool_data );
 
 		if ( ! empty( $validation_errors ) ) {
@@ -40,8 +40,10 @@ class McpToolValidator {
 				__( 'Tool validation failed: %s', 'mcp-adapter' ),
 				implode( ', ', $validation_errors )
 			);
-			throw new \InvalidArgumentException( esc_html( $error_message ) );
+			return new \WP_Error( 'tool_validation_failed', esc_html( $error_message ) );
 		}
+
+		return true;
 	}
 
 	/**
@@ -50,12 +52,15 @@ class McpToolValidator {
 	 * @param \WP\MCP\Domain\Tools\McpTool $tool The tool instance to validate.
 	 * @param string  $context Optional context for error messages.
 	 *
-	 * @return void
-	 * @throws \InvalidArgumentException If validation fails.
+	 * @return bool|\WP_Error True if valid, WP_Error if validation fails.
 	 */
-	public static function validate_tool_instance( McpTool $tool, string $context = '' ): void {
-		self::validate_tool_uniqueness( $tool, $context );
-		self::validate_tool_data( $tool->to_array(), $context );
+	public static function validate_tool_instance( McpTool $tool, string $context = '' ) {
+		$uniqueness_result = self::validate_tool_uniqueness( $tool, $context );
+		if ( is_wp_error( $uniqueness_result ) ) {
+			return $uniqueness_result;
+		}
+
+		return self::validate_tool_data( $tool->to_array(), $context );
 	}
 
 	/**
@@ -81,7 +86,7 @@ class McpToolValidator {
 		}
 
 		// Check the required fields.
-		if ( empty( $tool_data['name'] ) || ! is_string( $tool_data['name'] ) || ! self::validate_tool_name( $tool_data['name'] ) ) {
+		if ( empty( $tool_data['name'] ) || ! is_string( $tool_data['name'] ) || ! McpValidator::validate_tool_or_prompt_name( $tool_data['name'] ) ) {
 			$errors[] = __( 'Tool name is required and must only contain letters, numbers, hyphens (-), and underscores (_), and be 255 characters or less', 'mcp-adapter' );
 		}
 
@@ -108,8 +113,23 @@ class McpToolValidator {
 			}
 		}
 
-		if ( isset( $tool_data['annotations'] ) && ! is_array( $tool_data['annotations'] ) ) {
-			$errors[] = __( 'Tool annotations must be an array if provided', 'mcp-adapter' );
+		// Validate annotations structure if present.
+		if ( isset( $tool_data['annotations'] ) ) {
+			if ( ! is_array( $tool_data['annotations'] ) ) {
+				$errors[] = __( 'Tool annotations must be an array if provided', 'mcp-adapter' );
+			} else {
+				// Validate shared annotations (audience, lastModified, priority).
+				$shared_annotation_errors = McpValidator::get_annotation_validation_errors( $tool_data['annotations'] );
+				if ( ! empty( $shared_annotation_errors ) ) {
+					$errors = array_merge( $errors, $shared_annotation_errors );
+				}
+
+				// Validate tool-specific annotations (readOnlyHint, destructiveHint, etc.).
+				$tool_annotation_errors = McpValidator::get_tool_annotation_validation_errors( $tool_data['annotations'] );
+				if ( ! empty( $tool_annotation_errors ) ) {
+					$errors = array_merge( $errors, $tool_annotation_errors );
+				}
+			}
 		}
 
 		return $errors;
@@ -184,13 +204,14 @@ class McpToolValidator {
 				}
 
 				// Each property should have a type (though not strictly required by JSON Schema).
-				if ( ! isset( $property['type'] ) || is_string( $property['type'] ) ) {
+				if ( ! isset( $property['type'] ) || is_string( $property['type'] ) || is_array( $property['type'] ) ) {
 					continue;
 				}
 
+				// If type is neither string nor array, it's invalid.
 				$errors[] = sprintf(
 				/* translators: %1$s: field name, %2$s: property name */
-					__( 'Tool %1$s property \'%2$s\' type must be a string', 'mcp-adapter' ),
+					__( 'Tool %1$s property \'%2$s\' type must be a string or array of strings (union type)', 'mcp-adapter' ),
 					$field_name,
 					$property_name
 				);
@@ -227,52 +248,14 @@ class McpToolValidator {
 	}
 
 	/**
-	 * Check if tool data is valid without throwing exceptions.
-	 *
-	 * @param array $tool_data The tool data to validate.
-	 *
-	 * @return bool True if valid, false otherwise.
-	 */
-	public static function is_valid_tool_data( array $tool_data ): bool {
-		return empty( self::get_validation_errors( $tool_data ) );
-	}
-
-	/**
-	 * Check if a tool name follows MCP naming conventions.
-	 *
-	 * @param string $name The tool name to validate.
-	 *
-	 * @return bool True if valid, false otherwise.
-	 */
-	public static function validate_tool_name( string $name ): bool {
-		// Tool names should not be empty.
-		if ( empty( $name ) ) {
-			return false;
-		}
-
-		// Check length constraints (reasonable limits).
-		if ( strlen( $name ) > 255 ) {
-			return false;
-		}
-
-		// Only allow letters, numbers, hyphens, and underscores.
-		if ( ! preg_match( '/^[a-zA-Z0-9_-]+$/', $name ) ) {
-			return false;
-		}
-
-		return true;
-	}
-
-	/**
 	 * Validate that the tool name is unique within the server.
 	 *
 	 * @param \WP\MCP\Domain\Tools\McpTool $tool The tool instance to validate.
 	 * @param string  $context Optional context for error messages.
 	 *
-	 * @return void
-	 * @throws \InvalidArgumentException If the tool name is not unique.
+	 * @return bool|\WP_Error True if unique, WP_Error if the tool name is not unique.
 	 */
-	public static function validate_tool_uniqueness( McpTool $tool, string $context = '' ): void {
+	public static function validate_tool_uniqueness( McpTool $tool, string $context = '' ) {
 		$this_tool_name = $tool->get_name();
 		$server         = $tool->get_mcp_server();
 		$existing_tool  = $server->get_tool( $this_tool_name );
@@ -286,7 +269,9 @@ class McpToolValidator {
 				$this_tool_name,
 				$server->get_server_id()
 			);
-			throw new \InvalidArgumentException( esc_html( $error_message ) );
+			return new \WP_Error( 'tool_not_unique', esc_html( $error_message ) );
 		}
+
+		return true;
 	}
 }

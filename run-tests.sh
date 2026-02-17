@@ -1,0 +1,4 @@
+#!/bin/bash
+STRIPE_TEST_PK_KEY="pk_test_51SFJwnIoMJJA09cnhMqA0TZ5SuNcqMp2kI5NiH6qtil27R504g2ENUMpCVjYaDJ1cOYW7J5U5J1ZcwttVygdzpZ000uYitfuBO" \
+STRIPE_TEST_SK_KEY="sk_test_51SFJwnIoMJJA09cn3VaB7OGmb2Qv4f1MstDkb6qqjzVAcblHhFCLC2zS2H5YcjZTAMVOoPSzNZ4sXhaXyZ4DfQEv00B2JPIWrI" \
+npx cypress run --spec "tests/e2e/cypress/integration/030-stripe-checkout-flow.spec.js"

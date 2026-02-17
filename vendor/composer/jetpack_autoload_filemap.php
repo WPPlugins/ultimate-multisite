@@ -111,7 +111,7 @@ return array(
 		'path'    => $vendorDir . '/symfony/polyfill-php84/bootstrap.php'
 	),
 	'2d223b650b5c56928c1affa16ee5cfe2' => array(
-		'version' => '0.1.1.0',
+		'version' => '0.4.0.0',
 		'path'    => $vendorDir . '/wordpress/abilities-api/includes/bootstrap.php'
 	),
 );

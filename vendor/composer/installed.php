@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'devstone/ultimate-multisite',
-        'pretty_version' => '2.4.10',
-        'version' => '2.4.10.0',
+        'pretty_version' => '2.4.11',
+        'version' => '2.4.11.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -182,8 +182,8 @@
             'dev_requirement' => false,
         ),
         'devstone/ultimate-multisite' => array(
-            'pretty_version' => '2.4.10',
-            'version' => '2.4.10.0',
+            'pretty_version' => '2.4.11',
+            'version' => '2.4.11.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
@@ -747,23 +747,21 @@
             'dev_requirement' => false,
         ),
         'wordpress/abilities-api' => array(
-            'pretty_version' => 'v0.1.1',
-            'version' => '0.1.1.0',
-            'reference' => '21af812bc2dc3677aa71b3a6875dc5407a477adf',
+            'pretty_version' => 'v0.4.0',
+            'version' => '0.4.0.0',
+            'reference' => '0759075aed37c4247adbf273bdebec096d52e825',
             'type' => 'library',
             'install_path' => __DIR__ . '/../wordpress/abilities-api',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'wordpress/mcp-adapter' => array(
-            'pretty_version' => 'dev-trunk',
-            'version' => 'dev-trunk',
-            'reference' => '7a2d22cff92328bc94f5b1648a66ae4273e949c5',
+            'pretty_version' => 'v0.4.1',
+            'version' => '0.4.1.0',
+            'reference' => '1a0f9ab868e34b4375be42e873f60765e6632505',
             'type' => 'library',
             'install_path' => __DIR__ . '/../wordpress/mcp-adapter',
-            'aliases' => array(
-                0 => '9999999-dev',
-            ),
+            'aliases' => array(),
             'dev_requirement' => false,
         ),
         'wp-cli/process' => array(

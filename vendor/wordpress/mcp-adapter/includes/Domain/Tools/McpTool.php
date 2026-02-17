@@ -10,7 +10,6 @@ declare( strict_types=1 );
 namespace WP\MCP\Domain\Tools;
 
 use WP\MCP\Core\McpServer;
-use WP_Ability;
 
 /**
  * Represents an MCP tool according to the Model Context Protocol specification.
@@ -73,11 +72,18 @@ class McpTool {
 	private array $annotations;
 
 	/**
+	 * Internal metadata used by the server (not exposed to MCP clients).
+	 *
+	 * @var array
+	 */
+	private array $metadata;
+
+	/**
 	 * The MCP server instance this tool belongs to.
 	 *
-	 * @var \WP\MCP\Core\McpServer
+	 * @var \WP\MCP\Core\McpServer|null
 	 */
-	private McpServer $mcp_server;
+	private ?McpServer $mcp_server = null;
 
 	/**
 	 * Constructor for McpTool.
@@ -89,6 +95,7 @@ class McpTool {
 	 * @param string|null $title Optional human-readable name for display.
 	 * @param array|null  $output_schema Optional JSON Schema for output structure.
 	 * @param array       $annotations Optional properties describing tool behavior.
+	 * @param array       $metadata Internal metadata used by the server (not returned to clients).
 	 */
 	public function __construct(
 		string $ability,
@@ -97,7 +104,8 @@ class McpTool {
 		array $input_schema,
 		?string $title = null,
 		?array $output_schema = null,
-		array $annotations = array()
+		array $annotations = array(),
+		array $metadata = array()
 	) {
 		$this->ability       = $ability;
 		$this->name          = $name;
@@ -106,15 +114,27 @@ class McpTool {
 		$this->input_schema  = $input_schema;
 		$this->output_schema = $output_schema;
 		$this->annotations   = $annotations;
+		$this->metadata      = $metadata;
 	}
 
 	/**
 	 * Get the ability name.
 	 *
-	 * @return \WP_Ability|null
+	 * @return \WP_Ability|\WP_Error WP_Ability instance on success, WP_Error on failure.
 	 */
-	public function get_ability(): ?WP_Ability {
-		return wp_get_ability( $this->ability );
+	public function get_ability() {
+		$ability = wp_get_ability( $this->ability );
+		if ( ! $ability ) {
+			return new \WP_Error(
+				'ability_not_found',
+				sprintf(
+					/* translators: %s: ability name */
+					esc_html__( "WordPress ability '%s' does not exist.", 'mcp-adapter' ),
+					esc_html( $this->ability )
+				)
+			);
+		}
+		return $ability;
 	}
 
 	/**
@@ -169,6 +189,15 @@ class McpTool {
 	 */
 	public function get_annotations(): array {
 		return $this->annotations;
+	}
+
+	/**
+	 * Get internal metadata for server-side processing.
+	 *
+	 * @return array
+	 */
+	public function get_metadata(): array {
+		return $this->metadata;
 	}
 
 	/**
@@ -227,6 +256,17 @@ class McpTool {
 	}
 
 	/**
+	 * Set internal metadata.
+	 *
+	 * @param array $metadata Internal metadata values.
+	 *
+	 * @return void
+	 */
+	public function set_metadata( array $metadata ): void {
+		$this->metadata = $metadata;
+	}
+
+	/**
 	 * Add an annotation.
 	 *
 	 * @param string $key The annotation key.
@@ -255,6 +295,10 @@ class McpTool {
 	 * @return \WP\MCP\Core\McpServer
 	 */
 	public function get_mcp_server(): McpServer {
+		if ( null === $this->mcp_server ) {
+			throw new \RuntimeException( 'MCP server has not been set on this tool instance.' );
+		}
+
 		return $this->mcp_server;
 	}
 
@@ -306,10 +350,9 @@ class McpTool {
 	 * @param array     $data Array containing tool data.
 	 * @param \WP\MCP\Core\McpServer $mcp_server The MCP server instance.
 	 *
-	 * @return self
-	 * @throws \InvalidArgumentException If required fields are missing or validation fails.
+	 * @return self|\WP_Error Returns a new McpTool instance or WP_Error if validation fails.
 	 */
-	public static function from_array( array $data, McpServer $mcp_server ): self {
+	public static function from_array( array $data, McpServer $mcp_server ) {
 		$tool = new self(
 			$data['ability'] ?? '',
 			$data['name'] ?? '',
@@ -317,7 +360,8 @@ class McpTool {
 			$data['inputSchema'] ?? array(),
 			$data['title'] ?? null,
 			$data['outputSchema'] ?? null,
-			$data['annotations'] ?? array()
+			$data['annotations'] ?? array(),
+			$data['_metadata'] ?? array()
 		);
 		$tool->set_mcp_server( $mcp_server );
 
@@ -330,16 +374,26 @@ class McpTool {
 	 *
 	 * @param string $context Optional context for error messages.
 	 *
-	 * @return self Returns the validated tool instance.
-	 * @throws \InvalidArgumentException If validation fails.
+	 * @return self|\WP_Error Returns the validated tool instance or WP_Error if validation fails.
 	 */
-	public function validate( string $context = '' ): self {
+	public function validate( string $context = '' ) {
+		if ( null === $this->mcp_server ) {
+			return new \WP_Error(
+				'tool_missing_mcp_server',
+				esc_html__( 'MCP server must be set before validating a tool.', 'mcp-adapter' )
+			);
+		}
+
 		if ( ! $this->mcp_server->is_mcp_validation_enabled() ) {
 			return $this;
 		}
 
-		$context_to_use = $context ?: "McpTool::{$this->name}";
-		McpToolValidator::validate_tool_instance( $this, $context_to_use );
+		$context_to_use    = $context ?: "McpTool::{$this->name}";
+		$validation_result = McpToolValidator::validate_tool_instance( $this, $context_to_use );
+
+		if ( is_wp_error( $validation_result ) ) {
+			return $validation_result;
+		}
 
 		return $this;
 	}
