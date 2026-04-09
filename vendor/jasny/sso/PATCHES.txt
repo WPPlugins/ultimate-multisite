@@ -5,7 +5,3 @@ Patches applied to this directory:
 Source: patches/jasny-sso-src-broker-cookies-php.patch
 
 
-1
-Source: patches/jasny-sso-php8-compatibility.patch
-
-

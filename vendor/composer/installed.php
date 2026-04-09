@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'devstone/ultimate-multisite',
-        'pretty_version' => '2.4.12',
-        'version' => '2.4.12.0',
+        'pretty_version' => '2.5.0',
+        'version' => '2.5.0.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -182,8 +182,8 @@
             'dev_requirement' => false,
         ),
         'devstone/ultimate-multisite' => array(
-            'pretty_version' => '2.4.12',
-            'version' => '2.4.12.0',
+            'pretty_version' => '2.5.0',
+            'version' => '2.5.0.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
@@ -218,20 +218,11 @@
             'dev_requirement' => false,
         ),
         'guzzlehttp/psr7' => array(
-            'pretty_version' => '2.8.0',
-            'version' => '2.8.0.0',
-            'reference' => '21dc724a0583619cd1652f673303492272778051',
+            'pretty_version' => '2.9.0',
+            'version' => '2.9.0.0',
+            'reference' => '7d0ed42f28e42d61352a7a79de682e5e67fec884',
             'type' => 'library',
             'install_path' => __DIR__ . '/../guzzlehttp/psr7',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'hashids/hashids' => array(
-            'pretty_version' => '4.1.0',
-            'version' => '4.1.0.0',
-            'reference' => '8cab111f78e0bd9c76953b082919fc9e251761be',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../hashids/hashids',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
@@ -298,6 +289,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'maxmind-db/reader' => array(
+            'pretty_version' => 'v1.13.1',
+            'version' => '1.13.1.0',
+            'reference' => '2194f58d0f024ce923e685cdf92af3daf9951908',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../maxmind-db/reader',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'mexitek/phpcolors' => array(
             'pretty_version' => 'v1.0.4',
             'version' => '1.0.4.0',
@@ -308,9 +308,9 @@
             'dev_requirement' => false,
         ),
         'mpdf/mpdf' => array(
-            'pretty_version' => 'v8.2.7',
-            'version' => '8.2.7.0',
-            'reference' => 'b59670a09498689c33ce639bac8f5ba26721dab3',
+            'pretty_version' => 'v8.3.1',
+            'version' => '8.3.1.0',
+            'reference' => '2a454ec334109911fdb323a284c19dbf3f049810',
             'type' => 'library',
             'install_path' => __DIR__ . '/../mpdf/mpdf',
             'aliases' => array(),
@@ -355,7 +355,7 @@
         'paragonie/random_compat' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '*',
+                0 => '9.99.99',
             ),
         ),
         'php-http/message-factory-implementation' => array(
@@ -374,9 +374,9 @@
             'dev_requirement' => false,
         ),
         'phpdocumentor/reflection-docblock' => array(
-            'pretty_version' => '5.6.6',
-            'version' => '5.6.6.0',
-            'reference' => '5cee1d3dfc2d2aa6599834520911d246f656bcb8',
+            'pretty_version' => '5.6.7',
+            'version' => '5.6.7.0',
+            'reference' => '31a105931bc8ffa3a123383829772e832fd8d903',
             'type' => 'library',
             'install_path' => __DIR__ . '/../phpdocumentor/reflection-docblock',
             'aliases' => array(),
@@ -415,21 +415,6 @@
             'reference' => 'd11b50ad223250cf17b86e38383413f5a6764bf8',
             'type' => 'library',
             'install_path' => __DIR__ . '/../psr/cache',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'psr/cache-implementation' => array(
-            'dev_requirement' => false,
-            'provided' => array(
-                0 => '1.0|2.0',
-            ),
-        ),
-        'psr/container' => array(
-            'pretty_version' => '1.1.2',
-            'version' => '1.1.2.0',
-            'reference' => '513e0666f7216c7459170d56df27dfcefe1689ea',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../psr/container',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
@@ -511,12 +496,6 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
-        'psr/simple-cache-implementation' => array(
-            'dev_requirement' => false,
-            'provided' => array(
-                0 => '1.0|2.0',
-            ),
-        ),
         'rakit/validation' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
@@ -567,9 +546,9 @@
             'dev_requirement' => false,
         ),
         'setasign/fpdi' => array(
-            'pretty_version' => 'v2.6.4',
-            'version' => '2.6.4.0',
-            'reference' => '4b53852fde2734ec6a07e458a085db627c60eada',
+            'pretty_version' => 'v2.6.6',
+            'version' => '2.6.6.0',
+            'reference' => 'de0cf35911be3e9ea63b48e0f307883b1c7c48ac',
             'type' => 'library',
             'install_path' => __DIR__ . '/../setasign/fpdi',
             'aliases' => array(),
@@ -592,30 +571,6 @@
             'install_path' => __DIR__ . '/../stripe/stripe-php',
             'aliases' => array(),
             'dev_requirement' => false,
-        ),
-        'symfony/cache' => array(
-            'pretty_version' => 'v5.4.46',
-            'version' => '5.4.46.0',
-            'reference' => '0fe08ee32cec2748fbfea10c52d3ee02049e0f6b',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../symfony/cache',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'symfony/cache-contracts' => array(
-            'pretty_version' => 'v2.5.4',
-            'version' => '2.5.4.0',
-            'reference' => '517c3a3619dadfa6952c4651767fcadffb4df65e',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../symfony/cache-contracts',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'symfony/cache-implementation' => array(
-            'dev_requirement' => false,
-            'provided' => array(
-                0 => '1.0|2.0',
-            ),
         ),
         'symfony/deprecation-contracts' => array(
             'pretty_version' => 'v2.5.4',
@@ -649,15 +604,6 @@
             'provided' => array(
                 0 => '2.0',
             ),
-        ),
-        'symfony/polyfill-php73' => array(
-            'pretty_version' => 'v1.33.0',
-            'version' => '1.33.0.0',
-            'reference' => '0f68c03565dcaaf25a890667542e8bd75fe7e5bb',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../symfony/polyfill-php73',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
         'symfony/polyfill-php80' => array(
             'pretty_version' => 'v1.33.0',
@@ -709,24 +655,6 @@
             'replaced' => array(
                 0 => '^5.4.47',
             ),
-        ),
-        'symfony/service-contracts' => array(
-            'pretty_version' => 'v2.5.4',
-            'version' => '2.5.4.0',
-            'reference' => 'f37b419f7aea2e9abf10abd261832cace12e3300',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../symfony/service-contracts',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'symfony/var-exporter' => array(
-            'pretty_version' => 'v5.4.45',
-            'version' => '5.4.45.0',
-            'reference' => '862700068db0ddfd8c5b850671e029a90246ec75',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../symfony/var-exporter',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
         'webmozart/assert' => array(
             'pretty_version' => '1.12.1',

@@ -31,6 +31,7 @@ class Payment_Manager extends Base_Manager {
 	use \WP_Ultimo\Apis\Rest_Api;
 	use \WP_Ultimo\Apis\WP_CLI;
 	use \WP_Ultimo\Apis\MCP_Abilities;
+	use \WP_Ultimo\Apis\Command_Palette;
 	use \WP_Ultimo\Traits\Singleton;
 
 	const LOG_FILE_NAME = 'payments';
@@ -63,6 +64,8 @@ class Payment_Manager extends Base_Manager {
 		$this->enable_wp_cli();
 
 		$this->enable_mcp_abilities();
+
+		$this->enable_command_palette();
 
 		$this->register_forms();
 
@@ -153,7 +156,22 @@ class Payment_Manager extends Base_Manager {
 			return;
 		}
 
+		/*
+		 * Skip pending memberships for payment popup.
+		 *
+		 * A membership is created in 'pending' before payment is collected.
+		 * Without this, an abandoned checkout triggers the "pending payment"
+		 * popup on every login.
+		 *
+		 * @since 2.4.13
+		 */
+		$skip_statuses = ['pending'];
+
 		foreach ($customer->get_memberships() as $membership) {
+			if (in_array($membership->get_status(), $skip_statuses, true)) {
+				continue;
+			}
+
 			$pending_payment = $membership->get_last_pending_payment();
 
 			if ($pending_payment) {

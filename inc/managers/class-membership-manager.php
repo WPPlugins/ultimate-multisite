@@ -27,6 +27,7 @@ class Membership_Manager extends Base_Manager {
 	use \WP_Ultimo\Apis\Rest_Api;
 	use \WP_Ultimo\Apis\WP_CLI;
 	use \WP_Ultimo\Apis\MCP_Abilities;
+	use \WP_Ultimo\Apis\Command_Palette;
 	use \WP_Ultimo\Traits\Singleton;
 
 	const LOG_FILE_NAME = 'memberships';
@@ -59,6 +60,8 @@ class Membership_Manager extends Base_Manager {
 		$this->enable_wp_cli();
 
 		$this->enable_mcp_abilities();
+
+		$this->enable_command_palette();
 
 		add_action(
 			'init',
@@ -133,6 +136,19 @@ class Membership_Manager extends Base_Manager {
 	 * @return void
 	 */
 	public function async_publish_pending_site($membership_id) {
+		/*
+		 * Allow unlimited execution time for site initialization.
+		 *
+		 * Complex site templates (Elementor kits, Freemius SDK, Rank Math,
+		 * large database tables) can exceed PHP's default time limit,
+		 * killing the process and leaving the Action Scheduler action
+		 * stuck in-progress status.
+		 *
+		 * @since 2.4.13
+		 */
+		if (function_exists('set_time_limit')) {
+			set_time_limit(0);
+		}
 
 		$membership = wu_get_membership($membership_id);
 

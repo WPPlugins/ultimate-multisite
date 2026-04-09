@@ -205,6 +205,14 @@ class Limit_Site_Templates extends Limit {
 	 */
 	public function get_available_site_templates() {
 
+		/*
+		 * MODE_DEFAULT means "allow all templates" — no restriction.
+		 * Return false so callers that check is_array() treat this as unrestricted.
+		 */
+		if (self::MODE_DEFAULT === $this->mode) {
+			return false;
+		}
+
 		$limits = $this->get_limit();
 
 		if ( ! $limits) {
@@ -219,9 +227,9 @@ class Limit_Site_Templates extends Limit {
 			$site_settings = (object) $site_settings;
 
 			if (self::BEHAVIOR_AVAILABLE === $site_settings->behavior ||
-				self::BEHAVIOR_PRE_SELECTED === $site_settings->behavior ||
-				self::MODE_DEFAULT === $this->mode) {
-				$available[] = $site_id;
+				self::BEHAVIOR_PRE_SELECTED === $site_settings->behavior) {
+				// Convert to integer to match type used in validation (absint)
+				$available[] = absint($site_id);
 			}
 		}
 
@@ -248,7 +256,8 @@ class Limit_Site_Templates extends Limit {
 			$site_settings = (object) $site_settings;
 
 			if (self::BEHAVIOR_PRE_SELECTED === $site_settings->behavior) {
-				$pre_selected_site_template = $site_id;
+				// Convert to integer to match type used in validation (absint)
+				$pre_selected_site_template = absint($site_id);
 			}
 		}
 

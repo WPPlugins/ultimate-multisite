@@ -287,10 +287,11 @@ class Stripe_Gateway extends Base_Stripe_Gateway {
 				'tooltip'         => __('This is the URL Stripe should send webhook calls to.', 'ultimate-multisite'),
 				'type'            => 'text-display',
 				'copy'            => true,
-				'default'         => $this->get_webhook_listener_url(),
+				'display_value'   => $this->get_webhook_listener_url(),
 				'wrapper_classes' => '',
 				'require'         => [
 					'active_gateways' => 'stripe',
+					'stripe_show_direct_keys' => 1,
 				],
 			]
 		);
@@ -714,7 +715,18 @@ class Stripe_Gateway extends Base_Stripe_Gateway {
 
 				$expiration = $renewal_date->format('Y-m-d H:i:s');
 
-				$membership->renew(true, $membership_status, $expiration);
+				/*
+				 * Use reactivate() for reactivation carts so that the
+				 * wu_membership_pre_reactivate / wu_membership_post_reactivate
+				 * hooks fire and cancellation metadata is cleared correctly.
+				 *
+				 * @since 2.5.0
+				 */
+				if ('reactivation' === $type) {
+					$membership->reactivate(true, $expiration);
+				} else {
+					$membership->renew(true, $membership_status, $expiration);
+				}
 			} else {
 				$membership->save();
 			}

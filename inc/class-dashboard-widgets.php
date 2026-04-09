@@ -74,9 +74,36 @@ class Dashboard_Widgets implements \WP_Ultimo\Interfaces\Singleton {
 			return;
 		}
 
+		/*
+		 * The activity-stream widget view wraps its output in <div class="wu-styling">,
+		 * which requires framework.css (registered as 'wu-styling'). The network admin
+		 * dashboard is not a wp-ultimo page, so enqueue_default_admin_styles() skips it —
+		 * we must enqueue wu-styling explicitly here.
+		 */
+		wp_enqueue_style('wu-styling');
+
 		wp_enqueue_script('wu-vue');
 
 		wp_enqueue_script('moment');
+
+		/*
+		 * wu-functions defines window.wu_moment, which is required by the
+		 * activity-stream widget. The network admin dashboard is not a
+		 * wp-ultimo page, so enqueue_default_admin_scripts() skips it —
+		 * we must enqueue wu-functions explicitly here.
+		 */
+		wp_enqueue_script('wu-functions');
+
+		/*
+		 * Enqueue the activity-stream script here — during admin_enqueue_scripts —
+		 * so WordPress resolves the full dependency chain (wu-functions, moment, etc.)
+		 * before the script runs. Previously this was enqueued inside the view
+		 * template during widget rendering, which fires after admin_enqueue_scripts
+		 * and caused wu_moment to be undefined.
+		 */
+		wp_enqueue_script('wu-activity-stream', wu_get_asset('activity-stream.js', 'js'), ['wu-vue', 'wu-functions', 'moment'], wu_get_version(), true);
+
+		wp_add_inline_script('wu-activity-stream', 'var wu_activity_stream_nonce = "' . esc_js(wp_create_nonce('wu_activity_stream')) . '";', 'before');
 	}
 
 	/**
@@ -157,14 +184,14 @@ class Dashboard_Widgets implements \WP_Ultimo\Interfaces\Singleton {
 		/*
 		 * Maintenance Mode Widget
 		 */
-		if (wu_get_setting('maintenance_mode')) {
+		if (wu_get_setting('maintenance_mode', false)) {
 			\WP_Ultimo\UI\Site_Maintenance_Element::get_instance()->as_metabox($screen->id, 'side');
 		}
 
 		/*
 		 * Domain Mapping Widget
 		 */
-		if (wu_get_setting('enable_domain_mapping') && wu_get_setting('custom_domains')) {
+		if (wu_get_setting('enable_domain_mapping', false) && wu_get_setting('custom_domains', false)) {
 			\WP_Ultimo\UI\Domain_Mapping_Element::get_instance()->as_metabox($screen->id, 'side');
 		}
 	}

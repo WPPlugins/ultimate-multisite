@@ -107,16 +107,37 @@
 			// Set initial message
 			this.options.result.html(this.getStrengthLabel('empty'));
 
-			// Bind events
-			this.options.pass1.on('keyup input', function() {
+			// Bind events.
+			// Include 'change' for Safari/iOS autofill which does NOT fire
+			// keyup/input when auto-generating or pasting passwords (WebKit bug).
+			this.options.pass1.on('keyup input change', function() {
 				self.checkStrength();
 			});
 
 			if (this.options.pass2 && this.options.pass2.length) {
-				this.options.pass2.on('keyup input', function() {
+				this.options.pass2.on('keyup input change', function() {
 					self.checkStrength();
 				});
 			}
+
+			// Safari autofill detection — poll for value changes that bypass all
+			// DOM events (known WebKit bug). Stops after 60 seconds to avoid
+			// unnecessary CPU usage once the user has had time to fill the form.
+			this._lastPass1Val = '';
+			this._autofillPoll = setInterval(function() {
+				var currentVal = self.options.pass1.val();
+				if (currentVal !== self._lastPass1Val) {
+					self._lastPass1Val = currentVal;
+					self.checkStrength();
+				}
+			}, 1000);
+
+			setTimeout(function() {
+				if (self._autofillPoll) {
+					clearInterval(self._autofillPoll);
+					self._autofillPoll = null;
+				}
+			}, 60000);
 
 			// Disable submit initially if provided
 			if (this.options.submit && this.options.submit.length) {
@@ -262,6 +283,15 @@
 					colorClass = 'wu-bg-green-300 wu-border-green-400';
 					label = this.getStrengthLabel('super_strong');
 				}
+			} else if (strength === 4 && strength !== 5) {
+				// Even when enforce_rules is off, show Super Strong if the password
+				// voluntarily meets all the super-strong criteria.
+				const password = this.options.pass1.val();
+
+				if (this.checkSuperStrongRules(password)) {
+					colorClass = 'wu-bg-green-300 wu-border-green-400';
+					label = this.getStrengthLabel('super_strong');
+				}
 			}
 
 			this.options.result.addClass(colorClass).html(label);
@@ -371,6 +401,23 @@
 				valid: failedRules.length === 0,
 				failedRules
 			};
+		},
+
+		/**
+		 * Check if a password meets all super-strong criteria unconditionally.
+		 *
+		 * Used to display "Super Strong" even when the site minimum is set below
+		 * super_strong — a reward for users who go above and beyond.
+		 *
+		 * @param {string} password
+		 * @return {boolean}
+		 */
+		checkSuperStrongRules(password) {
+			return password.length >= 12
+				&& /[A-Z]/.test(password)
+				&& /[a-z]/.test(password)
+				&& /[0-9]/.test(password)
+				&& /[!@#$%^&*()_+\-={};:'",.<>?~\[\]\/|`\\]/.test(password);
 		},
 
 		/**

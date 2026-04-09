@@ -416,7 +416,6 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	/**
 	 * Gets the customer object associated with this membership.
 	 *
-	 * @todo Implement this.
 	 * @since 2.0.0
 	 * @return \WP_Ultimo\Models\Customer;
 	 */
@@ -713,8 +712,18 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			return new \WP_Error('invalid-date', __('Swap Cart is invalid.', 'ultimate-multisite'));
 		}
 
-		// clear the current addons.
-		$this->addon_products = [];
+		/*
+		 * For addon-only carts, we merge new addons with existing ones.
+		 * For plan changes (upgrade/downgrade), we replace all products.
+		 *
+		 * @since 2.0.12
+		 */
+		$is_addon_cart = 'addon' === $order->get_cart_type();
+
+		if ( ! $is_addon_cart) {
+			// Clear the current addons for plan changes.
+			$this->addon_products = [];
+		}
 
 		/*
 		 * We'll do that based on the line items,
@@ -752,14 +761,19 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		}
 
 		/*
-		 * Finally, we have a couple of other parameters to set.
+		 * For addon carts, don't update the recurring amount/duration
+		 * since we're not changing the plan, just adding products.
+		 *
+		 * @since 2.0.12
 		 */
-		$this->set_amount($order->get_recurring_total());
-		$this->set_initial_amount($order->get_total());
-		$this->set_recurring($order->has_recurring());
+		if ( ! $is_addon_cart) {
+			$this->set_amount($order->get_recurring_total());
+			$this->set_initial_amount($order->get_total());
+			$this->set_recurring($order->has_recurring());
 
-		$this->set_duration($order->get_duration());
-		$this->set_duration_unit($order->get_duration_unit());
+			$this->set_duration($order->get_duration());
+			$this->set_duration_unit($order->get_duration_unit());
+		}
 
 		/*
 		 * Returns self for chaining.
@@ -969,7 +983,10 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	 */
 	public function get_currency() {
 
-		// return $this->currency; For now, multi-currency is not yet supported.
+		if (! empty($this->currency)) {
+			return $this->currency;
+		}
+
 		return wu_get_setting('currency_symbol', 'USD');
 	}
 
@@ -1881,9 +1898,18 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		$pending_site = $include_pending ? $this->get_pending_site() : false;
 
 		if ($pending_site) {
-			$pending_site->set_type('pending');
+			/*
+			 * Skip the pending site if a real site already exists for this
+			 * membership. This avoids a race condition where the async
+			 * publish job has created the real blog but hasn't yet deleted
+			 * the pending_site metadata, causing duplicates on the Thank
+			 * You page.
+			 */
+			if (empty($sites)) {
+				$pending_site->set_type('pending');
 
-			$sites[] = $pending_site;
+				$sites[] = $pending_site;
+			}
 		}
 
 		return $sites;
@@ -1992,7 +2018,7 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 		if (is_wp_error($result)) {
 			// translators: %s full error message.
-			wu_log_add("membership-{$this->get_id()}", sprintf(__('Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s'), $result->get_error_message()));
+			wu_log_add("membership-{$this->get_id()}", sprintf(__('Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s', 'ultimate-multisite'), $result->get_error_message()));
 		}
 
 		wu_enqueue_async_action('wu_async_publish_pending_site', ['membership_id' => $this->get_id()], 'membership');
@@ -2028,10 +2054,41 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 		$pending_site->set_type('customer_owned');
 
-		$saved = $pending_site->save();
+		/*
+		 * Ensure the template ID is set when the product uses
+		 * "Assign Site Template" mode. During checkout the
+		 * wu_checkout_template_id filter sets this on the pending
+		 * site data, but if the checkout form has no template
+		 * selection field the value may still be empty. Re-apply
+		 * the filter here as a safety net so the assigned template
+		 * is always honoured.
+		 *
+		 * @since 2.5.0
+		 */
+		$template_id = apply_filters('wu_checkout_template_id', (int) $pending_site->get_template_id(), $this, null);
+
+		if ($template_id && $template_id !== (int) $pending_site->get_template_id()) {
+			$pending_site->set_template_id($template_id);
+		}
+
+		try {
+			$saved = $pending_site->save();
+		} catch (\Throwable $e) {
+			/*
+			 * Reset is_publishing when Site::save() or a downstream hook throws,
+			 * so the cron/manual retry path is not stuck in "Creating" state.
+			 *
+			 * @since 2.4.13
+			 */
+			$pending_site->set_publishing(false);
+
+			$this->update_pending_site($pending_site);
+
+			return new \WP_Error('pending_site_publish_failed', $e->getMessage());
+		}
 
 		if (is_wp_error($saved)) {
-			if ($saved->get_error_code() === 'site_taken') {
+			if (in_array($saved->get_error_code(), ['site_taken', 'blog_taken'], true)) {
 				/*
 				 * If the site is already taken, we just delete the pending site.
 				 * This is a workaround for cases where the publish is called twice
@@ -2041,6 +2098,17 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 				return true;
 			}
+
+			/*
+			 * Reset is_publishing on failure so the retry mechanism
+			 * (cron / manual) can try again instead of staying stuck
+			 * in a "Creating" state forever.
+			 *
+			 * @since 2.4.13-beta.12
+			 */
+			$pending_site->set_publishing(false);
+
+			$this->update_pending_site($pending_site);
 
 			return $saved;
 		}
@@ -2136,6 +2204,22 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	}
 
 	/**
+	 * Serialize model to array, ensuring meta-stored fields are loaded.
+	 *
+	 * @since 2.0.0
+	 * @return array
+	 */
+	public function to_array() {
+
+		if ($this->get_id()) {
+			$this->get_cancellation_reason();
+			$this->get_discount_code();
+		}
+
+		return parent::to_array();
+	}
+
+	/**
 	 * By default, we just use the to_array method, but you can rewrite this.
 	 *
 	 * @since 2.0.0
@@ -2172,9 +2256,9 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	 * @param bool   $auto_renew  Whether or not the membership is recurring.
 	 * @param string $status     Membership status.
 	 * @param string $expiration Membership expiration date in MySQL format.
-	 * @return bool Whether or not the renewal was successful.
+	 * @return bool|\WP_Error Whether the renewal was successful, or WP_Error on failure.
 	 */
-	public function renew($auto_renew = false, $status = 'active', $expiration = ''): bool {
+	public function renew($auto_renew = false, $status = 'active', $expiration = '') {
 
 		$id = $this->get_id();
 
@@ -2220,10 +2304,33 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		 */
 		do_action('wu_membership_pre_renew', $expiration, $this->get_id(), $this);
 
+		/*
+		 * Capture the current status BEFORE calling set_status() so the
+		 * cancellation-clear guard below can compare against the previous
+		 * state. After set_status() runs, get_status() returns the new value
+		 * and the CANCELLED check would never be true.
+		 *
+		 * @since 2.5.0
+		 */
+		$previous_status = $this->get_status();
+
 		$this->set_date_expiration($expiration);
 
 		if ( ! empty($status)) {
 			$this->set_status($status);
+		}
+
+		/*
+		 * Clear the cancellation date only when reactivating a previously
+		 * cancelled membership. Uses $previous_status (captured before the
+		 * set_status() call above) to avoid clearing historical cancellation
+		 * data on regular recurring renewals where the membership was never
+		 * in a cancelled state.
+		 *
+		 * @since 2.5.0
+		 */
+		if (Membership_Status::ACTIVE === $status && Membership_Status::CANCELLED === $previous_status && ! empty($this->get_date_cancellation())) {
+			$this->set_date_cancellation(null);
 		}
 
 		$this->set_auto_renew($auto_renew);
@@ -2254,6 +2361,65 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		wu_log_add("membership-{$id}", sprintf('Completed membership renewal for membership #%d. Membership Level ID: %d; New Expiration Date: %s; New Status: %s', $id, $plan_id, $expiration, $this->get_status()));
 
 		return true;
+	}
+
+	/**
+	 * Reactivate a cancelled or expired membership.
+	 *
+	 * Clears the cancellation date BEFORE calling renew() so the membership
+	 * is saved in a single pass, avoiding race conditions where listeners
+	 * on the first save see stale "cancelled" state.
+	 *
+	 * @since 2.5.0
+	 *
+	 * @param bool   $auto_renew Whether to auto-renew.
+	 * @param string $expiration Optional expiration date in MySQL format.
+	 * @return bool|\WP_Error True on success, WP_Error if renew()/save() fails.
+	 */
+	public function reactivate($auto_renew = false, $expiration = '') {
+
+		$id = $this->get_id();
+
+		wu_log_add("membership-{$id}", sprintf('Starting membership reactivation for membership #%d. Current status: %s', $id, $this->get_status()));
+
+		/*
+		 * Clear the cancellation date BEFORE renew() saves.
+		 * This ensures a single save path (M3 fix) and prevents
+		 * listeners from seeing stale "cancelled" state.
+		 */
+		$old_cancel_date = $this->get_date_cancellation();
+
+		if (! empty($old_cancel_date)) {
+			$this->set_date_cancellation(null);
+		}
+
+		/**
+		 * Fires before a membership is reactivated.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @param int        $membership_id The membership ID.
+		 * @param Membership $membership    The membership object.
+		 */
+		do_action('wu_membership_pre_reactivate', $this->get_id(), $this);
+
+		$result = $this->renew($auto_renew, 'active', $expiration);
+
+		if (true === $result) {
+			wu_log_add("membership-{$id}", sprintf('Membership #%d reactivated successfully. Old cancel date: %s', $id, $old_cancel_date ?: 'none'));
+
+			/**
+			 * Fires after a membership is successfully reactivated.
+			 *
+			 * @since 2.5.0
+			 *
+			 * @param int        $membership_id The membership ID.
+			 * @param Membership $membership    The membership object.
+			 */
+			do_action('wu_membership_post_reactivate', $this->get_id(), $this);
+		}
+
+		return $result;
 	}
 
 	/**
@@ -2424,14 +2590,18 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 		$has_change = false;
 
-		$current_gateway = [
-			'gateway'                 => $this->get_gateway(),
-			'gateway_customer_id'     => $this->get_gateway_customer_id(),
-			'gateway_subscription_id' => $this->get_gateway_subscription_id(),
-		];
+		// Only compare gateway and gateway_subscription_id — these identify
+		// whether an old external subscription needs to be cancelled.
+		// gateway_customer_id is excluded because it may be populated for the
+		// first time on return from PayPal (empty → payer_id) and should NOT
+		// trigger cancellation of the subscription we just confirmed.
+		$keys_to_compare = ['gateway', 'gateway_subscription_id'];
 
-		foreach ($this->gateway_info as $key => $value) {
-			if ($current_gateway[ $key ] !== $value) {
+		foreach ($keys_to_compare as $key) {
+			$current_value  = $key === 'gateway' ? $this->get_gateway() : $this->get_gateway_subscription_id();
+			$snapshot_value = $this->gateway_info[ $key ] ?? null;
+
+			if ($current_value !== $snapshot_value) {
 				$has_change = true;
 
 				break;

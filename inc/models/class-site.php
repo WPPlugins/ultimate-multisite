@@ -69,6 +69,13 @@ class Site extends Base_Model implements Limitable, Notable {
 	 */
 	const META_TRANSIENT = 'wu_transient';
 
+	/**
+	 * Meta key for demo expiration timestamp.
+	 *
+	 * @since 2.5.0
+	 */
+	const META_DEMO_EXPIRES_AT = 'wu_demo_expires_at';
+
 	/**  DEFAULT WP_SITE COLUMNS */
 
 	/**
@@ -101,7 +108,7 @@ class Site extends Base_Model implements Limitable, Notable {
 	 * @since 2.0.0
 	 * @var int
 	 */
-	protected $site_id = 1;
+	protected $site_id = 0;
 
 	/**
 	 * Domain name used by this site.
@@ -324,10 +331,16 @@ class Site extends Base_Model implements Limitable, Notable {
 		return [
 			'categories'        => 'default:',
 			'featured_image_id' => 'integer|default:',
-			'site_id'           => 'required|integer',
+			// site_id is the network id; no hard default here — save() falls
+			// back to get_current_network_id() so multi-network installs route
+			// to the correct network instead of always using network 1.
+			'site_id'           => 'integer|default:',
 			'title'             => 'required',
 			'name'              => 'required',
-			'description'       => 'required|min:2',
+			// description is optional metadata. A regular WordPress subsite
+			// doesn't have one at the network level — it lives in
+			// blogdescription per blog and can be set later.
+			'description'       => 'default:',
 			'domain'            => 'domain',
 			'path'              => 'required|default:',
 			'registered'        => "default:{$date}",
@@ -339,8 +352,12 @@ class Site extends Base_Model implements Limitable, Notable {
 			'deleted'           => 'boolean|default:0',
 			'is_publishing'     => 'boolean|default:0',
 			'land_id'           => 'integer|default:',
-			'customer_id'       => 'required|integer|exists:\WP_Ultimo\Models\Customer,id',
-			'membership_id'     => 'required|integer|exists:\WP_Ultimo\Models\Membership,id',
+			// customer_id and membership_id are WaaS-specific. A vanilla
+			// WordPress subsite (type=default) does not need a paying
+			// customer or a membership. Keep the foreign-key existence
+			// check so customer-owned sites still validate when supplied.
+			'customer_id'       => 'integer|default:|exists:\WP_Ultimo\Models\Customer,id',
+			'membership_id'     => 'integer|default:|exists:\WP_Ultimo\Models\Membership,id',
 			'template_id'       => 'integer|default:',
 			'type'              => "required|in:{$site_types}",
 			'signup_options'    => 'default:',
@@ -624,7 +641,7 @@ class Site extends Base_Model implements Limitable, Notable {
 	 * Set domain name used by this site..
 	 *
 	 * @since 2.0.0
-	 * @param string $domain The site domain. You don't need to put http or https in front of your domain in this field. e.g: example.com.
+	 * @param string $domain Full hostname for the site, no protocol. On a subdomain multisite install supply the full subdomain you want (e.g. "blog.example.com"). On a subdirectory install leave empty to inherit the network root domain. wu_create_site() will auto-derive this from `path` on subdomain installs when you only supply a slug.
 	 * @return void
 	 */
 	public function set_domain($domain): void {
@@ -646,7 +663,7 @@ class Site extends Base_Model implements Limitable, Notable {
 	 * Set path of the site. Used when in sub-directory mode..
 	 *
 	 * @since 2.0.0
-	 * @param string $path Path of the site. Used when in sub-directory mode.
+	 * @param string $path URL path for the site. On a subdirectory multisite install this is the URL prefix (e.g. "/blog/"). On a subdomain install supply just the slug (e.g. "blog") and wu_create_site() will convert it into the full subdomain "blog.<network-domain>" automatically.
 	 * @return void
 	 */
 	public function set_path($path): void {
@@ -1418,6 +1435,159 @@ class Site extends Base_Model implements Limitable, Notable {
 	}
 
 	/**
+	 * Check if this is a demo site.
+	 *
+	 * @since 2.5.0
+	 * @return bool
+	 */
+	public function is_demo(): bool {
+
+		return $this->get_type() === Site_Type::DEMO;
+	}
+
+	/**
+	 * Check if this demo site is configured to stay until the customer goes live.
+	 *
+	 * Returns true when the associated plan product has demo_behavior = 'keep_until_live'.
+	 * In this mode, the site has no expiration timer and the frontend is blocked
+	 * until the customer explicitly activates the site.
+	 *
+	 * @since 2.5.0
+	 * @return bool
+	 */
+	public function is_keep_until_live(): bool {
+
+		if ( ! $this->is_demo()) {
+			return false;
+		}
+
+		$plan = $this->get_plan();
+
+		return $plan && $plan->is_keep_until_live();
+	}
+
+	/**
+	 * Get the demo expiration date/time.
+	 *
+	 * @since 2.5.0
+	 * @return string|null MySQL datetime string or null if not set.
+	 */
+	public function get_demo_expires_at(): ?string {
+
+		$expires_at = $this->get_meta(self::META_DEMO_EXPIRES_AT);
+
+		return $expires_at ?: null;
+	}
+
+	/**
+	 * Set the demo expiration date/time.
+	 *
+	 * @since 2.5.0
+	 *
+	 * @param string $expires_at MySQL datetime string for when the demo expires.
+	 * @return void
+	 */
+	public function set_demo_expires_at(string $expires_at): void {
+
+		$this->update_meta(self::META_DEMO_EXPIRES_AT, $expires_at);
+	}
+
+	/**
+	 * Check if this demo site has expired.
+	 *
+	 * @since 2.5.0
+	 * @return bool True if expired, false if still active or not a demo.
+	 */
+	public function is_demo_expired(): bool {
+
+		if ( ! $this->is_demo()) {
+			return false;
+		}
+
+		$expires_at = $this->get_demo_expires_at();
+
+		if (empty($expires_at)) {
+			return false;
+		}
+
+		return $expires_at <= wu_get_current_time('mysql', true);
+	}
+
+	/**
+	 * Calculate and set demo expiration based on settings.
+	 *
+	 * This method calculates the expiration time using the global
+	 * demo_duration and demo_duration_unit settings.
+	 *
+	 * @since 2.5.0
+	 *
+	 * @param int|null    $duration      Optional custom duration. Defaults to settings value.
+	 * @param string|null $duration_unit Optional custom unit (hour, day, week). Defaults to settings value.
+	 * @return string The calculated expiration datetime.
+	 */
+	public function calculate_demo_expiration(?int $duration = null, ?string $duration_unit = null): string {
+
+		$duration      = $duration ?? (int) wu_get_setting('demo_duration', 2);
+		$duration_unit = $duration_unit ?? wu_get_setting('demo_duration_unit', 'hour');
+
+		// Convert to seconds.
+		$seconds_map = [
+			'hour' => HOUR_IN_SECONDS,
+			'day'  => DAY_IN_SECONDS,
+			'week' => WEEK_IN_SECONDS,
+		];
+
+		$multiplier = $seconds_map[ $duration_unit ] ?? HOUR_IN_SECONDS;
+		$expires_at = gmdate('Y-m-d H:i:s', time() + ($duration * $multiplier));
+
+		return $expires_at;
+	}
+
+	/**
+	 * Get time remaining until demo expiration.
+	 *
+	 * @since 2.5.0
+	 * @return int|null Seconds remaining, or null if not a demo or no expiration set.
+	 */
+	public function get_demo_time_remaining(): ?int {
+
+		if ( ! $this->is_demo()) {
+			return null;
+		}
+
+		$expires_at = $this->get_demo_expires_at();
+
+		if (empty($expires_at)) {
+			return null;
+		}
+
+		$remaining = strtotime($expires_at) - time();
+
+		return max(0, $remaining);
+	}
+
+	/**
+	 * Get human-readable time remaining for demo.
+	 *
+	 * @since 2.5.0
+	 * @return string|null Human-readable time string, or null if not applicable.
+	 */
+	public function get_demo_time_remaining_human(): ?string {
+
+		$remaining = $this->get_demo_time_remaining();
+
+		if (null === $remaining) {
+			return null;
+		}
+
+		if ($remaining <= 0) {
+			return __('Expired', 'ultimate-multisite');
+		}
+
+		return human_time_diff(time(), time() + $remaining);
+	}
+
+	/**
 	 * Adds magic methods to return options.
 	 *
 	 * @since 2.0.0
@@ -1537,6 +1707,53 @@ class Site extends Base_Model implements Limitable, Notable {
 	}
 
 	/**
+	 * Transform the object into an assoc array.
+	 *
+	 * Overrides Base_Model::to_array() to ensure lazy-loaded meta properties
+	 * are populated before serialization. Without this, properties such as
+	 * customer_id, membership_id, type, active, etc. remain null in REST API
+	 * responses because get_object_vars() captures the raw (unloaded) values.
+	 *
+	 * @since 2.0.11
+	 * @return array
+	 */
+	public function to_array() {
+
+		// Only trigger lazy-loading when the model has been persisted (has an ID).
+		// For unsaved models (during validate/save), meta is not available and the
+		// getters return default values (e.g. false) that can fail validation rules
+		// like 'integer', preventing the model from being saved at all.
+		if ($this->get_id()) {
+			$this->get_customer_id();
+			$this->get_membership_id();
+			$this->get_template_id();
+			$this->get_featured_image_id();
+			$this->get_categories();
+			$this->get_type();
+			$this->is_active();
+			// Lazy-load description from blogdescription option so it is not null
+			// in REST API responses (get_description() calls get_blog_option()).
+			$this->description = $this->get_description();
+		}
+
+		$array = parent::to_array();
+
+		// Expose blog_id as id so callers get the correct non-zero value.
+		$array['id'] = $this->get_id();
+
+		// Description is lazy-loaded from wp_options (blogdescription), not a column.
+		$array['description'] = $this->get_description();
+
+		// Notes are lazy-loaded from metadata via the Notable trait.
+		$array['notes'] = $this->get_notes();
+
+		// Limitations are lazy-loaded from metadata via the Limitable trait.
+		$array['limitations'] = $this->get_limitations();
+
+		return $array;
+	}
+
+	/**
 	 * Save (create or update) the model on the database.
 	 *
 	 * @since 2.0.0
@@ -1653,7 +1870,15 @@ class Site extends Base_Model implements Limitable, Notable {
 			}
 
 			if ( ! is_wp_error($saved) && wu_get_setting('enable_screenshot_generator', true)) {
-				wu_enqueue_async_action(
+				/*
+				 * Delay screenshot by 90 seconds so the template is fully
+				 * copied before the screenshot is taken. Without this delay,
+				 * screenshots are taken immediately and show blank pages.
+				 *
+				 * @since 2.4.13
+				 */
+				wu_schedule_single_action(
+					time() + 90,
 					'wu_async_take_screenshot',
 					[
 						'site_id' => $saved,

@@ -46,7 +46,7 @@ class Dashboard_Taxes_Tab {
 	 */
 	protected function is_enabled() {
 
-		return wu_get_setting('enable_taxes');
+		return wu_get_setting('enable_taxes', false);
 	}
 
 	/**
@@ -103,7 +103,7 @@ class Dashboard_Taxes_Tab {
 
 		$back_link = [
 			[
-				'url'   => wu_network_admin_url('wp-ultimo'),
+				'url'   => wu_network_admin_url('ultimate-multisite'),
 				'label' => __('Go Back', 'ultimate-multisite'),
 				'icon'  => 'wu-reply',
 			],

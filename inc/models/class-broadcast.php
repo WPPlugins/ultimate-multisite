@@ -129,7 +129,8 @@ class Broadcast extends Post_Base_Model {
 			'name'        => 'default:title',
 			'title'       => 'required|min:2',
 			'content'     => 'required|min:3',
-			'type'        => 'required|in:broadcast_email,broadcast_notice|default:broadcast_notice',
+			// Has a default — `required` is redundant.
+			'type'        => 'in:broadcast_email,broadcast_notice|default:broadcast_notice',
 		];
 	}
 
@@ -284,5 +285,27 @@ class Broadcast extends Post_Base_Model {
 		}
 
 		$this->status = $status;
+	}
+
+	/**
+	 * Transform the object into an assoc array.
+	 *
+	 * Overrides Base_Model::to_array() to ensure lazy-loaded meta properties
+	 * are populated before serialization so REST API responses include all fields.
+	 *
+	 * @since 2.0.11
+	 * @return array
+	 */
+	public function to_array() {
+
+		// Only trigger lazy-loading when the model has been persisted (has an ID).
+		// For unsaved models (during validate/save), meta is not available and the
+		// getters return default values that can fail validation rules.
+		if ($this->get_id()) {
+			$this->get_migrated_from_id();
+			$this->get_notice_type();
+		}
+
+		return parent::to_array();
 	}
 }

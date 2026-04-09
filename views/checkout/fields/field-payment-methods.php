@@ -40,9 +40,15 @@ $active_gateways = wu_get_active_gateway_as_options();
 				<?php $field->print_html_attributes(); ?>
 			>
 
+			<?php if (! empty($option_name)) : ?>
+				<div class="wu-payment-method-badge wu-mb-2">
+					<?php echo wp_kses_post($option_name); ?>
+				</div>
+			<?php endif; ?>
+
 		<?php else : ?>
 
-			<label class="wu-block" for="field-<?php echo esc_attr($field->id); ?>-<?php echo esc_attr($option_value); ?>">
+			<label class="wu-radio-option" for="field-<?php echo esc_attr($field->id); ?>-<?php echo esc_attr($option_value); ?>">
 
 				<input
 						id="field-<?php echo esc_attr($field->id); ?>-<?php echo esc_attr($option_value); ?>"
@@ -50,12 +56,12 @@ $active_gateways = wu_get_active_gateway_as_options();
 						name="gateway"
 						value="<?php echo esc_attr($option_value); ?>"
 						v-model="gateway"
-						class="<?php echo esc_attr(trim($field->classes)); ?>"
+						class="wu-radio-input <?php echo esc_attr(trim($field->classes)); ?>"
 					<?php $field->print_html_attributes(); ?>
 					<?php checked((string) $field->value === (string) $option_value, true); ?>
 				>
 
-				<?php echo esc_html($option_name); ?>
+				<?php echo wp_kses_post($option_name); ?>
 
 			</label>
 

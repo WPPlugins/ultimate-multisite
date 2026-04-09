@@ -104,8 +104,8 @@ class Email_Manager extends Base_Manager {
 		);
 
 		$original_from = [
-			'name'  => wu_get_setting('from_name'),
-			'email' => wu_get_setting('from_email'),
+			'name'  => wu_get_setting('from_name', ''),
+			'email' => wu_get_setting('from_email', ''),
 		];
 
 		if (empty($all_emails)) {
@@ -530,6 +530,32 @@ class Email_Manager extends Base_Manager {
 				'target'  => 'admin',
 				'title'   => __('A membership has expired!', 'ultimate-multisite'),
 				'content' => wu_get_template_contents('emails/admin/membership-expired'),
+			]
+		);
+
+		/*
+		 * Demo Site Expiring - Customer
+		 */
+		$this->register_default_system_email(
+			[
+				'event'   => 'demo_site_expiring',
+				'slug'    => 'demo_site_expiring_customer',
+				'target'  => 'customer',
+				'title'   => __('Your demo site is about to expire', 'ultimate-multisite'),
+				'content' => wu_get_template_contents('emails/customer/demo-site-expiring'),
+			]
+		);
+
+		/*
+		 * Demo Site Expiring - Admin
+		 */
+		$this->register_default_system_email(
+			[
+				'event'   => 'demo_site_expiring',
+				'slug'    => 'demo_site_expiring_admin',
+				'target'  => 'admin',
+				'title'   => __('A demo site is about to expire', 'ultimate-multisite'),
+				'content' => wu_get_template_contents('emails/admin/demo-site-expiring'),
 			]
 		);
 

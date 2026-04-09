@@ -5,7 +5,7 @@ Tags: multisite, domain mapping, wordpress multisite, multisite saas, waas
 Requires at least: 5.3
 Requires PHP: 7.4.30
 Tested up to: 6.9
-Stable tag: 2.4.12
+Stable tag: 2.5.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,28 @@ Yes. Ultimate Multisite was always supported by WP Engine, but getting domain ma
 Ultimate Multisite should work with any hosting provider. The only difference is that some hosting company like Closte, Serverpilot, WPMUDEV, WP Engine, Cloudways, Gridpane and Runcloud.io has a tighter integration for domain mapping capabilities so they work out of the box. For other hosts that don't use cpanel, you may need to set up domain mapping manually.
 For a private server with a dedicated IP, the webserver can be setup to serve the wordpress install by default and no extra steps are required for domain mapping.
 
+= Site screenshots show a Cloudflare challenge page instead of the actual site =
+
+Ultimate Multisite uses [thum.io](https://www.thum.io/) to generate site screenshots. If your network is behind Cloudflare with Bot Fight Mode or similar protections enabled, thum.io's screenshot bot may be blocked and return a Cloudflare challenge page instead of your site screenshot.
+
+**Solution:** Create a Cloudflare WAF exception rule to allow thum.io's bot:
+
+1. Log in to your [Cloudflare dashboard](https://dash.cloudflare.com/)
+2. Select your domain
+3. Go to **Security → WAF → Custom rules**
+4. Click **Create rule**
+5. Configure the rule:
+   - **Rule name:** `Allow thum.io screenshot bot`
+   - **Field:** `User Agent`
+   - **Operator:** `contains`
+   - **Value:** `Thum.io`
+   - **Action:** `Skip` → Select all skip options (WAF, Rate Limiting, etc.)
+6. Click **Deploy**
+
+Alternatively, if you use Cloudflare's Super Bot Fight Mode, you can add an exception in **Security → Bots → Configure Super Bot Fight Mode** to allow verified bots or specific user agents.
+
+**Note:** Screenshots require sites to be publicly accessible. Local development environments cannot generate screenshots regardless of Cloudflare settings.
+
 == Requirements ==
 
 - WordPress Multisite 5.3 or higher
@@ -225,6 +247,71 @@ Data collected includes:
 No personal data, domains, IP addresses, or payment information are collected.
 
 == Changelog ==
+Version [2.5.1] - Released on 2026-04-09
+- Fix: Dashboard activity-stream widget CSS not loading on network admin dashboard.
+- Fix: Multi-network site routing failure caused by hard-coded site_id default.
+- Fix: Domain normalization before root-domain comparison in wu_create_site.
+- Fix: Client-side checkout validation no longer flags fields on other steps.
+- Fix: Over-strict validation_rules() rejecting minimal abilities input.
+- Fix: Template selection blocked when product uses default (allow all) mode.
+- Improved: SVN deploy now downloads artifact instead of rebuilding with --no-dev.
+- Improved: Dev files excluded from release archive.
+
+Version [2.5.0] - Released on 2026-04-06
+- New: Simple checkout form template with auto-generated credentials for streamlined signups.
+- New: PayPal PPCP (PayPal Commerce Platform) integration with full compliance review.
+- New: WordPress Command Palette replaces legacy Jumper navigation.
+- New: Addon management infrastructure with manifest and CI workflow.
+- New: WP REST API standard pagination on all wu/v2 collection endpoints.
+- New: Resubscription flow for cancelled memberships.
+- New: Reactivation flow for cancelled memberships.
+- New: Client-side JavaScript validation on checkout forms.
+- New: Cloudflare for SaaS Custom Hostnames API integration.
+- New: DNS record management for mapped domains.
+- New: Template Library behind WU_TEMPLATE_LIBRARY_ENABLED feature flag.
+- New: External Cron Service behind WU_EXTERNAL_CRON_ENABLED feature flag.
+- New: Amazon SES transactional email integration.
+- New: WordPress.org SVN deploy in release workflow.
+- New: Downgrade handling in four limit classes.
+- New: WP Performance Action in CI workflow with regression detection.
+- New: Signup flow metrics and post-signup activity tracking.
+- New: Plesk and Laravel Forge hosting integrations.
+- New: Demo product support.
+- New: Comprehensive unit test coverage across 90+ files (admin pages, gateways, models, managers, signup fields, list tables, API schemas).
+- Fix: GlotPress compatibility for cross-domain SSO.
+- Fix: PayPal merchant_id in purchase_units, debug header logging, and merchant status validation.
+- Fix: Safari/iOS autofill not triggering password strength check on checkout.
+- Fix: Pay-what-you-want product pricing bugs.
+- Fix: Coupon removal button and duplicate field ID on checkout form.
+- Fix: Site_Manager::get_collection_params() fatal error.
+- Fix: REST API serialization bugs for Notes, Limitations, and Membership meta.
+- Fix: Currency precision defaults to 2 to prevent wizard failures and NaN prices.
+- Fix: Cookie domain scoped to most specific subdomain for subsite auth.
+- Fix: Stripe deprecated redirectToCheckout replaced with direct URL redirect.
+- Fix: Password reset stays on subsite domain.
+- Fix: Addon pricing now only charges for new products during upgrades.
+- Fix: Widen jetpack-autoloader constraint and fix paragonie/random_compat replace.
+- Fix: PHP 8.2 compatibility improvements.
+- Fix: Numerous admin UI, checkout, and SSO stability improvements.
+- Revert: FrankenPHP integration removed pending further testing.
+
+Version [2.4.13] - Released on 2026-XX-XX
+- Fix: Selectize dropdowns with more than 1000 options (e.g. TLD lists) were silently truncated due to the library's default maxOptions limit.
+- Fix: Returning to checkout after an abandoned signup no longer charges full price instead of the trial price.
+- Fix: Returning to a checkout URL after a cancelled payment no longer shows an "invalid status" error.
+- Fix: A declined credit card no longer permanently blocks the customer from starting a free trial.
+- Fix: Choosing a site name that is already taken now shows a clear error message instead of silently adding a number to the name.
+- Fix: Customers who cancel during an active trial are no longer incorrectly marked as having used their trial.
+- Fix: If site creation fails during signup, the system can now retry automatically instead of getting stuck on "Creating your site" forever.
+- Fix: Site screenshots are no longer taken before the template has finished copying, which was producing blank images.
+- Fix: Site creation for complex templates no longer times out on servers with strict PHP execution limits.
+- Fix: The "pending payment" popup no longer appears on every login after an abandoned checkout.
+- Fix: Customers with an abandoned checkout can now choose a different plan without being blocked by the old pending payment notice.
+- Fix: The "thank you" page now detects when a site is ready within seconds instead of waiting up to 4 minutes, even with payment gateways that process asynchronously (e.g. Stripe).
+- Fix: The "thank you" page no longer breaks if the network connection drops briefly during site creation polling.
+- Fix: The "thank you" page now works correctly with CDN and page caching plugins that serve stale content after site creation completes.
+- Fix: PHP 8.2 compatibility issue in folder creation that could cause a critical error during the setup wizard.
+
 Version [2.4.12] - Released on 2026-02-27
 - New: Send Invoice and Resend Invoice workflows for payments.
 - New: Standalone "Pay Invoice" checkout form for invoice payments without a membership.

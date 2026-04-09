@@ -42,7 +42,6 @@ class CPanel_Integration extends Integration {
 
 		parent::__construct('cpanel', 'cPanel');
 
-		$this->set_description(__('cPanel is the management panel being used on a large number of shared and dedicated hosts across the globe.', 'ultimate-multisite'));
 		$this->set_logo(function_exists('wu_get_asset') ? wu_get_asset('cpanel.svg', 'img/hosts') : '');
 		$this->set_tutorial_link('https://ultimatemultisite.com/docs/user-guide/host-integrations/cpanel');
 		$this->set_constants(
@@ -54,6 +53,14 @@ class CPanel_Integration extends Integration {
 		);
 		$this->set_optional_constants(['WU_CPANEL_PORT', 'WU_CPANEL_ROOT_DIR']);
 		$this->set_supports(['autossl']);
+	}
+
+	/**
+	 * {@inheritdoc}
+	 */
+	public function get_description(): string {
+
+		return __('cPanel is the management panel being used on a large number of shared and dedicated hosts across the globe.', 'ultimate-multisite');
 	}
 
 	/**
@@ -115,7 +122,7 @@ class CPanel_Integration extends Integration {
 			],
 			'WU_CPANEL_HOST'      => [
 				'title'       => __('cPanel Host', 'ultimate-multisite'),
-				'desc'        => __('Your server hostname, typically your domain or a server address like server123.hostingprovider.com.', 'ultimate-multisite'),
+				'desc'        => __('Your domain or server hostname — without the port number or trailing characters. Example: yourdomain.com or server123.hostingprovider.com', 'ultimate-multisite'),
 				'placeholder' => __('e.g. yourdomain.com', 'ultimate-multisite'),
 			],
 			'WU_CPANEL_PORT'      => [
@@ -159,10 +166,20 @@ class CPanel_Integration extends Integration {
 			$host      = $this->get_credential('WU_CPANEL_HOST');
 			$port      = (int) ($this->get_credential('WU_CPANEL_PORT') ?: 2083);
 
+			/*
+			 * Sanitize the host value to handle common user input errors:
+			 * - Strip protocol prefix (https://, http://)
+			 * - Strip trailing semicolons, slashes, and whitespace
+			 * - Strip port number if accidentally included (e.g. yourdomain.com:2083)
+			 */
+			$clean_host = preg_replace('#^https?://#', '', (string) $host);
+			$clean_host = rtrim($clean_host, "; \t\n\r\0\x0B/");
+			$clean_host = preg_replace('#:\d+$#', '', $clean_host);
+
 			$this->api = new CPanel_API(
 				$username,
 				$password ?: null,
-				preg_replace('#^https?://#', '', (string) $host),
+				$clean_host,
 				$port,
 				false,
 				$api_token ?: null

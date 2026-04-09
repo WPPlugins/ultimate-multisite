@@ -244,7 +244,9 @@ class Payment extends Base_Model implements Notable {
 			'tax_total'                   => 'numeric',
 			'discount_code'               => 'alpha_dash',
 			'total'                       => 'required|numeric',
-			'status'                      => "required|in:{$payment_types}",
+			// Defaults to "pending" so callers can record a payment without
+			// having to choose a status up front; gateways update it later.
+			'status'                      => "in:{$payment_types}|default:pending",
 			'gateway'                     => 'default:',
 			'gateway_payment_id'          => 'default:',
 			'discount_total'              => 'integer',
@@ -256,7 +258,6 @@ class Payment extends Base_Model implements Notable {
 	/**
 	 * Gets the customer object associated with this payment.
 	 *
-	 * @todo Implement this.
 	 * @since 2.0.0
 	 * @return \WP_Ultimo\Models\Customer;
 	 */
@@ -291,7 +292,6 @@ class Payment extends Base_Model implements Notable {
 	/**
 	 * Gets the membership object associated with this payment.
 	 *
-	 * @todo Implement this.
 	 * @since 2.0.0
 	 * @return \WP_Ultimo\Models\Membership|false
 	 */
@@ -354,8 +354,11 @@ class Payment extends Base_Model implements Notable {
 	 */
 	public function get_currency(): string {
 
-		// return $this->currency; For now, multi-currency is not yet supported.
-		return wu_get_setting('currency_symbol', 'USD');
+		if (! empty($this->currency)) {
+			return $this->currency;
+		}
+
+		return wu_get_setting('currency', 'USD');
 	}
 
 	/**
@@ -1154,5 +1157,27 @@ class Payment extends Base_Model implements Notable {
 		$new_payment->set_line_items($line_items);
 
 		return $new_payment;
+	}
+
+	/**
+	 * Transform the object into an assoc array.
+	 *
+	 * Overrides Base_Model::to_array() to ensure lazy-loaded meta properties
+	 * are populated before serialization so REST API responses include all fields.
+	 *
+	 * @since 2.0.11
+	 * @return array
+	 */
+	public function to_array() {
+
+		// Only trigger lazy-loading when the model has been persisted (has an ID).
+		// For unsaved models (during validate/save), meta is not available and the
+		// getters return default values that can fail validation rules.
+		if ($this->get_id()) {
+			$this->get_line_items();
+			$this->get_invoice_number();
+		}
+
+		return parent::to_array();
 	}
 }

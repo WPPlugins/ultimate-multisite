@@ -31,7 +31,7 @@ final class WP_Ultimo {
 	 * @since 2.1.0
 	 * @var string
 	 */
-	const VERSION = '2.4.12';
+	const VERSION = '2.4.13-beta.1';
 
 	/**
 	 * Core log handle for Ultimate Multisite.
@@ -116,6 +116,21 @@ final class WP_Ultimo {
 	 */
 	public function init(): void {
 
+		/*
+		 * Ensure wu_dmtable is registered on $wpdb early in the plugin load.
+		 * Domain_Mapping::startup() only runs during the sunrise/mu-plugins phase
+		 * (it returns early if muplugins_loaded has already fired). Without this,
+		 * any code that accesses $wpdb->wu_dmtable before Domain_Mapping::startup()
+		 * runs triggers a PHP notice about an undefined property, which causes
+		 * "headers already sent" errors that break admin redirects and AJAX.
+		 */
+		global $wpdb;
+
+		if (empty($wpdb->wu_dmtable)) {
+			$wpdb->wu_dmtable        = $wpdb->base_prefix . 'wu_domain_mappings';
+			$wpdb->ms_global_tables[] = 'wu_domain_mappings';
+		}
+
 		add_filter('extra_plugin_headers', [$this, 'register_addon_headers']);
 		add_action('admin_init', [$this, 'check_addon_compatibility']);
 
@@ -188,6 +203,12 @@ final class WP_Ultimo {
 		 * Loads the Ultimate Multisite admin notices helper class.
 		 */
 		$this->notices = WP_Ultimo\Admin_Notices::get_instance();
+
+		/*
+		 * Show notice if Site Exporter addon was auto-deactivated.
+		 */
+		add_action('network_admin_notices', [$this, 'show_site_exporter_deactivation_notice']);
+		add_action('admin_notices', [$this, 'show_site_exporter_deactivation_notice']);
 
 		/*
 		 * Loads the Ultimate Multisite scripts handler
@@ -396,6 +417,23 @@ final class WP_Ultimo {
 		require_once wu_path('inc/functions/tax.php');
 
 		/**
+		 * Site Exporter and Importer APIs.
+		 *
+		 * Functions for exporting and importing sites.
+		 *
+		 * Since 2.5.0, Site Exporter is part of core. We need to
+		 * deactivate the legacy addon if it's still active to
+		 * prevent function redeclaration conflicts.
+		 *
+		 * @see wu_exporter_export()
+		 * @see wu_exporter_import()
+		 */
+		$this->maybe_deactivate_site_exporter_addon();
+
+		require_once wu_path('inc/functions/exporter.php');
+		require_once wu_path('inc/functions/importer.php');
+
+		/**
 		 * Access Control.
 		 *
 		 * Functions related to limitation checking,
@@ -468,9 +506,14 @@ final class WP_Ultimo {
 		}
 
 		/*
-		 * Loads the Jumper UI
+		 * Loads the Command Palette (replaces legacy Jumper UI)
 		 */
-		WP_Ultimo\UI\Jumper::get_instance();
+		WP_Ultimo\UI\Command_Palette_Manager::get_instance();
+
+		/*
+		 * Loads the Command Palette REST controller
+		 */
+		WP_Ultimo\Apis\Command_Palette_Rest_Controller::get_instance();
 
 		/*
 		 * Loads the Template Previewer
@@ -534,6 +577,11 @@ final class WP_Ultimo {
 		 * Loads the Tax functionality
 		 */
 		\WP_Ultimo\Tax\Tax::get_instance();
+
+		/*
+		 * Loads the Site Exporter
+		 */
+		\WP_Ultimo\Site_Exporter\Site_Exporter::get_instance();
 
 		/*
 		 * Loads the template placeholders
@@ -634,6 +682,13 @@ final class WP_Ultimo {
 		\WP_Ultimo\Compat\Honeypot_Compat::get_instance();
 
 		/*
+		 * AnsPress compatibility — prevents AnsPress from intercepting
+		 * wu-ajax requests and causing a fatal error in the membership
+		 * product-selection modal.
+		 */
+		\WP_Ultimo\Compat\AnsPress_Compat::get_instance();
+
+		/*
 		 * WooCommerce Subscriptions compatibility
 		 */
 		\WP_Ultimo\Compat\WooCommerce_Subscriptions_Compat::get_instance();
@@ -678,6 +733,11 @@ final class WP_Ultimo {
 		 * Usage Tracker (opt-in telemetry)
 		 */
 		\WP_Ultimo\Tracker::get_instance();
+
+		/*
+		 * Signup Flow Metrics — tracks checkout funnel events.
+		 */
+		\WP_Ultimo\Signup_Metrics::get_instance();
 
 		\WP_Ultimo\MCP_Adapter::get_instance();
 	}
@@ -809,6 +869,21 @@ final class WP_Ultimo {
 		new WP_Ultimo\Admin_Pages\Addons_Admin_Page();
 
 		new WP_Ultimo\Admin_Pages\Setup_Wizard_Admin_Page();
+
+		/**
+		 * Template Library Admin Page.
+		 *
+		 * This is behind a feature flag as server-side functionality
+		 * is not yet complete. Define WU_TEMPLATE_LIBRARY_ENABLED as true
+		 * in wp-config.php to enable for development/testing.
+		 *
+		 * @since 2.5.0
+		 */
+		if (defined('WU_TEMPLATE_LIBRARY_ENABLED') && WU_TEMPLATE_LIBRARY_ENABLED) {
+			new WP_Ultimo\Admin_Pages\Template_Library_Admin_Page();
+		}
+
+		do_action('wp_ultimo_admin_pages');
 	}
 
 	/**
@@ -872,6 +947,14 @@ final class WP_Ultimo {
 		 * Loads the Site manager.
 		 */
 		WP_Ultimo\Managers\Site_Manager::get_instance();
+
+		/*
+		 * Loads the Post-Signup Activity manager.
+		 *
+		 * Tracks post creation, CPT creation, user registration, and
+		 * WooCommerce orders on managed subsites (issue #399).
+		 */
+		WP_Ultimo\Managers\Post_Signup_Activity_Manager::get_instance();
 
 		/*
 		 * Loads the Checkout Form manager.
@@ -944,6 +1027,19 @@ final class WP_Ultimo {
 		 * Loads views overrides
 		 */
 		WP_Ultimo\Views::get_instance();
+
+		/**
+		 * Loads the External Cron manager.
+		 *
+		 * This is behind a feature flag as server-side functionality
+		 * is not yet complete. Define WU_EXTERNAL_CRON_ENABLED as true
+		 * in wp-config.php to enable for development/testing.
+		 *
+		 * @since 2.5.0
+		 */
+		if (defined('WU_EXTERNAL_CRON_ENABLED') && WU_EXTERNAL_CRON_ENABLED) {
+			WP_Ultimo\External_Cron\External_Cron_Manager::get_instance();
+		}
 	}
 
 	/**
@@ -1270,5 +1366,83 @@ final class WP_Ultimo {
 		set_site_transient($cache_key, $release, 6 * HOUR_IN_SECONDS);
 
 		return $release;
+	}
+
+	/**
+	 * Deactivates the legacy Site Exporter addon if active.
+	 *
+	 * Since 2.5.0, Site Exporter functionality is part of core.
+	 * We need to deactivate the addon automatically to prevent
+	 * function redeclaration conflicts.
+	 *
+	 * @since 2.5.0
+	 * @return void
+	 */
+	private function maybe_deactivate_site_exporter_addon(): void {
+
+		$addon_file = 'ultimate-multisite-site-exporter/ultimate-multisite-site-exporter.php';
+
+		// Check if the addon is network activated
+		if (is_multisite()) {
+			$network_plugins = get_site_option('active_sitewide_plugins', []);
+
+			if (isset($network_plugins[ $addon_file ])) {
+				unset($network_plugins[ $addon_file ]);
+				update_site_option('active_sitewide_plugins', $network_plugins);
+
+				// Set a transient to show a notice after redirect
+				set_site_transient('wu_site_exporter_addon_deactivated', true, 60);
+			}
+		}
+
+		// Check if the addon is activated on the current site
+		$active_plugins = get_option('active_plugins', []);
+		$key            = array_search($addon_file, $active_plugins, true);
+
+		if (false !== $key) {
+			unset($active_plugins[ $key ]);
+			update_option('active_plugins', array_values($active_plugins));
+
+			// Set a transient to show a notice after redirect
+			set_transient('wu_site_exporter_addon_deactivated', true, 60);
+		}
+	}
+
+	/**
+	 * Shows a notice when the Site Exporter addon was auto-deactivated.
+	 *
+	 * @since 2.5.0
+	 * @return void
+	 */
+	public function show_site_exporter_deactivation_notice(): void {
+
+		$show_notice = false;
+
+		// Check network transient first
+		if (is_multisite() && get_site_transient('wu_site_exporter_addon_deactivated')) {
+			delete_site_transient('wu_site_exporter_addon_deactivated');
+			$show_notice = true;
+		}
+
+		// Check regular transient
+		if (get_transient('wu_site_exporter_addon_deactivated')) {
+			delete_transient('wu_site_exporter_addon_deactivated');
+			$show_notice = true;
+		}
+
+		if (! $show_notice) {
+			return;
+		}
+
+		?>
+		<div class="notice notice-info is-dismissible">
+			<p>
+				<strong><?php esc_html_e('Site Exporter addon automatically deactivated', 'ultimate-multisite'); ?></strong>
+			</p>
+			<p>
+				<?php esc_html_e('The Site Exporter functionality is now included in Ultimate Multisite core. The addon has been automatically deactivated to prevent conflicts. You can safely delete the addon.', 'ultimate-multisite'); ?>
+			</p>
+		</div>
+		<?php
 	}
 }

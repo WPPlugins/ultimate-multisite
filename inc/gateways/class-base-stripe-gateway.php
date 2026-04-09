@@ -21,6 +21,7 @@ use Stripe\WebhookEndpoint;
 use WP_Ultimo\Checkout\Cart;
 use WP_Ultimo\Exception\Runtime_Exception;
 use WP_Ultimo\Models\Membership;
+use WP_Ultimo\Database\Memberships\Membership_Status;
 use WP_Ultimo\Database\Payments\Payment_Status;
 use WP_Ultimo\Checkout\Line_Item;
 use WP_Ultimo\Models\Payment;
@@ -608,6 +609,15 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			wu_save_setting("{$id}_live_publishable_key", $data['publishableKey']);
 		}
 
+		// Re-initialise API keys with the newly saved OAuth token so that the
+		// webhook installation below uses the correct credentials immediately.
+		$this->setup_api_keys($id);
+
+		// Install the webhook endpoint on the connected Stripe account right away.
+		// The install_webhook() method is normally triggered by wu_after_save_settings,
+		// but OAuth connect bypasses that flow, so we call it directly here.
+		$this->install_webhook_for_oauth();
+
 		// Redirect back to settings
 		$redirect_url = add_query_arg(
 			[
@@ -620,6 +630,66 @@ class Base_Stripe_Gateway extends Base_Gateway {
 
 		wp_safe_redirect($redirect_url);
 		exit;
+	}
+
+	/**
+	 * Install the Stripe webhook endpoint immediately after an OAuth connect.
+	 *
+	 * The standard install_webhook() method is hooked to wu_after_save_settings and
+	 * only fires when direct API keys change. OAuth connect saves tokens directly via
+	 * wu_save_setting() and never triggers that hook, so this method provides a
+	 * dedicated path to ensure the webhook is registered right after connect.
+	 *
+	 * @since 2.0.0
+	 * @return void
+	 */
+	protected function install_webhook_for_oauth(): void {
+
+		$webhook_url = $this->get_webhook_listener_url();
+
+		try {
+			$existing_webhook = $this->has_webhook_installed();
+
+			if (is_wp_error($existing_webhook)) {
+				wu_log_add('stripe', sprintf('install_webhook_for_oauth: could not check existing webhooks — %s', $existing_webhook->get_error_message()));
+
+				return;
+			}
+
+			if ($existing_webhook) {
+				if ('disabled' === $existing_webhook->status) {
+					$this->get_stripe_client()->webhookEndpoints->update(
+						$existing_webhook->id,
+						['status' => 'enabled']
+					);
+
+					wu_log_add('stripe', 'install_webhook_for_oauth: re-enabled existing webhook endpoint.');
+				} else {
+					wu_log_add('stripe', 'install_webhook_for_oauth: webhook endpoint already exists and is enabled.');
+				}
+
+				return;
+			}
+
+			$this->get_stripe_client()->webhookEndpoints->create(
+				[
+					'enabled_events' => ['*'],
+					'url'            => $webhook_url,
+					'description'    => 'Added by Ultimate Multisite. Required to correctly handle changes in subscription status.',
+				]
+			);
+
+			wu_log_add('stripe', 'install_webhook_for_oauth: webhook endpoint created successfully.');
+		} catch (\Throwable $e) {
+			$error_code = $e->getCode();
+
+			if (empty($error_code)) {
+				$error_code = method_exists($e, 'getHttpStatus') ? $e->getHttpStatus() : 500;
+			}
+
+			// translators: %1$s: HTTP error code, %2$s: error message.
+			wu_log_add('stripe', sprintf(__('install_webhook_for_oauth: failed to create webhook endpoint: %1$s, %2$s', 'ultimate-multisite'), $error_code, $e->getMessage()));
+		}
 	}
 
 	/**
@@ -1019,6 +1089,24 @@ class Base_Stripe_Gateway extends Base_Gateway {
 
 		$id = wu_replace_dashes($this->get_id());
 
+		// Always preserve OAuth tokens so they are not wiped when unrelated settings are saved.
+		$oauth_keys = [
+			"{$id}_test_access_token",
+			"{$id}_test_refresh_token",
+			"{$id}_test_account_id",
+			"{$id}_test_publishable_key",
+			"{$id}_live_access_token",
+			"{$id}_live_refresh_token",
+			"{$id}_live_account_id",
+			"{$id}_live_publishable_key",
+		];
+
+		foreach ($oauth_keys as $key) {
+			if (array_key_exists($key, $saved_settings)) {
+				$settings[ $key ] = $saved_settings[ $key ];
+			}
+		}
+
 		$active_gateways = (array) wu_get_isset($settings_to_save, 'active_gateways', []);
 
 		if ( ! in_array($this->get_id(), $active_gateways, true)) {
@@ -1154,6 +1242,9 @@ class Base_Stripe_Gateway extends Base_Gateway {
 
 		/*
 		 * Checked if the Stripe Settings changed, so we can install webhooks.
+		 * Include OAuth access tokens so that connecting via Stripe Connect also
+		 * triggers webhook installation — previously only direct API key changes
+		 * were detected, leaving OAuth-connected sites without a webhook endpoint.
 		 */
 		$changed_settings = [
 			$settings[ "{$id}_sandbox_mode" ],
@@ -1161,6 +1252,8 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			$settings[ "{$id}_test_sk_key" ],
 			$settings[ "{$id}_live_pk_key" ],
 			$settings[ "{$id}_live_sk_key" ],
+			wu_get_isset($settings, "{$id}_test_access_token", ''),
+			wu_get_isset($settings, "{$id}_live_access_token", ''),
 		];
 
 		$original_settings = [
@@ -1169,6 +1262,8 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			$saved_settings[ "{$id}_test_sk_key" ],
 			$saved_settings[ "{$id}_live_pk_key" ],
 			$saved_settings[ "{$id}_live_sk_key" ],
+			wu_get_isset($saved_settings, "{$id}_test_access_token", ''),
+			wu_get_isset($saved_settings, "{$id}_live_access_token", ''),
 		];
 
 		if ($changed_settings == $original_settings) { // phpcs:ignore
@@ -1336,7 +1431,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 					$credit = $credits[0];
 				}
 
-				$s_amount = - round($credit['amount'] * wu_stripe_get_currency_multiplier());
+				$s_amount = - round($credit['amount'] * wu_stripe_get_currency_multiplier(strtoupper($membership->get_currency())));
 
 				if ($s_amount >= 1) {
 					$currency = strtolower($membership->get_currency());
@@ -1364,8 +1459,17 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			$update_data = [
 				'items'              => array_merge($recurring_items, $existing_items),
 				'proration_behavior' => 'none',
-				'coupon'             => $s_coupon,
 			];
+
+			/*
+			 * Use 'discounts' array instead of deprecated 'coupon' parameter.
+			 * The 'coupon' parameter was removed in newer Stripe API versions.
+			 *
+			 * @since 2.0.12
+			 */
+			if ( ! empty($s_coupon)) {
+				$update_data['discounts'] = [['coupon' => $s_coupon]];
+			}
 
 			$subscription = $this->get_stripe_client()->subscriptions->update($gateway_subscription_id, $update_data);
 
@@ -1817,7 +1921,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			return false;
 		}
 
-		$s_amount = - round($amount * wu_stripe_get_currency_multiplier());
+		$s_amount = - round($amount * wu_stripe_get_currency_multiplier(strtoupper($cart->get_currency())));
 		$currency = strtolower($cart->get_currency());
 
 		$coupon_data = [
@@ -1910,7 +2014,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 				continue;
 			}
 
-			$unit_amount = round($line_item->get_unit_price() * wu_stripe_get_currency_multiplier());
+			$unit_amount = round($line_item->get_unit_price() * wu_stripe_get_currency_multiplier(strtoupper($cart->get_currency())));
 
 			/*
 			 * Skip zero-amount items.
@@ -1998,6 +2102,21 @@ class Base_Stripe_Gateway extends Base_Gateway {
 
 			$amount = $product->get_amount();
 
+			/**
+			 * Filters the recurring product amount used to create a Stripe plan.
+			 *
+			 * Allows addons (e.g. multi-currency) to convert the product
+			 * price before the Stripe plan/price is created.
+			 *
+			 * @since 2.5.0
+			 *
+			 * @param float                       $amount  The product amount.
+			 * @param \WP_Ultimo\Models\Product   $product The product.
+			 * @param \WP_Ultimo\Checkout\Cart    $cart    The cart instance.
+			 * @return float
+			 */
+			$amount = apply_filters('wu_stripe_cart_product_amount', $amount, $product, $cart);
+
 			$discount_code = $cart->get_discount_code();
 
 			if ($discount_code) {
@@ -2017,6 +2136,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 						'price'          => $amount,
 						'interval'       => $product->get_duration_unit(),
 						'interval_count' => $product->get_duration(),
+						'currency'       => strtolower($cart->get_currency()),
 					]
 				);
 
@@ -2370,7 +2490,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 		 * for Stripe, which usually works
 		 * in cents.
 		 */
-		$normalize_amount = $amount * wu_stripe_get_currency_multiplier();
+		$normalize_amount = $amount * wu_stripe_get_currency_multiplier(strtoupper($payment->get_currency()));
 
 		$this->get_stripe_client()->refunds->create(
 			[
@@ -2573,8 +2693,14 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			throw new \Exception(esc_html__('Event ID not found.', 'ultimate-multisite'));
 		}
 
-		// Set the right mode for this request
-		if (isset($received_event->livemode) && ! $received_event->livemode !== $this->test_mode) {
+		// Set the right mode for this request.
+		// Fix: operator precedence bug — `! $received_event->livemode !== $this->test_mode`
+		// was evaluated as `(!livemode) !== test_mode`, which is always true for live events
+		// in test mode, causing setup_api_keys() to load the wrong key set and the subsequent
+		// events->retrieve() call to fail with an authentication error.
+		// Correct logic: if the event's livemode flag disagrees with our current test_mode
+		// setting, update test_mode to match the incoming event so the right keys are loaded.
+		if (isset($received_event->livemode) && (bool) $received_event->livemode === $this->test_mode) {
 			$this->test_mode = ! $received_event->livemode;
 		}
 
@@ -2641,7 +2767,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 		 * Last ditch effort to retrieve a valid membership.
 		 */
 		if (empty($membership) && ! empty($invoice)) {
-			$amount = $invoice->amount_paid / wu_stripe_get_currency_multiplier();
+			$amount = $invoice->amount_paid / wu_stripe_get_currency_multiplier(strtoupper($invoice->currency ?? 'USD'));
 
 			$membership = wu_get_membership_by_customer_gateway_id($payment_event->customer, ['stripe', 'stripe-checkout'], $amount);
 		}
@@ -2739,16 +2865,17 @@ class Base_Stripe_Gateway extends Base_Gateway {
 				 * Successful one-time payment
 				 */
 				if (empty($payment_event->invoice)) {
-					$payment_data['total']              = $payment_event->amount / wu_stripe_get_currency_multiplier();
+					$payment_data['total']              = $payment_event->amount / wu_stripe_get_currency_multiplier(strtoupper($payment_event->currency ?? 'USD'));
 					$payment_data['gateway_payment_id'] = $payment_event->id;
 
 					/*
 					* Subscription payment received.
 					*/
 				} else {
-					$payment_data['total']              = $invoice->total / wu_stripe_get_currency_multiplier();
-					$payment_data['subtotal']           = ($invoice->total_excluding_tax / wu_stripe_get_currency_multiplier()) - $payment_data['discount_total'];
-					$payment_data['tax_total']          = $invoice->tax / wu_stripe_get_currency_multiplier();
+					$invoice_currency = strtoupper($invoice->currency ?? 'USD');
+					$payment_data['total']              = $invoice->total / wu_stripe_get_currency_multiplier($invoice_currency);
+					$payment_data['subtotal']           = ($invoice->total_excluding_tax / wu_stripe_get_currency_multiplier($invoice_currency)) - $payment_data['discount_total'];
+					$payment_data['tax_total']          = $invoice->tax / wu_stripe_get_currency_multiplier($invoice_currency);
 					$payment_data['gateway_payment_id'] = $payment_event->id;
 
 					if ( ! empty($payment_event->discount)) {
@@ -2934,11 +3061,22 @@ class Base_Stripe_Gateway extends Base_Gateway {
 					}
 				}
 
-				/**
-				 * Renewals the membership
+				/*
+				 * Renew or reactivate the membership depending on its current state.
+				 *
+				 * Use reactivate() when the membership is currently cancelled or expired
+				 * so that wu_membership_pre_reactivate / wu_membership_post_reactivate
+				 * hooks fire and cancellation metadata is cleared correctly.
+				 *
+				 * @since 2.5.0
 				 */
 				$membership->add_to_times_billed(1);
-				$membership->renew($membership->is_recurring(), 'active', $expiration);
+
+				if (Membership_Status::CANCELLED === $membership->get_status() || Membership_Status::EXPIRED === $membership->get_status()) {
+					$membership->reactivate($membership->is_recurring(), $expiration);
+				} else {
+					$membership->renew($membership->is_recurring(), 'active', $expiration);
+				}
 
 				/**
 				 * We need to save here to ensure that we are not saving more than once.
@@ -2985,7 +3123,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			/*
 			 * Let's address the type.
 			 */
-			$amount = $payment_event->amount_refunded / wu_stripe_get_currency_multiplier();
+			$amount = $payment_event->amount_refunded / wu_stripe_get_currency_multiplier(strtoupper($payment_event->currency ?? 'USD'));
 
 			/*
 			 * Actually process the refund
@@ -3022,6 +3160,127 @@ class Base_Stripe_Gateway extends Base_Gateway {
 			}
 
 			do_action('wu_stripe_charge_failed', $payment_event, $event, $membership);
+
+			return;
+		}
+
+		/*
+		 * Subscription status changed (e.g. active → past_due, unpaid, paused, or canceled).
+		 *
+		 * Stripe fires customer.subscription.updated whenever any subscription attribute changes,
+		 * including the status field. We only act when the status has actually changed to a
+		 * non-active state so that routine billing-cycle updates (current_period_end changes)
+		 * do not trigger unnecessary membership status transitions.
+		 *
+		 * Mapping:
+		 *  - past_due  → membership expires (grace period; Stripe will retry and may recover)
+		 *  - unpaid    → membership expires (Stripe gave up retrying)
+		 *  - canceled  → membership cancelled (handled by subscription.deleted too, belt-and-suspenders)
+		 *  - paused    → membership expires
+		 */
+		if ('customer.subscription.updated' === $event->type) {
+			wu_log_add('stripe', 'Processing Stripe customer.subscription.updated webhook.');
+
+			if ($membership->get_gateway_subscription_id() === $payment_event->id) {
+				$stripe_status = $payment_event->status ?? '';
+
+				$previous_attributes = $event->data->previous_attributes ?? null;
+				$previous_status     = $previous_attributes->status ?? null;
+
+				// Only act when the status field itself changed.
+				if (null !== $previous_status && $previous_status !== $stripe_status) {
+					wu_log_add('stripe', sprintf('Subscription %s status changed: %s → %s', $payment_event->id, $previous_status, $stripe_status));
+
+					if (in_array($stripe_status, ['past_due', 'unpaid', 'paused'], true)) {
+						/*
+						 * Mark the membership as expired so access is revoked.
+						 * Stripe may still recover the payment (retries), in which case
+						 * the invoice.payment_succeeded webhook will renew the membership.
+						 */
+						if ($membership->is_active()) {
+							$membership->set_status(Membership_Status::EXPIRED);
+							$membership->save();
+
+							$membership->add_note(
+								[
+									// translators: %s is the Stripe subscription status (e.g. "past_due").
+									'text' => sprintf(__('Membership expired via Stripe webhook — subscription status: %s.', 'ultimate-multisite'), $stripe_status),
+								]
+							);
+
+							do_action('wu_stripe_subscription_status_changed', $membership, $stripe_status, $previous_status, $this);
+						}
+					} elseif ('canceled' === $stripe_status) {
+						/*
+						 * Belt-and-suspenders: customer.subscription.deleted fires for hard
+						 * cancellations, but some cancellation paths only fire .updated with
+						 * status=canceled. Handle both to avoid missed cancellations.
+						 */
+						if ($membership->is_active()) {
+							$membership->cancel();
+
+							$membership->add_note(['text' => __('Membership cancelled via Stripe webhook (subscription.updated).', 'ultimate-multisite')]);
+						}
+					} elseif ('active' === $stripe_status || 'trialing' === $stripe_status) {
+						/*
+						 * Subscription recovered (e.g. past_due → active after successful retry).
+						 * Renew the membership if it is currently expired.
+						 */
+						if (Membership_Status::EXPIRED === $membership->get_status()) {
+							$renewal_date = new \DateTime();
+
+							foreach ($payment_event->items->data as $item) {
+								$end_timestamp = $item->current_period_end;
+								break;
+							}
+
+							if ( ! empty($end_timestamp)) {
+								$renewal_date->setTimestamp($end_timestamp);
+								$renewal_date->setTime(23, 59, 59);
+
+								$stripe_estimated_charge_timestamp = $end_timestamp + (2 * HOUR_IN_SECONDS);
+
+								if ($stripe_estimated_charge_timestamp > $renewal_date->getTimestamp()) {
+									$renewal_date->setTimestamp($stripe_estimated_charge_timestamp);
+								}
+
+								$expiration = $renewal_date->format('Y-m-d H:i:s');
+							} else {
+								$expiration = '';
+							}
+
+						$new_status = 'trialing' === $stripe_status ? Membership_Status::TRIALING : Membership_Status::ACTIVE;
+
+							/*
+							 * Use reactivate() for expired/cancelled memberships so that
+							 * wu_membership_pre_reactivate / wu_membership_post_reactivate
+							 * hooks fire and cancellation metadata is cleared.
+							 *
+							 * When Stripe reports 'trialing', use renew() with the trialing
+							 * status so the local membership mirrors Stripe's state.
+							 *
+							 * @since 2.5.0
+							 */
+							if (Membership_Status::ACTIVE === $new_status) {
+								$membership->reactivate($membership->is_recurring(), $expiration);
+							} else {
+								$membership->renew($membership->is_recurring(), $new_status, $expiration);
+							}
+
+							$membership->add_note(
+								[
+									// translators: %s is the Stripe subscription status (e.g. "active").
+									'text' => sprintf(__('Membership renewed via Stripe webhook — subscription recovered to status: %s.', 'ultimate-multisite'), $stripe_status),
+								]
+							);
+
+							do_action('wu_stripe_subscription_status_changed', $membership, $stripe_status, $previous_status, $this);
+						}
+					}
+				}
+			} else {
+				wu_log_add('stripe', sprintf('subscription.updated: event sub ID (%s) does not match membership sub ID (%s) — skipping.', $payment_event->id, $membership->get_gateway_subscription_id()));
+			}
 
 			return;
 		}
@@ -3275,7 +3534,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 		}
 
 		// Convert price to Stripe format.
-		$price = round($args['price'] * wu_stripe_get_currency_multiplier(), 0);
+		$price = round($args['price'] * wu_stripe_get_currency_multiplier(strtoupper($args['currency'] ?? 'USD')), 0);
 
 		// First check to see if a plan exists with this ID. If so, return that.
 		try {
@@ -3433,7 +3692,7 @@ class Base_Stripe_Gateway extends Base_Gateway {
 		$name = 1 === $quantity ? $title : "x$quantity $title";
 
 		$currency = strtolower($currency);
-		$s_amount = round($amount * wu_stripe_get_currency_multiplier());
+		$s_amount = round($amount * wu_stripe_get_currency_multiplier(strtoupper($currency)));
 
 		$s_product = $this->maybe_create_product($name);
 
@@ -3618,6 +3877,15 @@ class Base_Stripe_Gateway extends Base_Gateway {
 		$route = $this->test_mode ? '/test' : '/';
 
 		return sprintf('https://dashboard.stripe.com%s/customers/%s', $route, $gateway_customer_id);
+	}
+
+	/**
+	 * @inheritdoc
+	 * @since 2.0.0
+	 */
+	public function supports_payment_polling(): bool {
+
+		return true;
 	}
 
 	/**

@@ -204,7 +204,14 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 			_doing_it_wrong(esc_html($setting), esc_html__('Dashes are no longer supported when registering a setting. You should change it to underscores in later versions.', 'ultimate-multisite'), '2.0.0');
 		}
 
-		$setting_value = $settings[ $setting ] ?? $default_value;
+		if (isset($settings[ $setting ])) {
+			$setting_value = $settings[ $setting ];
+		} elseif (false !== $default_value) {
+			$setting_value = $default_value;
+		} else {
+			$defaults      = static::get_setting_defaults();
+			$setting_value = $defaults[ $setting ] ?? false;
+		}
 
 		return apply_filters('wu_get_setting', $setting_value, $setting, $default_value, $settings);
 	}
@@ -518,15 +525,6 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 			},
 			$priority
 		);
-
-		$settings = $this->get_all();
-
-		/*
-		 * Makes sure we install the default value if it is not set yet.
-		 */
-		if (isset($atts['default']) && null !== $atts['default'] && ! isset($settings[ $field_slug ])) {
-			$this->save_setting($field_slug, $atts['default']);
-		}
 	}
 
 	/**
@@ -906,10 +904,11 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 			'minimum_password_strength',
 			[
 				'title'   => __('Minimum Password Strength', 'ultimate-multisite'),
-				'desc'    => __('Set the minimum password strength required during registration and password reset. "Super Strong" requires at least 12 characters, including uppercase, lowercase, numbers, and special characters.', 'ultimate-multisite'),
+				'desc'    => __('Set the minimum password strength required during registration and password reset. "Weak" allows most passwords; "Medium" rejects common patterns (e.g. P@ssw0rd); "Super Strong" requires 12+ characters with mixed case, numbers, and symbols.', 'ultimate-multisite'),
 				'type'    => 'select',
 				'default' => 'medium',
 				'options' => [
+					'weak'         => __('Weak', 'ultimate-multisite'),
 					'medium'       => __('Medium', 'ultimate-multisite'),
 					'strong'       => __('Strong', 'ultimate-multisite'),
 					'super_strong' => __('Super Strong (12+ chars, mixed case, numbers, symbols)', 'ultimate-multisite'),
@@ -1375,6 +1374,101 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 		do_action('wu_settings_site_templates');
 
 		/*
+		 * Demo Sites
+		 * Settings for demo/sandbox site functionality.
+		 */
+		$this->add_field(
+			'sites',
+			'demo_sites_heading',
+			[
+				'title' => __('Demo Sites', 'ultimate-multisite'),
+				'desc'  => __('Configure demo/sandbox site behavior. Demo sites are temporary sites that automatically expire and get deleted after a set period.', 'ultimate-multisite'),
+				'type'  => 'header',
+			]
+		);
+
+		$this->add_field(
+			'sites',
+			'demo_duration',
+			[
+				'title'     => __('Demo Duration', 'ultimate-multisite'),
+				'desc'      => __('How long demo sites should remain active before being automatically deleted. Set to 0 to disable automatic deletion.', 'ultimate-multisite'),
+				'type'      => 'number',
+				'default'   => 2,
+				'min'       => 0,
+				'html_attr' => [
+					'style' => 'width: 80px;',
+				],
+			]
+		);
+
+		$this->add_field(
+			'sites',
+			'demo_duration_unit',
+			[
+				'title'   => __('Demo Duration Unit', 'ultimate-multisite'),
+				'desc'    => __('The time unit for demo duration.', 'ultimate-multisite'),
+				'type'    => 'select',
+				'default' => 'hour',
+				'options' => [
+					'hour' => __('Hours', 'ultimate-multisite'),
+					'day'  => __('Days', 'ultimate-multisite'),
+					'week' => __('Weeks', 'ultimate-multisite'),
+				],
+			]
+		);
+
+		$this->add_field(
+			'sites',
+			'demo_delete_customer',
+			[
+				'title'   => __('Delete Customer After Demo Expires', 'ultimate-multisite'),
+				'desc'    => __('When enabled, the customer account will also be deleted when their demo site expires (only if they have no other memberships).', 'ultimate-multisite'),
+				'type'    => 'toggle',
+				'default' => 0,
+			]
+		);
+
+		$this->add_field(
+			'sites',
+			'demo_expiring_notification',
+			[
+				'title'   => __('Send Expiration Warning Email', 'ultimate-multisite'),
+				'desc'    => __('When enabled, customers will receive an email notification before their demo site expires.', 'ultimate-multisite'),
+				'type'    => 'toggle',
+				'default' => 1,
+			]
+		);
+
+		$this->add_field(
+			'sites',
+			'demo_expiring_warning_time',
+			[
+				'title'     => __('Warning Time Before Expiration', 'ultimate-multisite'),
+				'desc'      => __('How long before the demo expires should the warning email be sent. Uses the same time unit as demo duration.', 'ultimate-multisite'),
+				'type'      => 'number',
+				'default'   => 1,
+				'min'       => 1,
+				'html_attr' => [
+					'style' => 'width: 80px;',
+				],
+			]
+		);
+
+		$this->add_field(
+			'sites',
+			'demo_go_live_url',
+			[
+				'title'   => __('Go Live URL', 'ultimate-multisite'),
+				'desc'    => __('The URL customers are sent to when they click "Go Live" on a keep-until-live demo site. Typically this is your checkout form page URL. Leave empty to use the built-in instant activation (no payment collected).', 'ultimate-multisite'),
+				'type'    => 'url',
+				'default' => '',
+			]
+		);
+
+		do_action('wu_settings_demo_sites');
+
+		/*
 		 * Payment Gateways
 		 * This section holds the Payment Gateways settings of the Ultimate Multisite Plugin.
 		 */
@@ -1510,6 +1604,41 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 		);
 
 		do_action('wu_settings_emails');
+
+		$this->add_field(
+			'emails',
+			'transactional_email_header',
+			[
+				'title'           => __('Transactional Email Delivery', 'ultimate-multisite'),
+				'desc'            => __('Configure how WordPress sends transactional email (password resets, notifications, admin alerts) on a per-site basis. When a provider is configured, outbound email is routed through the provider using each site\'s own domain as the from-address.', 'ultimate-multisite'),
+				'type'            => 'header',
+				'show_as_submenu' => true,
+			]
+		);
+
+		$this->add_field(
+			'emails',
+			'transactional_email_provider_note',
+			[
+				'type' => 'note',
+				'desc' => sprintf(
+					/* translators: %s is a link to the Integrations settings page. */
+					__('To configure a transactional email provider (e.g. Amazon SES), go to the <a href="%s">Integrations settings</a> and set up the provider there.', 'ultimate-multisite'),
+					esc_url(wu_network_admin_url('wp-ultimo-settings', ['tab' => 'integrations']))
+				),
+			]
+		);
+
+		/**
+		 * Fires after the Transactional Email Delivery settings fields are registered.
+		 *
+		 * Providers implementing the Transactional_Email_Capability interface should hook
+		 * here to register provider-specific settings fields (e.g. status indicators,
+		 * per-provider configuration options) in the Emails settings section.
+		 *
+		 * @since 2.5.0
+		 */
+		do_action('wu_settings_transactional_email');
 
 		/*
 		 * Domain Mapping
@@ -1830,6 +1959,200 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 		);
 
 		do_action('wu_settings_other');
+	}
+
+	/**
+	 * Returns a flat map of setting keys to their default values.
+	 *
+	 * This is used as a lightweight fallback in get_setting() so that
+	 * default_sections() (which is expensive) does not need to run on
+	 * every page load.
+	 *
+	 * @since 2.5.0
+	 * @return array<string, mixed>
+	 */
+	public static function get_setting_defaults(): array {
+
+		return [
+			// General
+			'company_name'                       => '',
+			'company_logo'                       => '',
+			'company_email'                      => '',
+			'company_address'                    => '',
+			'company_country'                    => 'US',
+			'currency_symbol'                    => 'USD',
+			'currency_position'                  => '%s %v',
+			'decimal_separator'                  => '.',
+			'thousand_separator'                 => ',',
+			'precision'                          => '2',
+			'enable_error_reporting'             => 0,
+			'enable_beta_updates'                => 0,
+
+			// Login & Registration
+			'enable_registration'                => 1,
+			'enable_email_verification'          => 'free_only',
+			'enable_custom_login_page'           => 0,
+			'default_login_page'                 => 0,
+			'obfuscate_original_login_url'       => 0,
+			'subsite_custom_login_logo'          => 0,
+			'force_publish_sites_sync'           => 0,
+			'minimum_password_strength'          => 'medium',
+			'default_role'                       => 'administrator',
+			'add_users_to_main_site'             => 0,
+			'main_site_default_role'             => 'subscriber',
+
+			// Memberships
+			'block_frontend'                     => 0,
+			'block_frontend_grace_period'        => 0,
+			'enable_multiple_memberships'        => 0,
+			'enable_multiple_sites'              => 0,
+			'block_sites_on_downgrade'           => 'none',
+			'move_posts_on_downgrade'            => 'none',
+			'emulated_post_types'                => [],
+
+			// Sites
+			'enable_visits_limiting'             => 1,
+			'enable_screenshot_generator'        => 1,
+			'menu_items_plugin'                  => 1,
+			'add_new_users'                      => 1,
+			'allow_template_switching'           => 1,
+			'allow_own_site_as_template'         => 0,
+			'copy_media'                         => 1,
+			'stop_template_indexing'             => 0,
+
+			// Payment Gateways
+			'force_auto_renew'                   => 1,
+			'allow_trial_without_payment_method' => 0,
+			'attach_invoice_pdf'                 => 1,
+			'invoice_numbering_scheme'           => 'reference_code',
+			'next_invoice_number'                => '1',
+			'invoice_prefix'                     => '',
+
+			// Emails (registered via hooks but commonly queried)
+			'from_name'                          => '',
+			'from_email'                         => '',
+
+			// Domain Mapping (registered via hooks but commonly queried)
+			'enable_domain_mapping'              => false,
+			'custom_domains'                     => false,
+			'domain_mapping_instructions'        => '',
+
+			// SSO (registered via hooks)
+			'enable_sso'                         => 1,
+
+			// Other
+			'hide_tours'                         => 0,
+			'disable_image_zoom'                 => 0,
+			'error_logging_level'                => 'default',
+			'security_mode'                      => 0,
+			'uninstall_wipe_tables'              => 0,
+
+			// Whitelabel (registered via hooks)
+			'rename_site_plural'                 => '',
+			'rename_site_singular'               => '',
+			'rename_wordpress'                   => '',
+
+			// Maintenance mode (registered via hooks)
+			'maintenance_mode'                   => false,
+
+			// Notifications
+			'hide_notifications_subsites'        => false,
+
+			// Taxes
+			'enable_taxes'                       => false,
+
+			// Checkout-related
+			'default_pricing_option'             => 1,
+			'allowed_countries'                  => [],
+			'trial'                              => 0,
+
+			// Manual gateway
+			'manual_payment_instructions'        => '',
+
+			// Event manager
+			'saving_type'                        => [],
+
+			// Jumper
+			'jumper_custom_links'                => '',
+
+			// Limits
+			'limits_and_quotas'                  => [],
+
+			// Legacy pricing toggles
+			'enable_price_3'                     => true,
+			'enable_price_12'                    => true,
+		];
+	}
+
+	/**
+	 * Returns a lightweight list of section slugs and titles for use
+	 * in the admin bar and other places that don't need full field definitions.
+	 *
+	 * This avoids triggering default_sections() and all the expensive
+	 * field registration that comes with it.
+	 *
+	 * @since 2.5.0
+	 * @return array<string, array{title: string, icon: string}>
+	 */
+	public function get_section_names(): array {
+
+		$core_sections = [
+			'general'                => [
+				'title' => __('General', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-cog',
+			],
+			'login-and-registration' => [
+				'title' => __('Login & Registration', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-key',
+			],
+			'memberships'            => [
+				'title' => __('Memberships', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-infinity',
+			],
+			'sites'                  => [
+				'title' => __('Sites', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-browser',
+			],
+			'payment-gateways'       => [
+				'title' => __('Payments', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-credit-card',
+			],
+			'emails'                 => [
+				'title' => __('Emails', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-email',
+			],
+			'domain-mapping'         => [
+				'title' => __('Domain Mapping', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-link',
+			],
+			'sso'                    => [
+				'title' => __('Single Sign-On', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-add-user',
+			],
+			'integrations'           => [
+				'title' => __('Integrations', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-power-plug',
+			],
+			'import-export'          => [
+				'title' => __('Import/Export', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-download',
+				'order' => 995,
+			],
+			'other'                  => [
+				'title' => __('Other Options', 'ultimate-multisite'),
+				'icon'  => 'dashicons-wu-switch',
+				'order' => 1000,
+			],
+		];
+
+		/**
+		 * Allows addons to register their section names without triggering
+		 * the full field registration in default_sections().
+		 *
+		 * @since 2.5.0
+		 * @param array $sections Section slug => array with 'title', 'icon', and optionally 'addon' => true.
+		 */
+		return apply_filters('wu_settings_section_names', $core_sections);
 	}
 
 	/**

@@ -28,6 +28,7 @@ class Customer_Manager extends Base_Manager {
 	use \WP_Ultimo\Apis\Rest_Api;
 	use \WP_Ultimo\Apis\WP_CLI;
 	use \WP_Ultimo\Apis\MCP_Abilities;
+	use \WP_Ultimo\Apis\Command_Palette;
 	use \WP_Ultimo\Traits\Singleton;
 
 	/**
@@ -59,6 +60,8 @@ class Customer_Manager extends Base_Manager {
 		$this->enable_wp_cli();
 
 		$this->enable_mcp_abilities();
+
+		$this->enable_command_palette();
 
 		add_action(
 			'init',
@@ -337,7 +340,7 @@ class Customer_Manager extends Base_Manager {
 	 */
 	public function maybe_add_to_main_site($customer, $checkout): void {
 
-		if ( ! wu_get_setting('add_users_to_main_site')) {
+		if ( ! wu_get_setting('add_users_to_main_site', false)) {
 			return;
 		}
 

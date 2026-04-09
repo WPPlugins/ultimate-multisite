@@ -24,10 +24,9 @@ use Jasny\SSO\Server\ServerException;
 use Jasny\SSO\Server\BrokerException;
 use Jasny\SSO\Broker\NotAttachedException;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
-use Symfony\Component\Cache\Psr16Cache;
 use WP_Ultimo\SSO\Exception\SSO_Exception;
 use WP_Ultimo\SSO\Exception\SSO_Session_Exception;
+use WP_Ultimo\SSO\WordPress_Simple_Cache;
 
 defined('ABSPATH') || exit;
 
@@ -46,7 +45,7 @@ class SSO {
 	 * The cache system for sessions.
 	 *
 	 * @since 2.0.11
-	 * @var Psr16Cache
+	 * @var \Psr\SimpleCache\CacheInterface
 	 */
 	protected $cache;
 
@@ -273,6 +272,22 @@ class SSO {
 		add_action('wp_head', [$this, 'enqueue_script']);
 
 		add_action('login_head', [$this, 'enqueue_script']);
+
+		/*
+		 * GlotPress uses its own template system with gp_head()/gp_footer()
+		 * instead of wp_head()/wp_footer(). Without this hook the SSO script
+		 * never loads on GlotPress pages, breaking cross-domain login for
+		 * translation sites.
+		 *
+		 * Registration is deferred to plugins_loaded so we can check whether
+		 * GlotPress is actually active before adding the hook.
+		 */
+		add_action('plugins_loaded', function (): void {
+
+			if (defined('GP_VERSION')) {
+				add_action('gp_head', [$this, 'enqueue_script']);
+			}
+		});
 
 		/**
 		 * Allow plugin developers to add additional hooks, if needed.
@@ -543,21 +558,40 @@ class SSO {
 
 		// Attach through redirect if the client isn't attached yet.
 		if ( ! $broker->isAttached()) {
+			/*
+			 * For JSONP requests (initiated by a <script> tag), we must NOT
+			 * redirect — the browser follows 302s transparently for script
+			 * tags, but the final response from the server will be a redirect
+			 * (not JavaScript), so the wu.sso() callback never fires.
+			 * Instead, return a JSONP error so the JS can handle it gracefully
+			 * and set the wu_sso_denied cookie to prevent further attempts.
+			 */
+			if ('jsonp' === $response_type) {
+				header('Content-Type: application/javascript; charset=utf-8');
+
+				printf(
+					'wu.sso(%s, %d);',
+					wp_json_encode(
+						[
+							'code'    => 0,
+							'message' => 'Broker not attached',
+						]
+					),
+					200
+				);
+
+				status_header(200);
+
+				exit;
+			}
+
 			$return_url = $this->get_current_url();
 
-			if ( 'jsonp' === $response_type) {
-				$attach_url = $broker->getAttachUrl(
-					[
-						'_jsonp' => '1',
-					]
-				);
-			} else {
-				$attach_url = $broker->getAttachUrl(
-					[
-						'return_url' => $return_url,
-					]
-				);
-			}
+			$attach_url = $broker->getAttachUrl(
+				[
+					'return_url' => $return_url,
+				]
+			);
 
 			wp_safe_redirect($attach_url, 302, 'WP-Ultimo-SSO');
 
@@ -743,9 +777,7 @@ class SSO {
 			return;
 		}
 
-		wp_register_script('wu-detect-incognito', wu_get_asset('detectincognito.js', 'js/lib'), false, wu_get_version(), true);
-
-		wp_register_script('wu-sso', wu_get_asset('sso.js', 'js'), ['wu-cookie-helpers', 'wu-detect-incognito'], wu_get_version(), true);
+		wp_register_script('wu-sso', wu_get_asset('sso.js', 'js'), ['wu-cookie-helpers'], wu_get_version(), true);
 
 		$sso_path = $this->get_url_path();
 
@@ -917,10 +949,8 @@ class SSO {
 	public function cache() {
 
 		if (null === $this->cache) {
-			// the PSR-6 cache object that you want to use
-			$psr6_cache = new FilesystemAdapter();
-
-			$this->cache = new Psr16Cache($psr6_cache);
+			// Use WordPress transients-based PSR-16 cache implementation
+			$this->cache = new WordPress_Simple_Cache('wu_sso_');
 		}
 
 		return apply_filters('wu_sso_cache', $this->cache, $this);

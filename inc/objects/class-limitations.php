@@ -33,7 +33,7 @@ defined('ABSPATH') || exit;
  * @property-read \WP_Ultimo\Limitations\Limit_Customer_User_Role $customer_user_role
  * @property-read \WP_Ultimo\Limitations\Limit_Hide_Footer_Credits $hide_credits
  */
-class Limitations {
+class Limitations implements \JsonSerializable {
 
 	/**
 	 * Caches early limitation queries to prevent
@@ -327,9 +327,17 @@ class Limitations {
 				} elseif (isset($array1[ $key ]) && is_numeric($array1[ $key ]) && is_numeric($value) && $should_sum && ! $is_unlimited) {
 					$array1[ $key ] = ((int) $array1[ $key ]) + $value;
 				} elseif ('visibility' === $key && isset($array1[ $key ]) && $should_sum) {
+					/*
+					 * Hidden takes priority over visible: if any source restricts
+					 * visibility to 'hidden', the item must be hidden. A product or
+					 * membership that marks a plugin/theme as hidden should always
+					 * override a default of 'visible'.
+					 *
+					 * Priority: hidden (1) > visible (0)
+					 */
 					$key_priority = [
-						'hidden'  => 0,
-						'visible' => 1,
+						'visible' => 0,
+						'hidden'  => 1,
 					];
 
 					$array1[ $key ] = $key_priority[ $value ] > $key_priority[ $array1[ $key ] ] ? $value : $array1[ $key ];
@@ -373,6 +381,22 @@ class Limitations {
 	 */
 	public function to_array(): array {
 		return $this->raw_module_data;
+	}
+
+	/**
+	 * Returns a JSON-serializable representation of the limitations.
+	 *
+	 * Implements JsonSerializable so that json_encode() produces the same
+	 * output as to_array() instead of serializing only public properties
+	 * (which would yield {} because all properties are protected/private).
+	 *
+	 * @since 2.0.11
+	 * @return array
+	 */
+	#[\ReturnTypeWillChange]
+	public function jsonSerialize() {
+
+		return $this->to_array();
 	}
 
 	/**

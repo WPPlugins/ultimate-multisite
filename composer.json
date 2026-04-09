@@ -2,7 +2,7 @@
     "name": "devstone/ultimate-multisite",
     "homepage": "https://UltimateMultisite.com",
     "description": "The Multisite Website as a Service (WaaS) plugin.",
-    "version": "2.4.12",
+    "version": "2.5.0",
     "authors": [
         {
             "name": "Arindo Duque",
@@ -31,7 +31,7 @@
     "type": "wordpress-plugin",
     "require": {
         "php": ">=7.4.1",
-        "automattic/jetpack-autoloader": "^5.0.0",
+        "automattic/jetpack-autoloader": "^3.0 || ^4.0 || ^5.0",
         "wp-ultimo/autoloader-plugin": "dev-main",
         "wordpress/abilities-api": "^0.4.0",
         "wordpress/mcp-adapter": "^0.4.1",
@@ -48,14 +48,12 @@
         "mexitek/phpcolors": "^1.0.4",
         "phpdocumentor/reflection-docblock": "^5.3.0",
         "stripe/stripe-php": "^17.4.0",
-        "hashids/hashids": "^4.1.0",
         "rakit/validation": "dev-master#ff003a35cdf5030a5f2482299f4c93f344a35b29",
         "ifsnop/mysqldump-php": "^2.12",
         "mpdf/mpdf": "^8.2.0",
         "remotelyliving/php-dns": "^4.3.0",
         "jasny/sso": "^0.4.2",
         "nyholm/psr7": "^1.8.0",
-        "symfony/cache": "^5.4.29",
         "scssphp/scssphp": "^1.11.1",
         "cweagans/composer-patches": "^1.7",
         "woocommerce/action-scheduler": "^3.9.1",
@@ -66,7 +64,8 @@
         "symfony/polyfill-php83": "^1.31.0",
         "symfony/polyfill-php84": "^1.31.0",
         "ext-curl": "*",
-        "pondermatic/composer-archive-project": "^1.1"
+        "pondermatic/composer-archive-project": "^1.1",
+        "maxmind-db/reader": "^1.12"
     },
     "require-dev": {
 
@@ -149,7 +148,13 @@
             "deploy.sh",
             ".vscode",
             "coverage.xml",
-            "coverage-html"
+            "coverage-html",
+            "AGENTS.md",
+            "TODO.md",
+            "todo",
+            "docs",
+            ".intelephense",
+            ".task-counter"
         ]
     },
     "extra": {
@@ -165,6 +170,9 @@
             "mpdf/psr-log-aware-trait": [
                 "patches/mpdf-psr-log-aware-trait-void-return.patch",
                 "patches/mpdf-mpdf-psr-log-aware-trait-void-return.patch"
+            ],
+            "mpdf/psr-http-message-shim": [
+                "patches/mpdf-psr-http-message-shim-php8-compat.patch"
             ]
         },
         "installer-paths": {
@@ -198,6 +206,6 @@
         }
     },
     "replace": {
-        "paragonie/random_compat": "*"
+        "paragonie/random_compat": "9.99.99"
     }
 }

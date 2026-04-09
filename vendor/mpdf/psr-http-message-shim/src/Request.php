@@ -66,7 +66,7 @@ class Request implements \Psr\Http\Message\RequestInterface
 		}
 	}
 
-	public function getRequestTarget()
+	public function getRequestTarget(): string
 	{
 		if ($this->requestTarget !== null) {
 			return $this->requestTarget;
@@ -83,7 +83,7 @@ class Request implements \Psr\Http\Message\RequestInterface
 		return $target;
 	}
 
-	public function withRequestTarget($requestTarget)
+	public function withRequestTarget(string $requestTarget): \Psr\Http\Message\RequestInterface
 	{
 		if (preg_match('#\s#', $requestTarget)) {
 			throw new \InvalidArgumentException('Invalid request target provided; cannot contain whitespace');
@@ -95,12 +95,12 @@ class Request implements \Psr\Http\Message\RequestInterface
 		return $new;
 	}
 
-	public function getMethod()
+	public function getMethod(): string
 	{
 		return $this->method;
 	}
 
-	public function withMethod($method)
+	public function withMethod(string $method): \Psr\Http\Message\RequestInterface
 	{
 		$new = clone $this;
 		$new->method = $method;

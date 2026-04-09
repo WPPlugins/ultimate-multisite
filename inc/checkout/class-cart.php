@@ -488,7 +488,28 @@ class Cart implements \JsonSerializable {
 		 * The next step is to deal with membership changes.
 		 * These include downgrades/upgrades and addons.
 		 */
-		$is_membership_change = $this->build_from_membership($this->attributes->membership_id);
+
+		/*
+		 * Ignore pending membership_id from session/request.
+		 *
+		 * An abandoned checkout leaves a 'pending' membership whose ID gets
+		 * sent as membership_id + cart_type='upgrade', causing the new plan to
+		 * be treated as an upgrade (full price, no trial).
+		 *
+		 * @since 2.4.13
+		 */
+		$membership_id = $this->attributes->membership_id;
+
+		if ($membership_id) {
+			$maybe_pending = wu_get_membership($membership_id);
+
+			if ($maybe_pending && $maybe_pending->get_status() === 'pending') {
+				$membership_id   = false;
+				$this->cart_type = 'new';
+			}
+		}
+
+		$is_membership_change = $this->build_from_membership($membership_id);
 
 		/*
 		 * If this is a membership change,
@@ -705,6 +726,19 @@ class Cart implements \JsonSerializable {
 		}
 
 		/*
+		 * Treat cancelled payments same as completed -- ignore silently.
+		 *
+		 * When a user abandons checkout, cleanup cancels the WU payment.
+		 * If they return to the same URL, the payment is now 'cancelled'.
+		 * Instead of showing "invalid status" error, just build a fresh cart.
+		 *
+		 * @since 2.4.13
+		 */
+		if ($payment->get_status() === 'cancelled') {
+			return false;
+		}
+
+		/*
 		 * Check for payment status.
 		 *
 		 * We want to make sure we only allow for repayment of pending,
@@ -803,6 +837,104 @@ class Cart implements \JsonSerializable {
 		}
 
 		/*
+		 * Reactivation flow: detect cancelled/expired memberships.
+		 *
+		 * When a customer with a cancelled or expired membership submits a checkout,
+		 * this is a reactivation — not an upgrade. We set the cart_type accordingly
+		 * and ensure the product list includes the full plan + any addons from the
+		 * original membership.
+		 *
+		 * @since 2.5.0
+		 */
+		$inactive_statuses = [
+			Membership_Status::CANCELLED,
+			Membership_Status::EXPIRED,
+			'on-hold',
+			'suspended',
+		];
+
+		if (in_array($membership->get_status(), $inactive_statuses, true)) {
+
+			$this->cart_type = 'reactivation';
+
+			/*
+			 * Mark the customer as having trialed in memory only.
+			 *
+			 * This prevents has_trial() from returning true during THIS
+			 * checkout session. The flag is NOT persisted to the database
+			 * here — it will be saved when the membership is renewed after
+			 * payment completes. This avoids permanently removing trial
+			 * eligibility if the user abandons checkout.
+			 *
+			 * @since 2.5.0
+			 */
+			if ($this->customer && method_exists($this->customer, 'set_has_trialed')) {
+				$this->customer->set_has_trialed(true);
+			}
+
+			/*
+			 * Always rebuild products from the membership, ignoring any
+			 * user-supplied products in the request. This prevents a
+			 * malicious user from injecting arbitrary product IDs into
+			 * a reactivation cart.
+			 *
+			 * @since 2.5.0
+			 */
+			$plan_id = $membership->get_plan_id();
+
+			// Set up country and currency before building products
+			if (! $this->country && $this->customer) {
+				$this->country = $this->customer->get_country();
+			}
+
+			$this->set_currency($membership->get_currency());
+
+			/*
+			 * Set duration from the plan BEFORE calling add_product() so that
+			 * line items are created with the correct billing period. Previously
+			 * this was set after add_product(), meaning products were added with
+			 * the default/empty duration and the correct values were never used.
+			 *
+			 * @since 2.5.0
+			 */
+			$plan_product = $membership->get_plan();
+
+			if ($plan_product && ! $membership->is_free()) {
+				$this->duration      = $plan_product->get_duration();
+				$this->duration_unit = $plan_product->get_duration_unit();
+			}
+
+			if (! $plan_id) {
+				$this->errors->add('no_plan', __('This membership has no plan to reactivate.', 'ultimate-multisite'));
+
+				return true;
+			}
+
+			/*
+			 * Rebuild the product list from the membership, preserving addon
+			 * quantities. get_addon_ids() discards quantities; get_addon_products()
+			 * returns [['product' => $obj, 'quantity' => N], ...] so each addon
+			 * is added with the correct quantity.
+			 *
+			 * @since 2.5.0
+			 */
+			$this->add_product($plan_id);
+
+			$addon_products = $membership->get_addon_products();
+
+			foreach ($addon_products as $addon_item) {
+				$addon_product = wu_get_isset($addon_item, 'product');
+				$addon_qty     = (int) wu_get_isset($addon_item, 'quantity', 1);
+
+				if ($addon_product && method_exists($addon_product, 'get_id')) {
+					$this->add_product($addon_product->get_id(), $addon_qty);
+				}
+			}
+
+			return true;
+		}
+
+		/*
 		 * Adds the country to calculate taxes.
 		 */
 		$this->country = $this->country ?: $this->customer->get_country();
@@ -874,14 +1006,14 @@ class Cart implements \JsonSerializable {
 			}
 
 			/*
-			 * Set the type to addon.
-			 */
+			* Set the type to addon.
+			*/
 			$this->cart_type = 'addon';
 
 			/*
-			 * Sets the durations to avoid problems
-			 * with addon purchases.
-			 */
+			* Sets the durations to avoid problems
+			* with addon purchases.
+			*/
 			$plan_product = $membership->get_plan();
 
 			if ($plan_product && ! $membership->is_free()) {
@@ -890,35 +1022,65 @@ class Cart implements \JsonSerializable {
 			}
 
 			/*
-			 * Checks the membership to see if we need to add back the
-			 * setup fee.
-			 *
-			 * If the membership was already successfully charged once,
-			 * it probably means that the setup fee was already paid, so we can skip it.
-			 */
-			add_filter('wu_apply_signup_fee', fn() => $membership->get_times_billed() <= 0);
+			* Apply existing discount code from membership to the cart.
+			* This ensures that discount codes with 'apply_to_renewals' setting
+			* are properly applied to addon purchases.
+			*
+			* Note: get_discount_code() returns a Discount_Code object or false.
+			* In rare cases with legacy data, it could be a string code that needs
+			* to be resolved to an object.
+			*
+			* @since 2.0.12
+			*/
+			$membership_discount_code = $membership->get_discount_code();
+
+			// Resolve string discount codes to objects (legacy data compatibility)
+			if (is_string($membership_discount_code) && ! empty($membership_discount_code)) {
+				$membership_discount_code = wu_get_discount_code_by_code($membership_discount_code);
+			}
+
+			if (
+			$membership_discount_code instanceof \WP_Ultimo\Models\Discount_Code
+			&& $membership_discount_code->should_apply_to_renewals()
+			) {
+				$this->add_discount_code($membership_discount_code);
+				$this->reapply_discounts_to_existing_line_items();
+			}
 
 			/*
-			 * Adds the membership plan back in, for completeness.
-			 * This is also useful to make sure we present
-			 * the totals correctly for the customer.
-			 *
-			 * Allows filtering for addons like domain registration where
-			 * only the addon product should appear (not the existing plan).
-			 *
-			 * @since 2.4.12
-			 * @param bool $should_include Whether to include the existing plan.
-			 * @param self $cart The cart object.
-			 * @param \WP_Ultimo\Models\Membership $membership The existing membership.
-			 */
+			* For addon-only purchases, we should NOT add the existing plan back
+			* at full price and then calculate pro-rata credits. This was causing
+			* the customer to be charged for the next billing period in advance.
+			*
+			* Instead, we only charge for the new addon products being added.
+			*
+			* The existing plan will continue to be billed on its regular schedule
+			* via the subscription at the gateway level.
+			*
+			* Allows filtering for special cases where the old behavior is needed.
+			*
+			* @since 2.0.12
+			* @param bool $should_include Whether to include the existing plan.
+			* @param self $cart The cart object.
+			* @param \WP_Ultimo\Models\Membership $membership The existing membership.
+			*/
 			$should_include_existing_plan = apply_filters(
 				'wu_cart_addon_include_existing_plan',
-				true,
+				false, // Changed from true to false - only charge for addons
 				$this,
 				$membership
 			);
 
 			if ($should_include_existing_plan) {
+				/*
+				 * Checks the membership to see if we need to add back the
+				 * setup fee.
+				 *
+				 * If the membership was already successfully charged once,
+				 * it probably means that the setup fee was already paid, so we can skip it.
+				 */
+				add_filter('wu_apply_signup_fee', fn() => $membership->get_times_billed() <= 0);
+
 				$this->add_product($membership->get_plan_id());
 
 				/*
@@ -932,7 +1094,7 @@ class Cart implements \JsonSerializable {
 		}
 
 		/*
-		 * With products added, let's check if the plan is changing.
+		* With products added, let's check if the plan is changing.
 		 *
 		 * A plan change implies a upgrade or a downgrade, which we will determine
 		 * below.
@@ -960,10 +1122,10 @@ class Cart implements \JsonSerializable {
 		}
 
 		/*
-		 * If there is no plan change, but the product count is > 1
-		 * We know that there is another product in this cart other than the
-		 * plan, so this is again an addon cart.
-		 */
+		* If there is no plan change, but the product count is > 1
+		* We know that there is another product in this cart other than the
+		* plan, so this is again an addon cart.
+		*/
 		if (count($this->products) > 1 && false === $is_plan_change) {
 			/*
 			 * Set the type to addon.
@@ -982,20 +1144,72 @@ class Cart implements \JsonSerializable {
 			}
 
 			/*
-			 * Checks the membership to see if we need to add back the
-			 * setup fee.
+			 * Apply existing discount code from membership to the cart.
+			 * This ensures that discount codes with 'apply_to_renewals' setting
+			 * are properly applied to addon purchases.
 			 *
-			 * If the membership was already successfully charged once,
-			 * it probably means that the setup fee was already paid, so we can skip it.
+			 * Note: get_discount_code() returns a Discount_Code object or false.
+			 * In rare cases with legacy data, it could be a string code that needs
+			 * to be resolved to an object.
+			 *
+			 * @since 2.0.12
 			 */
-			add_filter('wu_apply_signup_fee', fn() => $membership->get_times_billed() <= 0);
+			$membership_discount_code = $membership->get_discount_code();
+
+			// Resolve string discount codes to objects (legacy data compatibility)
+			if (is_string($membership_discount_code) && ! empty($membership_discount_code)) {
+				$membership_discount_code = wu_get_discount_code_by_code($membership_discount_code);
+			}
+
+			if (
+			$membership_discount_code instanceof \WP_Ultimo\Models\Discount_Code
+			&& $membership_discount_code->should_apply_to_renewals()
+			) {
+				$this->add_discount_code($membership_discount_code);
+				$this->reapply_discounts_to_existing_line_items();
+			}
 
 			/*
-			 * Adds the credit line, after
-			 * calculating pro-rate.
+			 * Remove the existing plan from the cart to prevent charging
+			 * for the next billing period in advance.
+			 *
+			 * For addon purchases, we only want to charge for the new addon
+			 * products, not the existing plan subscription.
+			 *
+			 * @since 2.0.12
 			 */
-			$this->calculate_prorate_credits();
+			foreach ($this->products as $key => $product) {
+				if (wu_is_plan_type($product->get_type()) && $product->get_id() === $membership->get_plan_id()) {
+					unset($this->products[ $key ]);
 
+					// Also remove line items tied to the old plan (product + fee)
+					foreach ($this->line_items as $line_key => $line_item) {
+						if (
+						$line_item->get_product_id() === $product->get_id()
+						&& in_array($line_item->get_type(), ['product', 'fee'], true)
+						) {
+							unset($this->line_items[ $line_key ]);
+						}
+					}
+
+					// Reset the plan_id since we're not changing plans
+					$this->plan_id = 0;
+					break;
+				}
+			}
+
+			/*
+			 * Do NOT calculate pro-rata credits for addon-only purchases.
+			 * Pro-rata only makes sense when changing plans.
+			 *
+			 * Previously, this was incorrectly charging customers for the next
+			 * billing period in advance when adding addons.
+			 *
+			 * Note: Setup fees for addon products are handled naturally by the cart -
+			 * they are only applied to new products being added, not to existing ones.
+			 *
+			 * @since 2.0.12
+			 */
 			return true;
 		}
 
@@ -1750,6 +1964,21 @@ class Cart implements \JsonSerializable {
 		$duration      = $product->get_duration();
 		$duration_unit = $product->get_duration_unit();
 
+		/**
+		 * Filters the product amount when it is added to the cart.
+		 *
+		 * Allows addons (e.g. multi-currency) to convert the product
+		 * price to a different currency before line items are created.
+		 *
+		 * @since 2.3.0
+		 *
+		 * @param float                       $amount  The product amount.
+		 * @param \WP_Ultimo\Models\Product   $product The product being added.
+		 * @param \WP_Ultimo\Checkout\Cart    $cart    The cart instance.
+		 * @return float
+		 */
+		$amount = apply_filters('wu_cart_product_amount', $amount, $product, $this);
+
 		/*
 		 * Deal with price variations.
 		 *
@@ -1900,11 +2129,28 @@ class Cart implements \JsonSerializable {
 		/**
 		 * Signup Fees
 		 */
-		if (empty($product->get_setup_fee())) {
+		$setup_fee = $product->get_setup_fee();
+
+		/**
+		 * Filters the product setup fee when it is added to the cart.
+		 *
+		 * Allows addons (e.g. multi-currency) to convert the setup fee
+		 * to a different currency before the line item is created.
+		 *
+		 * @since 2.3.0
+		 *
+		 * @param float                       $setup_fee The product setup fee.
+		 * @param \WP_Ultimo\Models\Product   $product   The product being added.
+		 * @param \WP_Ultimo\Checkout\Cart    $cart      The cart instance.
+		 * @return float
+		 */
+		$setup_fee = apply_filters('wu_cart_product_setup_fee', $setup_fee, $product, $this);
+
+		if (empty($setup_fee)) {
 			return true;
 		}
 
-		$add_signup_fee = 'renewal' !== $this->get_cart_type();
+		$add_signup_fee = ! in_array($this->get_cart_type(), ['renewal', 'reactivation'], true);
 
 		/**
 		 * Filters whether or not the signup fee should be applied.
@@ -1922,7 +2168,7 @@ class Cart implements \JsonSerializable {
 		}
 
 		// translators: placeholder is the product name.
-		$description = ($product->get_setup_fee() > 0) ? __('Signup Fee for %s', 'ultimate-multisite') : __('Signup Credit for %s', 'ultimate-multisite');
+		$description = ($setup_fee > 0) ? __('Signup Fee for %s', 'ultimate-multisite') : __('Signup Credit for %s', 'ultimate-multisite');
 
 		$description = sprintf($description, $product->get_name());
 
@@ -1945,7 +2191,7 @@ class Cart implements \JsonSerializable {
 				'title'       => $description,
 				'taxable'     => $product->is_taxable(),
 				'recurring'   => false,
-				'unit_price'  => $product->get_setup_fee(),
+				'unit_price'  => $setup_fee,
 				'quantity'    => $quantity,
 			],
 			$product,
@@ -1996,6 +2242,18 @@ class Cart implements \JsonSerializable {
 	 */
 	public function has_trial() {
 
+		/*
+		 * Reactivation carts never get a trial period.
+		 *
+		 * A customer reactivating a cancelled membership has already used
+		 * their trial. Offering another trial would be a revenue loss.
+		 *
+		 * @since 2.5.0
+		 */
+		if ('reactivation' === $this->cart_type) {
+			return false;
+		}
+
 		$products = $this->get_all_products();
 
 		if (empty($products)) {
@@ -2019,6 +2277,47 @@ class Cart implements \JsonSerializable {
 		// Check if this is the initial membership payment with trial
 		if ($this->membership && $this->payment && $this->membership->is_trialing()) {
 			return empty($this->payment->get_total());
+		}
+
+		/*
+		 * Use WooCommerce Subscriptions as source of truth for trial eligibility
+		 * when WCS is active.
+		 *
+		 * The original has_trialed() only checks WU memberships. A declined card
+		 * creates a cancelled membership with a trial date, permanently blocking
+		 * future trials. With WCS, only subscriptions that reached 'active' count
+		 * as real subscription history.
+		 *
+		 * @since 2.4.13
+		 */
+		if (function_exists('wcs_get_users_subscriptions')) {
+			$user_id = $customer->get_user_id();
+
+			$wcs_subscriptions = wcs_get_users_subscriptions($user_id);
+
+			foreach ($wcs_subscriptions as $subscription) {
+				/*
+				 * Skip cancelled subscriptions whose parent order was never
+				 * completed. A declined card creates a WCS subscription that gets
+				 * auto-cancelled before any payment processes -- this is NOT real
+				 * subscription history and should not block the trial.
+				 *
+				 * @since 2.4.14
+				 */
+				if ($subscription->has_status(['cancelled'])) {
+					$parent_order = $subscription->get_parent();
+
+					if ( ! $parent_order || ! $parent_order->has_status(['completed', 'processing', 'refunded'])) {
+						continue;
+					}
+				}
+
+				if ($subscription->has_status(['active', 'on-hold', 'cancelled', 'expired'])) {
+					return false;
+				}
+			}
+
+			return true;
 		}
 
 		return ! $customer->has_trialed();
@@ -2388,6 +2687,18 @@ class Cart implements \JsonSerializable {
 		}
 
 		/*
+		 * Reactivation carts have no trial period, so billing starts now.
+		 *
+		 * Return null so downstream consumers (Stripe subscription setup,
+		 * date_trial_end, etc.) don't receive a trial-derived start date.
+		 *
+		 * @since 2.5.0
+		 */
+		if ('reactivation' === $this->cart_type) {
+			return null;
+		}
+
+		/*
 		 * Set extremely high value at first to prevent any change of errors.
 		 */
 		$smallest_trial = 300 * YEAR_IN_SECONDS;
@@ -2544,6 +2855,33 @@ class Cart implements \JsonSerializable {
 	}
 
 	/**
+	 * Reapply discounts to all existing line items in the cart.
+	 *
+	 * This helper method is used when a discount code is set after products
+	 * have already been added to the cart (e.g., when applying membership
+	 * discount codes to addon purchases). It iterates through all line items,
+	 * reapplies discounts, and recalculates taxes if applicable.
+	 *
+	 * @since 2.0.12
+	 * @return void
+	 */
+	private function reapply_discounts_to_existing_line_items() {
+		foreach ($this->line_items as $id => $line_item) {
+			if (! $line_item->is_discountable()) {
+				continue;
+			}
+
+			$line_item = $this->apply_discounts_to_item($line_item);
+
+			if ($line_item->is_taxable()) {
+				$line_item = $this->apply_taxes_to_item($line_item);
+			}
+
+			$this->line_items[ $id ] = $line_item;
+		}
+	}
+
+	/**
 	 * Apply taxes to a line item.
 	 *
 	 * @since 2.0.0
@@ -2576,6 +2914,23 @@ class Cart implements \JsonSerializable {
 			return $line_item;
 		}
 
+		/**
+		 * Filters the applicable tax rates for a cart line item.
+		 *
+		 * Rates with country set to '*' (Apply to all countries) act as a universal
+		 * fallback and are applied when no country-specific rate matches the customer's
+		 * country. Country-specific rates always take precedence.
+		 *
+		 * To configure a universal fallback rate, go to Tax Rates and select
+		 * 'Apply to all countries' from the country dropdown on any rate row.
+		 *
+		 * @since 2.0.0
+		 *
+		 * @param array  $tax_rates    The applicable tax rates.
+		 * @param string $country      The customer's country code.
+		 * @param string $tax_category The tax category slug.
+		 * @param Cart   $cart         The current cart object.
+		 */
 		$tax_rates = apply_filters('wu_cart_applicable_tax_rates', wu_get_applicable_tax_rates($this->country, $tax_category, $this->state, $this->city), $this->country, $tax_category, $this);
 
 		if (empty($tax_rates)) {
@@ -2767,6 +3122,7 @@ class Cart implements \JsonSerializable {
 		// Creates the pending payment
 		$payment_data = [
 			'status'        => 'pending',
+			'currency'      => $this->get_currency(),
 			'tax_total'     => $this->get_total_taxes(),
 			'fees'          => $this->get_total_fees(),
 			'discounts'     => $this->get_total_discounts(),
@@ -2809,7 +3165,19 @@ class Cart implements \JsonSerializable {
 	 */
 	public function get_currency() {
 
-		return $this->currency;
+		/**
+		 * Filters the cart currency.
+		 *
+		 * Allows addons (e.g. multi-currency) to override the currency
+		 * used for the current cart/checkout session.
+		 *
+		 * @since 2.3.0
+		 *
+		 * @param string                     $currency The current currency code.
+		 * @param \WP_Ultimo\Checkout\Cart   $cart     The cart instance.
+		 * @return string
+		 */
+		return apply_filters('wu_cart_get_currency', $this->currency, $this);
 	}
 
 	/**

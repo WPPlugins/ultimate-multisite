@@ -54,7 +54,14 @@ class Checkout_Pages {
 		if ($use_custom_login) {
 			add_filter('login_url', [$this, 'filter_login_url'], 10, 3);
 
-			add_filter('lostpassword_url', [$this, 'filter_login_url'], 10, 3);
+			/*
+			 * Use a dedicated filter for lostpassword_url so that subsites
+			 * keep users on their own domain instead of redirecting to the
+			 * main network site's login page.
+			 *
+			 * @see https://github.com/Ultimate-Multisite/ultimate-multisite/issues/291
+			 */
+			add_filter('lostpassword_url', [$this, 'filter_lostpassword_url'], 10, 2);
 		}
 
 		if (is_main_site()) {
@@ -620,6 +627,71 @@ class Checkout_Pages {
 	}
 
 	/**
+	 * Filters the lost password URL to keep users on their subsite domain.
+	 *
+	 * On the main site, this delegates to filter_login_url() so the custom
+	 * login page is used. On subsites, we return the subsite's own login
+	 * page URL (the current page) with ?action=lostpassword appended, so
+	 * users are never redirected to the main network site's wp-login.php.
+	 *
+	 * @since 2.3.2
+	 * @see https://github.com/Ultimate-Multisite/ultimate-multisite/issues/291
+	 *
+	 * @param string $lostpassword_url The default lost password URL.
+	 * @param string $redirect         URL to redirect to after password reset.
+	 * @return string
+	 */
+	public function filter_lostpassword_url($lostpassword_url, $redirect = '') {
+
+		if ( ! did_action('wp_loaded')) {
+			return $lostpassword_url;
+		}
+
+		/*
+		 * On the main site, use the custom login page (same as filter_login_url).
+		 * Pass an empty string for $force_reauth since it's not relevant here.
+		 */
+		if (is_main_site()) {
+			return $this->filter_login_url($lostpassword_url, $redirect, false);
+		}
+
+		/*
+		 * On subsites, keep the user on their own domain.
+		 *
+		 * wp_lostpassword_url() generates a URL pointing to the main site's
+		 * wp-login.php. Instead, we build the URL from the current page so
+		 * the user stays on the subsite throughout the password reset flow.
+		 *
+		 * wu_get_current_url() returns the current page URL. We strip any
+		 * existing action/error params and add action=lostpassword so the
+		 * custom login form element renders the lost-password view.
+		 */
+		$current_url = wu_get_current_url();
+
+		if ( ! $current_url) {
+			return $lostpassword_url;
+		}
+
+		$query_args = ['action' => 'lostpassword'];
+
+		/*
+		 * Preserve the redirect_to parameter when provided by the caller,
+		 * so callers that supply a $redirect receive it on the subsite URL
+		 * just as they would on the main site via filter_login_url().
+		 */
+		if ( ! empty($redirect)) {
+			$query_args['redirect_to'] = $redirect;
+		}
+
+		$subsite_lostpassword_url = add_query_arg(
+			$query_args,
+			remove_query_arg(['action', 'error', 'checkemail', 'redirect_to'], $current_url)
+		);
+
+		return $subsite_lostpassword_url;
+	}
+
+	/**
 	 * Returns the ID of the pages being used for each Ultimate Multisite purpose.
 	 *
 	 * @since 2.0.0
@@ -761,18 +833,21 @@ class Checkout_Pages {
 			$gateway_id = $membership ? $membership->get_gateway() : '';
 		}
 
-		// Only poll for Stripe payments that are still pending
-		$is_stripe_payment = in_array($gateway_id, ['stripe', 'stripe-checkout'], true);
-		$is_pending        = $payment->get_status() === \WP_Ultimo\Database\Payments\Payment_Status::PENDING;
+		$is_pending = $payment->get_status() === \WP_Ultimo\Database\Payments\Payment_Status::PENDING;
 
-		if (! $is_stripe_payment) {
+		// Ask the gateway itself — no hardcoded list here, third-party gateways can opt in.
+		$gateway = wu_get_gateway($gateway_id);
+
+		if (! $gateway || ! $gateway->supports_payment_polling()) {
 			return;
 		}
+
+		$pending_message = __('Verifying your payment...', 'ultimate-multisite');
 
 		wp_register_script(
 			'wu-payment-status-poll',
 			wu_get_asset('payment-status-poll.js', 'js'),
-			['jquery'],
+			[],
 			wu_get_version(),
 			true
 		);
@@ -791,7 +866,7 @@ class Checkout_Pages {
 				'success_redirect' => '',
 				'messages'         => [
 					'completed' => __('Payment confirmed! Refreshing page...', 'ultimate-multisite'),
-					'pending'   => __('Verifying your payment with Stripe...', 'ultimate-multisite'),
+					'pending'   => $pending_message,
 					'timeout'   => __('Payment verification is taking longer than expected. Your payment may still be processing. Please refresh the page or contact support if you believe payment was made.', 'ultimate-multisite'),
 					'error'     => __('Error checking payment status. Retrying...', 'ultimate-multisite'),
 					'checking'  => __('Checking payment status...', 'ultimate-multisite'),

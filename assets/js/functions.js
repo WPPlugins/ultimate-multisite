@@ -1,6 +1,114 @@
 /* eslint-disable no-undef */
 /* eslint-disable no-unused-vars */
-/* global wu_settings, wu_input_masks, wu_money_input_masks, Cleave, ClipboardJS, wu_fields, tinymce, wu_media_frame, fontIconPicker */
+/* global wu_settings, wu_input_masks, wu_money_input_masks, Cleave, ClipboardJS, wu_fields, tinymce, wu_media_frame, fontIconPicker, wu_ajax_errors */
+
+/**
+ * Display a user-visible error message when an AJAX request fails.
+ *
+ * Uses SweetAlert2 when available (most admin pages load it), otherwise
+ * injects a standard WordPress admin notice at the top of #wpbody-content.
+ *
+ * @param {Object|string} jqXHR    The jQuery XHR object or a plain error string.
+ * @param {string}        context  Optional human-readable context label (e.g. "loading logs").
+ * @return {void}
+ */
+window.wu_ajax_error = function( jqXHR, context ) {
+
+	var i18n = ( typeof wu_ajax_errors !== 'undefined' ) ? wu_ajax_errors : {};
+
+	var title   = i18n.error_title   || 'Request Failed';
+	var generic = i18n.error_message || 'An unexpected error occurred. Please try again or contact support if the problem persists.';
+	var suffix  = context ? ( ' ' + ( i18n.while_prefix || 'while' ) + ' ' + context + '.' ) : '';
+
+	var message = generic + suffix;
+
+	// Try to extract a more specific message from the response body.
+	if ( jqXHR && typeof jqXHR === 'object' ) {
+
+		var status = jqXHR.status;
+
+		if ( jqXHR.responseJSON ) {
+
+			var rj = jqXHR.responseJSON;
+
+			if ( rj.data && rj.data[ 0 ] && rj.data[ 0 ].message ) {
+
+				message = rj.data[ 0 ].message + suffix;
+
+			} else if ( rj.message ) {
+
+				message = rj.message + suffix;
+
+			} // end if;
+
+		} else if ( status === 403 ) {
+
+			message = ( i18n.error_403 || 'You do not have permission to perform this action.' ) + suffix;
+
+		} else if ( status === 404 ) {
+
+			message = ( i18n.error_404 || 'The requested resource was not found.' ) + suffix;
+
+		} else if ( status === 0 || status === 503 ) {
+
+			message = ( i18n.error_network || 'A network error occurred. Please check your connection and try again.' ) + suffix;
+
+		} // end if;
+
+	} else if ( typeof jqXHR === 'string' && jqXHR.length ) {
+
+		message = jqXHR + suffix;
+
+	} // end if;
+
+	// SweetAlert2 path (preferred — matches existing admin UI patterns).
+	if ( typeof Swal !== 'undefined' ) {
+
+		Swal.fire({
+			title: title,
+			icon: 'error',
+			text: message,
+			showCloseButton: true,
+			showCancelButton: false,
+		});
+
+		return;
+
+	} // end if;
+
+	// Fallback: inject a standard WP admin notice.
+	var $notice = jQuery(
+		'<div class="notice notice-error is-dismissible wu-ajax-error-notice">' +
+		'<p><strong>' + jQuery( '<span>' ).text( title ).html() + ':</strong> ' + jQuery( '<span>' ).text( message ).html() + '</p>' +
+		'<button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button>' +
+		'</div>'
+	);
+
+	$notice.find( '.notice-dismiss' ).on( 'click', function() {
+
+		$notice.fadeOut( 200, function() { $notice.remove(); } );
+
+	} );
+
+	var $target = jQuery( '#wpbody-content' ).first();
+
+	if ( ! $target.length ) {
+
+		$target = jQuery( 'body' );
+
+	} // end if;
+
+	$target.prepend( $notice );
+
+	// Auto-dismiss after 8 seconds.
+	setTimeout( function() {
+
+		$notice.fadeOut( 400, function() { $notice.remove(); } );
+
+	}, 8000 );
+
+}; // end wu_ajax_error;
+
 window.wu_initialize_tooltip = function() {
 
 	jQuery('[role="tooltip"]').tipTip({
@@ -358,13 +466,19 @@ function wu_format_money(value) {
 
 	value = parseFloat(value.toString().replace(/[^0-9\.]/g, ''));
 
+	// Guard against empty-string or NaN precision (e.g. when the wizard saves
+	// the setting before the user fills in the currency options, the DB value
+	// can be '' which makes parseFloat('') === NaN and breaks accounting.js).
+	const rawPrecision = parseInt(wu_settings.precision, 10);
+	const safePrecision = isNaN(rawPrecision) ? 2 : Math.max(0, rawPrecision);
+
 	const settings = wp.hooks.applyFilters('wu_format_money', {
 		currency: {
 			symbol: wu_settings.currency_symbol, // default currency symbol is '$'
 			format: wu_settings.currency_position, // controls output: %s = symbol, %v = value/number (can be object: see below)
 			decimal: wu_settings.decimal_separator, // decimal point separator
 			thousand: wu_settings.thousand_separator, // thousands separator
-			precision: wu_settings.precision, // decimal places
+			precision: safePrecision, // decimal places
 		},
 		number: {
 			precision: 0, // default precision on numbers is 0
@@ -501,13 +615,20 @@ window.wu_initialize_code_editors = function() {
 }; // end wu_initialize_code_editors;
 
 /**
- * Get a timezone-d moment instance.
+ * Get a moment instance, optionally timezone-aware.
+ *
+ * WordPress bundles moment.js but not moment-timezone, so moment.tz may not
+ * be available. Fall back to plain moment() when moment-timezone is absent.
  *
  * @param {*} a The date.
  * @return {Object} moment instance
  */
 window.wu_moment = function(a) {
 
-	return moment.tz(a, 'Etc/UTC');
+	if (typeof moment.tz === 'function') {
+		return moment.tz(a, 'Etc/UTC');
+	}
+
+	return moment.utc(a);
 
 }; // end wu_moment;

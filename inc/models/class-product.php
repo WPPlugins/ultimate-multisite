@@ -76,6 +76,13 @@ class Product extends Base_Model implements Limitable {
 	const META_LEGACY_OPTIONS = 'legacy_options';
 
 	/**
+	 * Meta key for demo behavior setting.
+	 *
+	 * @since 2.5.0
+	 */
+	const META_DEMO_BEHAVIOR = 'wu_demo_behavior';
+
+	/**
 	 * Meta key for PWYW minimum amount.
 	 */
 	const META_PWYW_MINIMUM_AMOUNT = 'wu_pwyw_minimum_amount';
@@ -311,6 +318,14 @@ class Product extends Base_Model implements Limitable {
 	protected $network_id;
 
 	/**
+	 * Demo behavior (delete_after_time or keep_until_live).
+	 *
+	 * @since 2.5.0
+	 * @var string|null
+	 */
+	protected $demo_behavior = null;
+
+	/**
 	 * Contact us Label.
 	 *
 	 * @since 2.0.0
@@ -402,8 +417,11 @@ class Product extends Base_Model implements Limitable {
 
 		return [
 			'featured_image_id'     => 'integer',
-			'currency'              => "required|default:{$currency}",
-			'pricing_type'          => 'required|in:free,paid,contact_us,pay_what_you_want',
+			// Has a default — `required` is redundant.
+			'currency'              => "default:{$currency}",
+			// Defaults to "free" so a caller can create a basic product
+			// without having to choose a pricing model up front.
+			'pricing_type'          => 'in:free,paid,contact_us,pay_what_you_want|default:free',
 			'trial_duration'        => 'integer',
 			'trial_duration_unit'   => 'in:day,week,month,year|default:month',
 			'parent_id'             => 'integer',
@@ -415,7 +433,8 @@ class Product extends Base_Model implements Limitable {
 			'billing_cycles'        => 'integer|default:0',
 			'active'                => 'default:1',
 			'price_variations'      => "price_variations:{$duration},{$duration_unit}",
-			'type'                  => "required|default:plan|in:{$allowed_types}",
+			// Has a default — `required` is redundant.
+			'type'                  => "default:plan|in:{$allowed_types}",
 			'slug'                  => "required|unique:\WP_Ultimo\Models\Product,slug,{$id}|min:2",
 			'taxable'               => 'boolean|default:0',
 			'tax_category'          => 'default:',
@@ -426,6 +445,7 @@ class Product extends Base_Model implements Limitable {
 			'pwyw_minimum_amount'   => 'numeric|default:0',
 			'pwyw_suggested_amount' => 'numeric|default:0',
 			'pwyw_recurring_mode'   => 'in:customer_choice,force_recurring,force_one_time|default:customer_choice',
+			'demo_behavior'         => 'in:delete_after_time,keep_until_live|default:delete_after_time',
 		];
 	}
 
@@ -1315,6 +1335,47 @@ class Product extends Base_Model implements Limitable {
 	}
 
 	/**
+	 * Get the demo behavior setting for this product.
+	 *
+	 * @since 2.5.0
+	 * @return string 'delete_after_time' or 'keep_until_live'.
+	 */
+	public function get_demo_behavior(): string {
+
+		if (null === $this->demo_behavior) {
+			$this->demo_behavior = $this->get_meta(self::META_DEMO_BEHAVIOR, 'delete_after_time');
+		}
+
+		return $this->demo_behavior ?: 'delete_after_time';
+	}
+
+	/**
+	 * Set the demo behavior for this product.
+	 *
+	 * @since 2.5.0
+	 *
+	 * @param string $behavior Either 'delete_after_time' or 'keep_until_live'.
+	 * @return void
+	 */
+	public function set_demo_behavior(string $behavior): void {
+
+		$this->meta[ self::META_DEMO_BEHAVIOR ] = $behavior;
+
+		$this->demo_behavior = $behavior;
+	}
+
+	/**
+	 * Check if this demo product uses the "keep until live" behavior.
+	 *
+	 * @since 2.5.0
+	 * @return bool
+	 */
+	public function is_keep_until_live(): bool {
+
+		return $this->get_type() === Product_Type::DEMO && $this->get_demo_behavior() === 'keep_until_live';
+	}
+
+	/**
 	 * Get feature list for pricing tables..
 	 *
 	 * @since 2.0.0
@@ -1389,11 +1450,26 @@ class Product extends Base_Model implements Limitable {
 			return $this;
 		}
 
-		if ($this->get_duration() !== $duration || $this->get_duration_unit() !== $duration_unit) {
+		/*
+		 * Use absint() for duration comparison to avoid strict type mismatches
+		 * when $duration arrives as a string from AJAX POST data (e.g. "1" vs 1).
+		 */
+		$duration_matches_base = absint($duration) === $this->get_duration() && $this->get_duration_unit() === $duration_unit;
+
+		/*
+		 * Treat "1 year" and "12 months" as equivalent durations so that a product
+		 * configured with duration=12/unit=month is visible when the period selector
+		 * is set to duration=1/unit=year, and vice-versa.
+		 */
+		$is_1year_request_12month_product = 1 === absint($duration) && 'year' === $duration_unit && 12 === $this->get_duration() && 'month' === $this->get_duration_unit();
+		$is_12month_request_1year_product = 12 === absint($duration) && 'month' === $duration_unit && 1 === $this->get_duration() && 'year' === $this->get_duration_unit();
+		$duration_matches_base            = $duration_matches_base || $is_1year_request_12month_product || $is_12month_request_1year_product;
+
+		if ( ! $duration_matches_base) {
 			$price_variation = $this->get_price_variation($duration, $duration_unit);
 		}
 
-		if (absint($duration) === $this->get_duration() && $this->get_duration_unit() === $duration_unit) {
+		if ($duration_matches_base) {
 			$price_variation = [
 				'amount' => $this->get_amount(),
 			];
@@ -1476,6 +1552,11 @@ class Product extends Base_Model implements Limitable {
 		$price_variations = $this->get_price_variations();
 
 		if ( ! empty($price_variations)) {
+			/*
+			 * Normalise equivalent yearly representations before searching.
+			 * "12 months" and "1 year" represent the same billing cycle, so
+			 * convert both to the canonical "1 year" form for comparison.
+			 */
 			if (absint($duration) === 12 && 'month' === $duration_unit) {
 				$duration = 1;
 
@@ -1483,8 +1564,21 @@ class Product extends Base_Model implements Limitable {
 			}
 
 			foreach ($price_variations as $pv) {
-				if (absint($pv['duration']) === absint($duration) && $pv['duration_unit'] === $duration_unit) {
-					$pv['monthly_amount'] = $pv['amount'] / (wu_convert_duration_unit_to_month($duration_unit) * $pv['duration']);
+				$pv_duration      = absint($pv['duration']);
+				$pv_duration_unit = $pv['duration_unit'];
+
+				/*
+				 * Normalise the stored variation to the same canonical form so
+				 * that a variation saved as "12 months" matches a request for
+				 * "1 year" (and vice-versa).
+				 */
+				if (12 === $pv_duration && 'month' === $pv_duration_unit) {
+					$pv_duration      = 1;
+					$pv_duration_unit = 'year';
+				}
+
+				if (absint($duration) === $pv_duration && $duration_unit === $pv_duration_unit) {
+					$pv['monthly_amount'] = $pv['amount'] / (wu_convert_duration_unit_to_month($duration_unit) * absint($duration));
 
 					$price_variation = $pv;
 
@@ -1494,6 +1588,37 @@ class Product extends Base_Model implements Limitable {
 		}
 
 		return apply_filters('wu_product_get_price_variation', $price_variation, $duration, $duration_unit, $this);
+	}
+
+	/**
+	 * Transform the object into an assoc array.
+	 *
+	 * Overrides Base_Model::to_array() to ensure lazy-loaded meta properties
+	 * are populated before serialization so REST API responses include all fields.
+	 *
+	 * @since 2.0.11
+	 * @return array
+	 */
+	public function to_array() {
+
+		// Only trigger lazy-loading when the model has been persisted (has an ID).
+		// For unsaved models (during validate/save), meta is not available and the
+		// getters return default values (e.g. false) that can fail validation rules
+		// like 'integer', preventing the model from being saved at all.
+		if ($this->get_id()) {
+			$this->get_featured_image_id();
+			$this->get_tax_category();
+			$this->get_contact_us_label();
+			$this->get_contact_us_link();
+			$this->get_feature_list();
+			$this->get_available_addons();
+			$this->get_legacy_options();
+			$this->get_pwyw_minimum_amount();
+			$this->get_pwyw_suggested_amount();
+			$this->get_pwyw_recurring_mode();
+		}
+
+		return parent::to_array();
 	}
 
 	/**

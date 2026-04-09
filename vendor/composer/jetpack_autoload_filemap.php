@@ -18,10 +18,6 @@ return array(
 		'version' => '1.8.2.0',
 		'path'    => $vendorDir . '/amphp/byte-stream/lib/functions.php'
 	),
-	'6e3fae29631ef280660b3cdad06f25a8' => array(
-		'version' => '2.5.4.0',
-		'path'    => $vendorDir . '/symfony/deprecation-contracts/function.php'
-	),
 	'bcb7d4fc55f4b1a7e10f5806723e9892' => array(
 		'version' => '1.4.2.0',
 		'path'    => $vendorDir . '/amphp/sync/src/functions.php'
@@ -30,10 +26,6 @@ return array(
 		'version' => '1.4.2.0',
 		'path'    => $vendorDir . '/amphp/sync/src/ConcurrentIterator/functions.php'
 	),
-	'a4a119a56e50fbb293281d9a48007e0e' => array(
-		'version' => '1.33.0.0',
-		'path'    => $vendorDir . '/symfony/polyfill-php80/bootstrap.php'
-	),
 	'8dc56fe697ca93c4b40d876df1c94584' => array(
 		'version' => '1.1.9.0',
 		'path'    => $vendorDir . '/amphp/process/lib/functions.php'
@@ -41,6 +33,10 @@ return array(
 	'3da389f428d8ee50333e4391c3f45046' => array(
 		'version' => '1.0.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/functions.php'
+	),
+	'6e3fae29631ef280660b3cdad06f25a8' => array(
+		'version' => '2.5.4.0',
+		'path'    => $vendorDir . '/symfony/deprecation-contracts/function.php'
 	),
 	'445532134d762b3cbc25500cac266092' => array(
 		'version' => '2.1.0.0',
@@ -62,6 +58,10 @@ return array(
 		'version' => '1.4.1.0',
 		'path'    => $vendorDir . '/league/uri-parser/src/functions_include.php'
 	),
+	'a4a119a56e50fbb293281d9a48007e0e' => array(
+		'version' => '1.33.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php80/bootstrap.php'
+	),
 	'3d8ee50db78074a9235f0c2008c26b42' => array(
 		'version' => '1.7.3.0',
 		'path'    => $vendorDir . '/amphp/http/src/functions.php'
@@ -82,16 +82,12 @@ return array(
 		'version' => '1.13.4.0',
 		'path'    => $vendorDir . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php'
 	),
-	'0d59ee240a4cd96ddbb4ff164fccea4d' => array(
-		'version' => '1.33.0.0',
-		'path'    => $vendorDir . '/symfony/polyfill-php73/bootstrap.php'
-	),
 	'77e5a577434e31d19d8dd6aeceac1ff4' => array(
 		'version' => '4.6.5.0',
 		'path'    => $vendorDir . '/amphp/http-client/src/Internal/functions.php'
 	),
 	'db356362850385d08a5381de2638b5fd' => array(
-		'version' => '8.2.7.0',
+		'version' => '8.3.1.0',
 		'path'    => $vendorDir . '/mpdf/mpdf/src/functions.php'
 	),
 	'23c18046f52bef3eea034657bafda50f' => array(

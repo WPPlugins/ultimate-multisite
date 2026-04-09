@@ -120,6 +120,6 @@ defined('ABSPATH') || exit;
 </div>
 
 <?php
-wp_enqueue_script('wu-activity-stream', wu_get_asset('activity-stream.js', 'js'), ['wu-vue'], wu_get_version(), true);
-wp_add_inline_script('wu-activity-stream', 'var wu_activity_stream_nonce = "' . esc_js(wp_create_nonce('wu_activity_stream')) . '";', 'before');
+// Script enqueued in Dashboard_Widgets::enqueue_scripts() during admin_enqueue_scripts
+// so WordPress resolves the full dependency chain before the script runs.
 ?>

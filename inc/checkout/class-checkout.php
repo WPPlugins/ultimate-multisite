@@ -942,7 +942,7 @@ class Checkout {
 				$this->membership->set_date_trial_end(gmdate('Y-m-d 23:59:59', $this->order->get_billing_start_date()));
 				$this->membership->set_date_expiration(gmdate('Y-m-d 23:59:59', $this->order->get_billing_start_date()));
 
-				if (wu_get_setting('allow_trial_without_payment_method') && $this->customer->get_email_verification() !== 'pending') {
+				if (wu_get_setting('allow_trial_without_payment_method', false) && $this->customer->get_email_verification() !== 'pending') {
 					/*
 					 * In this particular case, we need to set the status to trialing here as we will not update the membership after and then, publish the site.
 					 */
@@ -1053,7 +1053,23 @@ class Checkout {
 			 * Handles auto-generation based on the email address.
 			 */
 			if ($this->request_or_session('auto_generate_username') === 'email') {
-				$username = wu_username_from_email($this->request_or_session('email_address'));
+				$username = wu_username_from_email(
+					$this->request_or_session('email_address'),
+					[
+						'first_name' => $this->request_or_session('first_name', ''),
+						'last_name'  => $this->request_or_session('last_name', ''),
+					]
+				);
+			}
+
+			/*
+			 * Resolve the password: use the submitted value, or generate one
+			 * when the auto_generate_password flag is present in the session.
+			 */
+			$password = $this->request_or_session('password');
+
+			if ($this->request_or_session('auto_generate_password')) {
+				$password = wp_generate_password(16, true, false);
 			}
 
 			/*
@@ -1065,7 +1081,7 @@ class Checkout {
 			$customer_data = [
 				'username'           => $username,
 				'email'              => $this->request_or_session('email_address'),
-				'password'           => $this->request_or_session('password'),
+				'password'           => $password,
 				'email_verification' => $this->get_customer_email_verification_status(),
 				'signup_form'        => $form_slug,
 				'meta'               => [],
@@ -1322,11 +1338,22 @@ class Checkout {
 		 */
 		if ( ! empty($sites)) {
 			/*
-			 * Returns the first site on that list.
-			 * This is not ideal, but since we'll usually only have
-			 * one site here, it's ok. for now.
+			 * Return the first site that has a valid blog ID.
+			 *
+			 * We explicitly check for a site with a positive ID rather
+			 * than blindly using current($sites), which could return a
+			 * pending or stale entry if the array pointer was moved.
+			 *
+			 * @since 2.5.0
 			 */
-			return current($sites);
+			foreach ($sites as $site) {
+				if ($site && method_exists($site, 'get_id') && 0 < $site->get_id()) {
+					return $site;
+				}
+			}
+
+			// Fallback to actual first entry if no valid site found
+			return reset($sites);
 		}
 
 		$site_url   = $this->request_or_session('site_url');
@@ -1343,6 +1370,23 @@ class Checkout {
 		}
 
 		if ('autogenerate' === $site_url && $site_title) {
+			/*
+			 * Check if the base URL from user-provided title is already taken
+			 * BEFORE auto-appending a number. Users should be told "that name
+			 * is taken" instead of silently getting e.g. "honeys1".
+			 *
+			 * @since 2.4.13
+			 */
+			$base_url = wu_generate_site_url_from_title($site_title);
+			$d_check  = wu_get_site_domain_and_path($base_url, $this->request_or_session('site_domain'));
+
+			if (domain_exists($d_check->domain, $d_check->path)) {
+				return new \WP_Error(
+					'site_url_taken',
+					__('That site name is already taken. Please choose a different name.', 'ultimate-multisite')
+				);
+			}
+
 			$site_url = wu_generate_unique_site_url($site_title, $this->request_or_session('site_domain'));
 		} elseif ('autogenerate' === $site_url && $this->customer) {
 			$site_url = wu_generate_unique_site_url($this->customer->get_username(), $this->request_or_session('site_domain'));
@@ -1370,6 +1414,22 @@ class Checkout {
 				$site_url   = $this->customer->get_username();
 				$site_title = $site_title ?: $site_url;
 			} elseif ('site_title' === $auto_generate_url && $site_title) {
+				/*
+				 * When generating URL from user-provided title, check if the
+				 * base URL is already taken BEFORE auto-appending a number.
+				 *
+				 * @since 2.4.13
+				 */
+				$base_url = wu_generate_site_url_from_title($site_title);
+				$d_check  = wu_get_site_domain_and_path($base_url, $this->request_or_session('site_domain'));
+
+				if (domain_exists($d_check->domain, $d_check->path)) {
+					return new \WP_Error(
+						'site_url_taken',
+						__('That site name is already taken. Please choose a different name.', 'ultimate-multisite')
+					);
+				}
+
 				$site_url = wu_generate_unique_site_url($site_title, $this->request_or_session('site_domain'));
 			} else {
 				// Fallback to legacy behavior - generate from site title if available
@@ -1436,6 +1496,17 @@ class Checkout {
 		 */
 		$template_id = apply_filters('wu_checkout_template_id', (int) $this->request_or_session('template_id'), $this->membership, $this);
 
+		/*
+		 * Determine the site type based on the product type.
+		 * Demo products create demo sites that auto-expire.
+		 */
+		$site_type = Site_Type::CUSTOMER_OWNED;
+		$plan      = $this->order->get_plan();
+
+		if ($plan && $plan->get_type() === \WP_Ultimo\Database\Products\Product_Type::DEMO) {
+			$site_type = Site_Type::DEMO;
+		}
+
 		$site_data = [
 			'domain'         => $d->domain,
 			'path'           => $d->path,
@@ -1446,7 +1517,7 @@ class Checkout {
 			'transient'      => $transient,
 			'signup_options' => $this->get_site_meta_fields($form_slug, 'site_option'),
 			'signup_meta'    => $this->get_site_meta_fields($form_slug, 'site_meta'),
-			'type'           => Site_Type::CUSTOMER_OWNED,
+			'type'           => $site_type,
 		];
 
 		return $this->membership->create_pending_site($site_data);
@@ -1774,6 +1845,29 @@ class Checkout {
 			$username = $username_or_email;
 		}
 
+		/**
+		 * Filters inline login before authentication.
+		 *
+		 * Allows plugins (e.g. captcha) to validate additional fields
+		 * before wp_authenticate() is called. Return a WP_Error to block login.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @param null|\WP_Error $result  Null to proceed, WP_Error to block.
+		 * @param string         $username The username being authenticated.
+		 */
+		$pre_auth = apply_filters('wu_before_inline_login', null, $username);
+
+		if (is_wp_error($pre_auth)) {
+			set_transient($transient_key, ($attempt_count ? $attempt_count + 1 : 1), 5 * MINUTE_IN_SECONDS);
+
+			wp_send_json_error(
+				[
+					'message' => $pre_auth->get_error_message(),
+				]
+			);
+		}
+
 		// Attempt authentication using WordPress core
 		$user = wp_authenticate($username, $password);
 
@@ -1782,9 +1876,19 @@ class Checkout {
 			// Increment failed attempt counter
 			set_transient($transient_key, ($attempt_count ? $attempt_count + 1 : 1), 5 * MINUTE_IN_SECONDS);
 
+			$error_message = $user->get_error_message();
+
+			// Strip HTML tags but keep the text content for JSON response.
+			$error_message = wp_strip_all_tags($error_message);
+
+			// Fallback if the error message is empty.
+			if (empty($error_message)) {
+				$error_message = __('Invalid username or password.', 'ultimate-multisite');
+			}
+
 			wp_send_json_error(
 				[
-					'message' => __('Invalid username or password.', 'ultimate-multisite'),
+					'message' => $error_message,
 				]
 			);
 		}
@@ -1835,6 +1939,25 @@ class Checkout {
 			'forgot_password'      => __('Forgot password?', 'ultimate-multisite'),
 			'cancel'               => __('Cancel', 'ultimate-multisite'),
 			'email_exists'         => __('A customer with the same email address or username already exists.', 'ultimate-multisite'),
+			// Client-side validation messages (%s = field label, %d = numeric limit).
+			/* translators: %s: field label */
+			'field_required'       => __('%s is required.', 'ultimate-multisite'),
+			/* translators: %s: field label */
+			'field_invalid_email'  => __('%s must be a valid email address.', 'ultimate-multisite'),
+			/* translators: 1: field label, 2: minimum character count */
+			'field_min_length'     => __('%s must be at least %d characters.', 'ultimate-multisite'),
+			/* translators: 1: field label, 2: maximum character count */
+			'field_max_length'     => __('%s must not exceed %d characters.', 'ultimate-multisite'),
+			/* translators: %s: field label */
+			'field_alpha_dash'     => __('%s may only contain letters, numbers, dashes, and underscores.', 'ultimate-multisite'),
+			/* translators: %s: field label */
+			'field_lowercase'      => __('%s must be lowercase.', 'ultimate-multisite'),
+			/* translators: 1: field label, 2: other field label */
+			'field_same'           => __('%s must match %s.', 'ultimate-multisite'),
+			/* translators: %s: field label */
+			'field_integer'        => __('%s must be a whole number.', 'ultimate-multisite'),
+			/* translators: %s: field label */
+			'field_accepted'       => __('%s must be accepted.', 'ultimate-multisite'),
 		];
 
 		/*
@@ -1956,9 +2079,74 @@ class Checkout {
 		 */
 		$variables['order'] = (new Cart($variables))->done();
 
+		/*
+		 * Always expose discount_code as a string so wu_checkout.discount_code
+		 * is never undefined in JS. An undefined value causes the Vue watcher
+		 * to fire a spurious create_order() call on page load when v-init sets
+		 * the field to an empty string.
+		 */
+		$variables['discount_code'] = '';
+
 		if ( ! empty($variables['order']->discount_code)) {
 			$variables['discount_code'] = $variables['order']->discount_code->get_code();
 		}
+
+		/*
+		 * Expose validation rules and field labels to JS so client-side
+		 * validation stays in sync with the server-side rules without
+		 * duplicating logic.
+		 */
+		$variables['validation_rules'] = $this->get_js_validation_rules();
+
+		/*
+		 * Build a field_labels map (field_id => human-readable label) from the
+		 * checkout form fields so the JS validator can show friendly names.
+		 */
+		$field_labels = [
+			'email_address'              => __('Email address', 'ultimate-multisite'),
+			'email_address_confirmation' => __('Email address confirmation', 'ultimate-multisite'),
+			'username'                   => __('Username', 'ultimate-multisite'),
+			'password'                   => __('Password', 'ultimate-multisite'),
+			'password_conf'              => __('Password confirmation', 'ultimate-multisite'),
+			'site_title'                 => __('Site title', 'ultimate-multisite'),
+			'site_url'                   => __('Site URL', 'ultimate-multisite'),
+			'billing_country'            => __('Country', 'ultimate-multisite'),
+			'billing_zip_code'           => __('ZIP / Postal code', 'ultimate-multisite'),
+			'billing_state'              => __('State / Province', 'ultimate-multisite'),
+			'billing_city'               => __('City', 'ultimate-multisite'),
+		];
+
+		if ($this->checkout_form) {
+			foreach ($this->checkout_form->get_all_fields() as $field) {
+				if ( ! empty($field['id']) && ! empty($field['name'])) {
+					$field_labels[ $field['id'] ] = $field['name'];
+				}
+			}
+		}
+
+		$variables['field_labels'] = $field_labels;
+
+		/*
+		 * Build a step_fields map (step_id => [field_ids]) so the JS validator
+		 * can restrict client-side validation to only the fields on the current
+		 * step. Without this, required fields on later steps (e.g. email/username
+		 * on step 4) would block submission of earlier steps (e.g. a plan-only
+		 * step 1). Mirrors the server-side logic in get_validation_rules() which
+		 * filters rules to $this->step['fields'] for non-final steps.
+		 */
+		$step_fields = [];
+
+		if ($this->checkout_form) {
+			foreach ($this->checkout_form->get_steps_to_show() as $step) {
+				if ( ! empty($step['id']) && ! empty($step['fields'])) {
+					$step_fields[ $step['id'] ] = array_values(
+						array_filter(array_column($step['fields'], 'id'))
+					);
+				}
+			}
+		}
+
+		$variables['step_fields'] = $step_fields;
 
 		/**
 		 * Allow plugin developers to filter the pre-sets of a checkout page.
@@ -1972,6 +2160,130 @@ class Checkout {
 		 * @return array The new variables array.
 		 */
 		return apply_filters('wu_get_checkout_variables', $variables, $this);
+	}
+
+	/**
+	 * Returns true when the current checkout form has a password field
+	 * configured with auto_generate_password enabled.
+	 *
+	 * Used to suppress client-side password validation rules when no
+	 * password input is rendered.
+	 *
+	 * @since 2.0.20
+	 * @return bool
+	 */
+	protected function form_has_auto_generate_password(): bool {
+
+		if ( ! $this->checkout_form) {
+			return false;
+		}
+
+		foreach ($this->checkout_form->get_settings() as $step) {
+			foreach (wu_get_isset($step, 'fields', []) as $field) {
+				if ('password' === wu_get_isset($field, 'type') && ! empty($field['auto_generate_password'])) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Converts the PHP validation rules into a JS-friendly structure.
+	 *
+	 * Each rule string (e.g. "required|min:4|email") is parsed into an array of
+	 * rule objects so the client-side validator can process them without
+	 * duplicating the rule definitions.
+	 *
+	 * Only rules that can be meaningfully evaluated client-side are included.
+	 * Server-only rules (unique_site, unique:\WP_User, products, country, state,
+	 * city, site_template) are intentionally omitted — the AJAX call still
+	 * validates those server-side.
+	 *
+	 * @since 2.1.0
+	 * @return array<string, array<array{rule: string, param: string|null}>>
+	 */
+	public function get_js_validation_rules(): array {
+
+		$raw_rules = $this->validation_rules();
+
+		/*
+		 * When the checkout form uses auto-generated passwords, strip the
+		 * password-related rules from the JS ruleset so the client-side
+		 * validator does not block submission on a field that is never shown.
+		 */
+		if ($this->form_has_auto_generate_password()) {
+			unset($raw_rules['password'], $raw_rules['password_conf'], $raw_rules['valid_password']);
+		}
+
+		/*
+		 * Rules that require a database lookup or complex server-side logic.
+		 * These are skipped for client-side validation.
+		 */
+		$server_only = [
+			'unique_site',
+			'site_template',
+			'products',
+			'country',
+			'state',
+			'city',
+		];
+
+		$js_rules = [];
+
+		foreach ($raw_rules as $field => $rule_string) {
+			if (empty($rule_string)) {
+				continue;
+			}
+
+			$parsed = [];
+
+			foreach (explode('|', $rule_string) as $rule_part) {
+				$rule_part = trim($rule_part);
+
+				if (empty($rule_part)) {
+					continue;
+				}
+
+				// Split "rule:param" into rule name and optional parameter.
+				if (strpos($rule_part, ':') !== false) {
+					[$rule_name, $rule_param] = explode(':', $rule_part, 2);
+				} else {
+					$rule_name  = $rule_part;
+					$rule_param = null;
+				}
+
+				// Skip rules that start with "unique:" (DB lookups).
+				if (strpos($rule_name, 'unique') === 0) {
+					continue;
+				}
+
+				// Skip server-only rules.
+				if (in_array($rule_name, $server_only, true)) {
+					continue;
+				}
+
+				$parsed[] = [
+					'rule'  => $rule_name,
+					'param' => $rule_param,
+				];
+			}
+
+			if ( ! empty($parsed)) {
+				$js_rules[ $field ] = $parsed;
+			}
+		}
+
+		/**
+		 * Allow plugin developers to modify the JS validation rules.
+		 *
+		 * @since 2.1.0
+		 * @param array    $js_rules  Field => parsed rule array.
+		 * @param Checkout $checkout  The checkout instance.
+		 * @return array
+		 */
+		return apply_filters('wu_checkout_js_validation_rules', $js_rules, $this);
 	}
 
 	/**
@@ -2033,16 +2345,22 @@ class Checkout {
 		 *
 		 * First, let's set upm the general rules:
 		 */
+		/*
+		 * When the password field is set to auto-generate, the customer does
+		 * not submit a password value, so we must not require it.
+		 */
+		$auto_generate_password = $this->request_or_session('auto_generate_password');
+
 		$rules = [
 			'email_address'              => 'required_without:user_id|email|unique:\WP_User,email',
 			'email_address_confirmation' => 'same:email_address',
 			'username'                   => 'required_without:user_id|alpha_dash|min:4|lowercase|unique:\WP_User,login',
-			'password'                   => 'required_without:user_id|min:6',
-			'password_conf'              => 'same:password',
+			'password'                   => $auto_generate_password ? '' : 'required_without:user_id|min:6',
+			'password_conf'              => $auto_generate_password ? '' : 'same:password',
 			'template_id'                => 'integer|site_template',
 			'products'                   => 'products',
 			'gateway'                    => '',
-			'valid_password'             => 'accepted',
+			'valid_password'             => $auto_generate_password ? '' : 'accepted',
 			'billing_country'            => 'country|required_with:billing_country',
 			'billing_zip_code'           => 'required_with:billing_zip_code',
 			'billing_state'              => 'state',
@@ -2770,6 +3088,19 @@ class Checkout {
 		if (wu_request('status') !== 'error') {
 			return;
 		}
+
+		$message = wu_request('wu_error_msg');
+
+		if (empty($message)) {
+			return;
+		}
+
+		$message = sanitize_text_field(rawurldecode($message));
+
+		printf(
+			'<div class="wu-p-4 wu-mb-4 wu-bg-red-100 wu-border wu-border-red-300 wu-border-solid wu-rounded wu-text-red-700">%s</div>',
+			esc_html($message)
+		);
 	}
 
 	/**
