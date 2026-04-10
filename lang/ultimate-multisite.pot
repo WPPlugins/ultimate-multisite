@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.5.1\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-09T22:28:13+00:00\n"
+"POT-Creation-Date: 2026-04-10T18:01:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -159,12 +159,12 @@ msgid "Marketplace"
 msgstr ""
 
 #. translators: 1: The current class. 2: 'init'.
-#: inc/admin-pages/class-base-admin-page.php:179
+#: inc/admin-pages/class-base-admin-page.php:190
 #, php-format
 msgid "Admin page %1$s loaded too early. Admin page should be loaded at the %2$s action or later."
 msgstr ""
 
-#: inc/admin-pages/class-base-admin-page.php:658
+#: inc/admin-pages/class-base-admin-page.php:669
 msgid "Documentation"
 msgstr ""
 
@@ -183,13 +183,13 @@ msgid "Menu Icon"
 msgstr ""
 
 #: inc/admin-pages/class-base-customer-facing-admin-page.php:153
-#: inc/ui/class-base-element.php:851
+#: inc/ui/class-base-element.php:856
 msgid "Reset Settings"
 msgstr ""
 
 #: inc/admin-pages/class-base-customer-facing-admin-page.php:160
 #: inc/admin-pages/class-template-previewer-customize-admin-page.php:290
-#: inc/ui/class-base-element.php:858
+#: inc/ui/class-base-element.php:863
 #: inc/ui/class-billing-info-element.php:344
 #: inc/ui/class-current-site-element.php:443
 msgid "Save Changes"
@@ -499,7 +499,7 @@ msgstr ""
 #: inc/admin-pages/class-checkout-form-edit-admin-page.php:858
 #: inc/admin-pages/class-email-template-customize-admin-page.php:244
 #: inc/admin-pages/class-placeholders-admin-page.php:112
-#: inc/checkout/signup-fields/class-base-signup-field.php:510
+#: inc/checkout/signup-fields/class-base-signup-field.php:515
 #: inc/list-tables/class-broadcast-list-table.php:418
 #: inc/list-tables/class-email-list-table.php:197
 #: inc/ui/class-simple-text-element.php:132
@@ -1287,7 +1287,7 @@ msgid "Customer Options"
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:744
-#: inc/admin-pages/class-dashboard-admin-page.php:183
+#: inc/admin-pages/class-dashboard-admin-page.php:188
 #: inc/admin-pages/class-domain-edit-admin-page.php:319
 #: inc/admin-pages/class-email-edit-admin-page.php:298
 #: inc/admin-pages/class-invoice-template-customize-admin-page.php:193
@@ -1626,95 +1626,95 @@ msgstr ""
 msgid "Export as CSV"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:140
+#: inc/admin-pages/class-dashboard-admin-page.php:145
 msgid "Last 7 days"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:145
+#: inc/admin-pages/class-dashboard-admin-page.php:150
 msgid "Last 30 days"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:150
+#: inc/admin-pages/class-dashboard-admin-page.php:155
 msgid "Year to date"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:233
+#: inc/admin-pages/class-dashboard-admin-page.php:238
 msgid "Our dashboard"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:235
+#: inc/admin-pages/class-dashboard-admin-page.php:240
 msgid "This is the <strong>Ultimate Multisite Dashboard</strong>, where you will find most of the important information you will need regarding your business' performance."
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:240
+#: inc/admin-pages/class-dashboard-admin-page.php:245
 msgid "Learning more"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:242
+#: inc/admin-pages/class-dashboard-admin-page.php:247
 msgid "Most of the Ultimate Multisite admin pages will contain a link like this one at the top. These will link directly to the relevant knowledge base page on the Ultimate Multisite site."
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:251
+#: inc/admin-pages/class-dashboard-admin-page.php:256
 msgid "It's all about growth!"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:253
+#: inc/admin-pages/class-dashboard-admin-page.php:258
 msgid "This graph allows you to follow how your monthly recurring revenue is growing this year."
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:262
+#: inc/admin-pages/class-dashboard-admin-page.php:267
 msgid "Date-range support"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:264
+#: inc/admin-pages/class-dashboard-admin-page.php:269
 msgid "Checking statistics and comparing data for different periods is key in maintaining a good grasp on your business."
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:265
+#: inc/admin-pages/class-dashboard-admin-page.php:270
 msgid "You can use the date-range selectors to have access to just the data you need and nothing more."
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:289
+#: inc/admin-pages/class-dashboard-admin-page.php:294
 msgid "Monthly Recurring Revenue Growth"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:291
+#: inc/admin-pages/class-dashboard-admin-page.php:296
 #: views/dashboard-statistics/widget-revenue.php:71
 msgid "Revenue"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:294
+#: inc/admin-pages/class-dashboard-admin-page.php:299
 msgid "Signups by Countries"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:296
+#: inc/admin-pages/class-dashboard-admin-page.php:301
 msgid "Signups by Form"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:298
+#: inc/admin-pages/class-dashboard-admin-page.php:303
 msgid "Most Visited Sites"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:300
+#: inc/admin-pages/class-dashboard-admin-page.php:305
 #: views/dashboard-statistics/widget-new-accounts.php:19
 #: views/dashboard-statistics/widget-new-accounts.php:28
 msgid "New Memberships"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:483
+#: inc/admin-pages/class-dashboard-admin-page.php:488
 msgid "No Product"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:548
+#: inc/admin-pages/class-dashboard-admin-page.php:553
 msgid "New MRR"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:549
+#: inc/admin-pages/class-dashboard-admin-page.php:554
 msgid "Cancellations"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:571
-#: inc/admin-pages/class-dashboard-admin-page.php:593
+#: inc/admin-pages/class-dashboard-admin-page.php:576
+#: inc/admin-pages/class-dashboard-admin-page.php:598
 #: inc/admin-pages/class-shortcodes-admin-page.php:105
 #: inc/admin-pages/class-site-edit-admin-page.php:668
 #: inc/admin-pages/class-system-info-admin-page.php:177
@@ -1725,7 +1725,7 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:582
+#: inc/admin-pages/class-dashboard-admin-page.php:587
 #: inc/admin-pages/class-migration-alert-admin-page.php:103
 #: inc/admin-pages/class-setup-wizard-admin-page.php:290
 #: inc/admin-pages/class-setup-wizard-admin-page.php:639
@@ -1738,7 +1738,7 @@ msgstr ""
 msgid "Ultimate Multisite"
 msgstr ""
 
-#: inc/admin-pages/class-dashboard-admin-page.php:651
+#: inc/admin-pages/class-dashboard-admin-page.php:656
 msgid "CSV"
 msgstr ""
 
@@ -3047,7 +3047,7 @@ msgstr ""
 
 #: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:155
 #: inc/integrations/class-integration-registry.php:363
-#: inc/integrations/host-providers/class-base-host-provider.php:213
+#: inc/integrations/host-providers/class-base-host-provider.php:218
 msgid "Configuration"
 msgstr ""
 
@@ -3101,7 +3101,7 @@ msgstr ""
 #: inc/admin-pages/class-invoice-template-customize-admin-page.php:203
 #: inc/admin-pages/class-invoice-template-customize-admin-page.php:287
 #: inc/admin-pages/class-product-edit-admin-page.php:299
-#: inc/invoices/class-invoice.php:366
+#: inc/invoices/class-invoice.php:414
 msgid "Paid"
 msgstr ""
 
@@ -4987,7 +4987,7 @@ msgstr ""
 
 #: inc/admin-pages/class-setup-wizard-admin-page.php:647
 #: inc/integrations/class-integration-registry.php:353
-#: inc/integrations/host-providers/class-base-host-provider.php:204
+#: inc/integrations/host-providers/class-base-host-provider.php:209
 msgid "Activated"
 msgstr ""
 
@@ -7530,7 +7530,7 @@ msgstr ""
 #: inc/apis/trait-rest-api.php:175
 #: inc/apis/trait-rest-api.php:329
 #: inc/apis/trait-rest-api.php:387
-#: inc/models/class-base-model.php:645
+#: inc/models/class-base-model.php:650
 #: inc/models/class-site.php:1645
 msgid "Item not found."
 msgstr ""
@@ -8153,130 +8153,130 @@ msgstr ""
 msgid "every %1$s %2$s"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:311
+#: inc/checkout/signup-fields/class-base-signup-field.php:316
 msgid "This is a site-related field. For that reason, this field will not show up when no plans are present on the shopping cart."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:323
+#: inc/checkout/signup-fields/class-base-signup-field.php:328
 msgid "This is a customer-related field. For that reason, this field will not show up when the user is logged and already has a customer on file."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:443
+#: inc/checkout/signup-fields/class-base-signup-field.php:448
 msgid "Field ID"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:444
+#: inc/checkout/signup-fields/class-base-signup-field.php:449
 msgid "e.g. info-name"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:445
+#: inc/checkout/signup-fields/class-base-signup-field.php:450
 msgid "Only alpha-numeric and hyphens allowed."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:446
+#: inc/checkout/signup-fields/class-base-signup-field.php:451
 msgid "The ID of the field. This is used to reference the field."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:456
+#: inc/checkout/signup-fields/class-base-signup-field.php:461
 msgid "Field Label"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:457
+#: inc/checkout/signup-fields/class-base-signup-field.php:462
 msgid "e.g. Your Name"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:458
+#: inc/checkout/signup-fields/class-base-signup-field.php:463
 msgid "This is what your customer see as the field title."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:459
+#: inc/checkout/signup-fields/class-base-signup-field.php:464
 msgid "Leave blank to hide the field label. You can also set a placeholder value and tip in the \"Additional Settings\" tab."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:468
+#: inc/checkout/signup-fields/class-base-signup-field.php:473
 msgid "Field Placeholder"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:469
+#: inc/checkout/signup-fields/class-base-signup-field.php:474
 msgid "e.g. Placeholder value"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:470
+#: inc/checkout/signup-fields/class-base-signup-field.php:475
 msgid "This value appears inside the field, as an example of how to fill it."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:480
+#: inc/checkout/signup-fields/class-base-signup-field.php:485
 msgid "Just like this!"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:485
+#: inc/checkout/signup-fields/class-base-signup-field.php:490
 msgid "Field Tooltip"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:486
+#: inc/checkout/signup-fields/class-base-signup-field.php:491
 msgid "e.g. This field is great, be sure to fill it."
 msgstr ""
 
 #. translators: %is is the icon for a question mark.
-#: inc/checkout/signup-fields/class-base-signup-field.php:488
+#: inc/checkout/signup-fields/class-base-signup-field.php:493
 #, php-format
 msgid "Any text entered here will be shown when the customer hovers the %s icon next to the field label."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:500
+#: inc/checkout/signup-fields/class-base-signup-field.php:505
 #: views/shortcodes/shortcodes.php:56
 msgid "Default Value"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:501
+#: inc/checkout/signup-fields/class-base-signup-field.php:506
 msgid "e.g. None"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:521
+#: inc/checkout/signup-fields/class-base-signup-field.php:526
 msgid "Field Length"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:527
+#: inc/checkout/signup-fields/class-base-signup-field.php:532
 msgid "Min"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:536
+#: inc/checkout/signup-fields/class-base-signup-field.php:541
 msgid "Max"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:547
+#: inc/checkout/signup-fields/class-base-signup-field.php:552
 msgid "Save As"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:548
+#: inc/checkout/signup-fields/class-base-signup-field.php:553
 msgid "Select how you want to save this piece of meta data. You can attach it to the customer or the site as site meta or as site option."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:554
+#: inc/checkout/signup-fields/class-base-signup-field.php:559
 msgid "Customer Meta"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:555
+#: inc/checkout/signup-fields/class-base-signup-field.php:560
 msgid "User Meta"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:556
+#: inc/checkout/signup-fields/class-base-signup-field.php:561
 msgid "Site Meta"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:557
+#: inc/checkout/signup-fields/class-base-signup-field.php:562
 msgid "Site Option"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:558
+#: inc/checkout/signup-fields/class-base-signup-field.php:563
 msgid "Do not save"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:567
+#: inc/checkout/signup-fields/class-base-signup-field.php:572
 msgid "Required"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:568
+#: inc/checkout/signup-fields/class-base-signup-field.php:573
 msgid "Mark this field as required. The checkout will not proceed unless this field is filled."
 msgstr ""
 
@@ -16257,23 +16257,23 @@ msgstr ""
 msgid "Use Ultimate Multisite default"
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:597
+#: inc/gateways/class-base-gateway.php:602
 msgid "This gateway does not support payment verification."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:701
+#: inc/gateways/class-base-gateway.php:706
 msgid "The current payment integration will be cancelled."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:704
+#: inc/gateways/class-base-gateway.php:709
 msgid "You will receive a new invoice on the next billing cycle."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:706
+#: inc/gateways/class-base-gateway.php:711
 msgid "The customer will receive a new invoice on the next billing cycle."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:712
+#: inc/gateways/class-base-gateway.php:717
 msgid "The current payment integration will be updated."
 msgstr ""
 
@@ -17831,26 +17831,26 @@ msgstr ""
 
 #. translators: %s is the name of a host provider (e.g. Cloudways, WPMUDev, Closte...).
 #: inc/integrations/class-integration-registry.php:366
-#: inc/integrations/host-providers/class-base-host-provider.php:216
+#: inc/integrations/host-providers/class-base-host-provider.php:221
 #, php-format
 msgid "%s Integration"
 msgstr ""
 
 #: inc/integrations/class-integration-registry.php:370
-#: inc/integrations/host-providers/class-base-host-provider.php:220
+#: inc/integrations/host-providers/class-base-host-provider.php:225
 msgid "Go to the setup wizard to setup this integration."
 msgstr ""
 
 #. translators: %1$s will be replaced with the integration title. E.g. RunCloud
 #: inc/integrations/class-integration-registry.php:402
-#: inc/integrations/host-providers/class-base-host-provider.php:247
+#: inc/integrations/host-providers/class-base-host-provider.php:252
 #, php-format
 msgid "It looks like you are using %1$s as your hosting provider, yet the %1$s integration module is not active. In order for the domain mapping integration to work with %1$s, you might want to activate that module."
 msgstr ""
 
 #. translators: %s is the integration name.
 #: inc/integrations/class-integration-registry.php:407
-#: inc/integrations/host-providers/class-base-host-provider.php:254
+#: inc/integrations/host-providers/class-base-host-provider.php:259
 #, php-format
 msgid "Activate %s"
 msgstr ""
@@ -17864,20 +17864,20 @@ msgstr ""
 #. translators: %s is the integration name.
 #. translators: %s is the integration name
 #: inc/integrations/class-integration-registry.php:425
-#: inc/integrations/host-providers/class-base-host-provider.php:287
+#: inc/integrations/host-providers/class-base-host-provider.php:292
 #, php-format
 msgid "Setup %s"
 msgstr ""
 
 #. translators: %1$s will be replaced with the integration title. E.g. RunCloud.
-#: inc/integrations/host-providers/class-base-host-provider.php:280
+#: inc/integrations/host-providers/class-base-host-provider.php:285
 #, php-format
 msgid "It looks like you are using %1$s as your hosting provider, yet the %1$s integration module was not properly setup. In order for the domain mapping integration to work with %1$s, you need to configure that module."
 msgstr ""
 
 #. translators: %s is the name of the integration e.g. RunCloud
 #. translators: %s: hosting provider name.
-#: inc/integrations/host-providers/class-base-host-provider.php:564
+#: inc/integrations/host-providers/class-base-host-provider.php:569
 #: inc/integrations/providers/closte/class-closte-domain-mapping.php:59
 #: inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php:58
 #: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:57
@@ -17893,7 +17893,7 @@ msgstr ""
 
 #. translators: %s is the name of the integration e.g. RunCloud
 #. translators: %s: hosting provider name.
-#: inc/integrations/host-providers/class-base-host-provider.php:572
+#: inc/integrations/host-providers/class-base-host-provider.php:577
 #: inc/integrations/providers/closte/class-closte-domain-mapping.php:61
 #: inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php:60
 #: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:59
@@ -17906,19 +17906,19 @@ msgid "Fetch and install a SSL certificate on %s platform after the domain is ad
 msgstr ""
 
 #. translators: %s is the name of the integration e.g. RunCloud
-#: inc/integrations/host-providers/class-base-host-provider.php:576
+#: inc/integrations/host-providers/class-base-host-provider.php:581
 #, php-format
 msgid "Fetch and install a SSL certificate on %s platform after the domain is added. This needs to be done manually."
 msgstr ""
 
-#: inc/integrations/host-providers/class-base-host-provider.php:647
+#: inc/integrations/host-providers/class-base-host-provider.php:652
 msgid "No description provided."
 msgstr ""
 
-#: inc/integrations/host-providers/class-base-host-provider.php:686
-#: inc/integrations/host-providers/class-base-host-provider.php:705
-#: inc/integrations/host-providers/class-base-host-provider.php:725
-#: inc/integrations/host-providers/class-base-host-provider.php:744
+#: inc/integrations/host-providers/class-base-host-provider.php:691
+#: inc/integrations/host-providers/class-base-host-provider.php:710
+#: inc/integrations/host-providers/class-base-host-provider.php:730
+#: inc/integrations/host-providers/class-base-host-provider.php:749
 msgid "DNS record management is not supported by this hosting provider."
 msgstr ""
 
@@ -19062,7 +19062,7 @@ msgstr ""
 msgid "Your server's PHP and WordPress memory limits are too low to perform this check. You might need to contact your host provider and ask the PHP memory limit in particular to be raised."
 msgstr ""
 
-#: inc/invoices/class-invoice.php:189
+#: inc/invoices/class-invoice.php:237
 #: views/emails/admin/payment-received.php:64
 #: views/emails/customer/payment-received.php:49
 msgid "Invoice"
@@ -21315,11 +21315,11 @@ msgstr ""
 msgid "Webhook not found."
 msgstr ""
 
-#: inc/models/class-base-model.php:186
+#: inc/models/class-base-model.php:191
 msgid "You can only use numeric fields to generate hashes."
 msgstr ""
 
-#: inc/models/class-base-model.php:765
+#: inc/models/class-base-model.php:770
 msgid "This method expects an array as argument."
 msgstr ""
 
@@ -22223,43 +22223,43 @@ msgstr ""
 msgid "Leave blank to hide the title completely."
 msgstr ""
 
-#: inc/ui/class-base-element.php:761
+#: inc/ui/class-base-element.php:766
 msgid "Result"
 msgstr ""
 
-#: inc/ui/class-base-element.php:766
+#: inc/ui/class-base-element.php:771
 msgid "Copy Shortcode"
 msgstr ""
 
-#: inc/ui/class-base-element.php:815
+#: inc/ui/class-base-element.php:820
 msgid "Hide Element"
 msgstr ""
 
-#: inc/ui/class-base-element.php:816
+#: inc/ui/class-base-element.php:821
 msgid "Be careful. Hiding an element from the account page might remove important functionality from your customers' reach."
 msgstr ""
 
-#: inc/ui/class-base-element.php:1082
+#: inc/ui/class-base-element.php:1087
 msgid "An element can not be loaded as inline content unless the get_current_screen() function is already available."
 msgstr ""
 
-#: inc/ui/class-base-element.php:1239
+#: inc/ui/class-base-element.php:1244
 msgid "Customize this element"
 msgstr ""
 
-#: inc/ui/class-base-element.php:1241
+#: inc/ui/class-base-element.php:1246
 msgid ", or"
 msgstr ""
 
-#: inc/ui/class-base-element.php:1243
+#: inc/ui/class-base-element.php:1248
 msgid "generate a shortcode"
 msgstr ""
 
-#: inc/ui/class-base-element.php:1245
+#: inc/ui/class-base-element.php:1250
 msgid "to use it on the front-end!"
 msgstr ""
 
-#: inc/ui/class-base-element.php:1246
+#: inc/ui/class-base-element.php:1251
 msgid "You are seeing this because you are a super admin"
 msgstr ""
 
@@ -22384,43 +22384,31 @@ msgstr ""
 msgid "Registration is closed for your location."
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:156
-msgid "Search anything..."
-msgstr ""
-
-#: inc/ui/class-command-palette-manager.php:157
-msgid "No results found"
-msgstr ""
-
-#: inc/ui/class-command-palette-manager.php:158
-msgid "Type at least 2 characters to search"
-msgstr ""
-
-#: inc/ui/class-command-palette-manager.php:218
+#: inc/ui/class-command-palette-manager.php:222
 msgid "Tools"
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:219
+#: inc/ui/class-command-palette-manager.php:223
 msgid "Tools and utilities for managing your network."
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:228
+#: inc/ui/class-command-palette-manager.php:232
 msgid "Command Palette"
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:229
+#: inc/ui/class-command-palette-manager.php:233
 msgid "Quick navigation and search using WordPress Command Palette (Ctrl/Cmd+K)."
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:238
+#: inc/ui/class-command-palette-manager.php:242
 msgid "Custom Links"
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:239
+#: inc/ui/class-command-palette-manager.php:243
 msgid "Add custom links to the Command Palette. Add one per line, with the format \"Title : URL\"."
 msgstr ""
 
-#: inc/ui/class-command-palette-manager.php:240
+#: inc/ui/class-command-palette-manager.php:244
 msgid "My Custom Link : https://example.com"
 msgstr ""
 
@@ -26475,15 +26463,15 @@ msgstr ""
 msgid "Support for 3rd party plugins (i.e. plugins you install yourself later on)"
 msgstr ""
 
-#: assets/js/command-palette.js:244
+#: assets/js/command-palette.js:376
 msgid "Ultimate Multisite Dashboard"
 msgstr ""
 
-#: assets/js/command-palette.js:257
+#: assets/js/command-palette.js:389
 msgid "Ultimate Multisite Settings"
 msgstr ""
 
-#: assets/js/command-palette.js:270
+#: assets/js/command-palette.js:402
 msgid "System Information"
 msgstr ""
 

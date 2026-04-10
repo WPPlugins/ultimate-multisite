@@ -20,6 +20,11 @@ defined('ABSPATH') || exit;
  * For more info on actual implementations,
  * check the Gateway_Manual class and the Gateway_Stripe class.
  *
+ * @extensible External addons (e.g. WooCommerce, custom gateways) extend this class.
+ *             Do NOT add PHP return type declarations to public methods — it will
+ *             cause a fatal Compile Error in any addon that overrides the method
+ *             without the matching return type. Use @return PHPDoc tags instead.
+ *
  * @since 2.0.0
  */
 abstract class Base_Gateway {
@@ -165,7 +170,7 @@ abstract class Base_Gateway {
 	 * @param \WP_Ultimo\Checkout\Cart $order The order.
 	 * @return void
 	 */
-	public function set_order($order): void {
+	public function set_order($order) {
 
 		if (null === $order) {
 			return;
@@ -209,7 +214,7 @@ abstract class Base_Gateway {
 	 * @param \WP_Ultimo\Models\Membership $membership The membership.
 	 * @return array{brand: string, last4: string}|null Payment method info, or null.
 	 */
-	public function get_payment_method_display($membership): ?array {
+	public function get_payment_method_display($membership) {
 		unset($membership);
 		return null;
 	}
@@ -568,7 +573,7 @@ abstract class Base_Gateway {
 	 * @since 2.0.0
 	 * @return bool
 	 */
-	public function supports_payment_polling(): bool {
+	public function supports_payment_polling() {
 
 		return false;
 	}
@@ -589,7 +594,7 @@ abstract class Base_Gateway {
 	 * @param int $payment_id The local payment ID to verify.
 	 * @return array{success: bool, status: string, message: string}
 	 */
-	public function verify_and_complete_payment(int $payment_id): array {
+	public function verify_and_complete_payment($payment_id) {
 
 		return [
 			'success' => false,
@@ -608,7 +613,7 @@ abstract class Base_Gateway {
 	 * @param string $gateway_payment_id The gateway payment id.
 	 * @return string
 	 */
-	public function get_payment_url_on_gateway($gateway_payment_id): string {
+	public function get_payment_url_on_gateway($gateway_payment_id) {
 		unset($gateway_payment_id);
 		return '';
 	}
@@ -623,7 +628,7 @@ abstract class Base_Gateway {
 	 * @param string $gateway_subscription_id The gateway subscription id.
 	 * @return string
 	 */
-	public function get_subscription_url_on_gateway($gateway_subscription_id): string {
+	public function get_subscription_url_on_gateway($gateway_subscription_id) {
 		unset($gateway_subscription_id);
 		return '';
 	}
@@ -638,7 +643,7 @@ abstract class Base_Gateway {
 	 * @param string $gateway_customer_id The gateway customer id.
 	 * @return string
 	 */
-	public function get_customer_url_on_gateway($gateway_customer_id): string {
+	public function get_customer_url_on_gateway($gateway_customer_id) {
 		unset($gateway_customer_id);
 		return '';
 	}
@@ -816,7 +821,7 @@ abstract class Base_Gateway {
 	 * @param string $message The error message.
 	 * @return void
 	 */
-	public function redirect_with_error(string $message): void {
+	public function redirect_with_error($message) {
 
 		$url = remove_query_arg(['wu-confirm', 'payment', 'token', 'PayerID', 'ba_token', 'subscription_id', 'status'], $this->return_url ?: wu_get_current_url());
 
@@ -853,7 +858,7 @@ abstract class Base_Gateway {
 	 * @param \WP_Ultimo\Models\Payment $payment The payment.
 	 * @return void
 	 */
-	public function set_payment($payment): void {
+	public function set_payment($payment) {
 
 		$this->payment = $payment;
 	}
@@ -865,7 +870,7 @@ abstract class Base_Gateway {
 	 * @param \WP_Ultimo\Models\Membership $membership The membership.
 	 * @return void
 	 */
-	public function set_membership($membership): void {
+	public function set_membership($membership) {
 
 		$this->membership = $membership;
 	}
@@ -877,7 +882,7 @@ abstract class Base_Gateway {
 	 * @param \WP_Ultimo\Models\Customer $customer The customer.
 	 * @return void
 	 */
-	public function set_customer($customer): void {
+	public function set_customer($customer) {
 
 		$this->customer = $customer;
 	}
@@ -891,7 +896,7 @@ abstract class Base_Gateway {
 	 * @param \WP_Ultimo\Models\Membership $membership The membership object.
 	 * @return void
 	 */
-	public function trigger_payment_processed($payment, $membership = null): void {
+	public function trigger_payment_processed($payment, $membership = null) {
 
 		if (null === $membership) {
 			$membership = $payment->get_membership();
