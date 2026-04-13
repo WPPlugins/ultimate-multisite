@@ -2251,6 +2251,8 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Integrations\\Providers\\Cloudflare\\Cloudflare_Integration' => __DIR__ . '/../..' . '/inc/integrations/providers/cloudflare/class-cloudflare-integration.php',
         'WP_Ultimo\\Integrations\\Providers\\Cloudways\\Cloudways_Domain_Mapping' => __DIR__ . '/../..' . '/inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php',
         'WP_Ultimo\\Integrations\\Providers\\Cloudways\\Cloudways_Integration' => __DIR__ . '/../..' . '/inc/integrations/providers/cloudways/class-cloudways-integration.php',
+        'WP_Ultimo\\Integrations\\Providers\\CyberPanel\\CyberPanel_Domain_Mapping' => __DIR__ . '/../..' . '/inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php',
+        'WP_Ultimo\\Integrations\\Providers\\CyberPanel\\CyberPanel_Integration' => __DIR__ . '/../..' . '/inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php',
         'WP_Ultimo\\Integrations\\Providers\\Enhance\\Enhance_Domain_Mapping' => __DIR__ . '/../..' . '/inc/integrations/providers/enhance/class-enhance-domain-mapping.php',
         'WP_Ultimo\\Integrations\\Providers\\Enhance\\Enhance_Integration' => __DIR__ . '/../..' . '/inc/integrations/providers/enhance/class-enhance-integration.php',
         'WP_Ultimo\\Integrations\\Providers\\GridPane\\GridPane_Domain_Mapping' => __DIR__ . '/../..' . '/inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php',

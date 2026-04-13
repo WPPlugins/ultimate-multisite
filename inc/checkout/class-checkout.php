@@ -1962,8 +1962,13 @@ class Checkout {
 
 		/*
 		 * Get the default gateway.
+		 *
+		 * Only pre-select when there is exactly one active gateway so
+		 * the user is not surprised by branded buttons (e.g. PayPal)
+		 * before they have made a choice.
 		 */
-		$default_gateway = current(array_keys(wu_get_active_gateway_as_options()));
+		$active_gateways = array_keys(wu_get_active_gateway_as_options());
+		$default_gateway = count($active_gateways) === 1 ? current($active_gateways) : '';
 
 		$d = wu_get_site_domain_and_path('replace');
 
@@ -2011,7 +2016,7 @@ class Checkout {
 			'site_url'           => $this->request_or_session('site_url') === 'autogenerate' ? '' : $this->request_or_session('site_url'),
 			'site_domain'        => $this->request_or_session('site_domain', preg_replace('#^https?://#', '', $site_domain)),
 			'is_subdomain'       => is_subdomain_install(),
-			'gateway'            => wu_request('gateway', $default_gateway),
+			'gateway'            => $this->request_or_session('gateway', $default_gateway),
 			'needs_billing_info' => true,
 			'auto_renew'         => true,
 			'products'           => array_unique($products),
@@ -2214,7 +2219,7 @@ class Checkout {
 		 * validator does not block submission on a field that is never shown.
 		 */
 		if ($this->form_has_auto_generate_password()) {
-			unset($raw_rules['password'], $raw_rules['password_conf'], $raw_rules['valid_password']);
+			unset($raw_rules['password'], $raw_rules['password_conf']);
 		}
 
 		/*
@@ -2360,7 +2365,6 @@ class Checkout {
 			'template_id'                => 'integer|site_template',
 			'products'                   => 'products',
 			'gateway'                    => '',
-			'valid_password'             => $auto_generate_password ? '' : 'accepted',
 			'billing_country'            => 'country|required_with:billing_country',
 			'billing_zip_code'           => 'required_with:billing_zip_code',
 			'billing_state'              => 'state',
@@ -2421,6 +2425,17 @@ class Checkout {
 			'products',
 		];
 
+		/*
+		 * Maps checkout field IDs to their corresponding validation-rule
+		 * keys when the two differ. For example the "template_selection"
+		 * signup field submits its value as "template_id" in the POST data,
+		 * so a `required` attribute on that field must target the
+		 * "template_id" rule — not "template_selection".
+		 */
+		$field_to_rule_key = [
+			'template_selection' => 'template_id',
+		];
+
 		/**
 		 * Add the additional required fields.
 		 */
@@ -2429,10 +2444,26 @@ class Checkout {
 			 * General required fields
 			 */
 			if (wu_get_isset($field, 'required') && wu_get_isset($field, 'id')) {
-				if (isset($validation_rules[ $field['id'] ])) {
-					$validation_rules[ $field['id'] ] .= '|required';
+				$rule_key = $field_to_rule_key[ $field['id'] ] ?? $field['id'];
+
+				if (isset($validation_rules[ $rule_key ])) {
+					$validation_rules[ $rule_key ] .= '|required';
 				} else {
-					$validation_rules[ $field['id'] ] = 'required';
+					$validation_rules[ $rule_key ] = 'required';
+				}
+
+				/*
+				 * For template_id the `required` rule alone is not enough
+				 * because Rakit considers integer 0 as "present". Add min:1
+				 * so the checkout rejects template_id=0 when the form
+				 * includes a required template selection field.
+				 *
+				 * Admin/network site creation does not go through checkout
+				 * validation, so blank (no-template) sites can still be
+				 * created from the network admin.
+				 */
+				if ('template_id' === $rule_key) {
+					$validation_rules[ $rule_key ] .= '|min:1';
 				}
 			}
 
@@ -2508,8 +2539,7 @@ class Checkout {
 			[
 				'password_conf'              => __('Password confirmation', 'ultimate-multisite'),
 				'email_address_confirmation' => __('Email confirmation', 'ultimate-multisite'),
-				'template_id'                => __('Template ID', 'ultimate-multisite'),
-				'valid_password'             => __('Valid password', 'ultimate-multisite'),
+				'template_id'                => __('Template Selection', 'ultimate-multisite'),
 				'products'                   => __('Products', 'ultimate-multisite'),
 				'gateway'                    => __('Payment Gateway', 'ultimate-multisite'),
 			],
@@ -2528,11 +2558,7 @@ class Checkout {
 		$validator->validate($stack, $rules, $validation_aliases);
 
 		if ($validator->fails()) {
-			$errors = $validator->get_errors();
-
-			$errors->remove('valid_password');
-
-			return $errors;
+			return $validator->get_errors();
 		}
 
 		return true;

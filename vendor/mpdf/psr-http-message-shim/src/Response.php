@@ -64,17 +64,17 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		$this->protocol = $version;
 	}
 
-	public function getStatusCode()
+	public function getStatusCode(): int
 	{
 		return $this->statusCode;
 	}
 
-	public function getReasonPhrase()
+	public function getReasonPhrase(): string
 	{
 		return $this->reasonPhrase;
 	}
 
-	public function withStatus($code, $reasonPhrase = '')
+	public function withStatus(int $code, string $reasonPhrase = ''): \Psr\Http\Message\ResponseInterface
 	{
 		if (!\is_int($code) && !\is_string($code)) {
 			throw new \InvalidArgumentException('Status code has to be an integer');
@@ -95,12 +95,12 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $new;
 	}
 
-	public function getProtocolVersion()
+	public function getProtocolVersion(): string
 	{
 		return $this->protocol;
 	}
 
-	public function withProtocolVersion($version)
+	public function withProtocolVersion(string $version): \Psr\Http\Message\MessageInterface
 	{
 		if ($this->protocol === $version) {
 			return $this;
@@ -112,17 +112,17 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $new;
 	}
 
-	public function getHeaders()
+	public function getHeaders(): array
 	{
 		return $this->headers;
 	}
 
-	public function hasHeader($header)
+	public function hasHeader(string $header): bool
 	{
 		return isset($this->headerNames[strtolower($header)]);
 	}
 
-	public function getHeader($header)
+	public function getHeader(string $header): array
 	{
 		$header = strtolower($header);
 
@@ -135,12 +135,12 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $this->headers[$header];
 	}
 
-	public function getHeaderLine($header)
+	public function getHeaderLine(string $header): string
 	{
 		return implode(', ', $this->getHeader($header));
 	}
 
-	public function withHeader($header, $value)
+	public function withHeader(string $header, $value): \Psr\Http\Message\MessageInterface
 	{
 		if (!is_array($value)) {
 			$value = [$value];
@@ -159,7 +159,7 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $new;
 	}
 
-	public function withAddedHeader($header, $value)
+	public function withAddedHeader(string $header, $value): \Psr\Http\Message\MessageInterface
 	{
 		if (!is_array($value)) {
 			$value = [$value];
@@ -180,7 +180,7 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $new;
 	}
 
-	public function withoutHeader($header)
+	public function withoutHeader(string $header): \Psr\Http\Message\MessageInterface
 	{
 		$normalized = strtolower($header);
 
@@ -196,7 +196,7 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $new;
 	}
 
-	public function getBody()
+	public function getBody(): \Psr\Http\Message\StreamInterface
 	{
 		if (!$this->stream) {
 			$this->stream = Stream::create('');
@@ -205,7 +205,7 @@ class Response implements \Psr\Http\Message\ResponseInterface
 		return $this->stream;
 	}
 
-	public function withBody(StreamInterface $body)
+	public function withBody(\Psr\Http\Message\StreamInterface $body): \Psr\Http\Message\MessageInterface
 	{
 		if ($body === $this->stream) {
 			return $this;

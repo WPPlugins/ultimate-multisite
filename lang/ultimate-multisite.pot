@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.5.2\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-10T18:01:01+00:00\n"
+"POT-Creation-Date: 2026-04-13T23:51:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -499,7 +499,7 @@ msgstr ""
 #: inc/admin-pages/class-checkout-form-edit-admin-page.php:858
 #: inc/admin-pages/class-email-template-customize-admin-page.php:244
 #: inc/admin-pages/class-placeholders-admin-page.php:112
-#: inc/checkout/signup-fields/class-base-signup-field.php:515
+#: inc/checkout/signup-fields/class-base-signup-field.php:518
 #: inc/list-tables/class-broadcast-list-table.php:418
 #: inc/list-tables/class-email-list-table.php:197
 #: inc/ui/class-simple-text-element.php:132
@@ -1544,7 +1544,7 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2108
+#: inc/checkout/class-checkout.php:2113
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
@@ -1580,7 +1580,7 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2109
+#: inc/checkout/class-checkout.php:2114
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
@@ -3046,7 +3046,7 @@ msgid "Instructions"
 msgstr ""
 
 #: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:155
-#: inc/integrations/class-integration-registry.php:363
+#: inc/integrations/class-integration-registry.php:365
 #: inc/integrations/host-providers/class-base-host-provider.php:218
 msgid "Configuration"
 msgstr ""
@@ -3230,7 +3230,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2513
+#: inc/checkout/class-checkout.php:2543
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -4986,7 +4986,7 @@ msgid "WordPress Cron"
 msgstr ""
 
 #: inc/admin-pages/class-setup-wizard-admin-page.php:647
-#: inc/integrations/class-integration-registry.php:353
+#: inc/integrations/class-integration-registry.php:355
 #: inc/integrations/host-providers/class-base-host-provider.php:209
 msgid "Activated"
 msgstr ""
@@ -5447,7 +5447,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2113
+#: inc/checkout/class-checkout.php:2118
 #: inc/objects/class-billing-address.php:312
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5455,13 +5455,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2115
+#: inc/checkout/class-checkout.php:2120
 #: inc/objects/class-billing-address.php:322
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2116
+#: inc/checkout/class-checkout.php:2121
 msgid "City"
 msgstr ""
 
@@ -7531,7 +7531,7 @@ msgstr ""
 #: inc/apis/trait-rest-api.php:329
 #: inc/apis/trait-rest-api.php:387
 #: inc/models/class-base-model.php:650
-#: inc/models/class-site.php:1645
+#: inc/models/class-site.php:1709
 msgid "Item not found."
 msgstr ""
 
@@ -7768,59 +7768,59 @@ msgid "Something went wrong"
 msgstr ""
 
 #. translators: %1$s and %2$s are <strong></strong> HTML tags
-#: inc/checkout/class-checkout-pages.php:493
+#: inc/checkout/class-checkout-pages.php:502
 #, php-format
 msgid "Your email address is not yet verified. Your site %1$s will only be activated %2$s after your email address is verified. Check your inbox and verify your email address."
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:497
+#: inc/checkout/class-checkout-pages.php:506
 msgid "Resend verification email →"
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:765
+#: inc/checkout/class-checkout-pages.php:774
 msgid "Ultimate Multisite - Register Page"
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:766
+#: inc/checkout/class-checkout-pages.php:775
 msgid "Ultimate Multisite - Login Page"
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:767
+#: inc/checkout/class-checkout-pages.php:776
 msgid "Ultimate Multisite - Site Blocked Page"
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:768
+#: inc/checkout/class-checkout-pages.php:777
 msgid "Ultimate Multisite - Membership Update Page"
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:769
+#: inc/checkout/class-checkout-pages.php:778
 msgid "Ultimate Multisite - New Site Page"
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:845
+#: inc/checkout/class-checkout-pages.php:854
 msgid "Verifying your payment..."
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:868
+#: inc/checkout/class-checkout-pages.php:877
 msgid "Payment confirmed! Refreshing page..."
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:870
+#: inc/checkout/class-checkout-pages.php:879
 msgid "Payment verification is taking longer than expected. Your payment may still be processing. Please refresh the page or contact support if you believe payment was made."
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:871
+#: inc/checkout/class-checkout-pages.php:880
 msgid "Error checking payment status. Retrying..."
 msgstr ""
 
-#: inc/checkout/class-checkout-pages.php:872
+#: inc/checkout/class-checkout-pages.php:881
 msgid "Checking payment status..."
 msgstr ""
 
 #: inc/checkout/class-checkout.php:754
 #: inc/checkout/class-checkout.php:762
-#: inc/checkout/class-checkout.php:2737
-#: inc/checkout/class-checkout.php:2743
+#: inc/checkout/class-checkout.php:2763
+#: inc/checkout/class-checkout.php:2769
 msgid "Payment gateway not registered."
 msgstr ""
 
@@ -7963,24 +7963,24 @@ msgstr ""
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2106
+#: inc/checkout/class-checkout.php:2111
 msgid "Email address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2107
+#: inc/checkout/class-checkout.php:2112
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2110
-#: inc/checkout/class-checkout.php:2509
+#: inc/checkout/class-checkout.php:2115
+#: inc/checkout/class-checkout.php:2540
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2111
+#: inc/checkout/class-checkout.php:2116
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2112
+#: inc/checkout/class-checkout.php:2117
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
@@ -7993,36 +7993,38 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2114
+#: inc/checkout/class-checkout.php:2119
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2510
+#: inc/checkout/class-checkout.php:2541
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2511
-msgid "Template ID"
+#: inc/checkout/class-checkout.php:2542
+#: inc/checkout/class-legacy-checkout.php:423
+#: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
+#: inc/models/class-checkout-form.php:725
+#: inc/models/class-checkout-form.php:1025
+#: inc/models/class-checkout-form.php:1661
+#: inc/models/class-checkout-form.php:1678
+msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2512
-msgid "Valid password"
-msgstr ""
-
-#: inc/checkout/class-checkout.php:2514
+#: inc/checkout/class-checkout.php:2544
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:2706
+#: inc/checkout/class-checkout.php:2732
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:2841
+#: inc/checkout/class-checkout.php:2867
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -8062,15 +8064,6 @@ msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:408
 msgid "Which one of our amazing plans you want to get?"
-msgstr ""
-
-#: inc/checkout/class-legacy-checkout.php:423
-#: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
-#: inc/models/class-checkout-form.php:725
-#: inc/models/class-checkout-form.php:1025
-#: inc/models/class-checkout-form.php:1661
-#: inc/models/class-checkout-form.php:1678
-msgid "Template Selection"
 msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:424
@@ -8153,130 +8146,130 @@ msgstr ""
 msgid "every %1$s %2$s"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:316
+#: inc/checkout/signup-fields/class-base-signup-field.php:319
 msgid "This is a site-related field. For that reason, this field will not show up when no plans are present on the shopping cart."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:328
+#: inc/checkout/signup-fields/class-base-signup-field.php:331
 msgid "This is a customer-related field. For that reason, this field will not show up when the user is logged and already has a customer on file."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:448
+#: inc/checkout/signup-fields/class-base-signup-field.php:451
 msgid "Field ID"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:449
+#: inc/checkout/signup-fields/class-base-signup-field.php:452
 msgid "e.g. info-name"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:450
+#: inc/checkout/signup-fields/class-base-signup-field.php:453
 msgid "Only alpha-numeric and hyphens allowed."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:451
+#: inc/checkout/signup-fields/class-base-signup-field.php:454
 msgid "The ID of the field. This is used to reference the field."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:461
+#: inc/checkout/signup-fields/class-base-signup-field.php:464
 msgid "Field Label"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:462
+#: inc/checkout/signup-fields/class-base-signup-field.php:465
 msgid "e.g. Your Name"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:463
+#: inc/checkout/signup-fields/class-base-signup-field.php:466
 msgid "This is what your customer see as the field title."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:464
+#: inc/checkout/signup-fields/class-base-signup-field.php:467
 msgid "Leave blank to hide the field label. You can also set a placeholder value and tip in the \"Additional Settings\" tab."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:473
+#: inc/checkout/signup-fields/class-base-signup-field.php:476
 msgid "Field Placeholder"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:474
+#: inc/checkout/signup-fields/class-base-signup-field.php:477
 msgid "e.g. Placeholder value"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:475
+#: inc/checkout/signup-fields/class-base-signup-field.php:478
 msgid "This value appears inside the field, as an example of how to fill it."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:485
+#: inc/checkout/signup-fields/class-base-signup-field.php:488
 msgid "Just like this!"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:490
+#: inc/checkout/signup-fields/class-base-signup-field.php:493
 msgid "Field Tooltip"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:491
+#: inc/checkout/signup-fields/class-base-signup-field.php:494
 msgid "e.g. This field is great, be sure to fill it."
 msgstr ""
 
 #. translators: %is is the icon for a question mark.
-#: inc/checkout/signup-fields/class-base-signup-field.php:493
+#: inc/checkout/signup-fields/class-base-signup-field.php:496
 #, php-format
 msgid "Any text entered here will be shown when the customer hovers the %s icon next to the field label."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:505
+#: inc/checkout/signup-fields/class-base-signup-field.php:508
 #: views/shortcodes/shortcodes.php:56
 msgid "Default Value"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:506
+#: inc/checkout/signup-fields/class-base-signup-field.php:509
 msgid "e.g. None"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:526
+#: inc/checkout/signup-fields/class-base-signup-field.php:529
 msgid "Field Length"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:532
+#: inc/checkout/signup-fields/class-base-signup-field.php:535
 msgid "Min"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:541
+#: inc/checkout/signup-fields/class-base-signup-field.php:544
 msgid "Max"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:552
+#: inc/checkout/signup-fields/class-base-signup-field.php:555
 msgid "Save As"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:553
+#: inc/checkout/signup-fields/class-base-signup-field.php:556
 msgid "Select how you want to save this piece of meta data. You can attach it to the customer or the site as site meta or as site option."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:559
+#: inc/checkout/signup-fields/class-base-signup-field.php:562
 msgid "Customer Meta"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:560
+#: inc/checkout/signup-fields/class-base-signup-field.php:563
 msgid "User Meta"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:561
+#: inc/checkout/signup-fields/class-base-signup-field.php:564
 msgid "Site Meta"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:562
+#: inc/checkout/signup-fields/class-base-signup-field.php:565
 msgid "Site Option"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:563
+#: inc/checkout/signup-fields/class-base-signup-field.php:566
 msgid "Do not save"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:572
+#: inc/checkout/signup-fields/class-base-signup-field.php:575
 msgid "Required"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-base-signup-field.php:573
+#: inc/checkout/signup-fields/class-base-signup-field.php:576
 msgid "Mark this field as required. The checkout will not proceed unless this field is filled."
 msgstr ""
 
@@ -8447,7 +8440,7 @@ msgstr ""
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:299
 #: inc/checkout/signup-fields/class-signup-field-steps.php:216
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:365
-#: inc/ui/class-template-switching-element.php:364
+#: inc/ui/class-template-switching-element.php:365
 msgid "Template does not exist."
 msgstr ""
 
@@ -9129,63 +9122,63 @@ msgstr ""
 msgid "Company Logo"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:117
+#: inc/class-dashboard-widgets.php:127
 msgid "Ultimate Multisite - First Steps"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:119
+#: inc/class-dashboard-widgets.php:129
 msgid "Ultimate Multisite - Summary"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:121
+#: inc/class-dashboard-widgets.php:131
 msgid "Ultimate Multisite - Activity Stream"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:128
+#: inc/class-dashboard-widgets.php:138
 msgid "Welcome!"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:130
+#: inc/class-dashboard-widgets.php:140
 msgid "Welcome to your new network dashboard!"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:131
+#: inc/class-dashboard-widgets.php:141
 msgid "You will notice that <strong>Ultimate Multisite</strong> adds a couple of useful widgets here so you can keep an eye on how your network is doing."
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:136
+#: inc/class-dashboard-widgets.php:146
 msgid "Finish your setup"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:138
+#: inc/class-dashboard-widgets.php:148
 msgid "You still have a couple of things to do configuration-wise. Check the steps on this list and make sure you complete them all."
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:147
+#: inc/class-dashboard-widgets.php:157
 msgid "Our home"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:149
+#: inc/class-dashboard-widgets.php:159
 msgid "You can always find Ultimate Multisite settings and other pages under our menu item, here on the Network-level dashboard. 😃"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:212
+#: inc/class-dashboard-widgets.php:222
 msgid "Initial Setup"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:213
+#: inc/class-dashboard-widgets.php:223
 msgid "Go through the initial Setup Wizard to configure the basic settings of your network."
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:214
+#: inc/class-dashboard-widgets.php:224
 msgid "Finish the Setup Wizard"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:215
+#: inc/class-dashboard-widgets.php:225
 msgid "Run Setup Wizard Again"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:220
+#: inc/class-dashboard-widgets.php:230
 #: inc/models/class-checkout-form.php:621
 #: inc/models/class-checkout-form.php:742
 #: inc/models/class-checkout-form.php:891
@@ -9199,35 +9192,35 @@ msgstr ""
 msgid "Payment Method"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:221
+#: inc/class-dashboard-widgets.php:231
 msgid "You will need to configure at least one payment gateway to be able to receive money from your customers."
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:222
+#: inc/class-dashboard-widgets.php:232
 msgid "Add a Payment Method"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:223
+#: inc/class-dashboard-widgets.php:233
 msgid "Edit Payment Methods"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:234
+#: inc/class-dashboard-widgets.php:244
 msgid "Your First Customer"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:235
+#: inc/class-dashboard-widgets.php:245
 msgid "Open the link below in an incognito tab and go through your newly created signup form."
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:237
+#: inc/class-dashboard-widgets.php:247
 msgid "Create a test Account"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:238
+#: inc/class-dashboard-widgets.php:248
 msgid "Create another Account"
 msgstr ""
 
-#: inc/class-dashboard-widgets.php:317
+#: inc/class-dashboard-widgets.php:327
 msgid "Forum Discussions"
 msgstr ""
 
@@ -10333,6 +10326,7 @@ msgstr ""
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:47
 #: inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php:47
 #: inc/integrations/providers/cpanel/class-cpanel-domain-mapping.php:49
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:64
 #: inc/integrations/providers/enhance/class-enhance-domain-mapping.php:46
 #: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:46
 #: inc/integrations/providers/hestia/class-hestia-domain-mapping.php:38
@@ -14507,7 +14501,7 @@ msgstr ""
 
 #: inc/database/memberships/class-membership-status.php:72
 #: inc/list-tables/class-membership-list-table.php:311
-#: inc/models/class-site.php:1584
+#: inc/models/class-site.php:1648
 msgid "Expired"
 msgstr ""
 
@@ -16245,6 +16239,10 @@ msgstr ""
 msgid "Side Panel"
 msgstr ""
 
+#: inc/functions/site.php:259
+msgid "Invalid site path for subdomain creation."
+msgstr ""
+
 #: inc/functions/sunrise.php:39
 msgid "Regular setting APIs are already available. You should use wu_get_setting() instead."
 msgstr ""
@@ -16257,23 +16255,23 @@ msgstr ""
 msgid "Use Ultimate Multisite default"
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:602
+#: inc/gateways/class-base-gateway.php:604
 msgid "This gateway does not support payment verification."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:706
+#: inc/gateways/class-base-gateway.php:708
 msgid "The current payment integration will be cancelled."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:709
+#: inc/gateways/class-base-gateway.php:711
 msgid "You will receive a new invoice on the next billing cycle."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:711
+#: inc/gateways/class-base-gateway.php:713
 msgid "The customer will receive a new invoice on the next billing cycle."
 msgstr ""
 
-#: inc/gateways/class-base-gateway.php:717
+#: inc/gateways/class-base-gateway.php:719
 msgid "The current payment integration will be updated."
 msgstr ""
 
@@ -17327,7 +17325,7 @@ msgstr ""
 msgid "An attempt to create a new site failed."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:306
+#: inc/helpers/class-site-duplicator.php:349
 msgid "We were not able to create a new admin user for the site being duplicated."
 msgstr ""
 
@@ -17830,40 +17828,40 @@ msgid "Plugin not found."
 msgstr ""
 
 #. translators: %s is the name of a host provider (e.g. Cloudways, WPMUDev, Closte...).
-#: inc/integrations/class-integration-registry.php:366
+#: inc/integrations/class-integration-registry.php:368
 #: inc/integrations/host-providers/class-base-host-provider.php:221
 #, php-format
 msgid "%s Integration"
 msgstr ""
 
-#: inc/integrations/class-integration-registry.php:370
+#: inc/integrations/class-integration-registry.php:372
 #: inc/integrations/host-providers/class-base-host-provider.php:225
 msgid "Go to the setup wizard to setup this integration."
 msgstr ""
 
 #. translators: %1$s will be replaced with the integration title. E.g. RunCloud
-#: inc/integrations/class-integration-registry.php:402
+#: inc/integrations/class-integration-registry.php:404
 #: inc/integrations/host-providers/class-base-host-provider.php:252
 #, php-format
 msgid "It looks like you are using %1$s as your hosting provider, yet the %1$s integration module is not active. In order for the domain mapping integration to work with %1$s, you might want to activate that module."
 msgstr ""
 
 #. translators: %s is the integration name.
-#: inc/integrations/class-integration-registry.php:407
+#: inc/integrations/class-integration-registry.php:409
 #: inc/integrations/host-providers/class-base-host-provider.php:259
 #, php-format
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s is the integration name.
-#: inc/integrations/class-integration-registry.php:420
+#: inc/integrations/class-integration-registry.php:422
 #, php-format
 msgid "The %s integration module is active but not properly configured. Please complete the setup."
 msgstr ""
 
 #. translators: %s is the integration name.
 #. translators: %s is the integration name
-#: inc/integrations/class-integration-registry.php:425
+#: inc/integrations/class-integration-registry.php:427
 #: inc/integrations/host-providers/class-base-host-provider.php:292
 #, php-format
 msgid "Setup %s"
@@ -17958,36 +17956,36 @@ msgid "e.g. xKGbxxVDpdcUv9dUzRf4i4ngv0QNf1wCtbehiec_o"
 msgstr ""
 
 #. translators: %s: domain name
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:388
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:469
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:566
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:663
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:402
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:483
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:580
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:677
 #, php-format
 msgid "Could not find Cloudflare zone for domain: %s"
 msgstr ""
 
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:418
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:516
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:614
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:432
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:530
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:628
 msgid "Invalid response from Cloudflare API."
 msgstr ""
 
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:805
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:819
 #: inc/integrations/providers/cloudflare/class-cloudflare-integration.php:47
 msgid "Cloudflare secures and ensures the reliability of your external-facing resources such as websites, APIs, and applications. It protects your internal resources such as behind-the-firewall applications, teams, and devices. And it is your platform for developing globally-scalable applications."
 msgstr ""
 
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:833
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:847
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:61
 msgid "Add a new proxied subdomain to the configured CloudFlare zone whenever a new site gets created"
 msgstr ""
 
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:835
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:849
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:63
 msgid "Do nothing! The CloudFlare integration has no effect in subdirectory multisite installs such as this one"
 msgstr ""
 
-#: inc/integrations/host-providers/class-cloudflare-host-provider.php:838
+#: inc/integrations/host-providers/class-cloudflare-host-provider.php:852
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:66
 msgid "Add domain mappings as new CloudFlare zones"
 msgstr ""
@@ -18194,6 +18192,7 @@ msgstr ""
 
 #: inc/integrations/host-providers/class-hestia-host-provider.php:106
 #: inc/integrations/host-providers/class-hestia-host-provider.php:122
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:123
 #: inc/integrations/providers/hestia/class-hestia-integration.php:93
 #: inc/integrations/providers/hestia/class-hestia-integration.php:112
 #: inc/integrations/providers/plesk/class-plesk-integration.php:116
@@ -18251,6 +18250,7 @@ msgid "Existing Hestia web domain that your WordPress is served from. Aliases wi
 msgstr ""
 
 #: inc/integrations/host-providers/class-hestia-host-provider.php:127
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:135
 #: inc/integrations/providers/hestia/class-hestia-integration.php:117
 #: inc/integrations/providers/plesk/class-plesk-integration.php:128
 msgid "e.g. network.example.com"
@@ -18602,6 +18602,100 @@ msgstr ""
 msgid "The web root directory where your WordPress installation is located."
 msgstr ""
 
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:74
+msgid "Create a website on CyberPanel when a custom domain is mapped."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:75
+msgid "Automatically issue a Let's Encrypt SSL certificate for the mapped domain."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:78
+msgid "Subdomains are handled automatically via wildcard DNS and SSL — no action needed."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:63
+msgid "Integrates with CyberPanel to automatically create websites for mapped domains and issue SSL certificates via Let's Encrypt."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:96
+msgid "Could not connect to CyberPanel API."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:110
+msgid "CyberPanel Host"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:111
+msgid "The hostname or IP address of your CyberPanel server (e.g., server.example.com or 5.78.200.4). Do not include the port or protocol."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:112
+#: inc/integrations/providers/plesk/class-plesk-integration.php:98
+msgid "e.g. server.example.com"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:115
+msgid "CyberPanel Port"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:116
+msgid "The port CyberPanel listens on. Defaults to 8090 if not set."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:117
+msgid "8090"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:121
+msgid "CyberPanel Username"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:122
+msgid "Your CyberPanel admin username (typically \"admin\")."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:128
+msgid "CyberPanel Password"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:129
+msgid "Your CyberPanel admin password."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:130
+#: inc/integrations/providers/plesk/class-plesk-integration.php:123
+msgid "Your password"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:133
+msgid "Master Domain"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:134
+msgid "The primary domain in CyberPanel that your WordPress multisite is served from. If not set, the network's current domain will be used."
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:177
+msgid "Missing WU_CYBERPANEL_HOST"
+msgstr ""
+
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:184
+msgid "Missing CyberPanel username or password"
+msgstr ""
+
+#. translators: %1$d: HTTP status code, %2$s: Response body
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:234
+#, php-format
+msgid "CyberPanel API returned HTTP %1$d: %2$s"
+msgstr ""
+
+#. translators: %s: JSON error message
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php:250
+#, php-format
+msgid "Failed to decode CyberPanel API response: %s"
+msgstr ""
+
 #: inc/integrations/providers/enhance/class-enhance-domain-mapping.php:56
 msgid "Add domains to Enhance Control Panel whenever a new domain mapping gets created on your network"
 msgstr ""
@@ -18850,10 +18944,6 @@ msgstr ""
 msgid "The hostname or IP address of your Plesk server (e.g., server.example.com). Do not include the port or protocol."
 msgstr ""
 
-#: inc/integrations/providers/plesk/class-plesk-integration.php:98
-msgid "e.g. server.example.com"
-msgstr ""
-
 #: inc/integrations/providers/plesk/class-plesk-integration.php:101
 msgid "Plesk Port"
 msgstr ""
@@ -18892,10 +18982,6 @@ msgstr ""
 
 #: inc/integrations/providers/plesk/class-plesk-integration.php:122
 msgid "Plesk admin password. Optional if using API key authentication."
-msgstr ""
-
-#: inc/integrations/providers/plesk/class-plesk-integration.php:123
-msgid "Your password"
 msgstr ""
 
 #: inc/integrations/providers/plesk/class-plesk-integration.php:126
@@ -21010,17 +21096,23 @@ msgid "This is the number of sites the customer will be able to create under thi
 msgstr ""
 
 #: inc/managers/class-membership-manager.php:156
-#: inc/managers/class-membership-manager.php:179
-#: inc/managers/class-membership-manager.php:213
-#: inc/managers/class-membership-manager.php:220
-#: inc/managers/class-membership-manager.php:332
-#: inc/managers/class-membership-manager.php:403
+#: inc/managers/class-membership-manager.php:184
+#: inc/managers/class-membership-manager.php:254
+#: inc/managers/class-membership-manager.php:261
+#: inc/managers/class-membership-manager.php:373
+#: inc/managers/class-membership-manager.php:444
 #: inc/managers/class-payment-manager.php:375
 #: inc/managers/class-payment-manager.php:420
 #: inc/ui/class-site-actions-element.php:659
 #: inc/ui/class-site-actions-element.php:1307
 #: inc/ui/class-site-actions-element.php:1482
 msgid "An unexpected error happened."
+msgstr ""
+
+#. translators: %d: membership ID.
+#: inc/managers/class-membership-manager.php:216
+#, php-format
+msgid "Reset stale is_publishing flag for membership %d. The site creation process appears to have been killed before completing."
 msgstr ""
 
 #: inc/managers/class-notes-manager.php:145
@@ -23248,27 +23340,27 @@ msgstr ""
 msgid "Want to add customized template selection templates?<br><a target=\"_blank\" class=\"wu-no-underline\" href=\"%s\">See how you can do that here</a>."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:280
+#: inc/ui/class-template-switching-element.php:281
 msgid "You are not allowed to use this template."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:284
+#: inc/ui/class-template-switching-element.php:285
 msgid "You need to provide a valid template to duplicate."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:388
+#: inc/ui/class-template-switching-element.php:389
 msgid "&larr; Back to Template Selection"
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:398
+#: inc/ui/class-template-switching-element.php:399
 msgid "Confirm template switch?"
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:399
+#: inc/ui/class-template-switching-element.php:400
 msgid "Switching your current template completely overwrites the content of your site with the contents of the newly chosen template. All customizations will be lost. This action cannot be undone."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:413
+#: inc/ui/class-template-switching-element.php:414
 msgid "Process Switch"
 msgstr ""
 

@@ -7541,6 +7541,14 @@ return array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/integrations/providers/cloudways/class-cloudways-integration.php'
 	),
+	'WP_Ultimo\\Integrations\\Providers\\CyberPanel\\CyberPanel_Domain_Mapping' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php'
+	),
+	'WP_Ultimo\\Integrations\\Providers\\CyberPanel\\CyberPanel_Integration' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php'
+	),
 	'WP_Ultimo\\Integrations\\Providers\\Enhance\\Enhance_Domain_Mapping' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/integrations/providers/enhance/class-enhance-domain-mapping.php'

@@ -1853,6 +1853,8 @@ return array(
     'WP_Ultimo\\Integrations\\Providers\\Cloudflare\\Cloudflare_Integration' => $baseDir . '/inc/integrations/providers/cloudflare/class-cloudflare-integration.php',
     'WP_Ultimo\\Integrations\\Providers\\Cloudways\\Cloudways_Domain_Mapping' => $baseDir . '/inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php',
     'WP_Ultimo\\Integrations\\Providers\\Cloudways\\Cloudways_Integration' => $baseDir . '/inc/integrations/providers/cloudways/class-cloudways-integration.php',
+    'WP_Ultimo\\Integrations\\Providers\\CyberPanel\\CyberPanel_Domain_Mapping' => $baseDir . '/inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php',
+    'WP_Ultimo\\Integrations\\Providers\\CyberPanel\\CyberPanel_Integration' => $baseDir . '/inc/integrations/providers/cyberpanel/class-cyberpanel-integration.php',
     'WP_Ultimo\\Integrations\\Providers\\Enhance\\Enhance_Domain_Mapping' => $baseDir . '/inc/integrations/providers/enhance/class-enhance-domain-mapping.php',
     'WP_Ultimo\\Integrations\\Providers\\Enhance\\Enhance_Integration' => $baseDir . '/inc/integrations/providers/enhance/class-enhance-integration.php',
     'WP_Ultimo\\Integrations\\Providers\\GridPane\\GridPane_Domain_Mapping' => $baseDir . '/inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php',
