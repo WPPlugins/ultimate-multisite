@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.6.1\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-16T05:56:42+00:00\n"
+"POT-Creation-Date: 2026-04-16T22:26:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -3807,7 +3807,7 @@ msgid "Fee"
 msgstr ""
 
 #: inc/admin-pages/class-payment-edit-admin-page.php:689
-#: inc/checkout/class-cart.php:1580
+#: inc/checkout/class-cart.php:1582
 msgid "Credit"
 msgstr ""
 
@@ -7691,74 +7691,68 @@ msgstr ""
 msgid "custom domain"
 msgstr ""
 
-#. Translators: Placeholder receives the recurring period description
-#: inc/checkout/class-cart.php:1358
-#, php-format
-msgid "You already have an active %s agreement."
-msgstr ""
-
-#: inc/checkout/class-cart.php:1379
+#: inc/checkout/class-cart.php:1381
 msgid "Scheduled Swap Credit"
 msgstr ""
 
-#: inc/checkout/class-cart.php:1380
+#: inc/checkout/class-cart.php:1382
 msgid "Swap scheduled to next billing cycle."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1581
+#: inc/checkout/class-cart.php:1583
 msgid "Prorated amount based on the previous membership."
 msgstr ""
 
 #. translators: %s is the coupon code being used, all-caps. e.g. PROMO10OFF
-#: inc/checkout/class-cart.php:1617
+#: inc/checkout/class-cart.php:1619
 #, php-format
 msgid "The code %s does not exist or is no longer valid."
 msgstr ""
 
 #. translators: two intervals
-#: inc/checkout/class-cart.php:1704
+#: inc/checkout/class-cart.php:1706
 #, php-format
 msgid "Interval %1$s and %2$s do not match."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1888
+#: inc/checkout/class-cart.php:1890
 msgid "The product you are trying to add does not exist."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1908
+#: inc/checkout/class-cart.php:1910
 msgid "The product you are trying to add does not exist for the selected duration."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1923
+#: inc/checkout/class-cart.php:1925
 msgid "There's already a plan in this membership."
 msgstr ""
 
 #. translators: respectively, product name, duration, and duration unit.
-#: inc/checkout/class-cart.php:2009
+#: inc/checkout/class-cart.php:2011
 #, php-format
 msgid "%1$s does not have a valid price variation for that billing period (every %2$s %3$s(s)) and was not added to the cart."
 msgstr ""
 
 #. translators: %1$s is the product name, %2$s is the minimum amount formatted as currency
-#: inc/checkout/class-cart.php:2034
+#: inc/checkout/class-cart.php:2036
 #, php-format
 msgid "The amount for %1$s must be at least %2$s."
 msgstr ""
 
 #. translators: %1$s is the product name, %2$s is the maximum amount formatted as currency
-#: inc/checkout/class-cart.php:2057
+#: inc/checkout/class-cart.php:2059
 #, php-format
 msgid "The amount for %1$s cannot exceed %2$s."
 msgstr ""
 
 #. translators: placeholder is the product name.
-#: inc/checkout/class-cart.php:2171
+#: inc/checkout/class-cart.php:2173
 #, php-format
 msgid "Signup Fee for %s"
 msgstr ""
 
 #. translators: placeholder is the product name.
-#: inc/checkout/class-cart.php:2171
+#: inc/checkout/class-cart.php:2173
 #, php-format
 msgid "Signup Credit for %s"
 msgstr ""

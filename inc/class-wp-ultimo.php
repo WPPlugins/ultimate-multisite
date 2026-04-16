@@ -31,7 +31,7 @@ final class WP_Ultimo {
 	 * @since 2.1.0
 	 * @var string
 	 */
-	const VERSION = '2.6.1';
+	const VERSION = '2.6.2';
 
 	/**
 	 * Core log handle for Ultimate Multisite.
@@ -1328,8 +1328,8 @@ final class WP_Ultimo {
 		}
 
 		$url = $include_prerelease
-			? 'https://api.github.com/repos/Multisite-Ultimate/ultimate-multisite/releases?per_page=5'
-			: 'https://api.github.com/repos/Multisite-Ultimate/ultimate-multisite/releases/latest';
+			? 'https://api.github.com/repos/Ultimate-Multisite/ultimate-multisite/releases?per_page=5'
+			: 'https://api.github.com/repos/Ultimate-Multisite/ultimate-multisite/releases/latest';
 
 		$response = wp_remote_get(
 			$url,
