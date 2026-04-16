@@ -143,6 +143,48 @@ class Setup_Wizard_Admin_Page extends Wizard_Admin_Page {
 		add_filter('wu_handle_ajax_installers', [Migrator::get_instance(), 'handle'], 10, 3);
 
 		add_action('admin_init', [$this, 'alert_incomplete_installation']);
+
+		/*
+		 * Handle network activation of Ultimate Multisite via AJAX.
+		 */
+		add_action('wp_ajax_wu_setup_network_activate', [$this, 'ajax_network_activate']);
+	}
+
+	/**
+	 * Handles the AJAX request to network-activate Ultimate Multisite.
+	 *
+	 * Writes directly to the sitemeta table instead of using activate_plugin()
+	 * because is_multisite() may return false when OPcache serves a stale
+	 * wp-config.php. activate_plugin() silently falls back to single-site
+	 * activation in that case. The direct sitemeta write guarantees reliable
+	 * network activation regardless of bytecode caching state.
+	 *
+	 * @since 2.3.0
+	 * @return void
+	 */
+	public function ajax_network_activate(): void {
+
+		if ( ! current_user_can('manage_network')) {
+			wp_send_json_error(new \WP_Error('not-allowed', __('Permission denied.', 'ultimate-multisite')));
+
+			exit;
+		}
+
+		if ( ! check_ajax_referer('wu_setup_network_activate', false, false)) {
+			wp_send_json_error(new \WP_Error('bad-nonce', __('Security check failed. Please reload the page and try again.', 'ultimate-multisite')));
+
+			exit;
+		}
+
+		try {
+			Multisite_Network_Installer::get_instance()->_install_network_activate();
+		} catch (\Throwable $e) {
+			wp_send_json_error(new \WP_Error('activation-failed', $e->getMessage()));
+
+			exit;
+		}
+
+		wp_send_json_success();
 	}
 
 	/**
@@ -628,6 +670,10 @@ class Setup_Wizard_Admin_Page extends Wizard_Admin_Page {
 			],
 		];
 
+		$is_network_active = Requirements::is_network_active();
+
+		$can_network_activate = ! $is_network_active && current_user_can('manage_network');
+
 		$plugin_requirements = [
 			'multisite' => [
 				'name'              => __('WordPress Multisite', 'ultimate-multisite'),
@@ -636,10 +682,12 @@ class Setup_Wizard_Admin_Page extends Wizard_Admin_Page {
 				'pass_requirements' => is_multisite(),
 			],
 			'wp-ultimo' => [
-				'name'              => __('Ultimate Multisite', 'ultimate-multisite'),
-				'help'              => wu_get_documentation_url('wp-ultimo-requirements'),
-				'condition'         => apply_filters('wp_ultimo_skip_network_active_check', false) ? __('Bypassed via filter', 'ultimate-multisite') : __('Network Activated', 'ultimate-multisite'),
-				'pass_requirements' => Requirements::is_network_active(),
+				'name'                   => __('Ultimate Multisite', 'ultimate-multisite'),
+				'help'                   => wu_get_documentation_url('wp-ultimo-requirements'),
+				'condition'              => apply_filters('wp_ultimo_skip_network_active_check', false) ? __('Bypassed via filter', 'ultimate-multisite') : __('Network Activated', 'ultimate-multisite'),
+				'pass_requirements'      => $is_network_active,
+				'can_activate'           => $can_network_activate,
+				'network_activate_nonce' => $can_network_activate ? wp_create_nonce('wu_setup_network_activate') : '',
 			],
 			'wp-cron'   => [
 				'name'              => __('WordPress Cron', 'ultimate-multisite'),
@@ -654,6 +702,7 @@ class Setup_Wizard_Admin_Page extends Wizard_Admin_Page {
 			[
 				'requirements'        => $requirements,
 				'plugin_requirements' => $plugin_requirements,
+				'has_activate_button' => $can_network_activate,
 			]
 		);
 	}
@@ -927,6 +976,16 @@ class Setup_Wizard_Admin_Page extends Wizard_Admin_Page {
 		}
 
 		wp_enqueue_script('wu-setup-wizard-extra', wu_get_asset('setup-wizard-extra.js', 'js'), ['jquery', 'wu-fields', 'wu-functions', 'wubox'], wu_get_version(), true);
+
+		wp_enqueue_script('wu-network-activate', wu_get_asset('network-activate.js', 'js'), ['jquery'], wu_get_version(), true);
+
+		wp_localize_script(
+			'wu-network-activate',
+			'wu_network_activate',
+			[
+				'error_message' => __('Activation failed. Please activate the plugin manually.', 'ultimate-multisite'),
+			]
+		);
 
 		wp_enqueue_media();
 

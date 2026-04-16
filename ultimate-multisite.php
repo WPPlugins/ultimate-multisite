@@ -3,7 +3,7 @@
  * Plugin Name: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform
  * Plugin URI:  https://ultimatemultisite.com
  * Description: Ultimate Multisite is a WordPress Multisite plugin that turns your network into a complete Website-as-a-Service (WaaS) platform with subscriptions, site provisioning, domain mapping, and customer management. Formerly WP Ultimo.
- * Version:     2.6.0
+ * Version:     2.6.1
  * Author:      Ultimate Multisite Community
  * Author URI:  https://ultimatemultisite.com
  * License:     GPLv2 or later
@@ -29,7 +29,7 @@
  * @author   Arindo Duque, NextPress, WPMUDEV, and the Ultimate Multisite Community
  * @category Core
  * @package  Ultimate_Multisite
- * @version 2.6.0
+ * @version 2.6.1
  */
 
 // Exit if accessed directly
@@ -73,12 +73,23 @@ if ( ! defined('MULTISITE_ULTIMATE_UPDATE_URL')) {
 require_once __DIR__ . '/constants.php';
 
 try {
-	require_once __DIR__ . '/vendor/autoload_packages.php';
+	// Skip the Jetpack autoloader only when a root-level autoloader (e.g. Bedrock/Composer
+	// roots) has already mapped ALL plugin dependencies including our own classes.
+	// Checking BerlinDB\Database\Table alone is insufficient: class-sunrise.php manually
+	// requires BerlinDB files without registering our classmap, causing a false-positive
+	// that leaves WP_Ultimo classes unmapped. We therefore also verify that the main
+	// WP_Ultimo class is discoverable before deciding the autoloader can be skipped.
+	$berlin_db_loaded       = class_exists( 'BerlinDB\Database\Table', false );
+	$wu_autoloader_present  = interface_exists( 'WP_Ultimo\Traits\Singleton', false ) ||
+	                          class_exists( 'WP_Ultimo', false );
+	if ( ! $berlin_db_loaded || ! $wu_autoloader_present ) {
+		require_once __DIR__ . '/vendor/autoload_packages.php';
+	}
 } catch ( \Error $exception ) {
 	if ( defined('WP_DEBUG') && WP_DEBUG ) {
 		// This message is not translated as at this point it's too early to load translations.
 		error_log(  // phpcs:ignore
-			esc_html('Your installation of Ultimate Multisite is incomplete. If you installed Ultimate Multisite from GitHub, please refer to this document to set up your development environment: https://github.com/superdav42/wp-multisite-waas?tab=readme-ov-file#method-2-using-git-and-composer-for-developers')
+			esc_html('Your installation of Ultimate Multisite is incomplete. You may have downloaded the source code ZIP from GitHub instead of the pre-packaged release. Please download the latest release from https://github.com/Ultimate-Multisite/ultimate-multisite/releases or run composer install in the plugin directory.')
 		);
 	}
 	add_action(
@@ -87,11 +98,16 @@ try {
 			?>
 			<div class="notice notice-error">
 				<p>
+					<strong><?php esc_html_e( 'Ultimate Multisite: Incomplete installation detected.', 'ultimate-multisite' ); ?></strong>
+				</p>
+				<p>
 					<?php
 					printf(
-					/* translators: 1: is a link to a support document. 2: closing link */
-						esc_html__('Your installation of Ultimate Multisite is incomplete. If you installed from GitHub, %1$splease refer to this document%2$s to set up your development environment or download a pre-packaged ZIP release.', 'ultimate-multisite'),
-						'<a href="' . esc_url('https://github.com/superdav42/wp-multisite-waas?tab=readme-ov-file#method-2-using-git-and-composer-for-developers') . '" target="_blank" rel="noopener noreferrer">',
+						/* translators: 1: opening anchor tag linking to the Releases page. 2: closing anchor tag. 3: opening anchor tag linking to developer setup docs. 4: closing anchor tag. */
+						esc_html__( 'The required vendor files are missing. This usually means the source code ZIP was downloaded from GitHub instead of the pre-packaged release. %1$sDownload the latest release ZIP%2$s and upload it via Plugins > Add New > Upload Plugin. If you are a developer, %3$sset up the development environment%4$s by running composer install.', 'ultimate-multisite' ),
+						'<a href="' . esc_url( 'https://github.com/Ultimate-Multisite/ultimate-multisite/releases' ) . '" target="_blank" rel="noopener noreferrer">',
+						'</a>',
+						'<a href="' . esc_url( 'https://github.com/Ultimate-Multisite/ultimate-multisite?tab=readme-ov-file#method-2-using-git-and-composer-for-developers' ) . '" target="_blank" rel="noopener noreferrer">',
 						'</a>'
 					);
 					?>

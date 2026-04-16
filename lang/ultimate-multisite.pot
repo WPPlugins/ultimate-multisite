@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.6.0\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-13T23:51:48+00:00\n"
+"POT-Creation-Date: 2026-04-16T05:56:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -262,8 +262,8 @@ msgstr ""
 #: inc/list-tables/class-email-list-table.php:39
 #: inc/list-tables/class-email-list-table.php:298
 #: inc/models/class-checkout-form.php:562
-#: inc/models/class-checkout-form.php:676
-#: inc/models/class-checkout-form.php:840
+#: inc/models/class-checkout-form.php:684
+#: inc/models/class-checkout-form.php:856
 #: views/dashboard-widgets/thank-you.php:73
 #: views/dashboard-widgets/thank-you.php:181
 msgid "Email"
@@ -668,7 +668,7 @@ msgstr ""
 #: inc/admin-pages/class-checkout-form-edit-admin-page.php:724
 #: inc/admin-pages/class-membership-list-admin-page.php:125
 #: inc/compat/class-legacy-shortcodes.php:352
-#: inc/models/class-checkout-form.php:964
+#: inc/models/class-checkout-form.php:980
 #: views/legacy/signup/pricing-table/frequency-selector.php:31
 msgid "Monthly"
 msgstr ""
@@ -1544,12 +1544,12 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2113
+#: inc/checkout/class-checkout.php:2124
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
-#: inc/models/class-checkout-form.php:685
-#: inc/models/class-checkout-form.php:849
+#: inc/models/class-checkout-form.php:693
+#: inc/models/class-checkout-form.php:865
 msgid "Username"
 msgstr ""
 
@@ -1580,12 +1580,12 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2114
+#: inc/checkout/class-checkout.php:2125
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
-#: inc/models/class-checkout-form.php:695
-#: inc/models/class-checkout-form.php:859
+#: inc/models/class-checkout-form.php:703
+#: inc/models/class-checkout-form.php:875
 #: inc/ui/class-login-form-element.php:230
 #: views/checkout/partials/inline-login-prompt.php:23
 #: views/wizards/host-integrations/cpanel-instructions.php:12
@@ -1727,8 +1727,8 @@ msgstr ""
 
 #: inc/admin-pages/class-dashboard-admin-page.php:587
 #: inc/admin-pages/class-migration-alert-admin-page.php:103
-#: inc/admin-pages/class-setup-wizard-admin-page.php:290
-#: inc/admin-pages/class-setup-wizard-admin-page.php:639
+#: inc/admin-pages/class-setup-wizard-admin-page.php:332
+#: inc/admin-pages/class-setup-wizard-admin-page.php:685
 #: inc/admin-pages/class-top-admin-nav-menu.php:55
 #: inc/class-credits.php:156
 #: inc/class-credits.php:200
@@ -1883,8 +1883,8 @@ msgstr ""
 
 #: inc/admin-pages/class-discount-code-edit-admin-page.php:290
 #: inc/checkout/signup-fields/class-signup-field-discount-code.php:58
-#: inc/models/class-checkout-form.php:1142
-#: inc/models/class-checkout-form.php:1143
+#: inc/models/class-checkout-form.php:1158
+#: inc/models/class-checkout-form.php:1159
 msgid "Coupon Code"
 msgstr ""
 
@@ -2996,8 +2996,9 @@ msgstr ""
 #: inc/admin-pages/class-external-cron-admin-page.php:343
 #: inc/admin-pages/class-external-cron-admin-page.php:373
 #: inc/admin-pages/class-external-cron-admin-page.php:399
-#: inc/admin-pages/class-multisite-setup-admin-page.php:481
-#: inc/admin-pages/class-setup-wizard-admin-page.php:225
+#: inc/admin-pages/class-multisite-setup-admin-page.php:501
+#: inc/admin-pages/class-setup-wizard-admin-page.php:168
+#: inc/admin-pages/class-setup-wizard-admin-page.php:267
 msgid "Permission denied."
 msgstr ""
 
@@ -3056,7 +3057,7 @@ msgid "Testing Integration"
 msgstr ""
 
 #: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:164
-#: inc/admin-pages/class-setup-wizard-admin-page.php:509
+#: inc/admin-pages/class-setup-wizard-admin-page.php:551
 #: views/dashboard-widgets/thank-you.php:281
 msgid "Ready!"
 msgstr ""
@@ -3230,7 +3231,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2543
+#: inc/checkout/class-checkout.php:2554
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -3620,7 +3621,7 @@ msgstr ""
 
 #: inc/admin-pages/class-membership-list-admin-page.php:128
 #: inc/compat/class-legacy-shortcodes.php:362
-#: inc/models/class-checkout-form.php:974
+#: inc/models/class-checkout-form.php:990
 #: views/legacy/signup/pricing-table/frequency-selector.php:33
 msgid "Yearly"
 msgstr ""
@@ -3676,7 +3677,7 @@ msgid "Add Membership"
 msgstr ""
 
 #: inc/admin-pages/class-migration-alert-admin-page.php:92
-#: inc/admin-pages/class-setup-wizard-admin-page.php:442
+#: inc/admin-pages/class-setup-wizard-admin-page.php:484
 msgid "Migration"
 msgstr ""
 
@@ -3693,9 +3694,9 @@ msgid "Begin Ultimate Multisite Setup &rarr;"
 msgstr ""
 
 #: inc/admin-pages/class-multisite-setup-admin-page.php:148
-#: inc/admin-pages/class-setup-wizard-admin-page.php:331
-#: inc/admin-pages/class-setup-wizard-admin-page.php:466
-#: inc/admin-pages/class-setup-wizard-admin-page.php:498
+#: inc/admin-pages/class-setup-wizard-admin-page.php:373
+#: inc/admin-pages/class-setup-wizard-admin-page.php:508
+#: inc/admin-pages/class-setup-wizard-admin-page.php:540
 #: views/template-library/template-library.php:232
 msgid "Install"
 msgstr ""
@@ -3738,9 +3739,9 @@ msgstr ""
 
 #: inc/admin-pages/class-payment-edit-admin-page.php:335
 #: inc/admin-pages/class-payment-edit-admin-page.php:336
-#: inc/models/class-checkout-form.php:792
-#: inc/models/class-checkout-form.php:826
-#: inc/models/class-checkout-form.php:870
+#: inc/models/class-checkout-form.php:800
+#: inc/models/class-checkout-form.php:842
+#: inc/models/class-checkout-form.php:886
 msgid "Next Step"
 msgstr ""
 
@@ -4772,247 +4773,259 @@ msgstr ""
 msgid "Save Settings"
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:673
+#: inc/admin-pages/class-settings-admin-page.php:674
 msgid "You do not have permission to export settings."
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:720
+#: inc/admin-pages/class-settings-admin-page.php:721
 msgid "Upload Settings File"
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:721
+#: inc/admin-pages/class-settings-admin-page.php:722
 msgid "Select a JSON file previously exported from Ultimate Multisite."
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:729
+#: inc/admin-pages/class-settings-admin-page.php:730
 msgid "I understand this will replace all current settings"
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:730
+#: inc/admin-pages/class-settings-admin-page.php:731
 msgid "This action cannot be undone. Make sure you have a backup of your current settings."
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:738
+#: inc/admin-pages/class-settings-admin-page.php:739
 #: inc/class-settings.php:1765
 #: inc/class-settings.php:1778
 msgid "Import Settings"
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:818
+#: inc/admin-pages/class-settings-admin-page.php:819
 msgid "Something is wrong with the uploaded file."
 msgstr ""
 
-#: inc/admin-pages/class-settings-admin-page.php:869
+#: inc/admin-pages/class-settings-admin-page.php:870
 msgid "Settings successfully imported!"
 msgstr ""
 
 #. translators: %d: number of deleted tables
-#: inc/admin-pages/class-settings-admin-page.php:905
+#: inc/admin-pages/class-settings-admin-page.php:906
 #, php-format
 msgid "Successfully deleted %d orphaned database table."
 msgid_plural "Successfully deleted %d orphaned database tables."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin-pages/class-settings-admin-page.php:915
+#: inc/admin-pages/class-settings-admin-page.php:916
 msgid "No orphaned database tables were found to delete."
 msgstr ""
 
 #. translators: %d: number of deleted users
-#: inc/admin-pages/class-settings-admin-page.php:922
+#: inc/admin-pages/class-settings-admin-page.php:923
 #, php-format
 msgid "Successfully deleted %d orphaned user account."
 msgid_plural "Successfully deleted %d orphaned user accounts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin-pages/class-settings-admin-page.php:932
+#: inc/admin-pages/class-settings-admin-page.php:933
 msgid "No orphaned user accounts were found to delete."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:279
-#: inc/admin-pages/class-setup-wizard-admin-page.php:329
+#: inc/admin-pages/class-settings-admin-page.php:970
+msgid "Integration successfully set up!"
+msgstr ""
+
+#: inc/admin-pages/class-setup-wizard-admin-page.php:174
+msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: inc/admin-pages/class-setup-wizard-admin-page.php:321
+#: inc/admin-pages/class-setup-wizard-admin-page.php:371
 msgid "Installation"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:290
+#: inc/admin-pages/class-setup-wizard-admin-page.php:332
 msgid "Ultimate Multisite Install"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:303
+#: inc/admin-pages/class-setup-wizard-admin-page.php:345
 msgid "Welcome"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:307
+#: inc/admin-pages/class-setup-wizard-admin-page.php:349
 msgid "...and thanks for choosing Ultimate Multisite!"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:308
+#: inc/admin-pages/class-setup-wizard-admin-page.php:350
 msgid "This quick setup wizard will make sure your server is correctly setup, help you configure your new network, and migrate data from previous Ultimate Multisite versions if necessary."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:309
+#: inc/admin-pages/class-setup-wizard-admin-page.php:351
 msgid "You will also have the option of importing default content. It should take 10 minutes or less!"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:312
+#: inc/admin-pages/class-setup-wizard-admin-page.php:354
 #: inc/compat/class-legacy-shortcodes.php:388
 msgid "Get Started &rarr;"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:316
+#: inc/admin-pages/class-setup-wizard-admin-page.php:358
 msgid "Pre-install Checks"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:317
+#: inc/admin-pages/class-setup-wizard-admin-page.php:359
 msgid "Now it is time to see if this machine has what it takes to run Ultimate Multisite well!"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:318
-#: inc/admin-pages/class-setup-wizard-admin-page.php:331
-#: inc/admin-pages/class-setup-wizard-admin-page.php:466
-#: inc/admin-pages/class-setup-wizard-admin-page.php:498
+#: inc/admin-pages/class-setup-wizard-admin-page.php:360
+#: inc/admin-pages/class-setup-wizard-admin-page.php:373
+#: inc/admin-pages/class-setup-wizard-admin-page.php:508
+#: inc/admin-pages/class-setup-wizard-admin-page.php:540
 msgid "Go to the Next Step &rarr;"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:318
+#: inc/admin-pages/class-setup-wizard-admin-page.php:360
 msgid "Check Again"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:330
+#: inc/admin-pages/class-setup-wizard-admin-page.php:372
 msgid "Now, let's update your database and install the Sunrise.php file, which are necessary for the correct functioning of Ultimate Multisite."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:354
+#: inc/admin-pages/class-setup-wizard-admin-page.php:396
 msgid "Migrate!"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:356
+#: inc/admin-pages/class-setup-wizard-admin-page.php:398
 msgid "No errors found during dry run! Now it is time to actually migrate! <br><br><strong>We strongly recommend creating a backup of your database before moving forward with the migration.</strong>"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:359
+#: inc/admin-pages/class-setup-wizard-admin-page.php:401
 msgid "Run Check"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:361
+#: inc/admin-pages/class-setup-wizard-admin-page.php:403
 msgid "It seems that you were running Ultimate Multisite 1.X on this network. This migrator will convert the data from the old version to the new one."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:361
+#: inc/admin-pages/class-setup-wizard-admin-page.php:403
 msgid "First, let's run a test migration to see if we can spot any potential errors."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:388
+#: inc/admin-pages/class-setup-wizard-admin-page.php:430
 msgid "The dry run test detected issues during the test migration. Please, <a class=\"wu-trigger-support\" href=\"#\">contact our support team</a> to get help migrating from 1.X to version 2."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:392
+#: inc/admin-pages/class-setup-wizard-admin-page.php:434
 msgid "Try Again!"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:394
+#: inc/admin-pages/class-setup-wizard-admin-page.php:436
 msgid "List of errors detected:"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:398
+#: inc/admin-pages/class-setup-wizard-admin-page.php:440
 msgid "Download migration error log"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:410
+#: inc/admin-pages/class-setup-wizard-admin-page.php:452
 msgid "Rollback to version 1.10.13"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:452
+#: inc/admin-pages/class-setup-wizard-admin-page.php:494
 msgid "Your Company"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:453
+#: inc/admin-pages/class-setup-wizard-admin-page.php:495
 msgid "Before we move on, let's configure the basic settings of your network, shall we?"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:464
+#: inc/admin-pages/class-setup-wizard-admin-page.php:506
 msgid "Default Content"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:465
+#: inc/admin-pages/class-setup-wizard-admin-page.php:507
 msgid "Starting from scratch can be scary, especially when first starting out. In this step, you can create default content to have a starting point for your network. Everything can be customized later."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:483
+#: inc/admin-pages/class-setup-wizard-admin-page.php:525
 msgid "Using cPanel or another hosting integration?"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:484
+#: inc/admin-pages/class-setup-wizard-admin-page.php:526
 msgid "If your host uses cPanel (or another supported integration), configure it before creating template sites. This ensures subdomains are automatically created when template sites are added. You can set up hosting integrations after this wizard completes, under Settings → Integrations."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:496
+#: inc/admin-pages/class-setup-wizard-admin-page.php:538
 msgid "Recommended Plugins"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:497
+#: inc/admin-pages/class-setup-wizard-admin-page.php:539
 msgid "Optionally install helpful plugins. We will install them one by one and report progress."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:612
+#: inc/admin-pages/class-setup-wizard-admin-page.php:654
 msgid "PHP"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:621
+#: inc/admin-pages/class-setup-wizard-admin-page.php:663
 msgid "WordPress"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:633
+#: inc/admin-pages/class-setup-wizard-admin-page.php:679
 msgid "WordPress Multisite"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:635
+#: inc/admin-pages/class-setup-wizard-admin-page.php:681
 msgid "Installed & Activated"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:641
+#: inc/admin-pages/class-setup-wizard-admin-page.php:687
 msgid "Bypassed via filter"
 msgstr ""
 
 #. Translators: The plugin is network wide active, the string is for each plugin possible.
-#: inc/admin-pages/class-setup-wizard-admin-page.php:641
+#: inc/admin-pages/class-setup-wizard-admin-page.php:687
 #: inc/admin/class-network-usage-columns.php:127
 msgid "Network Activated"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:645
+#: inc/admin-pages/class-setup-wizard-admin-page.php:693
 msgid "WordPress Cron"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:647
+#: inc/admin-pages/class-setup-wizard-admin-page.php:695
 #: inc/integrations/class-integration-registry.php:355
 #: inc/integrations/host-providers/class-base-host-provider.php:209
 msgid "Activated"
 msgstr ""
 
 #. translators: %s code snippet.
-#: inc/admin-pages/class-setup-wizard-admin-page.php:736
+#: inc/admin-pages/class-setup-wizard-admin-page.php:785
 #, php-format
 msgid "The SUNRISE constant is missing. Domain mapping and plugin/theme limits will not function until `%s` is added to wp-config.php. Please complete the setup to attempt to do this automatically."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:738
+#: inc/admin-pages/class-setup-wizard-admin-page.php:787
 msgid "Ultimate Multisite installation is incomplete. The sunrise.php file is missing. Please complete the setup to ensure proper functionality."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:743
+#: inc/admin-pages/class-setup-wizard-admin-page.php:792
 msgid "Complete Setup"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:859
+#: inc/admin-pages/class-setup-wizard-admin-page.php:908
 #: inc/class-scripts.php:243
 msgid "Select an Image."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:860
+#: inc/admin-pages/class-setup-wizard-admin-page.php:909
 #: inc/class-scripts.php:244
 msgid "Use this image"
+msgstr ""
+
+#: inc/admin-pages/class-setup-wizard-admin-page.php:986
+msgid "Activation failed. Please activate the plugin manually."
 msgstr ""
 
 #: inc/admin-pages/class-shortcodes-admin-page.php:83
@@ -5292,9 +5305,9 @@ msgstr ""
 #: inc/checkout/class-legacy-checkout.php:445
 #: inc/checkout/signup-fields/class-signup-field-site-title.php:69
 #: inc/models/class-checkout-form.php:592
-#: inc/models/class-checkout-form.php:705
-#: inc/models/class-checkout-form.php:805
-#: inc/models/class-checkout-form.php:1714
+#: inc/models/class-checkout-form.php:713
+#: inc/models/class-checkout-form.php:813
+#: inc/models/class-checkout-form.php:1730
 #: inc/ui/class-current-site-element.php:421
 msgid "Site Title"
 msgstr ""
@@ -5447,7 +5460,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2118
+#: inc/checkout/class-checkout.php:2129
 #: inc/objects/class-billing-address.php:312
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5455,13 +5468,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2120
+#: inc/checkout/class-checkout.php:2131
 #: inc/objects/class-billing-address.php:322
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2121
+#: inc/checkout/class-checkout.php:2132
 msgid "City"
 msgstr ""
 
@@ -6031,14 +6044,14 @@ msgstr ""
 #: inc/compat/class-legacy-shortcodes.php:397
 #: inc/compat/class-legacy-shortcodes.php:537
 #: inc/models/class-checkout-form.php:548
-#: inc/models/class-checkout-form.php:635
-#: inc/models/class-checkout-form.php:664
-#: inc/models/class-checkout-form.php:756
-#: inc/models/class-checkout-form.php:778
-#: inc/models/class-checkout-form.php:905
-#: inc/models/class-checkout-form.php:1124
-#: inc/models/class-checkout-form.php:1369
-#: inc/models/class-checkout-form.php:1625
+#: inc/models/class-checkout-form.php:643
+#: inc/models/class-checkout-form.php:672
+#: inc/models/class-checkout-form.php:764
+#: inc/models/class-checkout-form.php:786
+#: inc/models/class-checkout-form.php:921
+#: inc/models/class-checkout-form.php:1140
+#: inc/models/class-checkout-form.php:1385
+#: inc/models/class-checkout-form.php:1641
 #: inc/ui/class-checkout-element.php:112
 msgid "Checkout"
 msgstr ""
@@ -7819,8 +7832,8 @@ msgstr ""
 
 #: inc/checkout/class-checkout.php:754
 #: inc/checkout/class-checkout.php:762
-#: inc/checkout/class-checkout.php:2763
-#: inc/checkout/class-checkout.php:2769
+#: inc/checkout/class-checkout.php:2774
+#: inc/checkout/class-checkout.php:2780
 msgid "Payment gateway not registered."
 msgstr ""
 
@@ -7963,68 +7976,70 @@ msgstr ""
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2111
+#: inc/checkout/class-checkout.php:2122
 msgid "Email address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2112
+#: inc/checkout/class-checkout.php:2123
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2115
-#: inc/checkout/class-checkout.php:2540
+#: inc/checkout/class-checkout.php:2126
+#: inc/checkout/class-checkout.php:2551
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2116
+#: inc/checkout/class-checkout.php:2127
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2117
+#: inc/checkout/class-checkout.php:2128
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
-#: inc/models/class-checkout-form.php:715
-#: inc/models/class-checkout-form.php:815
-#: inc/models/class-checkout-form.php:1725
+#: inc/models/class-checkout-form.php:723
+#: inc/models/class-checkout-form.php:823
+#: inc/models/class-checkout-form.php:1741
 #: views/emails/admin/demo-site-expiring.php:30
 #: views/emails/admin/domain-created.php:79
 #: views/emails/admin/site-published.php:30
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2119
+#: inc/checkout/class-checkout.php:2130
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2541
+#: inc/checkout/class-checkout.php:2552
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2542
+#: inc/checkout/class-checkout.php:2553
 #: inc/checkout/class-legacy-checkout.php:423
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
-#: inc/models/class-checkout-form.php:725
-#: inc/models/class-checkout-form.php:1025
-#: inc/models/class-checkout-form.php:1661
-#: inc/models/class-checkout-form.php:1678
+#: inc/models/class-checkout-form.php:613
+#: inc/models/class-checkout-form.php:733
+#: inc/models/class-checkout-form.php:834
+#: inc/models/class-checkout-form.php:1041
+#: inc/models/class-checkout-form.php:1677
+#: inc/models/class-checkout-form.php:1694
 msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2544
+#: inc/checkout/class-checkout.php:2555
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:2732
+#: inc/checkout/class-checkout.php:2743
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:2867
+#: inc/checkout/class-checkout.php:2878
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -8111,7 +8126,7 @@ msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:520
 #: inc/checkout/signup-fields/class-signup-field-password.php:128
-#: inc/models/class-checkout-form.php:1072
+#: inc/models/class-checkout-form.php:1088
 msgid "Confirm Password"
 msgstr ""
 
@@ -8445,7 +8460,7 @@ msgid "Template does not exist."
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-order-summary.php:57
-#: inc/models/class-checkout-form.php:1127
+#: inc/models/class-checkout-form.php:1143
 msgid "Order Summary"
 msgstr ""
 
@@ -8518,7 +8533,7 @@ msgstr ""
 #: inc/list-tables/class-payment-list-table-widget.php:41
 #: inc/list-tables/class-payment-list-table.php:41
 #: inc/managers/class-payment-manager.php:77
-#: inc/models/class-checkout-form.php:878
+#: inc/models/class-checkout-form.php:894
 #: views/emails/admin/payment-received.php:15
 #: views/emails/customer/payment-received.php:16
 #: views/emails/customer/renewal-payment-created.php:16
@@ -8623,7 +8638,7 @@ msgid "Hidden field used to pre-select products. This is useful when you have a 
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-products.php:133
-#: inc/models/class-checkout-form.php:669
+#: inc/models/class-checkout-form.php:677
 msgid "Pre-selected Products"
 msgstr ""
 
@@ -9179,12 +9194,12 @@ msgid "Run Setup Wizard Again"
 msgstr ""
 
 #: inc/class-dashboard-widgets.php:230
-#: inc/models/class-checkout-form.php:621
-#: inc/models/class-checkout-form.php:742
-#: inc/models/class-checkout-form.php:891
-#: inc/models/class-checkout-form.php:1353
-#: inc/models/class-checkout-form.php:1413
-#: inc/models/class-checkout-form.php:1607
+#: inc/models/class-checkout-form.php:629
+#: inc/models/class-checkout-form.php:750
+#: inc/models/class-checkout-form.php:907
+#: inc/models/class-checkout-form.php:1369
+#: inc/models/class-checkout-form.php:1429
+#: inc/models/class-checkout-form.php:1623
 #: inc/ui/class-payment-methods-element.php:113
 #: inc/ui/class-payment-methods-element.php:147
 #: views/dashboard-widgets/billing-info.php:105
@@ -10709,7 +10724,7 @@ msgid "You need to pass a valid plan ID."
 msgstr ""
 
 #: inc/compat/class-legacy-shortcodes.php:357
-#: inc/models/class-checkout-form.php:969
+#: inc/models/class-checkout-form.php:985
 #: views/legacy/signup/pricing-table/frequency-selector.php:32
 msgid "Quarterly"
 msgstr ""
@@ -10717,7 +10732,7 @@ msgstr ""
 #: inc/compat/class-legacy-shortcodes.php:372
 #: inc/list-tables/class-product-list-table.php:317
 #: inc/models/class-checkout-form.php:553
-#: inc/models/class-checkout-form.php:1564
+#: inc/models/class-checkout-form.php:1580
 msgid "Plans"
 msgstr ""
 
@@ -10745,7 +10760,8 @@ msgstr ""
 #: inc/compat/class-multiple-accounts-compat.php:281
 #: views/base/products/grid-item.php:70
 #: views/wizards/setup/requirements_table.php:39
-#: views/wizards/setup/requirements_table.php:76
+#: views/wizards/setup/requirements_table.php:94
+#: views/wizards/setup/requirements_table.php:102
 msgid "Read More"
 msgstr ""
 
@@ -17325,7 +17341,7 @@ msgstr ""
 msgid "An attempt to create a new site failed."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:349
+#: inc/helpers/class-site-duplicator.php:369
 msgid "We were not able to create a new admin user for the site being duplicated."
 msgstr ""
 
@@ -17457,6 +17473,10 @@ msgstr ""
 
 #: inc/helpers/validation-rules/class-unique-customer-email.php:55
 msgid "A customer with the same email address already exists."
+msgstr ""
+
+#: inc/installers/class-base-installer.php:105
+msgid "Transaction commit failed."
 msgstr ""
 
 #. translators: %1$s opening a tag, %2$s closing a tag.
@@ -17777,10 +17797,8 @@ msgstr ""
 msgid "Network configuration not found. Please go back and submit the configuration form again."
 msgstr ""
 
-#. translators: %s full error message.
-#: inc/installers/class-multisite-network-installer.php:279
-#, php-format
-msgid "Failed to network-activate Ultimate Multisite: %s"
+#: inc/installers/class-multisite-network-installer.php:325
+msgid "Failed to network-activate Ultimate Multisite: could not write to the sitemeta table."
 msgstr ""
 
 #: inc/installers/class-recommended-plugins-installer.php:47
@@ -18458,19 +18476,19 @@ msgid "Closte API Key not found."
 msgstr ""
 
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:69
-msgid "Register custom domains as Custom Hostnames in your Cloudflare for SaaS zone, enabling automatic SSL provisioning for mapped domains"
+msgid "Register custom domains as Cloudflare Custom Hostnames, enabling automatic SSL provisioning for mapped domains"
 msgstr ""
 
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:71
-msgid "Register custom domains as Cloudflare Custom Hostnames (requires SaaS Zone ID to be configured)"
+msgid "Register custom domains as Cloudflare Custom Hostnames (requires Custom Hostnames Zone ID to be configured)"
 msgstr ""
 
 #: inc/integrations/providers/cloudflare/class-cloudflare-integration.php:103
-msgid "SaaS Zone ID (Custom Hostnames)"
+msgid "Custom Hostnames Zone ID"
 msgstr ""
 
 #: inc/integrations/providers/cloudflare/class-cloudflare-integration.php:105
-msgid "Optional. The Zone ID of your Cloudflare for SaaS zone. When set, custom domains added to subsites will be registered as Custom Hostnames in that zone, enabling automatic SSL via Cloudflare SaaS."
+msgid "Optional. The Zone ID of the Cloudflare zone with Custom Hostnames enabled. When set, custom domains added to subsites will be registered as Custom Hostnames in that zone, enabling automatic SSL provisioning for mapped domains."
 msgstr ""
 
 #: inc/integrations/providers/cloudways/class-cloudways-integration.php:51
@@ -21415,18 +21433,18 @@ msgstr ""
 msgid "This method expects an array as argument."
 msgstr ""
 
-#: inc/models/class-checkout-form.php:613
-#: inc/models/class-checkout-form.php:734
-#: inc/models/class-checkout-form.php:883
-#: inc/models/class-checkout-form.php:1345
-#: inc/models/class-checkout-form.php:1599
+#: inc/models/class-checkout-form.php:621
+#: inc/models/class-checkout-form.php:742
+#: inc/models/class-checkout-form.php:899
+#: inc/models/class-checkout-form.php:1361
+#: inc/models/class-checkout-form.php:1615
 msgid "Your Order"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:627
-#: inc/models/class-checkout-form.php:748
-#: inc/models/class-checkout-form.php:897
-#: inc/models/class-checkout-form.php:1134
+#: inc/models/class-checkout-form.php:635
+#: inc/models/class-checkout-form.php:756
+#: inc/models/class-checkout-form.php:913
+#: inc/models/class-checkout-form.php:1150
 #: inc/ui/class-billing-info-element.php:171
 #: inc/ui/class-billing-info-element.php:224
 #: views/dashboard-widgets/thank-you.php:455
@@ -21435,50 +21453,50 @@ msgstr ""
 msgid "Billing Address"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:800
+#: inc/models/class-checkout-form.php:808
 msgid "Site Info"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:834
+#: inc/models/class-checkout-form.php:850
 msgid "User Info"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:999
+#: inc/models/class-checkout-form.php:1015
 msgid "Pricing Tables"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1103
+#: inc/models/class-checkout-form.php:1119
 msgid "Continue to the Next Step"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1147
+#: inc/models/class-checkout-form.php:1163
 #: inc/ui/class-payment-methods-element.php:80
 msgid "Payment Methods"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1154
+#: inc/models/class-checkout-form.php:1170
 msgid "Pay & Create Account"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1359
+#: inc/models/class-checkout-form.php:1375
 msgid "Finish Payment"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1405
+#: inc/models/class-checkout-form.php:1421
 msgid "Invoice Summary"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1419
-#: inc/models/class-checkout-form.php:1429
+#: inc/models/class-checkout-form.php:1435
+#: inc/models/class-checkout-form.php:1445
 msgid "Pay Invoice"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1613
+#: inc/models/class-checkout-form.php:1629
 msgid "Complete Checkout"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1736
-#: inc/models/class-checkout-form.php:1744
+#: inc/models/class-checkout-form.php:1752
+#: inc/models/class-checkout-form.php:1760
 msgid "Create Site"
 msgstr ""
 
@@ -23424,10 +23442,14 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#. translators: 1: is a link to a support document. 2: closing link
-#: ultimate-multisite.php:93
+#: ultimate-multisite.php:101
+msgid "Ultimate Multisite: Incomplete installation detected."
+msgstr ""
+
+#. translators: 1: opening anchor tag linking to the Releases page. 2: closing anchor tag. 3: opening anchor tag linking to developer setup docs. 4: closing anchor tag.
+#: ultimate-multisite.php:107
 #, php-format
-msgid "Your installation of Ultimate Multisite is incomplete. If you installed from GitHub, %1$splease refer to this document%2$s to set up your development environment or download a pre-packaged ZIP release."
+msgid "The required vendor files are missing. This usually means the source code ZIP was downloaded from GitHub instead of the pre-packaged release. %1$sDownload the latest release ZIP%2$s and upload it via Plugins > Add New > Upload Plugin. If you are a developer, %3$sset up the development environment%4$s by running composer install."
 msgstr ""
 
 #: views/admin-pages/fields/field-dashicon.php:32
@@ -25662,7 +25684,7 @@ msgid "Done!"
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:57
-msgid "Cloudflare for SaaS — Custom Hostnames (Optional)"
+msgid "Cloudflare Custom Hostnames — Automatic SSL for Mapped Domains (Optional)"
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:61
@@ -25670,7 +25692,7 @@ msgid "What is this?"
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:62
-msgid "Cloudflare for SaaS lets you issue SSL certificates for custom domains mapped to your multisite — without requiring each customer to add your IP to their DNS. When a new domain is added to a subsite, Ultimate Multisite will automatically register it as a Custom Hostname in your SaaS zone so Cloudflare can provision the SSL certificate."
+msgid "Cloudflare Custom Hostnames let you issue SSL certificates for custom domains mapped to your multisite — without requiring each customer to add your IP to their DNS. When a new domain is added to a subsite, Ultimate Multisite will automatically register it as a Custom Hostname in your Cloudflare zone so Cloudflare can provision the SSL certificate."
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:66
@@ -25678,7 +25700,7 @@ msgid "To enable this feature, you need a Cloudflare zone configured as a SaaS p
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:70
-msgid "In your Cloudflare dashboard, open the zone you want to use as the SaaS provider zone (this is typically your main domain zone)."
+msgid "In your Cloudflare dashboard, open the zone you want to use for Custom Hostnames (this is typically your main domain zone)."
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:71
@@ -25686,15 +25708,15 @@ msgid "Go to SSL/TLS → Custom Hostnames and enable Cloudflare for SaaS for tha
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:72
-msgid "Copy the Zone ID of that SaaS zone from the Overview sidebar — this is your SaaS Zone ID."
+msgid "Copy the Zone ID of that zone from the Overview sidebar — this is your Custom Hostnames Zone ID."
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:73
-msgid "Ensure your API token has the \"SSL and Certificates: Edit\" permission in addition to \"DNS: Edit\" for the SaaS zone."
+msgid "Ensure your API token has the \"SSL and Certificates: Edit\" permission in addition to \"DNS: Edit\" for the Custom Hostnames zone."
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:74
-msgid "Paste the SaaS Zone ID into the SaaS Zone ID (Custom Hostnames) field on the next step."
+msgid "Paste the Zone ID into the Custom Hostnames Zone ID field on the next step."
 msgstr ""
 
 #: views/wizards/host-integrations/cloudflare-instructions.php:78
@@ -26507,7 +26529,8 @@ msgid "%s or later"
 msgstr ""
 
 #: views/wizards/setup/requirements_table.php:38
-#: views/wizards/setup/requirements_table.php:74
+#: views/wizards/setup/requirements_table.php:90
+#: views/wizards/setup/requirements_table.php:100
 msgid "Help"
 msgstr ""
 
@@ -26519,8 +26542,16 @@ msgstr ""
 msgid "Condition"
 msgstr ""
 
-#: views/wizards/setup/requirements_table.php:91
-msgid "It looks like your hosting environment does not support the current version of Ultimate Multisite. Visit the <strong>Read More</strong> links on each item to see what steps you need to take to bring your environment up to the Ultimate Multisite current requirements."
+#: views/wizards/setup/requirements_table.php:82
+msgid "Network Activate"
+msgstr ""
+
+#: views/wizards/setup/requirements_table.php:120
+msgid "Ultimate Multisite is not network active. Click the Network Activate button above to activate it automatically. If activation fails, use the Read More link that appears to resolve the issue manually."
+msgstr ""
+
+#: views/wizards/setup/requirements_table.php:122
+msgid "It looks like your hosting environment does not support the current version of Ultimate Multisite. Visit the Read More links on each item to see what steps you need to take to bring your environment up to the Ultimate Multisite current requirements."
 msgstr ""
 
 #: views/wizards/setup/support_terms.php:10
