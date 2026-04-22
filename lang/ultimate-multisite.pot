@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.6.3\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-17T21:47:29+00:00\n"
+"POT-Creation-Date: 2026-04-22T23:54:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -362,7 +362,7 @@ msgstr ""
 #: inc/admin-pages/class-broadcast-edit-admin-page.php:370
 #: inc/admin-pages/class-edit-admin-page.php:489
 #: inc/admin-pages/class-tax-rates-admin-page.php:193
-#: inc/checkout/class-checkout.php:1931
+#: inc/checkout/class-checkout.php:1946
 #: views/base/edit/widget-tabs.php:106
 #: views/dashboard-statistics/filter.php:28
 #: views/dashboard-statistics/widget-mrr-growth.php:16
@@ -1544,7 +1544,7 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2124
+#: inc/checkout/class-checkout.php:2139
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
@@ -1580,7 +1580,7 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2125
+#: inc/checkout/class-checkout.php:2140
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
@@ -3231,7 +3231,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2554
+#: inc/checkout/class-checkout.php:2569
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -5460,7 +5460,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2129
+#: inc/checkout/class-checkout.php:2144
 #: inc/objects/class-billing-address.php:312
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5468,13 +5468,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2131
+#: inc/checkout/class-checkout.php:2146
 #: inc/objects/class-billing-address.php:322
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2132
+#: inc/checkout/class-checkout.php:2147
 msgid "City"
 msgstr ""
 
@@ -7832,84 +7832,84 @@ msgstr ""
 
 #: inc/checkout/class-checkout.php:754
 #: inc/checkout/class-checkout.php:762
-#: inc/checkout/class-checkout.php:2774
-#: inc/checkout/class-checkout.php:2780
+#: inc/checkout/class-checkout.php:2789
+#: inc/checkout/class-checkout.php:2795
 msgid "Payment gateway not registered."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1100
+#: inc/checkout/class-checkout.php:1112
 msgid "The email address you entered is already in use."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1150
+#: inc/checkout/class-checkout.php:1165
 msgid "Something wrong happened while attempting to save the customer billing address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1386
-#: inc/checkout/class-checkout.php:1429
+#: inc/checkout/class-checkout.php:1401
+#: inc/checkout/class-checkout.php:1444
 msgid "That site name is already taken. Please choose a different name."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1762
+#: inc/checkout/class-checkout.php:1777
 msgid "Invalid request"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1774
+#: inc/checkout/class-checkout.php:1789
 msgid "Too many requests. Please try again later."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1816
+#: inc/checkout/class-checkout.php:1831
 msgid "Please provide both username/email and password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1829
+#: inc/checkout/class-checkout.php:1844
 msgid "Too many login attempts. Please try again in a few minutes."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1886
+#: inc/checkout/class-checkout.php:1901
 msgid "Invalid username or password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1909
+#: inc/checkout/class-checkout.php:1924
 msgid "Login successful!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1932
+#: inc/checkout/class-checkout.php:1947
 msgid "The item was added!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1933
+#: inc/checkout/class-checkout.php:1948
 msgid "The Password entered is too weak."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1934
+#: inc/checkout/class-checkout.php:1949
 msgid "Password is required"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1935
+#: inc/checkout/class-checkout.php:1950
 msgid "Login failed. Please try again."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1936
+#: inc/checkout/class-checkout.php:1951
 msgid "Logging in..."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1937
+#: inc/checkout/class-checkout.php:1952
 #: views/checkout/partials/inline-login-prompt.php:17
 msgid "Already have an account?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1938
+#: inc/checkout/class-checkout.php:1953
 #: views/checkout/partials/inline-login-prompt.php:64
 msgid "Sign in"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1939
+#: inc/checkout/class-checkout.php:1954
 #: views/checkout/partials/inline-login-prompt.php:56
 msgid "Forgot password?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1940
+#: inc/checkout/class-checkout.php:1955
 #: inc/list-tables/class-payment-list-table.php:111
 #: inc/site-exporter/class-site-exporter.php:351
 #: inc/site-exporter/class-site-exporter.php:423
@@ -7917,83 +7917,83 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1941
+#: inc/checkout/class-checkout.php:1956
 #: inc/helpers/validation-rules/class-unique.php:84
 msgid "A customer with the same email address or username already exists."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1944
+#: inc/checkout/class-checkout.php:1959
 #, php-format
 msgid "%s is required."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1946
+#: inc/checkout/class-checkout.php:1961
 #, php-format
 msgid "%s must be a valid email address."
 msgstr ""
 
 #. translators: 1: field label, 2: minimum character count
-#: inc/checkout/class-checkout.php:1948
+#: inc/checkout/class-checkout.php:1963
 #, php-format
 msgid "%s must be at least %d characters."
 msgstr ""
 
 #. translators: 1: field label, 2: maximum character count
-#: inc/checkout/class-checkout.php:1950
+#: inc/checkout/class-checkout.php:1965
 #, php-format
 msgid "%s must not exceed %d characters."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1952
+#: inc/checkout/class-checkout.php:1967
 #, php-format
 msgid "%s may only contain letters, numbers, dashes, and underscores."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1954
+#: inc/checkout/class-checkout.php:1969
 #, php-format
 msgid "%s must be lowercase."
 msgstr ""
 
 #. translators: 1: field label, 2: other field label
-#: inc/checkout/class-checkout.php:1956
+#: inc/checkout/class-checkout.php:1971
 #, php-format
 msgid "%s must match %s."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1958
+#: inc/checkout/class-checkout.php:1973
 #, php-format
 msgid "%s must be a whole number."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1960
+#: inc/checkout/class-checkout.php:1975
 #, php-format
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2122
+#: inc/checkout/class-checkout.php:2137
 msgid "Email address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2123
+#: inc/checkout/class-checkout.php:2138
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2126
-#: inc/checkout/class-checkout.php:2551
+#: inc/checkout/class-checkout.php:2141
+#: inc/checkout/class-checkout.php:2566
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2127
+#: inc/checkout/class-checkout.php:2142
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2128
+#: inc/checkout/class-checkout.php:2143
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
@@ -8006,15 +8006,15 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2130
+#: inc/checkout/class-checkout.php:2145
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2552
+#: inc/checkout/class-checkout.php:2567
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2553
+#: inc/checkout/class-checkout.php:2568
 #: inc/checkout/class-legacy-checkout.php:423
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
 #: inc/models/class-checkout-form.php:613
@@ -8026,20 +8026,20 @@ msgstr ""
 msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2555
+#: inc/checkout/class-checkout.php:2570
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:2743
+#: inc/checkout/class-checkout.php:2758
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:2878
+#: inc/checkout/class-checkout.php:2893
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -16160,15 +16160,15 @@ msgstr ""
 msgid "Iranian Rial"
 msgstr ""
 
-#: inc/functions/customer.php:162
+#: inc/functions/customer.php:173
 msgid "The email address is invalid."
 msgstr ""
 
-#: inc/functions/customer.php:178
+#: inc/functions/customer.php:189
 msgid "We were not able to create a new user with the provided username and email address combination."
 msgstr ""
 
-#: inc/functions/customer.php:185
+#: inc/functions/customer.php:196
 msgid "We were not able to find a user with the given user_id."
 msgstr ""
 
@@ -21113,12 +21113,12 @@ msgstr ""
 msgid "This is the number of sites the customer will be able to create under this membership."
 msgstr ""
 
-#: inc/managers/class-membership-manager.php:156
-#: inc/managers/class-membership-manager.php:184
-#: inc/managers/class-membership-manager.php:254
+#: inc/managers/class-membership-manager.php:163
+#: inc/managers/class-membership-manager.php:191
 #: inc/managers/class-membership-manager.php:261
-#: inc/managers/class-membership-manager.php:373
-#: inc/managers/class-membership-manager.php:444
+#: inc/managers/class-membership-manager.php:268
+#: inc/managers/class-membership-manager.php:516
+#: inc/managers/class-membership-manager.php:587
 #: inc/managers/class-payment-manager.php:375
 #: inc/managers/class-payment-manager.php:420
 #: inc/ui/class-site-actions-element.php:659
@@ -21128,7 +21128,7 @@ msgid "An unexpected error happened."
 msgstr ""
 
 #. translators: %d: membership ID.
-#: inc/managers/class-membership-manager.php:216
+#: inc/managers/class-membership-manager.php:223
 #, php-format
 msgid "Reset stale is_publishing flag for membership %d. The site creation process appears to have been killed before completing."
 msgstr ""
