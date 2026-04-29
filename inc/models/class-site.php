@@ -1350,9 +1350,34 @@ class Site extends Base_Model implements Limitable, Notable {
 	 */
 	public function get_site_url() {
 
-		$url = set_url_scheme(esc_url(sprintf($this->get_domain() . '/' . trim($this->get_path(), '/'))));
+		/*
+		 * For sites already saved to the database, WordPress's get_home_url()
+		 * builds the correct full URL (including scheme and port) from the
+		 * site's stored options. We cannot safely construct it ourselves from
+		 * domain + path because the `domain` column in wp_blogs may include a
+		 * port (e.g. "example.com:8080"), which causes esc_url() to
+		 * misidentify the hostname as a protocol and return an empty string.
+		 */
+		if ($this->get_id()) {
+			return get_home_url($this->get_id());
+		}
 
-		return $url;
+		/*
+		 * For new sites not yet persisted, fall back to manual construction.
+		 * Prepend the scheme explicitly so esc_url() receives a valid URL.
+		 */
+		$domain = rtrim($this->get_domain(), '/');
+		$path   = '/' . trim($this->get_path(), '/');
+
+		if (empty($domain)) {
+			return '';
+		}
+
+		if ( ! str_contains($domain, '://')) {
+			$domain = (is_ssl() ? 'https' : 'http') . '://' . $domain;
+		}
+
+		return esc_url($domain . $path);
 	}
 
 	/**
@@ -1972,14 +1997,61 @@ class Site extends Base_Model implements Limitable, Notable {
 			update_site_meta($saved, $key, $value);
 		}
 
+		/*
+		 * Guard: never overwrite existing wu_membership_id or wu_customer_id
+		 * with empty values during an update. External code (e.g. the WooCommerce
+		 * addon's sync_subscription_status) can construct a Site object from
+		 * partial data where these properties default to empty — the Base_Model
+		 * constructor calls set_membership_id('') / set_customer_id('') which
+		 * populates $this->meta with empty values. Writing those empties to
+		 * blogmeta wipes the correct values that were stored at signup.
+		 *
+		 * @since 2.7.1
+		 */
+		$protected_meta_keys = [
+			self::META_MEMBERSHIP_ID,
+			self::META_CUSTOMER_ID,
+		];
+
 		foreach ($this->meta as $key => $value) {
+			if ( ! $new && in_array($key, $protected_meta_keys, true) && empty($value)) {
+				continue;
+			}
+
 			update_site_meta($saved, $key, $value);
 		}
 
 		/**
-		 * Handles membership
+		 * Handles membership.
+		 *
+		 * When the site is created through external gateways (e.g. the
+		 * WooCommerce addon), the membership_id may not have been set on
+		 * the site object before save(). If get_membership() returns false
+		 * but we have a customer_id, attempt to infer the membership from
+		 * the customer's active memberships as a defensive fallback.
+		 *
+		 * @since 2.7.1
 		 */
 		$membership = $this->get_membership();
+
+		if ( ! $membership && $this->get_customer_id() && function_exists('wu_get_memberships')) {
+			$memberships = wu_get_memberships(
+				[
+					'customer_id' => $this->get_customer_id(),
+					'status__in'  => ['active', 'trialing'],
+					'number'      => 2,
+				]
+			);
+
+			if (1 === count($memberships)) {
+				$membership = $memberships[0];
+
+				$this->set_membership_id($membership->get_id());
+				$this->membership = $membership;
+
+				update_site_meta($this->get_id(), self::META_MEMBERSHIP_ID, $membership->get_id());
+			}
+		}
 
 		if ($membership) {
 			$customer_id = $membership->get_customer_id();

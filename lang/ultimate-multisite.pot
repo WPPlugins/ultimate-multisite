@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.7.0\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-22T23:54:45+00:00\n"
+"POT-Creation-Date: 2026-04-29T23:13:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -132,9 +132,9 @@ msgid "Growth & Scaling"
 msgstr ""
 
 #: inc/admin-pages/class-addons-admin-page.php:472
-#: inc/class-settings.php:1683
-#: inc/class-settings.php:1684
-#: inc/class-settings.php:2133
+#: inc/class-settings.php:1711
+#: inc/class-settings.php:1712
+#: inc/class-settings.php:2172
 msgid "Integrations"
 msgstr ""
 
@@ -285,6 +285,7 @@ msgstr ""
 #: inc/admin-pages/class-payment-edit-admin-page.php:1165
 #: inc/admin-pages/class-payment-list-admin-page.php:117
 #: inc/admin-pages/class-payment-list-admin-page.php:118
+#: inc/list-tables/class-checkout-form-list-table.php:220
 #: inc/list-tables/class-membership-list-table-widget.php:271
 #: inc/list-tables/class-membership-list-table.php:181
 #: inc/list-tables/class-membership-list-table.php:235
@@ -362,7 +363,7 @@ msgstr ""
 #: inc/admin-pages/class-broadcast-edit-admin-page.php:370
 #: inc/admin-pages/class-edit-admin-page.php:489
 #: inc/admin-pages/class-tax-rates-admin-page.php:193
-#: inc/checkout/class-checkout.php:1946
+#: inc/checkout/class-checkout.php:2038
 #: views/base/edit/widget-tabs.php:106
 #: views/dashboard-statistics/filter.php:28
 #: views/dashboard-statistics/widget-mrr-growth.php:16
@@ -792,7 +793,7 @@ msgstr ""
 #: inc/admin-pages/class-checkout-form-edit-admin-page.php:1245
 #: inc/admin-pages/class-discount-code-edit-admin-page.php:252
 #: inc/admin-pages/class-email-edit-admin-page.php:294
-#: inc/class-settings.php:1894
+#: inc/class-settings.php:1933
 msgid "Advanced Options"
 msgstr ""
 
@@ -879,6 +880,7 @@ msgstr ""
 #: inc/admin-pages/class-webhook-edit-admin-page.php:208
 #: inc/admin-pages/class-webhook-edit-admin-page.php:212
 #: inc/database/memberships/class-membership-status.php:69
+#: inc/list-tables/class-checkout-form-list-table.php:113
 #: inc/list-tables/class-domain-list-table.php:174
 #: inc/list-tables/class-domain-list-table.php:197
 #: inc/list-tables/class-domain-list-table.php:200
@@ -1035,7 +1037,7 @@ msgid "Add Checkout Form"
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:114
-#: inc/managers/class-site-manager.php:1377
+#: inc/managers/class-site-manager.php:1420
 msgid "Security check failed. Please try again."
 msgstr ""
 
@@ -1178,7 +1180,7 @@ msgstr ""
 #: inc/admin-pages/class-product-edit-admin-page.php:843
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:216
 #: inc/checkout/signup-fields/class-signup-field-select.php:179
-#: inc/class-settings.php:1164
+#: inc/class-settings.php:1192
 #: inc/list-tables/class-membership-line-item-list-table.php:139
 #: inc/list-tables/class-payment-line-item-list-table.php:82
 #: views/checkout/templates/order-bump/simple.php:49
@@ -1271,9 +1273,9 @@ msgstr ""
 #: inc/admin-pages/class-membership-list-admin-page.php:311
 #: inc/admin-pages/class-membership-list-admin-page.php:322
 #: inc/admin-pages/class-membership-list-admin-page.php:333
-#: inc/class-settings.php:977
-#: inc/class-settings.php:978
-#: inc/class-settings.php:2109
+#: inc/class-settings.php:1005
+#: inc/class-settings.php:1006
+#: inc/class-settings.php:2148
 #: inc/debug/class-debug.php:197
 #: inc/list-tables/class-customer-list-table.php:244
 #: inc/list-tables/class-membership-list-table-widget.php:42
@@ -1294,9 +1296,9 @@ msgstr ""
 #: inc/admin-pages/class-membership-edit-admin-page.php:435
 #: inc/admin-pages/class-product-edit-admin-page.php:704
 #: inc/admin-pages/class-template-previewer-customize-admin-page.php:132
-#: inc/class-settings.php:548
-#: inc/class-settings.php:549
-#: inc/class-settings.php:2101
+#: inc/class-settings.php:592
+#: inc/class-settings.php:593
+#: inc/class-settings.php:2140
 #: inc/ui/class-account-summary-element.php:149
 #: inc/ui/class-account-summary-element.php:150
 #: inc/ui/class-billing-info-element.php:163
@@ -1368,9 +1370,9 @@ msgstr ""
 #: inc/admin-pages/class-payment-list-admin-page.php:540
 #: inc/admin-pages/class-payment-list-admin-page.php:551
 #: inc/admin-pages/class-top-admin-nav-menu.php:115
-#: inc/class-settings.php:1479
-#: inc/class-settings.php:1480
-#: inc/class-settings.php:2117
+#: inc/class-settings.php:1507
+#: inc/class-settings.php:1508
+#: inc/class-settings.php:2156
 #: inc/debug/class-debug.php:265
 #: inc/list-tables/class-payment-list-table-widget.php:42
 #: inc/list-tables/class-payment-list-table.php:42
@@ -1383,9 +1385,9 @@ msgstr ""
 #: inc/admin-pages/class-site-list-admin-page.php:521
 #: inc/admin-pages/class-site-list-admin-page.php:532
 #: inc/admin-pages/class-site-list-admin-page.php:543
-#: inc/class-settings.php:1224
-#: inc/class-settings.php:1225
-#: inc/class-settings.php:2113
+#: inc/class-settings.php:1252
+#: inc/class-settings.php:1253
+#: inc/class-settings.php:2152
 #: inc/debug/class-debug.php:214
 #: inc/list-tables/class-site-list-table.php:45
 #: inc/managers/class-limitation-manager.php:280
@@ -1544,7 +1546,7 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2139
+#: inc/checkout/class-checkout.php:2231
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
@@ -1580,7 +1582,7 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2140
+#: inc/checkout/class-checkout.php:2232
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
@@ -1728,7 +1730,7 @@ msgstr ""
 #: inc/admin-pages/class-dashboard-admin-page.php:587
 #: inc/admin-pages/class-migration-alert-admin-page.php:103
 #: inc/admin-pages/class-setup-wizard-admin-page.php:332
-#: inc/admin-pages/class-setup-wizard-admin-page.php:685
+#: inc/admin-pages/class-setup-wizard-admin-page.php:686
 #: inc/admin-pages/class-top-admin-nav-menu.php:55
 #: inc/class-credits.php:156
 #: inc/class-credits.php:200
@@ -1966,7 +1968,7 @@ msgstr ""
 #: inc/admin-pages/class-product-edit-admin-page.php:543
 #: inc/admin-pages/class-product-edit-admin-page.php:870
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:242
-#: inc/class-settings.php:1415
+#: inc/class-settings.php:1443
 #: inc/functions/date.php:119
 msgid "Days"
 msgstr ""
@@ -1981,7 +1983,7 @@ msgstr ""
 #: inc/admin-pages/class-product-edit-admin-page.php:544
 #: inc/admin-pages/class-product-edit-admin-page.php:871
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:243
-#: inc/class-settings.php:1416
+#: inc/class-settings.php:1444
 msgid "Weeks"
 msgstr ""
 
@@ -3058,7 +3060,7 @@ msgstr ""
 
 #: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:164
 #: inc/admin-pages/class-setup-wizard-admin-page.php:551
-#: views/dashboard-widgets/thank-you.php:281
+#: views/dashboard-widgets/thank-you.php:282
 msgid "Ready!"
 msgstr ""
 
@@ -3231,7 +3233,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2569
+#: inc/checkout/class-checkout.php:2727
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -3500,7 +3502,7 @@ msgstr ""
 #: inc/list-tables/class-product-list-table.php:39
 #: views/checkout/paypal/confirm.php:94
 #: views/dashboard-statistics/widget-revenue.php:70
-#: views/dashboard-widgets/thank-you.php:378
+#: views/dashboard-widgets/thank-you.php:379
 msgid "Product"
 msgstr ""
 
@@ -3947,8 +3949,8 @@ msgstr ""
 #: views/dashboard-widgets/current-membership.php:349
 #: views/dashboard-widgets/thank-you.php:91
 #: views/dashboard-widgets/thank-you.php:199
-#: views/dashboard-widgets/thank-you.php:379
-#: views/dashboard-widgets/thank-you.php:431
+#: views/dashboard-widgets/thank-you.php:380
+#: views/dashboard-widgets/thank-you.php:432
 #: views/emails/admin/payment-received.php:38
 #: views/emails/customer/payment-received.php:39
 #: views/emails/customer/renewal-payment-created.php:39
@@ -4794,8 +4796,8 @@ msgid "This action cannot be undone. Make sure you have a backup of your current
 msgstr ""
 
 #: inc/admin-pages/class-settings-admin-page.php:739
-#: inc/class-settings.php:1765
-#: inc/class-settings.php:1778
+#: inc/class-settings.php:1793
+#: inc/class-settings.php:1806
 msgid "Import Settings"
 msgstr ""
 
@@ -4980,51 +4982,63 @@ msgstr ""
 msgid "Installed & Activated"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:687
+#: inc/admin-pages/class-setup-wizard-admin-page.php:682
+msgid "NOT Installed & Activated"
+msgstr ""
+
+#: inc/admin-pages/class-setup-wizard-admin-page.php:688
 msgid "Bypassed via filter"
 msgstr ""
 
 #. Translators: The plugin is network wide active, the string is for each plugin possible.
-#: inc/admin-pages/class-setup-wizard-admin-page.php:687
+#: inc/admin-pages/class-setup-wizard-admin-page.php:688
 #: inc/admin/class-network-usage-columns.php:127
 msgid "Network Activated"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:693
-msgid "WordPress Cron"
+#: inc/admin-pages/class-setup-wizard-admin-page.php:689
+msgid "NOT Network Activated"
 msgstr ""
 
 #: inc/admin-pages/class-setup-wizard-admin-page.php:695
+msgid "WordPress Cron"
+msgstr ""
+
+#: inc/admin-pages/class-setup-wizard-admin-page.php:697
 #: inc/integrations/class-integration-registry.php:355
 #: inc/integrations/host-providers/class-base-host-provider.php:209
 msgid "Activated"
 msgstr ""
 
+#: inc/admin-pages/class-setup-wizard-admin-page.php:698
+msgid "NOT Activated"
+msgstr ""
+
 #. translators: %s code snippet.
-#: inc/admin-pages/class-setup-wizard-admin-page.php:785
+#: inc/admin-pages/class-setup-wizard-admin-page.php:788
 #, php-format
 msgid "The SUNRISE constant is missing. Domain mapping and plugin/theme limits will not function until `%s` is added to wp-config.php. Please complete the setup to attempt to do this automatically."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:787
+#: inc/admin-pages/class-setup-wizard-admin-page.php:790
 msgid "Ultimate Multisite installation is incomplete. The sunrise.php file is missing. Please complete the setup to ensure proper functionality."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:792
+#: inc/admin-pages/class-setup-wizard-admin-page.php:795
 msgid "Complete Setup"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:908
+#: inc/admin-pages/class-setup-wizard-admin-page.php:911
 #: inc/class-scripts.php:243
 msgid "Select an Image."
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:909
+#: inc/admin-pages/class-setup-wizard-admin-page.php:912
 #: inc/class-scripts.php:244
 msgid "Use this image"
 msgstr ""
 
-#: inc/admin-pages/class-setup-wizard-admin-page.php:986
+#: inc/admin-pages/class-setup-wizard-admin-page.php:989
 msgid "Activation failed. Please activate the plugin manually."
 msgstr ""
 
@@ -5101,7 +5115,7 @@ msgid "Tell your customers what this site is about."
 msgstr ""
 
 #: inc/admin-pages/class-site-edit-admin-page.php:371
-#: inc/class-settings.php:1234
+#: inc/class-settings.php:1262
 msgid "Site Options"
 msgstr ""
 
@@ -5281,7 +5295,7 @@ msgstr ""
 
 #. translators: the %s is the thing copied.
 #: inc/admin-pages/class-site-list-admin-page.php:319
-#: inc/list-tables/class-checkout-form-list-table.php:158
+#: inc/list-tables/class-checkout-form-list-table.php:179
 #: inc/list-tables/class-email-list-table.php:230
 #: inc/list-tables/class-product-list-table.php:216
 #, php-format
@@ -5404,7 +5418,7 @@ msgstr ""
 #: inc/admin-pages/class-system-info-admin-page.php:479
 #: inc/admin-pages/class-system-info-admin-page.php:484
 #: inc/admin-pages/class-system-info-admin-page.php:489
-#: inc/class-settings.php:1883
+#: inc/class-settings.php:1922
 msgid "Disabled"
 msgstr ""
 
@@ -5460,7 +5474,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2144
+#: inc/checkout/class-checkout.php:2236
 #: inc/objects/class-billing-address.php:312
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5468,13 +5482,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2146
+#: inc/checkout/class-checkout.php:2238
 #: inc/objects/class-billing-address.php:322
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2147
+#: inc/checkout/class-checkout.php:2239
 msgid "City"
 msgstr ""
 
@@ -5674,7 +5688,7 @@ msgid "Button Text"
 msgstr ""
 
 #: inc/admin-pages/class-template-previewer-customize-admin-page.php:154
-#: inc/installers/class-migrator.php:917
+#: inc/installers/class-migrator.php:916
 #: inc/ui/class-template-previewer.php:379
 msgid "Use this Template"
 msgstr ""
@@ -5772,7 +5786,7 @@ msgstr ""
 #: inc/admin-pages/class-view-logs-admin-page.php:103
 #: inc/admin-pages/class-webhook-edit-admin-page.php:103
 #: inc/admin-pages/class-webhook-list-admin-page.php:77
-#: inc/class-tracker.php:779
+#: inc/class-tracker.php:771
 msgid "Copied!"
 msgstr ""
 
@@ -7544,7 +7558,7 @@ msgstr ""
 #: inc/apis/trait-rest-api.php:329
 #: inc/apis/trait-rest-api.php:387
 #: inc/models/class-base-model.php:650
-#: inc/models/class-site.php:1709
+#: inc/models/class-site.php:1734
 msgid "Item not found."
 msgstr ""
 
@@ -7830,86 +7844,92 @@ msgstr ""
 msgid "Checking payment status..."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:754
-#: inc/checkout/class-checkout.php:762
-#: inc/checkout/class-checkout.php:2789
-#: inc/checkout/class-checkout.php:2795
+#. translators: %s is a link to the account page.
+#: inc/checkout/class-checkout.php:807
+#, php-format
+msgid "You already have an active subscription. To manage your existing subscription, <a href=\"%s\">visit your account page</a>. If you need help, please contact support."
+msgstr ""
+
+#: inc/checkout/class-checkout.php:838
+#: inc/checkout/class-checkout.php:846
+#: inc/checkout/class-checkout.php:2947
+#: inc/checkout/class-checkout.php:2953
 msgid "Payment gateway not registered."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1112
+#: inc/checkout/class-checkout.php:1183
 msgid "The email address you entered is already in use."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1165
+#: inc/checkout/class-checkout.php:1247
 msgid "Something wrong happened while attempting to save the customer billing address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1401
-#: inc/checkout/class-checkout.php:1444
+#: inc/checkout/class-checkout.php:1493
+#: inc/checkout/class-checkout.php:1536
 msgid "That site name is already taken. Please choose a different name."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1777
+#: inc/checkout/class-checkout.php:1869
 msgid "Invalid request"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1789
+#: inc/checkout/class-checkout.php:1881
 msgid "Too many requests. Please try again later."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1831
+#: inc/checkout/class-checkout.php:1923
 msgid "Please provide both username/email and password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1844
+#: inc/checkout/class-checkout.php:1936
 msgid "Too many login attempts. Please try again in a few minutes."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1901
+#: inc/checkout/class-checkout.php:1993
 msgid "Invalid username or password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1924
+#: inc/checkout/class-checkout.php:2016
 msgid "Login successful!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1947
+#: inc/checkout/class-checkout.php:2039
 msgid "The item was added!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1948
+#: inc/checkout/class-checkout.php:2040
 msgid "The Password entered is too weak."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1949
+#: inc/checkout/class-checkout.php:2041
 msgid "Password is required"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1950
+#: inc/checkout/class-checkout.php:2042
 msgid "Login failed. Please try again."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1951
+#: inc/checkout/class-checkout.php:2043
 msgid "Logging in..."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1952
+#: inc/checkout/class-checkout.php:2044
 #: views/checkout/partials/inline-login-prompt.php:17
 msgid "Already have an account?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1953
+#: inc/checkout/class-checkout.php:2045
 #: views/checkout/partials/inline-login-prompt.php:64
 msgid "Sign in"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1954
+#: inc/checkout/class-checkout.php:2046
 #: views/checkout/partials/inline-login-prompt.php:56
 msgid "Forgot password?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1955
+#: inc/checkout/class-checkout.php:2047
 #: inc/list-tables/class-payment-list-table.php:111
 #: inc/site-exporter/class-site-exporter.php:351
 #: inc/site-exporter/class-site-exporter.php:423
@@ -7917,83 +7937,83 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1956
+#: inc/checkout/class-checkout.php:2048
 #: inc/helpers/validation-rules/class-unique.php:84
 msgid "A customer with the same email address or username already exists."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1959
+#: inc/checkout/class-checkout.php:2051
 #, php-format
 msgid "%s is required."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1961
+#: inc/checkout/class-checkout.php:2053
 #, php-format
 msgid "%s must be a valid email address."
 msgstr ""
 
 #. translators: 1: field label, 2: minimum character count
-#: inc/checkout/class-checkout.php:1963
+#: inc/checkout/class-checkout.php:2055
 #, php-format
 msgid "%s must be at least %d characters."
 msgstr ""
 
 #. translators: 1: field label, 2: maximum character count
-#: inc/checkout/class-checkout.php:1965
+#: inc/checkout/class-checkout.php:2057
 #, php-format
 msgid "%s must not exceed %d characters."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1967
+#: inc/checkout/class-checkout.php:2059
 #, php-format
 msgid "%s may only contain letters, numbers, dashes, and underscores."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1969
+#: inc/checkout/class-checkout.php:2061
 #, php-format
 msgid "%s must be lowercase."
 msgstr ""
 
 #. translators: 1: field label, 2: other field label
-#: inc/checkout/class-checkout.php:1971
+#: inc/checkout/class-checkout.php:2063
 #, php-format
 msgid "%s must match %s."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1973
+#: inc/checkout/class-checkout.php:2065
 #, php-format
 msgid "%s must be a whole number."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:1975
+#: inc/checkout/class-checkout.php:2067
 #, php-format
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2137
+#: inc/checkout/class-checkout.php:2229
 msgid "Email address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2138
+#: inc/checkout/class-checkout.php:2230
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2141
-#: inc/checkout/class-checkout.php:2566
+#: inc/checkout/class-checkout.php:2233
+#: inc/checkout/class-checkout.php:2724
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2142
+#: inc/checkout/class-checkout.php:2234
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2143
+#: inc/checkout/class-checkout.php:2235
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
@@ -8006,15 +8026,15 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2145
+#: inc/checkout/class-checkout.php:2237
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2567
+#: inc/checkout/class-checkout.php:2725
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2568
+#: inc/checkout/class-checkout.php:2726
 #: inc/checkout/class-legacy-checkout.php:423
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
 #: inc/models/class-checkout-form.php:613
@@ -8026,20 +8046,20 @@ msgstr ""
 msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2570
+#: inc/checkout/class-checkout.php:2728
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:2758
+#: inc/checkout/class-checkout.php:2916
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:2893
+#: inc/checkout/class-checkout.php:3051
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -8760,7 +8780,7 @@ msgid "New URL Preview"
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-steps.php:57
-#: inc/list-tables/class-checkout-form-list-table.php:200
+#: inc/list-tables/class-checkout-form-list-table.php:222
 msgid "Steps"
 msgstr ""
 
@@ -9387,7 +9407,7 @@ msgstr ""
 
 #: inc/class-orphaned-tables-manager.php:140
 #: inc/class-orphaned-users-manager.php:133
-#: inc/class-settings.php:1802
+#: inc/class-settings.php:1830
 msgid "Warning:"
 msgstr ""
 
@@ -9653,689 +9673,677 @@ msgstr ""
 msgid "%d years"
 msgstr ""
 
-#: inc/class-settings.php:204
-#: inc/class-settings.php:435
+#: inc/class-settings.php:242
+#: inc/class-settings.php:479
 msgid "Dashes are no longer supported when registering a setting. You should change it to underscores in later versions."
 msgstr ""
 
-#: inc/class-settings.php:557
+#: inc/class-settings.php:601
 msgid "Your Business"
 msgstr ""
 
-#: inc/class-settings.php:558
+#: inc/class-settings.php:602
 msgid "General information about your business.."
 msgstr ""
 
-#: inc/class-settings.php:568
+#: inc/class-settings.php:612
 #: inc/objects/class-billing-address.php:282
 msgid "Company Name"
 msgstr ""
 
-#: inc/class-settings.php:569
+#: inc/class-settings.php:613
 msgid "This name is used when generating invoices, for example."
 msgstr ""
 
-#: inc/class-settings.php:580
+#: inc/class-settings.php:624
 msgid "Upload Company Logo"
 msgstr ""
 
-#: inc/class-settings.php:581
+#: inc/class-settings.php:625
 msgid "Add your company logo to be used on the login page and other places."
 msgstr ""
 
-#: inc/class-settings.php:592
+#: inc/class-settings.php:636
 msgid "Company Email Address"
 msgstr ""
 
-#: inc/class-settings.php:593
+#: inc/class-settings.php:637
 msgid "This email is used when generating invoices, for example."
 msgstr ""
 
-#: inc/class-settings.php:604
+#: inc/class-settings.php:648
 msgid "Company Address"
 msgstr ""
 
-#: inc/class-settings.php:605
+#: inc/class-settings.php:649
 msgid "This address is used when generating invoices."
 msgstr ""
 
-#: inc/class-settings.php:620
+#: inc/class-settings.php:664
 msgid "Company Country"
 msgstr ""
 
-#: inc/class-settings.php:621
+#: inc/class-settings.php:665
 msgid "This info is used when generating invoices, as well as for calculating when taxes apply in some contexts."
 msgstr ""
 
-#: inc/class-settings.php:633
+#: inc/class-settings.php:677
 msgid "Currency Options"
 msgstr ""
 
-#: inc/class-settings.php:634
-#: inc/class-settings.php:1490
+#: inc/class-settings.php:678
+#: inc/class-settings.php:1518
 msgid "The following options affect how prices are displayed on the frontend, the backend and in reports."
 msgstr ""
 
-#: inc/class-settings.php:644
+#: inc/class-settings.php:688
 msgid "Currency"
 msgstr ""
 
-#: inc/class-settings.php:645
+#: inc/class-settings.php:689
 msgid "Select the currency to be used in Ultimate Multisite."
 msgstr ""
 
-#: inc/class-settings.php:657
+#: inc/class-settings.php:701
 msgid "Currency Position"
 msgstr ""
 
-#: inc/class-settings.php:658
-#: inc/class-settings.php:676
-#: inc/class-settings.php:688
-#: inc/class-settings.php:701
+#: inc/class-settings.php:702
+#: inc/class-settings.php:720
+#: inc/class-settings.php:732
+#: inc/class-settings.php:745
 msgid "This setting affects all prices displayed across the plugin elements."
 msgstr ""
 
-#: inc/class-settings.php:662
+#: inc/class-settings.php:706
 msgid "Left ($99.99)"
 msgstr ""
 
-#: inc/class-settings.php:663
+#: inc/class-settings.php:707
 msgid "Right (99.99$)"
 msgstr ""
 
-#: inc/class-settings.php:664
+#: inc/class-settings.php:708
 msgid "Left with space ($ 99.99)"
 msgstr ""
 
-#: inc/class-settings.php:665
+#: inc/class-settings.php:709
 msgid "Right with space (99.99 $)"
 msgstr ""
 
-#: inc/class-settings.php:675
+#: inc/class-settings.php:719
 msgid "Decimal Separator"
 msgstr ""
 
-#: inc/class-settings.php:687
+#: inc/class-settings.php:731
 msgid "Thousand Separator"
 msgstr ""
 
-#: inc/class-settings.php:700
+#: inc/class-settings.php:744
 msgid "Number of Decimals"
 msgstr ""
 
-#: inc/class-settings.php:713
-#: views/settings/widget-settings-body.php:278
-#: views/settings/widget-settings-body.php:283
-msgid "Help Improve Ultimate Multisite"
-msgstr ""
-
-#. translators: %s is a link to the privacy policy
-#: inc/class-settings.php:716
-#, php-format
-msgid "Allow Ultimate Multisite to collect anonymous usage data and error reports to help us improve the plugin. We collect: PHP version, WordPress version, plugin version, network type (subdomain/subdirectory), aggregate counts (sites, memberships), active gateways, and error logs. We never collect personal data, customer information, or domain names. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more</a>."
-msgstr ""
-
-#: inc/class-settings.php:729
+#: inc/class-settings.php:757
 msgid "Beta Updates"
 msgstr ""
 
-#: inc/class-settings.php:730
+#: inc/class-settings.php:758
 msgid "Opt in to receive pre-release versions of Ultimate Multisite and its add-ons. Beta versions may contain bugs or incomplete features."
 msgstr ""
 
-#: inc/class-settings.php:745
-#: inc/class-settings.php:746
-#: inc/class-settings.php:2105
+#: inc/class-settings.php:773
+#: inc/class-settings.php:774
+#: inc/class-settings.php:2144
 msgid "Login & Registration"
 msgstr ""
 
-#: inc/class-settings.php:755
+#: inc/class-settings.php:783
 msgid "Login and Registration Options"
 msgstr ""
 
-#: inc/class-settings.php:756
+#: inc/class-settings.php:784
 msgid "Options related to registration and login behavior."
 msgstr ""
 
-#: inc/class-settings.php:765
+#: inc/class-settings.php:793
 msgid "Enable Registration"
 msgstr ""
 
-#: inc/class-settings.php:766
+#: inc/class-settings.php:794
 msgid "Turning this toggle off will disable registration in all checkout forms across the network."
 msgstr ""
 
-#: inc/class-settings.php:776
+#: inc/class-settings.php:804
 msgid "Email verification"
 msgstr ""
 
-#: inc/class-settings.php:777
+#: inc/class-settings.php:805
 msgid "Controls if email verification is required during registration. If set, sites will not be created until the customer email verification status is changed to verified."
 msgstr ""
 
-#: inc/class-settings.php:780
+#: inc/class-settings.php:808
 msgid "Never require email verification"
 msgstr ""
 
-#: inc/class-settings.php:781
+#: inc/class-settings.php:809
 msgid "Only for free plans"
 msgstr ""
 
-#: inc/class-settings.php:782
+#: inc/class-settings.php:810
 msgid "Always require email verification"
 msgstr ""
 
-#: inc/class-settings.php:803
+#: inc/class-settings.php:831
 msgid "Default Registration Page"
 msgstr ""
 
-#: inc/class-settings.php:804
-#: inc/class-settings.php:836
-#: inc/class-settings.php:989
-#: inc/class-settings.php:1246
+#: inc/class-settings.php:832
+#: inc/class-settings.php:864
+#: inc/class-settings.php:1017
+#: inc/class-settings.php:1274
 msgid "Search pages on the main site..."
 msgstr ""
 
-#: inc/class-settings.php:805
-#: inc/class-settings.php:990
-#: inc/class-settings.php:1247
+#: inc/class-settings.php:833
+#: inc/class-settings.php:1018
+#: inc/class-settings.php:1275
 msgid "Only published pages on the main site are available for selection, and you need to make sure they contain a [wu_checkout] shortcode."
 msgstr ""
 
-#: inc/class-settings.php:823
+#: inc/class-settings.php:851
 msgid "Use Custom Login Page"
 msgstr ""
 
-#: inc/class-settings.php:824
+#: inc/class-settings.php:852
 msgid "Turn this toggle on to select a custom page to be used as the login page."
 msgstr ""
 
-#: inc/class-settings.php:835
+#: inc/class-settings.php:863
 msgid "Default Login Page"
 msgstr ""
 
-#: inc/class-settings.php:837
+#: inc/class-settings.php:865
 msgid "Only published pages on the main site are available for selection, and you need to make sure they contain a [wu_login_form] shortcode."
 msgstr ""
 
-#: inc/class-settings.php:857
+#: inc/class-settings.php:885
 msgid "Obfuscate the Original Login URL (wp-login.php)"
 msgstr ""
 
-#: inc/class-settings.php:858
+#: inc/class-settings.php:886
 msgid "If this option is enabled, we will display a 404 error when a user tries to access the original wp-login.php link. This is useful to prevent brute-force attacks."
 msgstr ""
 
-#: inc/class-settings.php:871
+#: inc/class-settings.php:899
 msgid "Use Sub-site logo on Login Page"
 msgstr ""
 
-#: inc/class-settings.php:872
+#: inc/class-settings.php:900
 msgid "Toggle this option to replace the WordPress logo on the sub-site login page with the logo set for that sub-site. If unchecked, the network logo will be used instead."
 msgstr ""
 
-#: inc/class-settings.php:885
+#: inc/class-settings.php:913
 msgid "Force Synchronous Site Publication"
 msgstr ""
 
-#: inc/class-settings.php:886
+#: inc/class-settings.php:914
 msgid "By default, when a new pending site needs to be converted into a real network site, the publishing process happens via Job Queue, asynchronously. Enable this option to force the publication to happen in the same request as the signup. Be careful, as this can cause timeouts depending on the size of the site templates being copied."
 msgstr ""
 
-#: inc/class-settings.php:896
+#: inc/class-settings.php:924
 msgid "Password Strength"
 msgstr ""
 
-#: inc/class-settings.php:897
+#: inc/class-settings.php:925
 msgid "Configure password strength requirements for user registration."
 msgstr ""
 
-#: inc/class-settings.php:906
+#: inc/class-settings.php:934
 msgid "Minimum Password Strength"
 msgstr ""
 
-#: inc/class-settings.php:907
+#: inc/class-settings.php:935
 msgid "Set the minimum password strength required during registration and password reset. \"Weak\" allows most passwords; \"Medium\" rejects common patterns (e.g. P@ssw0rd); \"Super Strong\" requires 12+ characters with mixed case, numbers, and symbols."
 msgstr ""
 
-#: inc/class-settings.php:911
+#: inc/class-settings.php:939
 msgid "Weak"
 msgstr ""
 
-#: inc/class-settings.php:912
+#: inc/class-settings.php:940
 msgid "Medium"
 msgstr ""
 
-#: inc/class-settings.php:913
+#: inc/class-settings.php:941
 msgid "Strong"
 msgstr ""
 
-#: inc/class-settings.php:914
+#: inc/class-settings.php:942
 msgid "Super Strong (12+ chars, mixed case, numbers, symbols)"
 msgstr ""
 
-#: inc/class-settings.php:923
-#: inc/class-settings.php:1820
-#: inc/class-settings.php:1821
-#: inc/class-settings.php:2142
+#: inc/class-settings.php:951
+#: inc/class-settings.php:1848
+#: inc/class-settings.php:1849
+#: inc/class-settings.php:2181
 msgid "Other Options"
 msgstr ""
 
-#: inc/class-settings.php:924
+#: inc/class-settings.php:952
 msgid "Other registration-related options."
 msgstr ""
 
-#: inc/class-settings.php:933
+#: inc/class-settings.php:961
 msgid "Default Role"
 msgstr ""
 
-#: inc/class-settings.php:934
+#: inc/class-settings.php:962
 msgid "Set the role to be applied to the user during the signup process."
 msgstr ""
 
-#: inc/class-settings.php:945
+#: inc/class-settings.php:973
 msgid "Add Users to the Main Site as well?"
 msgstr ""
 
-#: inc/class-settings.php:946
+#: inc/class-settings.php:974
 msgid "Enabling this option will also add the user to the main site of your network."
 msgstr ""
 
-#: inc/class-settings.php:956
+#: inc/class-settings.php:984
 msgid "Add to Main Site with Role..."
 msgstr ""
 
-#: inc/class-settings.php:957
+#: inc/class-settings.php:985
 msgid "Select the role Ultimate Multisite should use when adding the user to the main site of your network. Be careful."
 msgstr ""
 
-#: inc/class-settings.php:988
+#: inc/class-settings.php:1016
 msgid "Default Membership Update Page"
 msgstr ""
 
-#: inc/class-settings.php:1008
+#: inc/class-settings.php:1036
 msgid "Block Frontend Access"
 msgstr ""
 
-#: inc/class-settings.php:1009
+#: inc/class-settings.php:1037
 msgid "Block the frontend access of network sites after a membership is no longer active."
 msgstr ""
 
-#: inc/class-settings.php:1010
+#: inc/class-settings.php:1038
 msgid "By default, if a user does not pay and the account goes inactive, only the admin panel will be blocked, but the user's site will still be accessible on the frontend. If enabled, this option will also block frontend access in those cases."
 msgstr ""
 
-#: inc/class-settings.php:1020
+#: inc/class-settings.php:1048
 msgid "Frontend Block Grace Period"
 msgstr ""
 
-#: inc/class-settings.php:1021
+#: inc/class-settings.php:1049
 msgid "Select the number of days Ultimate Multisite should wait after the membership goes inactive before blocking the frontend access. Leave 0 to block immediately after the membership becomes inactive."
 msgstr ""
 
-#: inc/class-settings.php:1035
+#: inc/class-settings.php:1063
 msgid "Frontend Block Page"
 msgstr ""
 
-#: inc/class-settings.php:1036
+#: inc/class-settings.php:1064
 msgid "Select a page on the main site to redirect user if access is blocked"
 msgstr ""
 
-#: inc/class-settings.php:1056
+#: inc/class-settings.php:1084
 msgid "Enable Multiple Memberships per Customer"
 msgstr ""
 
-#: inc/class-settings.php:1057
+#: inc/class-settings.php:1085
 msgid "Enabling this option will allow your users to create more than one membership."
 msgstr ""
 
-#: inc/class-settings.php:1067
+#: inc/class-settings.php:1095
 msgid "Enable Multiple Sites per Membership"
 msgstr ""
 
-#: inc/class-settings.php:1068
+#: inc/class-settings.php:1096
 msgid "Enabling this option will allow your customers to create more than one site. You can limit how many sites your users can create in a per plan basis."
 msgstr ""
 
-#: inc/class-settings.php:1078
+#: inc/class-settings.php:1106
 msgid "Block Sites on Downgrade"
 msgstr ""
 
-#: inc/class-settings.php:1079
+#: inc/class-settings.php:1107
 msgid "Choose how Ultimate Multisite should handle client sites above their plan quota on downgrade."
 msgstr ""
 
-#: inc/class-settings.php:1083
+#: inc/class-settings.php:1111
 msgid "Keep sites as is (do nothing)"
 msgstr ""
 
-#: inc/class-settings.php:1084
+#: inc/class-settings.php:1112
 msgid "Block only frontend access"
 msgstr ""
 
-#: inc/class-settings.php:1085
+#: inc/class-settings.php:1113
 msgid "Block only backend access"
 msgstr ""
 
-#: inc/class-settings.php:1086
+#: inc/class-settings.php:1114
 msgid "Block both frontend and backend access"
 msgstr ""
 
-#: inc/class-settings.php:1098
+#: inc/class-settings.php:1126
 msgid "Move Posts on Downgrade"
 msgstr ""
 
-#: inc/class-settings.php:1099
+#: inc/class-settings.php:1127
 msgid "Select how you want to handle the posts above the quota on downgrade. This will apply to all post types with quotas set."
 msgstr ""
 
-#: inc/class-settings.php:1103
+#: inc/class-settings.php:1131
 msgid "Keep posts as is (do nothing)"
 msgstr ""
 
-#: inc/class-settings.php:1104
+#: inc/class-settings.php:1132
 msgid "Move posts above the new quota to the Trash"
 msgstr ""
 
-#: inc/class-settings.php:1105
+#: inc/class-settings.php:1133
 msgid "Mark posts above the new quota as Drafts"
 msgstr ""
 
-#: inc/class-settings.php:1115
+#: inc/class-settings.php:1143
 msgid "Emulated Post Types"
 msgstr ""
 
-#: inc/class-settings.php:1116
+#: inc/class-settings.php:1144
 msgid "Emulates the registering of a custom post type to be able to create limits for it without having to activate plugins on the main site."
 msgstr ""
 
-#: inc/class-settings.php:1125
+#: inc/class-settings.php:1153
 msgid "By default, Ultimate Multisite only allows super admins to limit post types that are registered on the main site. This makes sense from a technical stand-point but it also forces you to have plugins network-activated in order to be able to set limitations for their custom post types. Using this option, you can emulate the registering of a post type. This will register them on the main site and allow you to create limits for them on your products."
 msgstr ""
 
-#: inc/class-settings.php:1136
+#: inc/class-settings.php:1164
 msgid "Add the first post type using the button below."
 msgstr ""
 
-#: inc/class-settings.php:1170
+#: inc/class-settings.php:1198
 msgid "Post Type Slug"
 msgstr ""
 
-#: inc/class-settings.php:1171
+#: inc/class-settings.php:1199
 msgid "e.g. product"
 msgstr ""
 
-#: inc/class-settings.php:1180
+#: inc/class-settings.php:1208
 msgid "Post Type Label"
 msgstr ""
 
-#: inc/class-settings.php:1181
+#: inc/class-settings.php:1209
 msgid "e.g. Products"
 msgstr ""
 
-#: inc/class-settings.php:1197
+#: inc/class-settings.php:1225
 msgid "+ Add Post Type"
 msgstr ""
 
-#: inc/class-settings.php:1235
+#: inc/class-settings.php:1263
 msgid "Configure certain aspects of how network Sites behave."
 msgstr ""
 
-#: inc/class-settings.php:1245
+#: inc/class-settings.php:1273
 msgid "Default New Site Page"
 msgstr ""
 
-#: inc/class-settings.php:1265
+#: inc/class-settings.php:1293
 msgid "Enable Visits Limitation & Counting"
 msgstr ""
 
-#: inc/class-settings.php:1266
+#: inc/class-settings.php:1294
 msgid "Enabling this option will add visits limitation settings to the plans and add the functionality necessary to count site visits on the front-end."
 msgstr ""
 
-#: inc/class-settings.php:1276
+#: inc/class-settings.php:1304
 msgid "Enable Screenshot Generator"
 msgstr ""
 
-#: inc/class-settings.php:1277
+#: inc/class-settings.php:1305
 msgid "With this option is enabled, Ultimate Multisite will take a screenshot for every newly created site on your network and set the resulting image as that site's featured image. This features requires a valid license key to work and it is not supported for local sites."
 msgstr ""
 
-#: inc/class-settings.php:1287
+#: inc/class-settings.php:1315
 msgid "WordPress Features"
 msgstr ""
 
-#: inc/class-settings.php:1288
+#: inc/class-settings.php:1316
 msgid "Override default WordPress settings for network Sites."
 msgstr ""
 
-#: inc/class-settings.php:1297
+#: inc/class-settings.php:1325
 msgid "Enable Plugins Menu"
 msgstr ""
 
-#: inc/class-settings.php:1298
+#: inc/class-settings.php:1326
 msgid "Do you want to let users on the network to have access to the Plugins page, activating plugins for their sites? If this option is disabled, the customer will not be able to manage the site plugins."
 msgstr ""
 
-#: inc/class-settings.php:1299
+#: inc/class-settings.php:1327
 msgid "You can select which plugins the user will be able to use for each plan."
 msgstr ""
 
-#: inc/class-settings.php:1309
+#: inc/class-settings.php:1337
 msgid "Add New Users"
 msgstr ""
 
-#: inc/class-settings.php:1310
+#: inc/class-settings.php:1338
 msgid "Allow site administrators to add new users to their site via the \"Users → Add New\" page."
 msgstr ""
 
-#: inc/class-settings.php:1311
+#: inc/class-settings.php:1339
 msgid "You can limit the number of users allowed for each plan."
 msgstr ""
 
-#: inc/class-settings.php:1321
+#: inc/class-settings.php:1349
 msgid "Site Template Options"
 msgstr ""
 
-#: inc/class-settings.php:1322
+#: inc/class-settings.php:1350
 msgid "Configure certain aspects of how Site Templates behave."
 msgstr ""
 
-#: inc/class-settings.php:1331
+#: inc/class-settings.php:1359
 msgid "Allow Template Switching"
 msgstr ""
 
-#: inc/class-settings.php:1332
+#: inc/class-settings.php:1360
 msgid "Enabling this option will add an option on your client's dashboard to switch their site template to another one available on the catalog of available templates. The data is lost after a switch as the data from the new template is copied over."
 msgstr ""
 
-#: inc/class-settings.php:1342
+#: inc/class-settings.php:1370
 msgid "Allow Users to use their own Sites as Templates"
 msgstr ""
 
-#: inc/class-settings.php:1343
+#: inc/class-settings.php:1371
 msgid "Enabling this option will add the user own sites to the template screen, allowing them to create a new site based on the content and customizations they made previously."
 msgstr ""
 
-#: inc/class-settings.php:1356
+#: inc/class-settings.php:1384
 msgid "Copy Media on Template Duplication?"
 msgstr ""
 
-#: inc/class-settings.php:1357
+#: inc/class-settings.php:1385
 msgid "Checking this option will copy the media uploaded on the template site to the newly created site. This can be overridden on each of the plans."
 msgstr ""
 
-#: inc/class-settings.php:1367
+#: inc/class-settings.php:1395
 msgid "Prevent Search Engines from indexing Site Templates"
 msgstr ""
 
-#: inc/class-settings.php:1368
+#: inc/class-settings.php:1396
 msgid "Checking this option will discourage search engines from indexing all the Site Templates on your network."
 msgstr ""
 
-#: inc/class-settings.php:1384
+#: inc/class-settings.php:1412
 msgid "Demo Sites"
 msgstr ""
 
-#: inc/class-settings.php:1385
+#: inc/class-settings.php:1413
 msgid "Configure demo/sandbox site behavior. Demo sites are temporary sites that automatically expire and get deleted after a set period."
 msgstr ""
 
-#: inc/class-settings.php:1394
+#: inc/class-settings.php:1422
 msgid "Demo Duration"
 msgstr ""
 
-#: inc/class-settings.php:1395
+#: inc/class-settings.php:1423
 msgid "How long demo sites should remain active before being automatically deleted. Set to 0 to disable automatic deletion."
 msgstr ""
 
-#: inc/class-settings.php:1409
+#: inc/class-settings.php:1437
 msgid "Demo Duration Unit"
 msgstr ""
 
-#: inc/class-settings.php:1410
+#: inc/class-settings.php:1438
 msgid "The time unit for demo duration."
 msgstr ""
 
-#: inc/class-settings.php:1414
+#: inc/class-settings.php:1442
 msgid "Hours"
 msgstr ""
 
-#: inc/class-settings.php:1425
+#: inc/class-settings.php:1453
 msgid "Delete Customer After Demo Expires"
 msgstr ""
 
-#: inc/class-settings.php:1426
+#: inc/class-settings.php:1454
 msgid "When enabled, the customer account will also be deleted when their demo site expires (only if they have no other memberships)."
 msgstr ""
 
-#: inc/class-settings.php:1436
+#: inc/class-settings.php:1464
 msgid "Send Expiration Warning Email"
 msgstr ""
 
-#: inc/class-settings.php:1437
+#: inc/class-settings.php:1465
 msgid "When enabled, customers will receive an email notification before their demo site expires."
 msgstr ""
 
-#: inc/class-settings.php:1447
+#: inc/class-settings.php:1475
 msgid "Warning Time Before Expiration"
 msgstr ""
 
-#: inc/class-settings.php:1448
+#: inc/class-settings.php:1476
 msgid "How long before the demo expires should the warning email be sent. Uses the same time unit as demo duration."
 msgstr ""
 
-#: inc/class-settings.php:1462
+#: inc/class-settings.php:1490
 msgid "Go Live URL"
 msgstr ""
 
-#: inc/class-settings.php:1463
+#: inc/class-settings.php:1491
 msgid "The URL customers are sent to when they click \"Go Live\" on a keep-until-live demo site. Typically this is your checkout form page URL. Leave empty to use the built-in instant activation (no payment collected)."
 msgstr ""
 
-#: inc/class-settings.php:1489
+#: inc/class-settings.php:1517
 msgid "Payment Settings"
 msgstr ""
 
-#: inc/class-settings.php:1500
+#: inc/class-settings.php:1528
 msgid "Force Auto-Renew"
 msgstr ""
 
-#: inc/class-settings.php:1501
+#: inc/class-settings.php:1529
 msgid "Enable this option if you want to make sure memberships are created with auto-renew activated whenever the selected gateway supports it. Disabling this option will show an auto-renew option during checkout."
 msgstr ""
 
-#: inc/class-settings.php:1512
+#: inc/class-settings.php:1540
 msgid "Allow Trials without Payment Method"
 msgstr ""
 
-#: inc/class-settings.php:1513
+#: inc/class-settings.php:1541
 msgid "By default, Ultimate Multisite asks customers to add a payment method on sign-up even if a trial period is present. Enable this option to only ask for a payment method when the trial period is over."
 msgstr ""
 
-#: inc/class-settings.php:1524
+#: inc/class-settings.php:1552
 msgid "Send Invoice on Payment Confirmation"
 msgstr ""
 
-#: inc/class-settings.php:1525
+#: inc/class-settings.php:1553
 msgid "Enabling this option will attach a PDF invoice (marked paid) with the payment confirmation email. This option does not apply to the Manual Gateway, which sends invoices regardless of this option."
 msgstr ""
 
-#: inc/class-settings.php:1526
+#: inc/class-settings.php:1554
 msgid "The invoice files will be saved on the wp-content/uploads/wu-invoices folder."
 msgstr ""
 
-#: inc/class-settings.php:1536
+#: inc/class-settings.php:1564
 msgid "Invoice Numbering Scheme"
 msgstr ""
 
-#: inc/class-settings.php:1537
+#: inc/class-settings.php:1565
 msgid "What should Ultimate Multisite use as the invoice number?"
 msgstr ""
 
-#: inc/class-settings.php:1542
+#: inc/class-settings.php:1570
 msgid "Payment Reference Code"
 msgstr ""
 
-#: inc/class-settings.php:1543
+#: inc/class-settings.php:1571
 msgid "Sequential Number"
 msgstr ""
 
-#: inc/class-settings.php:1552
+#: inc/class-settings.php:1580
 msgid "Next Invoice Number"
 msgstr ""
 
-#: inc/class-settings.php:1553
+#: inc/class-settings.php:1581
 msgid "This number will be used as the invoice number for the next invoice generated on the system. It is incremented by one every time a new invoice is created. You can change it and save it to reset the invoice sequential number to a specific value."
 msgstr ""
 
-#: inc/class-settings.php:1567
+#: inc/class-settings.php:1595
 msgid "Invoice Number Prefix"
 msgstr ""
 
-#: inc/class-settings.php:1568
+#: inc/class-settings.php:1596
 msgid "INV00"
 msgstr ""
 
 #. translators: %%YEAR%%, %%MONTH%%, and %%DAY%% are placeholders but are replaced before shown to the user but are used as examples.
-#: inc/class-settings.php:1570
+#: inc/class-settings.php:1598
 #, php-format
 msgid "Use %%YEAR%%, %%MONTH%%, and %%DAY%% to create a dynamic placeholder. E.g. %%YEAR%%-%%MONTH%%-INV will become %s."
 msgstr ""
 
-#: inc/class-settings.php:1584
+#: inc/class-settings.php:1612
 msgid "Payment Gateways"
 msgstr ""
 
-#: inc/class-settings.php:1585
+#: inc/class-settings.php:1613
 msgid "Activate and configure the installed payment gateways in this section."
 msgstr ""
 
-#: inc/class-settings.php:1600
-#: inc/class-settings.php:1601
-#: inc/class-settings.php:2121
+#: inc/class-settings.php:1628
+#: inc/class-settings.php:1629
+#: inc/class-settings.php:2160
 #: inc/list-tables/class-broadcast-list-table.php:481
 #: inc/list-tables/class-email-list-table.php:40
 msgid "Emails"
 msgstr ""
 
-#: inc/class-settings.php:1612
+#: inc/class-settings.php:1640
 msgid "Transactional Email Delivery"
 msgstr ""
 
-#: inc/class-settings.php:1613
+#: inc/class-settings.php:1641
 msgid "Configure how WordPress sends transactional email (password resets, notifications, admin alerts) on a per-site basis. When a provider is configured, outbound email is routed through the provider using each site's own domain as the from-address."
 msgstr ""
 
 #. translators: %s is a link to the Integrations settings page.
-#: inc/class-settings.php:1626
+#: inc/class-settings.php:1654
 #, php-format
 msgid "To configure a transactional email provider (e.g. Amazon SES), go to the <a href=\"%s\">Integrations settings</a> and set up the provider there."
 msgstr ""
 
-#: inc/class-settings.php:1651
-#: inc/class-settings.php:1652
-#: inc/class-settings.php:2125
+#: inc/class-settings.php:1679
+#: inc/class-settings.php:1680
+#: inc/class-settings.php:2164
 #: inc/integrations/providers/bunnynet/class-bunnynet-domain-mapping.php:42
 #: inc/integrations/providers/closte/class-closte-domain-mapping.php:48
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:47
@@ -10355,141 +10363,149 @@ msgstr ""
 msgid "Domain Mapping"
 msgstr ""
 
-#: inc/class-settings.php:1667
-#: inc/class-settings.php:1668
-#: inc/class-settings.php:2129
+#: inc/class-settings.php:1695
+#: inc/class-settings.php:1696
+#: inc/class-settings.php:2168
 msgid "Single Sign-On"
 msgstr ""
 
-#: inc/class-settings.php:1693
+#: inc/class-settings.php:1721
 msgid "Hosting or Panel Providers"
 msgstr ""
 
-#: inc/class-settings.php:1694
+#: inc/class-settings.php:1722
 msgid "Configure and manage the integration with your Hosting or Panel Provider."
 msgstr ""
 
-#: inc/class-settings.php:1710
-#: inc/class-settings.php:2137
+#: inc/class-settings.php:1738
+#: inc/class-settings.php:2176
 msgid "Import/Export"
 msgstr ""
 
-#: inc/class-settings.php:1711
+#: inc/class-settings.php:1739
 msgid "Export your settings to a JSON file or import settings from a previously exported file."
 msgstr ""
 
-#: inc/class-settings.php:1722
-#: inc/class-settings.php:1747
+#: inc/class-settings.php:1750
+#: inc/class-settings.php:1775
 msgid "Export Settings"
 msgstr ""
 
-#: inc/class-settings.php:1723
+#: inc/class-settings.php:1751
 msgid "Download all your Ultimate Multisite settings as a JSON file for backup or migration purposes."
 msgstr ""
 
-#: inc/class-settings.php:1735
+#: inc/class-settings.php:1763
 msgid "The exported file will contain all ultimate multisite settings defined on this page. This includes general settings, payment gateway configurations, email settings, domain mapping settings, and all other plugin configurations. It does not include products, sites, domains, customers and other entities."
 msgstr ""
 
-#: inc/class-settings.php:1766
+#: inc/class-settings.php:1794
 msgid "Upload a previously exported JSON file to restore settings."
 msgstr ""
 
-#: inc/class-settings.php:1779
+#: inc/class-settings.php:1807
 msgid "Import and Replace All Settings"
 msgstr ""
 
-#: inc/class-settings.php:1803
+#: inc/class-settings.php:1831
 msgid "Importing settings will replace ALL current settings with the values from the uploaded file. This action cannot be undone. We recommend exporting your current settings as a backup before importing."
 msgstr ""
 
-#: inc/class-settings.php:1831
+#: inc/class-settings.php:1859
 msgid "Miscellaneous"
 msgstr ""
 
-#: inc/class-settings.php:1832
+#: inc/class-settings.php:1860
 msgid "Other options that do not fit anywhere else."
 msgstr ""
 
-#: inc/class-settings.php:1843
+#: inc/class-settings.php:1871
 msgid "Hide UI Tours"
 msgstr ""
 
-#: inc/class-settings.php:1844
+#: inc/class-settings.php:1872
 msgid "The UI tours showed by Ultimate Multisite should permanently hide themselves after being seen but if they persist for whatever reason, toggle this option to force them into their viewed state - which will prevent them from showing up again."
 msgstr ""
 
-#: inc/class-settings.php:1856
+#: inc/class-settings.php:1884
 msgid "Disable \"Hover to Zoom\""
 msgstr ""
 
-#: inc/class-settings.php:1857
+#: inc/class-settings.php:1885
 msgid "By default, Ultimate Multisite adds a \"hover to zoom\" feature, allowing network admins to see larger version of site screenshots and other images across the UI in full-size when hovering over them. You can disable that feature here. Preview tags like the above are not affected."
 msgstr ""
 
-#: inc/class-settings.php:1867
+#: inc/class-settings.php:1895
+msgid "Enable Jumper"
+msgstr ""
+
+#: inc/class-settings.php:1896
+msgid "The Jumper is a command-palette overlay that lets network admins quickly navigate to any site or admin page. Disable it here if you prefer not to show it."
+msgstr ""
+
+#: inc/class-settings.php:1906
 msgid "Logging"
 msgstr ""
 
-#: inc/class-settings.php:1868
+#: inc/class-settings.php:1907
 msgid "Log Ultimate Multisite data. This is useful for debugging purposes."
 msgstr ""
 
-#: inc/class-settings.php:1877
+#: inc/class-settings.php:1916
 msgid "Logging Level"
 msgstr ""
 
-#: inc/class-settings.php:1878
+#: inc/class-settings.php:1917
 msgid "Select the level of logging you want to use."
 msgstr ""
 
-#: inc/class-settings.php:1882
+#: inc/class-settings.php:1921
 msgid "PHP Default"
 msgstr ""
 
-#: inc/class-settings.php:1884
+#: inc/class-settings.php:1923
 msgid "Errors Only"
 msgstr ""
 
-#: inc/class-settings.php:1885
+#: inc/class-settings.php:1924
 msgid "Everything"
 msgstr ""
 
-#: inc/class-settings.php:1895
+#: inc/class-settings.php:1934
 msgid "Change the plugin and wordpress behavior."
 msgstr ""
 
-#: inc/class-settings.php:1910
+#: inc/class-settings.php:1949
 msgid "Run Migration Again"
 msgstr ""
 
-#: inc/class-settings.php:1912
+#: inc/class-settings.php:1951
 msgid "Rerun the Migration Wizard if you experience data-loss after migrate."
 msgstr ""
 
-#: inc/class-settings.php:1915
+#: inc/class-settings.php:1954
 msgid "<b>Important:</b> This process can have unexpected behavior with your current Ultimo models.<br>We recommend that you create a backup before continue."
 msgstr ""
 
-#: inc/class-settings.php:1918
+#: inc/class-settings.php:1957
 msgid "Migrate"
 msgstr ""
 
-#: inc/class-settings.php:1941
+#: inc/class-settings.php:1980
 msgid "Security Mode"
 msgstr ""
 
 #. Translators: Placeholder adds the security mode key and current site url with query string
-#: inc/class-settings.php:1943
+#: inc/class-settings.php:1982
 #, php-format
 msgid "Only Ultimate Multisite and other must-use plugins will run on your WordPress install while this option is enabled.<div class=\"wu-mt-2\"><b>Important:</b> Copy the following URL to disable security mode if something goes wrong and this page becomes unavailable:<code>%2$s</code></div>"
 msgstr ""
 
-#: inc/class-settings.php:1954
+#: inc/class-settings.php:1993
 msgid "Remove Data on Uninstall"
 msgstr ""
 
-#: inc/class-settings.php:1955
+#: inc/class-settings.php:1994
 msgid "Remove all saved data for Ultimate Multisite when the plugin is uninstalled."
 msgstr ""
 
@@ -10526,74 +10542,74 @@ msgid "Fired when a checkout attempt returns validation or gateway errors."
 msgstr ""
 
 #. translators: the placeholder is an error message
-#: inc/class-sunrise.php:293
+#: inc/class-sunrise.php:353
 #, php-format
 msgid "Sunrise copy failed: %s"
 msgstr ""
 
-#: inc/class-sunrise.php:296
+#: inc/class-sunrise.php:356
 msgid "Sunrise upgrade attempt succeeded."
 msgstr ""
 
-#: inc/class-tracker.php:483
+#: inc/class-tracker.php:475
 msgid "There has been a critical error on this site."
 msgstr ""
 
-#: inc/class-tracker.php:486
+#: inc/class-tracker.php:478
 msgid "Please contact your network administrator for assistance."
 msgstr ""
 
 #. translators: %s is the admin email address
-#: inc/class-tracker.php:495
+#: inc/class-tracker.php:487
 #, php-format
 msgid "You can reach them at %s."
 msgstr ""
 
-#: inc/class-tracker.php:533
+#: inc/class-tracker.php:525
 #: inc/integrations/providers/amazon-ses/class-amazon-ses-transactional-email.php:237
 #: inc/integrations/providers/enhance/class-enhance-integration.php:90
 #: inc/integrations/providers/plesk/class-plesk-integration.php:84
 msgid "Unknown error"
 msgstr ""
 
-#: inc/class-tracker.php:534
+#: inc/class-tracker.php:526
 msgid "Unknown file"
 msgstr ""
 
-#: inc/class-tracker.php:556
-#: inc/class-tracker.php:588
-#: inc/class-tracker.php:784
+#: inc/class-tracker.php:548
+#: inc/class-tracker.php:580
+#: inc/class-tracker.php:776
 #: inc/site-exporter/class-site-exporter.php:395
 msgid "Unknown"
 msgstr ""
 
 #. translators: %1$s is the type of error message, %2$s is the source plugin
-#: inc/class-tracker.php:747
+#: inc/class-tracker.php:739
 #, php-format
 msgid "[%1$s] in %2$s"
 msgstr ""
 
-#: inc/class-tracker.php:757
+#: inc/class-tracker.php:749
 msgid "Please describe what you were doing when this error occurred:"
 msgstr ""
 
-#: inc/class-tracker.php:777
+#: inc/class-tracker.php:769
 msgid "Show Technical Details"
 msgstr ""
 
-#: inc/class-tracker.php:778
+#: inc/class-tracker.php:770
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: inc/class-tracker.php:780
+#: inc/class-tracker.php:772
 msgid "Get Support from Ultimate Multisite"
 msgstr ""
 
-#: inc/class-tracker.php:781
+#: inc/class-tracker.php:773
 msgid "Source:"
 msgstr ""
 
-#: inc/class-tracker.php:841
+#: inc/class-tracker.php:833
 msgid "Return to the main site"
 msgstr ""
 
@@ -14517,7 +14533,7 @@ msgstr ""
 
 #: inc/database/memberships/class-membership-status.php:72
 #: inc/list-tables/class-membership-list-table.php:311
-#: inc/models/class-site.php:1648
+#: inc/models/class-site.php:1673
 msgid "Expired"
 msgstr ""
 
@@ -17277,7 +17293,7 @@ msgid "Downloading image from \"%s\":"
 msgstr ""
 
 #: inc/helpers/class-screenshot.php:89
-msgid "Result is not a PNG file."
+msgid "Result is not a JPEG file."
 msgstr ""
 
 #: inc/helpers/class-screenshot.php:128
@@ -17475,7 +17491,7 @@ msgstr ""
 msgid "A customer with the same email address already exists."
 msgstr ""
 
-#: inc/installers/class-base-installer.php:105
+#: inc/installers/class-base-installer.php:107
 msgid "Transaction commit failed."
 msgstr ""
 
@@ -17604,7 +17620,7 @@ msgid "Register"
 msgstr ""
 
 #: inc/installers/class-default-content-installer.php:488
-#: inc/installers/class-migrator.php:2384
+#: inc/installers/class-migrator.php:2383
 #: inc/ui/class-login-form-element.php:156
 #: inc/ui/class-login-form-element.php:380
 msgid "Login"
@@ -17737,11 +17753,11 @@ msgstr ""
 msgid "Critical error found when migrating \"%s\"."
 msgstr ""
 
-#: inc/installers/class-migrator.php:2302
+#: inc/installers/class-migrator.php:2301
 msgid "Signup Form"
 msgstr ""
 
-#: inc/installers/class-migrator.php:2339
+#: inc/installers/class-migrator.php:2338
 msgid "Signup"
 msgstr ""
 
@@ -17797,7 +17813,7 @@ msgstr ""
 msgid "Network configuration not found. Please go back and submit the configuration form again."
 msgstr ""
 
-#: inc/installers/class-multisite-network-installer.php:325
+#: inc/installers/class-multisite-network-installer.php:336
 msgid "Failed to network-activate Ultimate Multisite: could not write to the sitemeta table."
 msgstr ""
 
@@ -18352,41 +18368,41 @@ msgstr ""
 msgid "Cannot connect to your cPanel server : Invalid Credentials"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:56
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:58
 msgid "Amazon Simple Email Service (SES) is a cost-effective, flexible, and scalable email service that enables developers to send mail from within any application. Route transactional email for each subsite through SES with automatic domain verification."
 msgstr ""
 
 #. translators: 1: HTTP status code, 2: error message
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:152
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:154
 #, php-format
 msgid "Amazon SES API error (HTTP %1$d): %2$s"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:188
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:190
 msgid "AWS Access Key ID"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:189
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:191
 msgid "e.g. AKIAIOSFODNN7EXAMPLE"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:192
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:194
 msgid "AWS Secret Access Key"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:193
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:195
 msgid "e.g. wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:200
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:202
 msgid "AWS Region"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:201
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:203
 msgid "e.g. us-east-1"
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:202
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-integration.php:204
 msgid "Optional. The AWS region for SES. Defaults to us-east-1."
 msgstr ""
 
@@ -18424,7 +18440,7 @@ msgstr ""
 msgid "Outbound email is currently routed through Amazon SES in the <strong>%s</strong> region."
 msgstr ""
 
-#: inc/integrations/providers/amazon-ses/class-amazon-ses-transactional-email.php:472
+#: inc/integrations/providers/amazon-ses/class-amazon-ses-transactional-email.php:466
 msgid "Sending quota management is handled at the AWS account level via the AWS console."
 msgstr ""
 
@@ -19398,7 +19414,7 @@ msgid "Date"
 msgstr ""
 
 #: inc/list-tables/class-broadcast-list-table.php:422
-#: inc/list-tables/class-checkout-form-list-table.php:201
+#: inc/list-tables/class-checkout-form-list-table.php:223
 #: inc/list-tables/class-customer-list-table.php:245
 #: inc/list-tables/class-domain-list-table.php:177
 #: inc/list-tables/class-email-list-table.php:201
@@ -19467,26 +19483,33 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+#: inc/list-tables/class-checkout-form-list-table.php:116
+#: inc/list-tables/class-discount-code-list-table.php:173
+#: inc/list-tables/class-domain-list-table.php:199
+#: views/dashboard-widgets/domain-mapping.php:73
+msgid "Inactive"
+msgstr ""
+
 #. translators: %1$d: number of steps, %2$d: number of fields
-#: inc/list-tables/class-checkout-form-list-table.php:111
+#: inc/list-tables/class-checkout-form-list-table.php:132
 #, php-format
 msgid "%1$d Step(s) and %2$d Field(s)"
 msgstr ""
 
-#: inc/list-tables/class-checkout-form-list-table.php:128
+#: inc/list-tables/class-checkout-form-list-table.php:149
 #: views/events/widget-payload.php:35
 msgid "Copy to the Clipboard"
 msgstr ""
 
-#: inc/list-tables/class-checkout-form-list-table.php:150
+#: inc/list-tables/class-checkout-form-list-table.php:171
 msgid "Checkout form not found."
 msgstr ""
 
-#: inc/list-tables/class-checkout-form-list-table.php:198
+#: inc/list-tables/class-checkout-form-list-table.php:219
 msgid "Form Name"
 msgstr ""
 
-#: inc/list-tables/class-checkout-form-list-table.php:199
+#: inc/list-tables/class-checkout-form-list-table.php:221
 msgid "Form Slug"
 msgstr ""
 
@@ -19649,12 +19672,6 @@ msgstr ""
 
 #: inc/list-tables/class-discount-code-list-table.php:150
 msgid "No Limits"
-msgstr ""
-
-#: inc/list-tables/class-discount-code-list-table.php:173
-#: inc/list-tables/class-domain-list-table.php:199
-#: views/dashboard-widgets/domain-mapping.php:73
-msgid "Inactive"
 msgstr ""
 
 #: inc/list-tables/class-discount-code-list-table.php:190
@@ -19860,7 +19877,7 @@ msgstr ""
 #: inc/list-tables/class-line-item-list-table.php:215
 #: views/checkout/paypal/confirm.php:121
 #: views/checkout/templates/order-summary/simple.php:33
-#: views/dashboard-widgets/thank-you.php:408
+#: views/dashboard-widgets/thank-you.php:409
 #: views/emails/admin/payment-received.php:26
 #: views/emails/customer/payment-received.php:27
 #: views/emails/customer/renewal-payment-created.php:27
@@ -20280,275 +20297,287 @@ msgstr ""
 msgid "Enable DNS record management via %s API."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:451
+#: inc/managers/class-domain-manager.php:453
 msgid "Domain Mapping Settings"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:452
+#: inc/managers/class-domain-manager.php:454
 msgid "Define the domain mapping settings for your network."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:461
+#: inc/managers/class-domain-manager.php:463
 msgid "Enable Domain Mapping?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:462
+#: inc/managers/class-domain-manager.php:464
 msgid "Do you want to enable domain mapping?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:472
+#: inc/managers/class-domain-manager.php:474
 msgid "Force Admin Redirect"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:473
+#: inc/managers/class-domain-manager.php:475
 msgid "Select how you want your users to access the admin panel if they have mapped domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:473
+#: inc/managers/class-domain-manager.php:475
 msgid "Force Redirect to Mapped Domain: your users with mapped domains will be redirected to theirdomain.com/wp-admin, even if they access using yournetworkdomain.com/wp-admin."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:473
+#: inc/managers/class-domain-manager.php:475
 msgid "Force Redirect to Network Domain: your users with mapped domains will be redirect to yournetworkdomain.com/wp-admin, even if they access using theirdomain.com/wp-admin."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:479
+#: inc/managers/class-domain-manager.php:481
 msgid "Allow access to the admin by both mapped domain and network domain"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:480
+#: inc/managers/class-domain-manager.php:482
 msgid "Force Redirect to Mapped Domain"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:481
+#: inc/managers/class-domain-manager.php:483
 msgid "Force Redirect to Network Domain"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:490
+#: inc/managers/class-domain-manager.php:492
 msgid "Enable Custom Domains?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:491
+#: inc/managers/class-domain-manager.php:493
 msgid "Toggle this option if you wish to allow end-customers to add their own domains. This can be controlled on a plan per plan basis."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:504
+#: inc/managers/class-domain-manager.php:506
 msgid "Add New Domain Instructions"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:505
+#: inc/managers/class-domain-manager.php:507
 msgid "Display a customized message with instructions for the mapping and alerting the end-user of the risks of mapping a misconfigured domain."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:506
+#: inc/managers/class-domain-manager.php:508
 msgid "You can use the placeholder <code>%NETWORK_DOMAIN%</code> and <code>%NETWORK_IP%.</code> HTML is allowed."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:524
+#: inc/managers/class-domain-manager.php:526
 msgid "DNS Check Interval"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:525
+#: inc/managers/class-domain-manager.php:527
 msgid "Set the interval in seconds between DNS and SSL certificate checks for domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:526
+#: inc/managers/class-domain-manager.php:528
 msgid "Minimum: 10 seconds, Maximum: 300 seconds (5 minutes). Default: 300 seconds."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:544
+#: inc/managers/class-domain-manager.php:546
 msgid "Create www Subdomain Automatically?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:545
+#: inc/managers/class-domain-manager.php:547
 msgid "Control when www subdomains should be automatically created for mapped domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:546
+#: inc/managers/class-domain-manager.php:548
 msgid "This setting applies to all hosting integrations and determines when a www version of the domain should be automatically created."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:550
+#: inc/managers/class-domain-manager.php:552
 msgid "Always - Create www subdomain for all domains"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:551
+#: inc/managers/class-domain-manager.php:553
 msgid "Only for main domains (e.g., example.com but not subdomain.example.com)"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:552
+#: inc/managers/class-domain-manager.php:554
 msgid "Never - Do not automatically create www subdomains"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:605
+#: inc/managers/class-domain-manager.php:607
 msgid "Single Sign-On Settings"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:606
+#: inc/managers/class-domain-manager.php:608
 msgid "Settings to configure the Single Sign-On functionality of Ultimate Multisite, responsible for keeping customers and admins logged in across all network domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:615
+#: inc/managers/class-domain-manager.php:617
 msgid "Enable Single Sign-On"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:616
+#: inc/managers/class-domain-manager.php:618
 msgid "Enables the Single Sign-on functionality."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:626
+#: inc/managers/class-domain-manager.php:628
 msgid "Restrict SSO Checks to Login Pages"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:627
+#: inc/managers/class-domain-manager.php:629
 msgid "The Single Sign-on feature adds one extra ajax calls to every page load on sites with custom domains active to check if it should perform an auth loopback. You can restrict these extra calls to the login pages of sub-sites using this option. If enabled, SSO will only work on login pages."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:640
+#: inc/managers/class-domain-manager.php:642
 msgid "Enable SSO Loading Overlay"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:641
+#: inc/managers/class-domain-manager.php:643
 msgid "When active, a loading overlay will be added on-top of the site currently being viewed while the SSO auth loopback is performed on the background."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:654
+#: inc/managers/class-domain-manager.php:656
 msgid "Enable Magic Links"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:655
+#: inc/managers/class-domain-manager.php:657
 msgid "Enables magic link authentication for custom domains. Magic links provide a fallback authentication method for browsers that don't support third-party cookies. When enabled, dashboard and site links will automatically log users in when accessing sites with custom domains. Tokens are cryptographically secure, one-time use, and expire after 10 minutes."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:671
+#: inc/managers/class-domain-manager.php:673
 msgid "Cool! You're about to make this site accessible using your own domain name!"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:673
+#: inc/managers/class-domain-manager.php:675
 msgid "For that to work, you'll need to create a new CNAME record pointing to <code>%NETWORK_DOMAIN%</code> on your DNS manager."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:675
+#: inc/managers/class-domain-manager.php:677
 msgid "After you finish that step, come back to this screen and click the button below."
 msgstr ""
 
 #. translators: %s is the domain name
-#: inc/managers/class-domain-manager.php:786
+#: inc/managers/class-domain-manager.php:788
 #, php-format
 msgid "Starting Check for %s"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:796
+#: inc/managers/class-domain-manager.php:798
 msgid "- DNS propagation finished, advancing domain to next step..."
 msgstr ""
 
 #. translators: %d is the number of minutes to try again.
-#: inc/managers/class-domain-manager.php:823
+#: inc/managers/class-domain-manager.php:825
 #, php-format
 msgid "- DNS propagation checks tried for the max amount of times (5 times, one every %d minutes). Marking as failed."
 msgstr ""
 
 #. translators: %d is the number of minutes before trying again.
-#: inc/managers/class-domain-manager.php:832
+#: inc/managers/class-domain-manager.php:834
 #, php-format
 msgid "- DNS propagation not finished, retrying in %d minutes..."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:857
+#: inc/managers/class-domain-manager.php:859
 msgid "- Valid SSL cert found. Marking domain as done."
 msgstr ""
 
 #. translators: %d is the number of minutes to try again.
-#: inc/managers/class-domain-manager.php:874
+#: inc/managers/class-domain-manager.php:876
 #, php-format
 msgid "- SSL checks tried for the max amount of times (5 times, one every %d minutes). Marking as ready without SSL."
 msgstr ""
 
 #. translators: %d is the number of minutes before trying again.
-#: inc/managers/class-domain-manager.php:883
+#: inc/managers/class-domain-manager.php:885
 #, php-format
 msgid "- SSL Cert not found, retrying in %d minute(s)..."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:972
+#: inc/managers/class-domain-manager.php:974
 msgid "A valid domain was not passed."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:985
-#: inc/managers/class-domain-manager.php:994
+#: inc/managers/class-domain-manager.php:987
+#: inc/managers/class-domain-manager.php:996
 msgid "Not able to fetch DNS entries."
 msgstr ""
 
 #. translators: %1$s is a comma-separated list of IPs, %2$s is the network IP
-#: inc/managers/class-domain-manager.php:1009
+#: inc/managers/class-domain-manager.php:1011
 #, php-format
 msgid "This domain has multiple A records (%1$s). Only one A record pointing to your network IP (%2$s) is expected. The extra records may cause intermittent connectivity issues."
 msgstr ""
 
 #. translators: %s is the network IP
-#: inc/managers/class-domain-manager.php:1019
+#: inc/managers/class-domain-manager.php:1021
 #, php-format
 msgid "None of the A records point to your network IP (%s). The domain will not resolve to your network."
 msgstr ""
 
 #. translators: %s is the network IP
-#: inc/managers/class-domain-manager.php:1046
+#: inc/managers/class-domain-manager.php:1048
 #, php-format
 msgid "The www subdomain DNS records do not match the non-www records. Both should point to %s."
 msgstr ""
 
+#. translators: %1$s is the domain name, %2$d is the blog ID, %3$s is the error message.
+#: inc/managers/class-domain-manager.php:1205
+#, php-format
+msgid "Failed to auto-promote %1$s as primary domain for site %2$d: %3$s"
+msgstr ""
+
+#. translators: %1$s is the domain name, %2$d is the blog ID.
+#: inc/managers/class-domain-manager.php:1219
+#, php-format
+msgid "Auto-promoted %1$s as primary domain for site %2$d."
+msgstr ""
+
 #. translators: %s is the name of the missing constant
-#: inc/managers/class-domain-manager.php:1110
-#: inc/managers/class-domain-manager.php:1145
+#: inc/managers/class-domain-manager.php:1248
+#: inc/managers/class-domain-manager.php:1283
 #, php-format
 msgid "The necessary constants were not found on your wp-config.php file: %s"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:1123
+#: inc/managers/class-domain-manager.php:1261
 msgid "Access Authorized"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:1132
+#: inc/managers/class-domain-manager.php:1270
 msgid "Invalid Integration ID"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: URL being tested
-#: inc/managers/class-domain-manager.php:1208
+#: inc/managers/class-domain-manager.php:1346
 #, php-format
 msgid "Testing domain verification via Loopback using %1$s: %2$s"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Error Message
-#: inc/managers/class-domain-manager.php:1231
+#: inc/managers/class-domain-manager.php:1369
 #, php-format
 msgid "Failed to connect via %1$s: %2$s"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: HTTP Response Code
-#: inc/managers/class-domain-manager.php:1249
+#: inc/managers/class-domain-manager.php:1387
 #, php-format
 msgid "Loopback request via %1$s returned HTTP %2$d"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Json error, %3$s part of the response
-#: inc/managers/class-domain-manager.php:1266
+#: inc/managers/class-domain-manager.php:1404
 #, php-format
 msgid "Loopback response via %1$s is not valid JSON: %2$s : %3$s"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Domain ID number
-#: inc/managers/class-domain-manager.php:1282
+#: inc/managers/class-domain-manager.php:1420
 #, php-format
 msgid "Domain verification successful via Loopback using %1$s. Domain ID %2$d confirmed."
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Domain ID number, %3$s Domain ID number
-#: inc/managers/class-domain-manager.php:1295
+#: inc/managers/class-domain-manager.php:1433
 #, php-format
 msgid "Loopback response via %1$s did not contain expected domain ID. Expected: %2$d, Got: %3$s"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:1306
+#: inc/managers/class-domain-manager.php:1444
 msgid "Domain verification failed via loopback on all protocols (HTTPS with SSL, HTTPS without SSL, HTTP)."
 msgstr ""
 
@@ -21117,8 +21146,8 @@ msgstr ""
 #: inc/managers/class-membership-manager.php:191
 #: inc/managers/class-membership-manager.php:261
 #: inc/managers/class-membership-manager.php:268
-#: inc/managers/class-membership-manager.php:516
-#: inc/managers/class-membership-manager.php:587
+#: inc/managers/class-membership-manager.php:528
+#: inc/managers/class-membership-manager.php:599
 #: inc/managers/class-payment-manager.php:375
 #: inc/managers/class-payment-manager.php:420
 #: inc/ui/class-site-actions-element.php:659
@@ -21356,55 +21385,55 @@ msgid "Go to the Whitelabel Settings &rarr;"
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:1220
+#: inc/managers/class-site-manager.php:1263
 #, php-format
 msgid "Failed to delete demo site #%d; skipping related cleanup."
 msgstr ""
 
 #. translators: %1$d is site ID, %2$d is blog ID.
-#: inc/managers/class-site-manager.php:1268
+#: inc/managers/class-site-manager.php:1311
 #, php-format
 msgid "Deleted expired demo site #%1$d (blog_id: %2$d)"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1325
+#: inc/managers/class-site-manager.php:1368
 msgid "Demo Mode"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1328
+#: inc/managers/class-site-manager.php:1371
 msgid "This site is in demo mode. The frontend is not visible to visitors."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1338
+#: inc/managers/class-site-manager.php:1381
 msgid "Go Live &rarr;"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1341
+#: inc/managers/class-site-manager.php:1384
 msgid "Activate your site and make it visible to visitors."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1351
+#: inc/managers/class-site-manager.php:1394
 msgid "Visitors cannot see this site yet."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1381
+#: inc/managers/class-site-manager.php:1424
 msgid "You do not have permission to activate this site."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1412
+#: inc/managers/class-site-manager.php:1455
 msgid "Demo site not found."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1416
+#: inc/managers/class-site-manager.php:1459
 msgid "This site is not a keep-until-live demo site."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1438
+#: inc/managers/class-site-manager.php:1481
 msgid "Failed to activate the demo site. Please try again."
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:1445
+#: inc/managers/class-site-manager.php:1488
 #, php-format
 msgid "Demo site #%d converted to live (customer-owned)."
 msgstr ""
@@ -21447,7 +21476,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:1150
 #: inc/ui/class-billing-info-element.php:171
 #: inc/ui/class-billing-info-element.php:224
-#: views/dashboard-widgets/thank-you.php:455
+#: views/dashboard-widgets/thank-you.php:456
 #: views/emails/admin/payment-received.php:149
 #: views/emails/admin/site-published.php:115
 msgid "Billing Address"
@@ -21500,12 +21529,12 @@ msgstr ""
 msgid "Create Site"
 msgstr ""
 
-#: inc/models/class-customer.php:239
+#: inc/models/class-customer.php:249
 msgid "User Deleted"
 msgstr ""
 
-#: inc/models/class-customer.php:295
-#: inc/models/class-customer.php:312
+#: inc/models/class-customer.php:305
+#: inc/models/class-customer.php:322
 msgid "none"
 msgstr ""
 
@@ -22657,7 +22686,7 @@ msgid "Toggle to show/hide the WP admin link on the element."
 msgstr ""
 
 #: inc/ui/class-current-site-element.php:384
-#: views/dashboard-widgets/thank-you.php:317
+#: views/dashboard-widgets/thank-you.php:318
 #: views/emails/admin/demo-site-expiring.php:86
 #: views/emails/admin/domain-created.php:54
 #: views/emails/admin/domain-created.php:91
@@ -23940,7 +23969,7 @@ msgstr ""
 
 #. translators: %s: Tax rate.
 #: views/checkout/paypal/confirm.php:129
-#: views/dashboard-widgets/thank-you.php:416
+#: views/dashboard-widgets/thank-you.php:417
 #, php-format
 msgid "Tax (%s%%)"
 msgstr ""
@@ -24436,24 +24465,24 @@ msgstr ""
 msgid "Order ID"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:306
+#: views/dashboard-widgets/thank-you.php:307
 msgid "Check Status"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:310
+#: views/dashboard-widgets/thank-you.php:311
 msgid "Creating"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:322
+#: views/dashboard-widgets/thank-you.php:323
 msgid "Visit"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:361
+#: views/dashboard-widgets/thank-you.php:362
 msgid "Order Details"
 msgstr ""
 
 #. translators: %s: Discount code.
-#: views/dashboard-widgets/thank-you.php:425
+#: views/dashboard-widgets/thank-you.php:426
 #, php-format
 msgid "Discount (%s)"
 msgstr ""
@@ -25172,14 +25201,6 @@ msgstr ""
 
 #: views/settings/fields/field-multi_checkbox.php:61
 msgid "Check / Uncheck All"
-msgstr ""
-
-#: views/settings/widget-settings-body.php:287
-msgid "Allow Ultimate Multisite to collect anonymous usage data and error reports to help us improve the plugin. We collect: PHP version, WordPress version, plugin version, network type, aggregate counts, active gateways, and error logs. We never collect personal data, customer information, or domain names."
-msgstr ""
-
-#: views/settings/widget-settings-body.php:288
-msgid "Learn more"
 msgstr ""
 
 #: views/shortcodes/shortcodes.php:47
