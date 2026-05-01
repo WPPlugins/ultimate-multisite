@@ -8145,6 +8145,10 @@ return array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/database/class-replace.php'
 	),
+	'WP_Ultimo\\Site_Exporter\\Export_Download_Handler' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/class-export-download-handler.php'
+	),
 	'WP_Ultimo\\Site_Exporter\\Site_Exporter' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/class-site-exporter.php'

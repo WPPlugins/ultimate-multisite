@@ -42,14 +42,16 @@ function wu_exporter_export(int $site_id, array $options = [], bool $async = fal
 			'site-exporter'
 		);
 	} else {
-		do_action_ref_array(
-			'wu_export_site',
-			[
-				'site_id' => $site_id,
-				'options' => $options,
-			],
-			'site-exporter'
-		);
+		/*
+		 * For the synchronous path, call the exporter directly so errors can
+		 * be captured and returned to the caller. Using do_action_ref_array()
+		 * previously discarded the return value, making silent failures invisible.
+		 */
+		$result = \WP_Ultimo\Site_Exporter\Site_Exporter::get_instance()->handle_site_export($site_id, $options);
+
+		if (is_wp_error($result)) {
+			return $result;
+		}
 	}
 
 	return true;
@@ -57,6 +59,9 @@ function wu_exporter_export(int $site_id, array $options = [], bool $async = fal
 
 /**
  * Gets a list of all the exports generated to date.
+ *
+ * Each export entry includes an authenticated download URL that requires
+ * `manage_network` capability — no direct public URL is exposed.
  *
  * @since 2.5.0
  * @return array
@@ -79,8 +84,7 @@ function wu_exporter_get_all_exports(): array {
 		}
 	);
 
-	$results  = [];
-	$base_url = wu_exporter_get_folder();
+	$results = [];
 
 	foreach ($zip_files as $filepath) {
 		$filename  = basename($filepath);
@@ -89,11 +93,28 @@ function wu_exporter_get_all_exports(): array {
 			'path' => $filepath,
 			'date' => wp_date(get_option('date_format') . ' ' . get_option('time_format'), filemtime($filepath)),
 			'size' => size_format(filesize($filepath)),
-			'url'  => trailingslashit($base_url) . $filename,
+			'url'  => wu_exporter_get_download_url($filename),
 		];
 	}
 
 	return $results;
+}
+
+/**
+ * Returns an authenticated download URL for an export ZIP file.
+ *
+ * The URL routes through the WordPress admin, requires `manage_network`
+ * capability, and includes a nonce. Export files are never served via
+ * direct public URLs.
+ *
+ * @since 2.5.1
+ *
+ * @param string $filename The export filename (e.g. wu-site-export-2-2025-01-01-1735686000.zip).
+ * @return string
+ */
+function wu_exporter_get_download_url(string $filename): string {
+
+	return \WP_Ultimo\Site_Exporter\Export_Download_Handler::download_url($filename);
 }
 
 /**
@@ -183,7 +204,7 @@ function wu_exporter_add_pending(int $site_id, array $options = [], bool $async 
 
 	$hash = md5(serialize($base)); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
 
-	wu_exporter_set_transient("wu_pending_site_export_{$hash}", $site_id, 2 * HOUR_IN_SECONDS);
+	wu_exporter_set_transient("wu_pending_site_export_{$hash}", $base, 2 * HOUR_IN_SECONDS);
 
 	return $hash;
 }
@@ -200,11 +221,24 @@ function wu_exporter_get_pending(): array {
 
 	$table = is_multisite() ? "{$wpdb->base_prefix}sitemeta" : "{$wpdb->base_prefix}options";
 
-	$like = is_multisite() ? '\\_site\\_transient\\_wu\\_pending\\_site\\_export\\_%' : '\\_transient\\_wu\\_pending\\_site\\_export\\_%';
+	$like = is_multisite()
+		? $wpdb->esc_like('_site_transient_wu_pending_site_export_') . '%'
+		: $wpdb->esc_like('_transient_wu_pending_site_export_') . '%';
 
-	$query = "SELECT meta_key, meta_value as site_id FROM {$table} WHERE meta_key LIKE '{$like}'";
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is built from $wpdb->base_prefix, not user input.
+	$query = $wpdb->prepare("SELECT meta_key, meta_value as options FROM {$table} WHERE meta_key LIKE %s", $like);
 
-	return $wpdb->get_results($query); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+	$results = $wpdb->get_results($query); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+	return array_map(
+		function ($item) {
+
+			$item->options = maybe_unserialize($item->options);
+
+			return $item;
+		},
+		$results
+	);
 }
 
 /**

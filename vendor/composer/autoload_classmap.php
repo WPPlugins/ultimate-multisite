@@ -2004,6 +2004,7 @@ return array(
     'WP_Ultimo\\Site_Exporter\\Database\\Manager' => $baseDir . '/inc/site-exporter/database/class-manager.php',
     'WP_Ultimo\\Site_Exporter\\Database\\Max_Execution_Time' => $baseDir . '/inc/site-exporter/database/class-max-execution-time.php',
     'WP_Ultimo\\Site_Exporter\\Database\\Replace' => $baseDir . '/inc/site-exporter/database/class-replace.php',
+    'WP_Ultimo\\Site_Exporter\\Export_Download_Handler' => $baseDir . '/inc/site-exporter/class-export-download-handler.php',
     'WP_Ultimo\\Site_Exporter\\Site_Exporter' => $baseDir . '/inc/site-exporter/class-site-exporter.php',
     'WP_Ultimo\\Site_Templates\\Template_Placeholders' => $baseDir . '/inc/site-templates/class-template-placeholders.php',
     'WP_Ultimo\\Sunrise' => $baseDir . '/inc/class-sunrise.php',

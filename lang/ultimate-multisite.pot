@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.8.0\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-29T23:13:52+00:00\n"
+"POT-Creation-Date: 2026-05-01T02:48:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -101,7 +101,7 @@ msgstr ""
 
 #: inc/admin-pages/class-addons-admin-page.php:354
 #: inc/admin-pages/class-addons-admin-page.php:365
-#: views/base/settings.php:188
+#: views/base/settings.php:197
 msgid "Add-ons"
 msgstr ""
 
@@ -173,7 +173,7 @@ msgid "Page & Menu Title"
 msgstr ""
 
 #: inc/admin-pages/class-base-customer-facing-admin-page.php:133
-#: views/base/settings.php:93
+#: views/base/settings.php:102
 #: views/ui/jumper.php:38
 msgid "Menu"
 msgstr ""
@@ -237,7 +237,7 @@ msgstr ""
 #: inc/list-tables/class-broadcast-list-table.php:417
 #: inc/list-tables/class-event-list-table.php:213
 #: inc/list-tables/class-product-list-table.php:258
-#: inc/list-tables/class-site-list-table.php:272
+#: inc/list-tables/class-site-list-table.php:342
 #: views/base/checkout-forms/js-templates.php:131
 #: views/domain/admin-dns-management.php:82
 #: views/domain/admin-dns-management.php:163
@@ -292,7 +292,8 @@ msgstr ""
 #: inc/list-tables/class-payment-list-table.php:196
 #: inc/list-tables/class-payment-list-table.php:229
 #: inc/list-tables/customer-panel/class-invoice-list-table.php:34
-#: inc/site-exporter/class-site-exporter.php:389
+#: inc/site-exporter/class-site-exporter.php:525
+#: inc/site-exporter/class-site-exporter.php:822
 #: views/dashboard-widgets/current-membership.php:121
 #: views/external-cron/dashboard.php:157
 #: views/wizards/setup/installation_steps.php:17
@@ -1037,7 +1038,7 @@ msgid "Add Checkout Form"
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:114
-#: inc/managers/class-site-manager.php:1420
+#: inc/managers/class-site-manager.php:1435
 msgid "Security check failed. Please try again."
 msgstr ""
 
@@ -1124,17 +1125,18 @@ msgstr ""
 #: inc/list-tables/class-payment-list-table.php:88
 #: inc/list-tables/class-payment-list-table.php:96
 #: inc/list-tables/class-product-list-table.php:83
-#: inc/list-tables/class-site-list-table.php:142
-#: inc/list-tables/class-site-list-table.php:147
-#: inc/list-tables/class-site-list-table.php:164
-#: inc/list-tables/class-site-list-table.php:181
-#: inc/list-tables/class-site-list-table.php:384
+#: inc/list-tables/class-site-list-table.php:212
+#: inc/list-tables/class-site-list-table.php:217
+#: inc/list-tables/class-site-list-table.php:234
+#: inc/list-tables/class-site-list-table.php:251
+#: inc/list-tables/class-site-list-table.php:454
 #: inc/list-tables/class-webhook-list-table.php:78
 #: inc/list-tables/class-webhook-list-table.php:83
 #: inc/managers/class-form-manager.php:373
 #: inc/managers/class-form-manager.php:374
-#: inc/site-exporter/class-site-exporter.php:475
-#: inc/site-exporter/class-site-exporter.php:1256
+#: inc/site-exporter/class-site-exporter.php:609
+#: inc/site-exporter/class-site-exporter.php:908
+#: inc/site-exporter/class-site-exporter.php:1729
 #: inc/ui/class-domain-mapping-element.php:509
 #: inc/ui/class-domain-mapping-element.php:510
 #: views/base/checkout-forms/js-templates.php:108
@@ -1252,7 +1254,7 @@ msgstr ""
 #: inc/admin-pages/class-customer-edit-admin-page.php:963
 #: inc/list-tables/class-customer-list-table.php:242
 #: inc/list-tables/class-site-customer-list-table.php:98
-#: inc/list-tables/class-site-list-table.php:320
+#: inc/list-tables/class-site-list-table.php:390
 msgid "Last Login"
 msgstr ""
 
@@ -1459,7 +1461,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table.php:299
 #: inc/list-tables/class-payment-list-table.php:231
 #: inc/list-tables/class-payment-list-table.php:289
-#: inc/list-tables/class-site-list-table.php:361
+#: inc/list-tables/class-site-list-table.php:431
 #: views/dashboard-widgets/my-sites.php:56
 msgid "Pending"
 msgstr ""
@@ -2091,7 +2093,7 @@ msgstr ""
 #: inc/admin-pages/class-domain-edit-admin-page.php:237
 #: inc/admin-pages/class-payment-edit-admin-page.php:182
 #: inc/managers/class-form-manager.php:365
-#: inc/site-exporter/class-site-exporter.php:1074
+#: inc/site-exporter/class-site-exporter.php:1547
 #: inc/ui/class-domain-mapping-element.php:497
 #: inc/ui/class-domain-mapping-element.php:961
 msgid "Confirm Deletion"
@@ -2192,7 +2194,8 @@ msgstr ""
 #: inc/admin-pages/class-domain-edit-admin-page.php:404
 #: inc/list-tables/class-domain-list-table.php:173
 #: inc/list-tables/class-site-list-table.php:44
-#: inc/site-exporter/class-site-exporter.php:388
+#: inc/site-exporter/class-site-exporter.php:524
+#: inc/site-exporter/class-site-exporter.php:821
 #: inc/traits/trait-wp-ultimo-plan-deprecated.php:204
 #: inc/ui/class-current-site-element.php:111
 #: views/dashboard-statistics/widget-most-visited-sites.php:20
@@ -2324,7 +2327,7 @@ msgstr ""
 
 #: inc/admin-pages/class-domain-list-admin-page.php:121
 #: inc/admin-pages/class-site-list-admin-page.php:420
-#: inc/site-exporter/class-site-exporter.php:838
+#: inc/site-exporter/class-site-exporter.php:1307
 msgid "Search Sites..."
 msgstr ""
 
@@ -2364,7 +2367,7 @@ msgstr ""
 #: inc/admin-pages/class-domain-list-admin-page.php:314
 #: inc/debug/class-debug.php:231
 #: inc/list-tables/class-domain-list-table.php:42
-#: inc/list-tables/class-site-list-table.php:275
+#: inc/list-tables/class-site-list-table.php:345
 #: inc/ui/class-domain-mapping-element.php:96
 #: inc/ui/class-domain-mapping-element.php:145
 #: inc/ui/class-domain-mapping-element.php:196
@@ -2511,7 +2514,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table.php:182
 #: inc/list-tables/class-payment-list-table-widget.php:224
 #: inc/list-tables/class-payment-list-table.php:197
-#: inc/list-tables/class-site-list-table.php:273
+#: inc/list-tables/class-site-list-table.php:343
 #: inc/managers/class-customer-manager.php:71
 #: views/emails/admin/demo-site-expiring.php:62
 #: views/emails/admin/demo-site-expiring.php:67
@@ -3989,7 +3992,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:41
 #: inc/list-tables/class-membership-list-table.php:39
 #: inc/list-tables/class-payment-list-table.php:198
-#: inc/list-tables/class-site-list-table.php:274
+#: inc/list-tables/class-site-list-table.php:344
 #: inc/managers/class-membership-manager.php:69
 #: inc/ui/class-current-membership-element.php:130
 #: views/emails/admin/domain-created.php:99
@@ -5084,9 +5087,9 @@ msgid "This will start the transfer of assets from one membership to another."
 msgstr ""
 
 #: inc/admin-pages/class-site-edit-admin-page.php:264
-#: inc/list-tables/class-site-list-table.php:413
+#: inc/list-tables/class-site-list-table.php:483
 #: inc/managers/class-site-manager.php:529
-#: inc/site-exporter/class-site-exporter.php:280
+#: inc/site-exporter/class-site-exporter.php:713
 msgid "Site not found."
 msgstr ""
 
@@ -5221,7 +5224,7 @@ msgid "We detected that this network might be running locally. If that's the cas
 msgstr ""
 
 #: inc/admin-pages/class-site-edit-admin-page.php:598
-#: inc/list-tables/class-site-list-table.php:381
+#: inc/list-tables/class-site-list-table.php:451
 msgid "Take Screenshot"
 msgstr ""
 
@@ -5280,7 +5283,7 @@ msgstr ""
 
 #: inc/admin-pages/class-site-list-admin-page.php:141
 #: inc/admin-pages/class-site-list-admin-page.php:142
-#: inc/list-tables/class-site-list-table.php:160
+#: inc/list-tables/class-site-list-table.php:230
 msgid "Publish"
 msgstr ""
 
@@ -5303,7 +5306,7 @@ msgid "Copy of %s"
 msgstr ""
 
 #: inc/admin-pages/class-site-list-admin-page.php:326
-#: inc/list-tables/class-site-list-table.php:133
+#: inc/list-tables/class-site-list-table.php:203
 msgid "Duplicate Site"
 msgstr ""
 
@@ -5350,7 +5353,7 @@ msgstr ""
 
 #: inc/admin-pages/class-site-list-admin-page.php:386
 #: inc/database/sites/class-site-type.php:73
-#: inc/list-tables/class-site-list-table.php:349
+#: inc/list-tables/class-site-list-table.php:419
 msgid "Customer-Owned"
 msgstr ""
 
@@ -5509,14 +5512,16 @@ msgid "A descriptive name for this template."
 msgstr ""
 
 #: inc/admin-pages/class-template-library-admin-page.php:173
-#: inc/site-exporter/class-site-exporter.php:507
-#: inc/site-exporter/class-site-exporter.php:945
+#: inc/site-exporter/class-site-exporter.php:645
+#: inc/site-exporter/class-site-exporter.php:940
+#: inc/site-exporter/class-site-exporter.php:1418
 msgid "ZIP File URL"
 msgstr ""
 
 #: inc/admin-pages/class-template-library-admin-page.php:174
-#: inc/site-exporter/class-site-exporter.php:509
-#: inc/site-exporter/class-site-exporter.php:946
+#: inc/site-exporter/class-site-exporter.php:647
+#: inc/site-exporter/class-site-exporter.php:942
+#: inc/site-exporter/class-site-exporter.php:1419
 msgid "https://example.com/export.zip"
 msgstr ""
 
@@ -5525,7 +5530,7 @@ msgid "Upload or enter URL to a site export ZIP file."
 msgstr ""
 
 #: inc/admin-pages/class-template-library-admin-page.php:184
-#: inc/site-exporter/class-site-exporter.php:956
+#: inc/site-exporter/class-site-exporter.php:1429
 msgid "Upload ZIP File"
 msgstr ""
 
@@ -5558,8 +5563,8 @@ msgid "Select or Upload Template ZIP"
 msgstr ""
 
 #: inc/admin-pages/class-template-library-admin-page.php:229
-#: inc/site-exporter/class-site-exporter.php:759
-#: inc/site-exporter/class-site-exporter.php:1001
+#: inc/site-exporter/class-site-exporter.php:1228
+#: inc/site-exporter/class-site-exporter.php:1474
 msgid "Use this file"
 msgstr ""
 
@@ -5576,7 +5581,7 @@ msgid "Please provide a URL for the template site."
 msgstr ""
 
 #: inc/admin-pages/class-template-library-admin-page.php:273
-#: inc/site-exporter/class-site-exporter.php:1037
+#: inc/site-exporter/class-site-exporter.php:1510
 msgid "ZIP file not found."
 msgstr ""
 
@@ -5904,7 +5909,8 @@ msgstr ""
 #: inc/admin-pages/class-webhook-edit-admin-page.php:224
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:185
 #: inc/checkout/signup-fields/class-signup-field-select.php:149
-#: inc/site-exporter/class-site-exporter.php:522
+#: inc/site-exporter/class-site-exporter.php:653
+#: inc/site-exporter/class-site-exporter.php:955
 msgid "Options"
 msgstr ""
 
@@ -7931,8 +7937,10 @@ msgstr ""
 
 #: inc/checkout/class-checkout.php:2047
 #: inc/list-tables/class-payment-list-table.php:111
-#: inc/site-exporter/class-site-exporter.php:351
-#: inc/site-exporter/class-site-exporter.php:423
+#: inc/site-exporter/class-site-exporter.php:474
+#: inc/site-exporter/class-site-exporter.php:557
+#: inc/site-exporter/class-site-exporter.php:784
+#: inc/site-exporter/class-site-exporter.php:856
 #: views/dashboard-widgets/current-membership.php:315
 msgid "Cancel"
 msgstr ""
@@ -8118,7 +8126,7 @@ msgid "Select the title your site is going to have."
 msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:455
-#: inc/list-tables/class-site-list-table.php:271
+#: inc/list-tables/class-site-list-table.php:341
 #: views/emails/customer/demo-site-expiring.php:29
 #: views/emails/customer/site-published.php:25
 msgid "URL"
@@ -8822,7 +8830,7 @@ msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:58
 #: inc/compat/class-legacy-shortcodes.php:525
-#: inc/list-tables/class-site-list-table.php:355
+#: inc/list-tables/class-site-list-table.php:425
 msgid "Templates"
 msgstr ""
 
@@ -9386,6 +9394,7 @@ msgid "Scan and cleanup database tables from deleted sites"
 msgstr ""
 
 #: inc/class-orphaned-tables-manager.php:109
+#: inc/site-exporter/class-export-download-handler.php:139
 msgid "Not Found"
 msgstr ""
 
@@ -9408,6 +9417,7 @@ msgstr ""
 #: inc/class-orphaned-tables-manager.php:140
 #: inc/class-orphaned-users-manager.php:133
 #: inc/class-settings.php:1830
+#: inc/site-exporter/class-site-exporter.php:624
 msgid "Warning:"
 msgstr ""
 
@@ -10579,7 +10589,8 @@ msgstr ""
 #: inc/class-tracker.php:548
 #: inc/class-tracker.php:580
 #: inc/class-tracker.php:776
-#: inc/site-exporter/class-site-exporter.php:395
+#: inc/site-exporter/class-site-exporter.php:531
+#: inc/site-exporter/class-site-exporter.php:828
 msgid "Unknown"
 msgstr ""
 
@@ -10688,16 +10699,16 @@ msgid "Replace all occurrences of the word \"Sites\" with a different word."
 msgstr ""
 
 #. translators: 1: addon name, 2: required version, 3: installed version
-#: inc/class-wp-ultimo.php:1302
+#: inc/class-wp-ultimo.php:1311
 #, php-format
 msgid "%1$s requires Ultimate Multisite %2$s or higher. You are running %3$s. Please update Ultimate Multisite to avoid errors."
 msgstr ""
 
-#: inc/class-wp-ultimo.php:1440
+#: inc/class-wp-ultimo.php:1449
 msgid "Site Exporter addon automatically deactivated"
 msgstr ""
 
-#: inc/class-wp-ultimo.php:1443
+#: inc/class-wp-ultimo.php:1452
 msgid "The Site Exporter functionality is now included in Ultimate Multisite core. The addon has been automatically deactivated to prevent conflicts. You can safely delete the addon."
 msgstr ""
 
@@ -14585,7 +14596,7 @@ msgstr ""
 
 #: inc/database/products/class-product-type.php:65
 #: inc/database/sites/class-site-type.php:76
-#: inc/list-tables/class-site-list-table.php:367
+#: inc/list-tables/class-site-list-table.php:437
 #: views/template-library/template-library.php:213
 msgid "Demo"
 msgstr ""
@@ -16207,7 +16218,7 @@ msgstr ""
 msgid "The site exporter requires async action support."
 msgstr ""
 
-#: inc/functions/exporter.php:162
+#: inc/functions/exporter.php:183
 msgid "Time to generate not saved"
 msgstr ""
 
@@ -17292,11 +17303,11 @@ msgstr ""
 msgid "Downloading image from \"%s\":"
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:89
+#: inc/helpers/class-screenshot.php:90
 msgid "Result is not a JPEG file."
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:128
+#: inc/helpers/class-screenshot.php:129
 #: inc/installers/class-core-installer.php:71
 #: inc/installers/class-core-installer.php:81
 #: inc/installers/class-default-content-installer.php:155
@@ -19392,7 +19403,7 @@ msgstr ""
 #: inc/list-tables/class-payment-list-table-widget.php:119
 #: inc/list-tables/class-payment-list-table.php:85
 #: inc/list-tables/class-product-list-table.php:71
-#: inc/list-tables/class-site-list-table.php:130
+#: inc/list-tables/class-site-list-table.php:200
 #: inc/list-tables/class-webhook-list-table.php:74
 #: views/admin-pages/fields/field-text-edit.php:71
 #: views/base/checkout-forms/js-templates.php:99
@@ -19408,7 +19419,8 @@ msgstr ""
 #: inc/list-tables/class-broadcast-list-table.php:421
 #: inc/list-tables/class-broadcast-list-table.php:456
 #: inc/list-tables/class-email-list-table.php:305
-#: inc/site-exporter/class-site-exporter.php:443
+#: inc/site-exporter/class-site-exporter.php:577
+#: inc/site-exporter/class-site-exporter.php:876
 #: views/dashboard-widgets/thank-you.php:163
 msgid "Date"
 msgstr ""
@@ -19422,7 +19434,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table.php:187
 #: inc/list-tables/class-payment-list-table.php:201
 #: inc/list-tables/class-product-list-table.php:262
-#: inc/list-tables/class-site-list-table.php:276
+#: inc/list-tables/class-site-list-table.php:346
 #: inc/list-tables/class-webhook-list-table.php:179
 #: views/emails/admin/demo-site-expiring.php:24
 #: views/emails/admin/demo-site-expiring.php:80
@@ -19479,7 +19491,7 @@ msgstr ""
 #: inc/list-tables/class-checkout-form-list-table.php:78
 #: inc/list-tables/class-email-list-table.php:114
 #: inc/list-tables/class-product-list-table.php:81
-#: inc/list-tables/class-site-list-table.php:138
+#: inc/list-tables/class-site-list-table.php:208
 msgid "Duplicate"
 msgstr ""
 
@@ -19541,7 +19553,7 @@ msgstr ""
 #: inc/list-tables/class-customer-list-table.php:224
 #: inc/list-tables/class-event-list-table.php:185
 #: inc/list-tables/class-payment-list-table.php:158
-#: inc/list-tables/class-site-list-table.php:254
+#: inc/list-tables/class-site-list-table.php:324
 #: views/admin-pages/fields/field-text.php:46
 #: views/base/customers/grid-item.php:109
 #: views/base/responsive-table-row.php:145
@@ -20039,28 +20051,28 @@ msgstr ""
 msgid "Registered %s"
 msgstr ""
 
-#: inc/list-tables/class-site-list-table.php:155
+#: inc/list-tables/class-site-list-table.php:225
 #: views/base/sites/grid-item.php:58
 msgid "Publish Site"
 msgstr ""
 
-#: inc/list-tables/class-site-list-table.php:311
+#: inc/list-tables/class-site-list-table.php:381
 msgid "VIP Status"
 msgstr ""
 
-#: inc/list-tables/class-site-list-table.php:313
+#: inc/list-tables/class-site-list-table.php:383
 msgid "Regular Sites"
 msgstr ""
 
-#: inc/list-tables/class-site-list-table.php:314
+#: inc/list-tables/class-site-list-table.php:384
 msgid "VIP Sites"
 msgstr ""
 
-#: inc/list-tables/class-site-list-table.php:324
+#: inc/list-tables/class-site-list-table.php:394
 msgid "Site Since"
 msgstr ""
 
-#: inc/list-tables/class-site-list-table.php:343
+#: inc/list-tables/class-site-list-table.php:413
 msgid "All Sites"
 msgstr ""
 
@@ -20096,7 +20108,7 @@ msgid "See Events"
 msgstr ""
 
 #: inc/list-tables/class-webhook-list-table.php:174
-#: inc/site-exporter/class-site-exporter.php:412
+#: inc/site-exporter/class-site-exporter.php:845
 msgid "Target URL"
 msgstr ""
 
@@ -21385,55 +21397,55 @@ msgid "Go to the Whitelabel Settings &rarr;"
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:1263
+#: inc/managers/class-site-manager.php:1278
 #, php-format
 msgid "Failed to delete demo site #%d; skipping related cleanup."
 msgstr ""
 
 #. translators: %1$d is site ID, %2$d is blog ID.
-#: inc/managers/class-site-manager.php:1311
+#: inc/managers/class-site-manager.php:1326
 #, php-format
 msgid "Deleted expired demo site #%1$d (blog_id: %2$d)"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1368
+#: inc/managers/class-site-manager.php:1383
 msgid "Demo Mode"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1371
+#: inc/managers/class-site-manager.php:1386
 msgid "This site is in demo mode. The frontend is not visible to visitors."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1381
+#: inc/managers/class-site-manager.php:1396
 msgid "Go Live &rarr;"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1384
+#: inc/managers/class-site-manager.php:1399
 msgid "Activate your site and make it visible to visitors."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1394
+#: inc/managers/class-site-manager.php:1409
 msgid "Visitors cannot see this site yet."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1424
+#: inc/managers/class-site-manager.php:1439
 msgid "You do not have permission to activate this site."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1455
+#: inc/managers/class-site-manager.php:1470
 msgid "Demo site not found."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1459
+#: inc/managers/class-site-manager.php:1474
 msgid "This site is not a keep-until-live demo site."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1481
+#: inc/managers/class-site-manager.php:1496
 msgid "Failed to activate the demo site. Please try again."
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:1488
+#: inc/managers/class-site-manager.php:1503
 #, php-format
 msgid "Demo site #%d converted to live (customer-owned)."
 msgstr ""
@@ -21735,107 +21747,161 @@ msgstr ""
 msgid "Note ID"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:162
-#: inc/site-exporter/class-site-exporter.php:178
+#: inc/site-exporter/class-export-download-handler.php:105
+msgid "You do not have permission to download exports."
+msgstr ""
+
+#: inc/site-exporter/class-export-download-handler.php:106
+#: inc/site-exporter/class-export-download-handler.php:116
+msgid "Forbidden"
+msgstr ""
+
+#: inc/site-exporter/class-export-download-handler.php:115
+#: inc/site-exporter/class-site-exporter.php:1002
+#: inc/site-exporter/class-site-exporter.php:1051
+#: inc/site-exporter/class-site-exporter.php:1082
+msgid "Security check failed."
+msgstr ""
+
+#: inc/site-exporter/class-export-download-handler.php:128
+#: inc/site-exporter/class-site-exporter.php:1603
+msgid "Invalid export file name."
+msgstr ""
+
+#: inc/site-exporter/class-export-download-handler.php:129
+msgid "Bad Request"
+msgstr ""
+
+#: inc/site-exporter/class-export-download-handler.php:138
+#: inc/site-exporter/class-site-exporter.php:1609
+msgid "Export file not found."
+msgstr ""
+
+#: inc/site-exporter/class-export-download-handler.php:162
+msgid "Cannot stream file: headers already sent."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:244
+#: inc/site-exporter/class-site-exporter.php:260
 msgid "Export"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:230
-#: inc/site-exporter/class-site-exporter.php:256
+#: inc/site-exporter/class-site-exporter.php:330
+#: inc/site-exporter/class-site-exporter.php:689
 msgid "Export & Import Sites"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:231
+#: inc/site-exporter/class-site-exporter.php:331
+#: inc/site-exporter/class-site-exporter.php:351
+#: inc/site-exporter/class-site-exporter.php:352
+#: inc/site-exporter/class-site-exporter.php:379
 msgid "Export & Import"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:297
-#: inc/site-exporter/class-site-exporter.php:350
-#: inc/site-exporter/class-site-exporter.php:876
-#: inc/site-exporter/class-site-exporter.php:1159
-msgid "Export Site"
+#: inc/site-exporter/class-site-exporter.php:419
+#: inc/site-exporter/class-site-exporter.php:508
+#: inc/site-exporter/class-site-exporter.php:512
+#: inc/site-exporter/class-site-exporter.php:1686
+msgid "Export This Site"
 msgstr ""
 
-#. translators: %s site name
-#: inc/site-exporter/class-site-exporter.php:303
+#. translators: 1: site name, 2: site URL
+#: inc/site-exporter/class-site-exporter.php:425
 #, php-format
-msgid "You are about to export: %s"
+msgid "You are about to export: %1$s (%2$s)"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:312
-#: inc/site-exporter/class-site-exporter.php:852
+#: inc/site-exporter/class-site-exporter.php:435
+#: inc/site-exporter/class-site-exporter.php:745
+#: inc/site-exporter/class-site-exporter.php:1321
 msgid "Include Themes"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:316
+#: inc/site-exporter/class-site-exporter.php:439
+#: inc/site-exporter/class-site-exporter.php:749
 msgid "Include the active theme and parent theme"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:321
-#: inc/site-exporter/class-site-exporter.php:858
+#: inc/site-exporter/class-site-exporter.php:444
+#: inc/site-exporter/class-site-exporter.php:754
+#: inc/site-exporter/class-site-exporter.php:1327
 msgid "Include Plugins"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:325
+#: inc/site-exporter/class-site-exporter.php:448
+#: inc/site-exporter/class-site-exporter.php:758
 msgid "Include active plugins"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:330
-#: inc/site-exporter/class-site-exporter.php:864
+#: inc/site-exporter/class-site-exporter.php:453
+#: inc/site-exporter/class-site-exporter.php:763
+#: inc/site-exporter/class-site-exporter.php:1333
 msgid "Include Uploads"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:334
+#: inc/site-exporter/class-site-exporter.php:457
+#: inc/site-exporter/class-site-exporter.php:767
 msgid "Include media files from uploads folder"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:339
+#: inc/site-exporter/class-site-exporter.php:462
+#: inc/site-exporter/class-site-exporter.php:772
 msgid "Background Processing"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:343
+#: inc/site-exporter/class-site-exporter.php:466
+#: inc/site-exporter/class-site-exporter.php:776
 msgid "Run export in background (recommended for large sites)"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:372
-msgid "Export a Site"
+#: inc/site-exporter/class-site-exporter.php:473
+#: inc/site-exporter/class-site-exporter.php:730
+#: inc/site-exporter/class-site-exporter.php:783
+#: inc/site-exporter/class-site-exporter.php:1345
+#: inc/site-exporter/class-site-exporter.php:1632
+msgid "Export Site"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:373
-msgid "Select a site from the Sites list and click \"Export\" in the row actions, or use the bulk action to export multiple sites at once."
+#: inc/site-exporter/class-site-exporter.php:509
+msgid "Create a ZIP export of this site's database and media uploads. The export can be imported into any Ultimate Multisite network or used as a standalone backup."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:376
-msgid "Go to Sites"
-msgstr ""
-
-#: inc/site-exporter/class-site-exporter.php:383
+#: inc/site-exporter/class-site-exporter.php:519
+#: inc/site-exporter/class-site-exporter.php:816
 msgid "Pending Exports"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:384
+#: inc/site-exporter/class-site-exporter.php:520
+#: inc/site-exporter/class-site-exporter.php:817
 msgid "These exports are currently being processed in the background."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:396
+#: inc/site-exporter/class-site-exporter.php:532
+#: inc/site-exporter/class-site-exporter.php:829
 msgid "Processing..."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:406
+#: inc/site-exporter/class-site-exporter.php:542
+#: inc/site-exporter/class-site-exporter.php:839
 msgid "Pending Imports"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:407
+#: inc/site-exporter/class-site-exporter.php:543
+#: inc/site-exporter/class-site-exporter.php:840
 msgid "These imports are queued and will be processed shortly."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:411
-#: inc/site-exporter/class-site-exporter.php:442
+#: inc/site-exporter/class-site-exporter.php:547
+#: inc/site-exporter/class-site-exporter.php:576
+#: inc/site-exporter/class-site-exporter.php:844
+#: inc/site-exporter/class-site-exporter.php:875
 msgid "File"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:413
-#: inc/site-exporter/class-site-exporter.php:445
+#: inc/site-exporter/class-site-exporter.php:548
+#: inc/site-exporter/class-site-exporter.php:579
+#: inc/site-exporter/class-site-exporter.php:846
+#: inc/site-exporter/class-site-exporter.php:878
 #: inc/ui/class-site-actions-element.php:107
 #: views/dashboard-widgets/site-actions.php:20
 #: views/domain/admin-dns-management.php:86
@@ -21844,234 +21910,267 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:434
+#: inc/site-exporter/class-site-exporter.php:568
+#: inc/site-exporter/class-site-exporter.php:867
 msgid "Completed Exports"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:437
-msgid "No exports available yet. Export a site to see it here."
+#: inc/site-exporter/class-site-exporter.php:571
+msgid "No exports available yet. Export this site to see it here."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:444
+#: inc/site-exporter/class-site-exporter.php:578
+#: inc/site-exporter/class-site-exporter.php:877
 msgid "Size"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:456
+#: inc/site-exporter/class-site-exporter.php:590
+#: inc/site-exporter/class-site-exporter.php:889
 msgid "Download"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:474
+#: inc/site-exporter/class-site-exporter.php:608
+#: inc/site-exporter/class-site-exporter.php:907
 msgid "Are you sure you want to delete this export?"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:486
+#: inc/site-exporter/class-site-exporter.php:620
+#: inc/site-exporter/class-site-exporter.php:919
 msgid "Import a Site"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:487
-msgid "Upload a site export ZIP file to import it into this network."
+#: inc/site-exporter/class-site-exporter.php:621
+msgid "Upload a site export ZIP file to import it into this site. This will overwrite the current site's database and uploads."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:510
+#: inc/site-exporter/class-site-exporter.php:624
+msgid "Importing will replace the current site's data. Make sure you have a backup before proceeding."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:648
+#: inc/site-exporter/class-site-exporter.php:943
 msgid "Upload"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:511
+#: inc/site-exporter/class-site-exporter.php:649
+#: inc/site-exporter/class-site-exporter.php:944
 msgid "Enter the URL to a site export ZIP file, or upload one."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:515
-#: inc/site-exporter/class-site-exporter.php:962
-msgid "New Site URL"
-msgstr ""
-
-#: inc/site-exporter/class-site-exporter.php:518
-msgid "The URL for the imported site."
-msgstr ""
-
-#: inc/site-exporter/class-site-exporter.php:526
+#: inc/site-exporter/class-site-exporter.php:657
+#: inc/site-exporter/class-site-exporter.php:959
 msgid "Delete ZIP file after import"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:533
-#: inc/site-exporter/class-site-exporter.php:974
-#: inc/site-exporter/class-site-exporter.php:1166
+#: inc/site-exporter/class-site-exporter.php:664
+#: inc/site-exporter/class-site-exporter.php:966
+#: inc/site-exporter/class-site-exporter.php:1447
+#: inc/site-exporter/class-site-exporter.php:1639
 msgid "Import Site"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:560
-#: inc/site-exporter/class-site-exporter.php:596
-#: inc/site-exporter/class-site-exporter.php:627
-msgid "Security check failed."
+#. translators: %s site name
+#: inc/site-exporter/class-site-exporter.php:736
+#, php-format
+msgid "You are about to export: %s"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:564
+#: inc/site-exporter/class-site-exporter.php:805
+msgid "Export a Site"
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:806
+msgid "Select a site from the Sites list and click \"Export\" in the row actions, or use the bulk action to export multiple sites at once."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:809
+msgid "Go to Sites"
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:870
+msgid "No exports available yet. Export a site to see it here."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:920
+msgid "Upload a site export ZIP file to import it into this network."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:948
+#: inc/site-exporter/class-site-exporter.php:1435
+msgid "New Site URL"
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:951
+msgid "The URL for the imported site."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:1006
 msgid "You do not have permission to export sites."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:600
+#: inc/site-exporter/class-site-exporter.php:1055
 msgid "You do not have permission to delete exports."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:631
+#: inc/site-exporter/class-site-exporter.php:1086
 msgid "You do not have permission to import sites."
 msgstr ""
 
 #. translators: %d number of sites
-#: inc/site-exporter/class-site-exporter.php:706
+#: inc/site-exporter/class-site-exporter.php:1168
 #, php-format
 msgid "%d site export started in background."
 msgid_plural "%d site exports started in background."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/site-exporter/class-site-exporter.php:712
+#: inc/site-exporter/class-site-exporter.php:1174
+msgid "The site export failed. Please check server logs for details or try again."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:1177
 msgid "Site exported successfully!"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:715
+#: inc/site-exporter/class-site-exporter.php:1180
 msgid "Site export started in background. Check back shortly."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:718
+#: inc/site-exporter/class-site-exporter.php:1183
 msgid "Export deleted successfully."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:721
+#: inc/site-exporter/class-site-exporter.php:1186
 msgid "Site import started. The site will be available shortly."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:726
+#: inc/site-exporter/class-site-exporter.php:1191
 msgid "Please provide both a ZIP file URL and target URL."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:727
+#: inc/site-exporter/class-site-exporter.php:1192
 msgid "The ZIP file could not be found. Make sure it is uploaded to this site."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:729
+#: inc/site-exporter/class-site-exporter.php:1194
 msgid "An error occurred during import."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:758
-#: inc/site-exporter/class-site-exporter.php:1000
+#: inc/site-exporter/class-site-exporter.php:1227
+#: inc/site-exporter/class-site-exporter.php:1473
 msgid "Select or Upload ZIP File"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:837
+#: inc/site-exporter/class-site-exporter.php:1306
 msgid "Site to Export"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:839
+#: inc/site-exporter/class-site-exporter.php:1308
 msgid "The site will be exported to a .zip file that can be imported into any Ultimate Multisite network."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:853
+#: inc/site-exporter/class-site-exporter.php:1322
 msgid "Include the active theme and parent theme if applicable."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:859
+#: inc/site-exporter/class-site-exporter.php:1328
 msgid "Include active plugins in the export."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:865
+#: inc/site-exporter/class-site-exporter.php:1334
 msgid "Include media files from the uploads folder."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:870
+#: inc/site-exporter/class-site-exporter.php:1339
 msgid "Run in Background"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:871
+#: inc/site-exporter/class-site-exporter.php:1340
 msgid "For large sites, run the export as a background process."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:908
+#: inc/site-exporter/class-site-exporter.php:1377
 msgid "Invalid site selected."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:922
+#: inc/site-exporter/class-site-exporter.php:1395
 msgid "Export started in background..."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:923
+#: inc/site-exporter/class-site-exporter.php:1396
 msgid "Export completed!"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:947
+#: inc/site-exporter/class-site-exporter.php:1420
 msgid "Enter the URL to the export ZIP file, or use the media uploader."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:964
+#: inc/site-exporter/class-site-exporter.php:1437
 msgid "The URL for the new imported site."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:968
+#: inc/site-exporter/class-site-exporter.php:1441
 msgid "Delete ZIP After Import"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:969
+#: inc/site-exporter/class-site-exporter.php:1442
 msgid "Remove the ZIP file after successful import."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1027
+#: inc/site-exporter/class-site-exporter.php:1500
 msgid "Please provide a ZIP file URL."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1031
+#: inc/site-exporter/class-site-exporter.php:1504
 msgid "Please provide a URL for the new site."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1056
+#: inc/site-exporter/class-site-exporter.php:1529
 msgid "Import process started."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1075
+#: inc/site-exporter/class-site-exporter.php:1548
 msgid "This action cannot be undone."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1087
+#: inc/site-exporter/class-site-exporter.php:1560
 msgid "Delete Export"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1125
+#: inc/site-exporter/class-site-exporter.php:1598
 msgid "Invalid export file."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1130
-msgid "Invalid export file name."
-msgstr ""
-
-#: inc/site-exporter/class-site-exporter.php:1136
-msgid "Export file not found."
-msgstr ""
-
-#: inc/site-exporter/class-site-exporter.php:1204
+#: inc/site-exporter/class-site-exporter.php:1677
 msgid "Site Export"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1213
-msgid "Export This Site"
-msgstr ""
-
-#: inc/site-exporter/class-site-exporter.php:1239
+#: inc/site-exporter/class-site-exporter.php:1712
 msgid "No exports available for this site."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1243
+#: inc/site-exporter/class-site-exporter.php:1716
 msgid "Previous Exports:"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1275
+#: inc/site-exporter/class-site-exporter.php:1748
 msgid "Export Sites"
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1351
+#: inc/site-exporter/class-site-exporter.php:1824
 msgid "Import cancelled."
 msgstr ""
 
-#: inc/site-exporter/class-site-exporter.php:1477
+#: inc/site-exporter/class-site-exporter.php:1970
 msgid "Every 60 Seconds"
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:2022
+msgid "The site export failed due to a server error. Please check server logs for details."
+msgstr ""
+
+#: inc/site-exporter/class-site-exporter.php:2029
+msgid "The export file could not be created. Please check server permissions and available disk space, then try again."
 msgstr ""
 
 #. Translators: %s is the value of the size in kByte.
@@ -23462,11 +23561,11 @@ msgstr ""
 msgid "No sites found"
 msgstr ""
 
-#: inc/ui/class-tours.php:118
+#: inc/ui/class-tours.php:140
 msgid "Next"
 msgstr ""
 
-#: inc/ui/class-tours.php:119
+#: inc/ui/class-tours.php:141
 #: views/base/filter.php:65
 msgid "Close"
 msgstr ""
@@ -25445,15 +25544,15 @@ msgstr ""
 msgid "Undefined"
 msgstr ""
 
-#: views/ui/selectize-templates.php:184
+#: views/ui/selectize-templates.php:182
 msgid "Network Admin"
 msgstr ""
 
-#: views/ui/selectize-templates.php:220
+#: views/ui/selectize-templates.php:218
 msgid "Mapped Domain"
 msgstr ""
 
-#: views/ui/selectize-templates.php:328
+#: views/ui/selectize-templates.php:326
 msgid "Nothing Found..."
 msgstr ""
 

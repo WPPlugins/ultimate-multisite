@@ -2402,6 +2402,7 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Site_Exporter\\Database\\Manager' => __DIR__ . '/../..' . '/inc/site-exporter/database/class-manager.php',
         'WP_Ultimo\\Site_Exporter\\Database\\Max_Execution_Time' => __DIR__ . '/../..' . '/inc/site-exporter/database/class-max-execution-time.php',
         'WP_Ultimo\\Site_Exporter\\Database\\Replace' => __DIR__ . '/../..' . '/inc/site-exporter/database/class-replace.php',
+        'WP_Ultimo\\Site_Exporter\\Export_Download_Handler' => __DIR__ . '/../..' . '/inc/site-exporter/class-export-download-handler.php',
         'WP_Ultimo\\Site_Exporter\\Site_Exporter' => __DIR__ . '/../..' . '/inc/site-exporter/class-site-exporter.php',
         'WP_Ultimo\\Site_Templates\\Template_Placeholders' => __DIR__ . '/../..' . '/inc/site-templates/class-template-placeholders.php',
         'WP_Ultimo\\Sunrise' => __DIR__ . '/../..' . '/inc/class-sunrise.php',
