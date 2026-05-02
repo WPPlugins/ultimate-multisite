@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.9.1\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.9.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-01T18:16:44+00:00\n"
+"POT-Creation-Date: 2026-05-02T02:03:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -10557,12 +10557,12 @@ msgid "Fired when a checkout attempt returns validation or gateway errors."
 msgstr ""
 
 #. translators: the placeholder is an error message
-#: inc/class-sunrise.php:353
+#: inc/class-sunrise.php:355
 #, php-format
 msgid "Sunrise copy failed: %s"
 msgstr ""
 
-#: inc/class-sunrise.php:356
+#: inc/class-sunrise.php:358
 msgid "Sunrise upgrade attempt succeeded."
 msgstr ""
 
@@ -17302,13 +17302,21 @@ msgstr ""
 msgid "No application fee — thank you for your support!"
 msgstr ""
 
+#: inc/helpers/class-screenshot.php:136
+msgid "Primary provider (Microlink) failed, trying fallback (thum.io)."
+msgstr ""
+
 #. translators: %s is the API URL.
-#: inc/helpers/class-screenshot.php:83
+#: inc/helpers/class-screenshot.php:158
 #, php-format
 msgid "Downloading image from \"%s\":"
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:125
+#: inc/helpers/class-screenshot.php:190
+msgid "Result is not a valid image file (expected PNG or JPEG)."
+msgstr ""
+
+#: inc/helpers/class-screenshot.php:229
 #: inc/installers/class-core-installer.php:71
 #: inc/installers/class-core-installer.php:81
 #: inc/installers/class-default-content-installer.php:155
@@ -17324,20 +17332,6 @@ msgstr ""
 #: inc/installers/class-multisite-network-installer.php:72
 #: inc/installers/class-multisite-network-installer.php:81
 msgid "Success!"
-msgstr ""
-
-#: inc/helpers/class-screenshot.php:220
-msgid "mShots still returning loading placeholder after all retries."
-msgstr ""
-
-#. translators: 1: current attempt number, 2: total attempts, 3: seconds until next retry
-#: inc/helpers/class-screenshot.php:228
-#, php-format
-msgid "mShots loading placeholder on attempt %1$d of %2$d, retrying in %3$ds."
-msgstr ""
-
-#: inc/helpers/class-screenshot.php:242
-msgid "Result is not a JPEG file."
 msgstr ""
 
 #. translators: %s the file path that failed.
