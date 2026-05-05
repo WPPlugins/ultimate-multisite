@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.9.2\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.9.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-02T02:03:25+00:00\n"
+"POT-Creation-Date: 2026-05-05T02:38:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -238,7 +238,7 @@ msgstr ""
 #: inc/list-tables/class-event-list-table.php:213
 #: inc/list-tables/class-product-list-table.php:258
 #: inc/list-tables/class-site-list-table.php:342
-#: views/base/checkout-forms/js-templates.php:131
+#: views/base/checkout-forms/js-templates.php:127
 #: views/domain/admin-dns-management.php:82
 #: views/domain/admin-dns-management.php:163
 #: views/domain/dns-management-modal.php:85
@@ -777,7 +777,7 @@ msgstr ""
 #: inc/admin-pages/class-email-edit-admin-page.php:158
 #: inc/list-tables/class-product-list-table.php:259
 #: inc/ui/class-checkout-element.php:159
-#: views/base/checkout-forms/js-templates.php:135
+#: views/base/checkout-forms/js-templates.php:131
 msgid "Slug"
 msgstr ""
 
@@ -1073,6 +1073,7 @@ msgid "Customer not found."
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:272
+#: inc/sso/class-sso.php:770
 msgid "User not found."
 msgstr ""
 
@@ -1140,9 +1141,9 @@ msgstr ""
 #: inc/site-exporter/class-site-exporter.php:1775
 #: inc/ui/class-domain-mapping-element.php:509
 #: inc/ui/class-domain-mapping-element.php:510
-#: views/base/checkout-forms/js-templates.php:108
-#: views/base/checkout-forms/js-templates.php:110
-#: views/base/checkout-forms/js-templates.php:115
+#: views/base/checkout-forms/js-templates.php:104
+#: views/base/checkout-forms/js-templates.php:106
+#: views/base/checkout-forms/js-templates.php:111
 #: views/base/checkout-forms/steps.php:144
 #: views/base/checkout-forms/steps.php:154
 #: views/dashboard-widgets/domain-mapping.php:111
@@ -2122,7 +2123,7 @@ msgstr ""
 #: inc/admin-pages/class-domain-edit-admin-page.php:304
 #: inc/admin-pages/class-domain-list-admin-page.php:111
 #: inc/admin-pages/class-site-list-admin-page.php:331
-#: inc/checkout/signup-fields/class-signup-field-site-url.php:357
+#: inc/checkout/signup-fields/class-signup-field-site-url.php:383
 #: inc/list-tables/class-domain-list-table.php:41
 #: inc/list-tables/class-domain-list-table.php:171
 #: inc/ui/class-domain-mapping-element.php:371
@@ -8781,14 +8782,22 @@ msgid "Offer different domain options to your customers to choose from."
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:244
-msgid "Available Domains"
+msgid "Available Domain"
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:245
+msgid "The domain used as the base for auto-generated subsite URLs."
+msgstr ""
+
+#: inc/checkout/signup-fields/class-signup-field-site-url.php:255
+msgid "Available Domains"
+msgstr ""
+
+#: inc/checkout/signup-fields/class-signup-field-site-url.php:256
 msgid "Enter one domain option per line."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-signup-field-site-url.php:267
+#: inc/checkout/signup-fields/class-signup-field-site-url.php:278
 msgid "New URL Preview"
 msgstr ""
 
@@ -9273,7 +9282,7 @@ msgid "Forum Discussions"
 msgstr ""
 
 #. translators: First placeholder is the mapping ID, second is the site ID.
-#: inc/class-domain-mapping.php:458
+#: inc/class-domain-mapping.php:497
 #, php-format
 msgid "Unable to delete mapping %1$d for site %2$d"
 msgstr ""
@@ -10364,7 +10373,7 @@ msgstr ""
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:47
 #: inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php:47
 #: inc/integrations/providers/cpanel/class-cpanel-domain-mapping.php:49
-#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:64
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:65
 #: inc/integrations/providers/enhance/class-enhance-domain-mapping.php:46
 #: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:46
 #: inc/integrations/providers/hestia/class-hestia-domain-mapping.php:38
@@ -17357,27 +17366,27 @@ msgid "Attempt to duplicate site %1$d successful - New site id: %2$d"
 msgstr ""
 
 #. translators: %s id the template site id and %s is the error message returned.
-#: inc/helpers/class-site-duplicator.php:129
-#: inc/helpers/class-site-duplicator.php:152
+#: inc/helpers/class-site-duplicator.php:196
+#: inc/helpers/class-site-duplicator.php:236
 #, php-format
 msgid "Attempt to override site %1$d with data from site %2$d failed: %3$s"
 msgstr ""
 
 #. translators: %1$d is the ID of the site template used, and %2$d is the ID of the overriden site.
-#: inc/helpers/class-site-duplicator.php:159
+#: inc/helpers/class-site-duplicator.php:248
 #, php-format
 msgid "Attempt to override site %1$d with data from site %2$d successful."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:214
+#: inc/helpers/class-site-duplicator.php:337
 msgid "You need to provide a valid site to duplicate."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:236
+#: inc/helpers/class-site-duplicator.php:359
 msgid "An attempt to create a new site failed."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:374
+#: inc/helpers/class-site-duplicator.php:497
 msgid "We were not able to create a new admin user for the site being duplicated."
 msgstr ""
 
@@ -17642,7 +17651,7 @@ msgstr ""
 #: inc/installers/class-default-content-installer.php:488
 #: inc/installers/class-migrator.php:2383
 #: inc/ui/class-login-form-element.php:156
-#: inc/ui/class-login-form-element.php:380
+#: inc/ui/class-login-form-element.php:386
 msgid "Login"
 msgstr ""
 
@@ -18656,15 +18665,15 @@ msgstr ""
 msgid "The web root directory where your WordPress installation is located."
 msgstr ""
 
-#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:74
-msgid "Create a website on CyberPanel when a custom domain is mapped."
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:75
+msgid "Add a child domain on CyberPanel when a custom domain is mapped (shares the master domain document root)."
 msgstr ""
 
-#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:75
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:76
 msgid "Automatically issue a Let's Encrypt SSL certificate for the mapped domain."
 msgstr ""
 
-#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:78
+#: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:79
 msgid "Subdomains are handled automatically via wildcard DNS and SSL — no action needed."
 msgstr ""
 
@@ -19415,7 +19424,7 @@ msgstr ""
 #: inc/list-tables/class-site-list-table.php:200
 #: inc/list-tables/class-webhook-list-table.php:74
 #: views/admin-pages/fields/field-text-edit.php:71
-#: views/base/checkout-forms/js-templates.php:99
+#: views/base/checkout-forms/js-templates.php:95
 #: views/domain/admin-dns-management.php:113
 #: views/domain/dns-management-modal.php:116
 msgid "Edit"
@@ -19573,7 +19582,7 @@ msgstr ""
 #: inc/list-tables/class-discount-code-list-table.php:189
 #: inc/list-tables/class-product-list-table.php:257
 #: inc/list-tables/class-webhook-list-table.php:173
-#: views/base/checkout-forms/js-templates.php:58
+#: views/base/checkout-forms/js-templates.php:54
 #: views/domain/admin-dns-management.php:83
 #: views/domain/dns-management-modal.php:86
 #: views/domain/dns-record-form.php:99
@@ -20318,287 +20327,287 @@ msgstr ""
 msgid "Enable DNS record management via %s API."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:453
+#: inc/managers/class-domain-manager.php:489
 msgid "Domain Mapping Settings"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:454
+#: inc/managers/class-domain-manager.php:490
 msgid "Define the domain mapping settings for your network."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:463
+#: inc/managers/class-domain-manager.php:499
 msgid "Enable Domain Mapping?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:464
+#: inc/managers/class-domain-manager.php:500
 msgid "Do you want to enable domain mapping?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:474
+#: inc/managers/class-domain-manager.php:510
 msgid "Force Admin Redirect"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:475
+#: inc/managers/class-domain-manager.php:511
 msgid "Select how you want your users to access the admin panel if they have mapped domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:475
+#: inc/managers/class-domain-manager.php:511
 msgid "Force Redirect to Mapped Domain: your users with mapped domains will be redirected to theirdomain.com/wp-admin, even if they access using yournetworkdomain.com/wp-admin."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:475
+#: inc/managers/class-domain-manager.php:511
 msgid "Force Redirect to Network Domain: your users with mapped domains will be redirect to yournetworkdomain.com/wp-admin, even if they access using theirdomain.com/wp-admin."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:481
+#: inc/managers/class-domain-manager.php:517
 msgid "Allow access to the admin by both mapped domain and network domain"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:482
+#: inc/managers/class-domain-manager.php:518
 msgid "Force Redirect to Mapped Domain"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:483
+#: inc/managers/class-domain-manager.php:519
 msgid "Force Redirect to Network Domain"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:492
+#: inc/managers/class-domain-manager.php:528
 msgid "Enable Custom Domains?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:493
+#: inc/managers/class-domain-manager.php:529
 msgid "Toggle this option if you wish to allow end-customers to add their own domains. This can be controlled on a plan per plan basis."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:506
+#: inc/managers/class-domain-manager.php:542
 msgid "Add New Domain Instructions"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:507
+#: inc/managers/class-domain-manager.php:543
 msgid "Display a customized message with instructions for the mapping and alerting the end-user of the risks of mapping a misconfigured domain."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:508
+#: inc/managers/class-domain-manager.php:544
 msgid "You can use the placeholder <code>%NETWORK_DOMAIN%</code> and <code>%NETWORK_IP%.</code> HTML is allowed."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:526
+#: inc/managers/class-domain-manager.php:562
 msgid "DNS Check Interval"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:527
+#: inc/managers/class-domain-manager.php:563
 msgid "Set the interval in seconds between DNS and SSL certificate checks for domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:528
+#: inc/managers/class-domain-manager.php:564
 msgid "Minimum: 10 seconds, Maximum: 300 seconds (5 minutes). Default: 300 seconds."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:546
+#: inc/managers/class-domain-manager.php:582
 msgid "Create www Subdomain Automatically?"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:547
+#: inc/managers/class-domain-manager.php:583
 msgid "Control when www subdomains should be automatically created for mapped domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:548
+#: inc/managers/class-domain-manager.php:584
 msgid "This setting applies to all hosting integrations and determines when a www version of the domain should be automatically created."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:552
+#: inc/managers/class-domain-manager.php:588
 msgid "Always - Create www subdomain for all domains"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:553
+#: inc/managers/class-domain-manager.php:589
 msgid "Only for main domains (e.g., example.com but not subdomain.example.com)"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:554
+#: inc/managers/class-domain-manager.php:590
 msgid "Never - Do not automatically create www subdomains"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:607
+#: inc/managers/class-domain-manager.php:643
 msgid "Single Sign-On Settings"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:608
+#: inc/managers/class-domain-manager.php:644
 msgid "Settings to configure the Single Sign-On functionality of Ultimate Multisite, responsible for keeping customers and admins logged in across all network domains."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:617
+#: inc/managers/class-domain-manager.php:653
 msgid "Enable Single Sign-On"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:618
+#: inc/managers/class-domain-manager.php:654
 msgid "Enables the Single Sign-on functionality."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:628
+#: inc/managers/class-domain-manager.php:664
 msgid "Restrict SSO Checks to Login Pages"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:629
+#: inc/managers/class-domain-manager.php:665
 msgid "The Single Sign-on feature adds one extra ajax calls to every page load on sites with custom domains active to check if it should perform an auth loopback. You can restrict these extra calls to the login pages of sub-sites using this option. If enabled, SSO will only work on login pages."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:642
+#: inc/managers/class-domain-manager.php:678
 msgid "Enable SSO Loading Overlay"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:643
+#: inc/managers/class-domain-manager.php:679
 msgid "When active, a loading overlay will be added on-top of the site currently being viewed while the SSO auth loopback is performed on the background."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:656
+#: inc/managers/class-domain-manager.php:692
 msgid "Enable Magic Links"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:657
+#: inc/managers/class-domain-manager.php:693
 msgid "Enables magic link authentication for custom domains. Magic links provide a fallback authentication method for browsers that don't support third-party cookies. When enabled, dashboard and site links will automatically log users in when accessing sites with custom domains. Tokens are cryptographically secure, one-time use, and expire after 10 minutes."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:673
+#: inc/managers/class-domain-manager.php:709
 msgid "Cool! You're about to make this site accessible using your own domain name!"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:675
+#: inc/managers/class-domain-manager.php:711
 msgid "For that to work, you'll need to create a new CNAME record pointing to <code>%NETWORK_DOMAIN%</code> on your DNS manager."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:677
+#: inc/managers/class-domain-manager.php:713
 msgid "After you finish that step, come back to this screen and click the button below."
 msgstr ""
 
 #. translators: %s is the domain name
-#: inc/managers/class-domain-manager.php:788
+#: inc/managers/class-domain-manager.php:824
 #, php-format
 msgid "Starting Check for %s"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:798
+#: inc/managers/class-domain-manager.php:834
 msgid "- DNS propagation finished, advancing domain to next step..."
 msgstr ""
 
 #. translators: %d is the number of minutes to try again.
-#: inc/managers/class-domain-manager.php:825
+#: inc/managers/class-domain-manager.php:861
 #, php-format
 msgid "- DNS propagation checks tried for the max amount of times (5 times, one every %d minutes). Marking as failed."
 msgstr ""
 
 #. translators: %d is the number of minutes before trying again.
-#: inc/managers/class-domain-manager.php:834
+#: inc/managers/class-domain-manager.php:870
 #, php-format
 msgid "- DNS propagation not finished, retrying in %d minutes..."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:859
+#: inc/managers/class-domain-manager.php:895
 msgid "- Valid SSL cert found. Marking domain as done."
 msgstr ""
 
 #. translators: %d is the number of minutes to try again.
-#: inc/managers/class-domain-manager.php:876
+#: inc/managers/class-domain-manager.php:912
 #, php-format
 msgid "- SSL checks tried for the max amount of times (5 times, one every %d minutes). Marking as ready without SSL."
 msgstr ""
 
 #. translators: %d is the number of minutes before trying again.
-#: inc/managers/class-domain-manager.php:885
+#: inc/managers/class-domain-manager.php:921
 #, php-format
 msgid "- SSL Cert not found, retrying in %d minute(s)..."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:974
+#: inc/managers/class-domain-manager.php:1010
 msgid "A valid domain was not passed."
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:987
-#: inc/managers/class-domain-manager.php:996
+#: inc/managers/class-domain-manager.php:1023
+#: inc/managers/class-domain-manager.php:1032
 msgid "Not able to fetch DNS entries."
 msgstr ""
 
 #. translators: %1$s is a comma-separated list of IPs, %2$s is the network IP
-#: inc/managers/class-domain-manager.php:1011
+#: inc/managers/class-domain-manager.php:1047
 #, php-format
 msgid "This domain has multiple A records (%1$s). Only one A record pointing to your network IP (%2$s) is expected. The extra records may cause intermittent connectivity issues."
 msgstr ""
 
 #. translators: %s is the network IP
-#: inc/managers/class-domain-manager.php:1021
+#: inc/managers/class-domain-manager.php:1057
 #, php-format
 msgid "None of the A records point to your network IP (%s). The domain will not resolve to your network."
 msgstr ""
 
 #. translators: %s is the network IP
-#: inc/managers/class-domain-manager.php:1048
+#: inc/managers/class-domain-manager.php:1084
 #, php-format
 msgid "The www subdomain DNS records do not match the non-www records. Both should point to %s."
 msgstr ""
 
 #. translators: %1$s is the domain name, %2$d is the blog ID, %3$s is the error message.
-#: inc/managers/class-domain-manager.php:1205
+#: inc/managers/class-domain-manager.php:1241
 #, php-format
 msgid "Failed to auto-promote %1$s as primary domain for site %2$d: %3$s"
 msgstr ""
 
 #. translators: %1$s is the domain name, %2$d is the blog ID.
-#: inc/managers/class-domain-manager.php:1219
+#: inc/managers/class-domain-manager.php:1255
 #, php-format
 msgid "Auto-promoted %1$s as primary domain for site %2$d."
 msgstr ""
 
 #. translators: %s is the name of the missing constant
-#: inc/managers/class-domain-manager.php:1248
-#: inc/managers/class-domain-manager.php:1283
+#: inc/managers/class-domain-manager.php:1284
+#: inc/managers/class-domain-manager.php:1319
 #, php-format
 msgid "The necessary constants were not found on your wp-config.php file: %s"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:1261
+#: inc/managers/class-domain-manager.php:1297
 msgid "Access Authorized"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:1270
+#: inc/managers/class-domain-manager.php:1306
 msgid "Invalid Integration ID"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: URL being tested
-#: inc/managers/class-domain-manager.php:1346
+#: inc/managers/class-domain-manager.php:1382
 #, php-format
 msgid "Testing domain verification via Loopback using %1$s: %2$s"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Error Message
-#: inc/managers/class-domain-manager.php:1369
+#: inc/managers/class-domain-manager.php:1405
 #, php-format
 msgid "Failed to connect via %1$s: %2$s"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: HTTP Response Code
-#: inc/managers/class-domain-manager.php:1387
+#: inc/managers/class-domain-manager.php:1423
 #, php-format
 msgid "Loopback request via %1$s returned HTTP %2$d"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Json error, %3$s part of the response
-#: inc/managers/class-domain-manager.php:1404
+#: inc/managers/class-domain-manager.php:1440
 #, php-format
 msgid "Loopback response via %1$s is not valid JSON: %2$s : %3$s"
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Domain ID number
-#: inc/managers/class-domain-manager.php:1420
+#: inc/managers/class-domain-manager.php:1456
 #, php-format
 msgid "Domain verification successful via Loopback using %1$s. Domain ID %2$d confirmed."
 msgstr ""
 
 #. translators: %1$s: Protocol label (HTTPS with SSL verification, HTTPS without SSL verification, HTTP), %2$s: Domain ID number, %3$s Domain ID number
-#: inc/managers/class-domain-manager.php:1433
+#: inc/managers/class-domain-manager.php:1469
 #, php-format
 msgid "Loopback response via %1$s did not contain expected domain ID. Expected: %2$d, Got: %3$s"
 msgstr ""
 
-#: inc/managers/class-domain-manager.php:1444
+#: inc/managers/class-domain-manager.php:1480
 msgid "Domain verification failed via loopback on all protocols (HTTPS with SSL, HTTPS without SSL, HTTP)."
 msgstr ""
 
@@ -22242,7 +22251,31 @@ msgstr ""
 msgid "Subsite"
 msgstr ""
 
-#: inc/sso/class-sso.php:1006
+#: inc/sso/class-sso.php:732
+msgid "Invalid SSO token format."
+msgstr ""
+
+#: inc/sso/class-sso.php:739
+msgid "Invalid SSO token signature."
+msgstr ""
+
+#: inc/sso/class-sso.php:745
+msgid "Invalid SSO token payload."
+msgstr ""
+
+#: inc/sso/class-sso.php:749
+msgid "SSO token has expired."
+msgstr ""
+
+#: inc/sso/class-sso.php:756
+msgid "Invalid SSO token audience."
+msgstr ""
+
+#: inc/sso/class-sso.php:762
+msgid "SSO token has already been used or is invalid."
+msgstr ""
+
+#: inc/sso/class-sso.php:1344
 msgid "SSO secret creation failed."
 msgstr ""
 
@@ -23020,7 +23053,7 @@ msgid "Remember Me Description"
 msgstr ""
 
 #: inc/ui/class-login-form-element.php:271
-#: inc/ui/class-login-form-element.php:396
+#: inc/ui/class-login-form-element.php:402
 msgid "Keep me logged in for two weeks."
 msgstr ""
 
@@ -23771,21 +23804,20 @@ msgstr ""
 msgid "Add the first field!"
 msgstr ""
 
-#: views/base/checkout-forms/js-templates.php:53
-#: views/base/checkout-forms/js-templates.php:125
-msgid "Show more details"
-msgstr ""
-
-#: views/base/checkout-forms/js-templates.php:62
+#: views/base/checkout-forms/js-templates.php:58
 msgid "(no label)"
 msgstr ""
 
-#: views/base/checkout-forms/js-templates.php:118
+#: views/base/checkout-forms/js-templates.php:114
 #: views/base/checkout-forms/steps.php:158
 msgid "Confirm?"
 msgstr ""
 
-#: views/base/checkout-forms/js-templates.php:139
+#: views/base/checkout-forms/js-templates.php:121
+msgid "Show more details"
+msgstr ""
+
+#: views/base/checkout-forms/js-templates.php:135
 msgid "Move"
 msgstr ""
 

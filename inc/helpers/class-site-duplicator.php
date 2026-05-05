@@ -100,6 +100,63 @@ class Site_Duplicator {
 			return false;
 		}
 
+		/*
+		 * Capture the caller's blog ID so we can restore it on exit.
+		 *
+		 * MUCD_Data::copy_data() may leave $wpdb in template-blog context
+		 * without calling restore_current_blog(). On consecutive override
+		 * calls within the same request, this causes email_exists() to
+		 * query the wrong users table and create_admin() to fail.
+		 *
+		 * We unwind any stale switch state now, then restore the caller's
+		 * context in the cleanup epilogue.
+		 *
+		 * @since 2.4.0
+		 * @see https://github.com/Ultimate-Multisite/ultimate-multisite/pull/1082
+		 */
+		$caller_blog_id = get_current_blog_id();
+
+		while ( function_exists('ms_is_switched') && ms_is_switched() ) {
+			restore_current_blog();
+		}
+
+		wp_cache_flush();
+
+		/*
+		 * Pre-extend timeouts for sites with large media directories.
+		 * Only raise the memory limit — never lower an existing higher value.
+		 *
+		 * @since 2.4.0
+		 */
+		@set_time_limit(300); // phpcs:ignore
+
+		$current_memory = wp_convert_hr_to_bytes((string) ini_get('memory_limit'));
+
+		if ( $current_memory > 0 && $current_memory < 512 * MB_IN_BYTES ) {
+			@ini_set('memory_limit', '512M'); // phpcs:ignore
+		}
+
+		if ( ! defined('WP_IMPORTING') ) {
+			define('WP_IMPORTING', true);
+		}
+
+		/*
+		 * Snapshot identity options BEFORE process_duplication() runs.
+		 *
+		 * copy_data() will overwrite admin_email and blogdescription from
+		 * the template. blogname is already restored by process_duplication()
+		 * itself (line ~333); home/siteurl are included as a safety net.
+		 *
+		 * @since 2.4.0
+		 */
+		$identity_snapshot = [
+			'blogname'        => get_blog_option($to_site_id, 'blogname'),
+			'blogdescription' => get_blog_option($to_site_id, 'blogdescription'),
+			'home'            => get_blog_option($to_site_id, 'home'),
+			'siteurl'         => get_blog_option($to_site_id, 'siteurl'),
+			'admin_email'     => get_blog_option($to_site_id, 'admin_email'),
+		];
+
 		$to_site_membership_id = $to_site->get_membership_id();
 
 		$to_site_membership = $to_site->get_membership();
@@ -108,6 +165,16 @@ class Site_Duplicator {
 
 		// Determine email - use customer email if available, otherwise use site admin email
 		$email = $to_site_customer ? $to_site_customer->get_email_address() : get_blog_option($to_site_id, 'admin_email');
+
+		/*
+		 * Pre-clean user cache so email_exists() returns the correct
+		 * value during create_admin().
+		 *
+		 * @since 2.4.0
+		 */
+		if ( $to_site_customer && method_exists($to_site_customer, 'get_user_id') ) {
+			clean_user_cache($to_site_customer->get_user_id());
+		}
 
 		$args = wp_parse_args(
 			$args,
@@ -130,7 +197,24 @@ class Site_Duplicator {
 
 			wu_log_add('site-duplication', $message, LogLevel::ERROR);
 
+			self::cleanup_override_context($to_site_id, $to_site_customer, $caller_blog_id);
+
 			return false;
+		}
+
+		/*
+		 * Restore identity options immediately after copy_data overwrote them.
+		 *
+		 * Guard with false !== (not empty()) so intentionally blank values
+		 * like an empty blogdescription are preserved. get_blog_option()
+		 * returns false when the option does not exist.
+		 *
+		 * @since 2.4.0
+		 */
+		foreach ($identity_snapshot as $opt_key => $opt_val) {
+			if ( false !== $opt_val ) {
+				update_blog_option($to_site_id, $opt_key, $opt_val);
+			}
 		}
 
 		$new_to_site = wu_get_site($duplicate_site_id);
@@ -152,8 +236,13 @@ class Site_Duplicator {
 			$message = sprintf(__('Attempt to override site %1$d with data from site %2$d failed: %3$s', 'ultimate-multisite'), $from_site_id, $to_site_id, $saved->get_error_message());
 
 			wu_log_add('site-duplication', $message, LogLevel::ERROR);
+
+			self::cleanup_override_context($to_site_id, $to_site_customer, $caller_blog_id);
+
 			return false;
 		}
+
+		self::cleanup_override_context($to_site_id, $to_site_customer, $caller_blog_id);
 
 		// translators: %1$d is the ID of the site template used, and %2$d is the ID of the overriden site.
 		$message = sprintf(__('Attempt to override site %1$d with data from site %2$d successful.', 'ultimate-multisite'), $from_site_id, $duplicate_site_id);
@@ -161,6 +250,40 @@ class Site_Duplicator {
 		wu_log_add('site-duplication', $message);
 
 		return $saved;
+	}
+
+	/**
+	 * Clean up blog/cache context after an override_site() call.
+	 *
+	 * Unwinds any lingering switch_to_blog() state left by MUCD, flushes
+	 * caches, and restores the caller's original blog context so
+	 * consecutive override calls and downstream code start clean.
+	 *
+	 * @since 2.4.0
+	 * @see https://github.com/Ultimate-Multisite/ultimate-multisite/pull/1082
+	 *
+	 * @param int        $to_site_id      Target site blog ID (for cache invalidation).
+	 * @param object|false $to_site_customer Customer object or false.
+	 * @param int        $caller_blog_id  Blog ID captured at method entry.
+	 */
+	private static function cleanup_override_context($to_site_id, $to_site_customer, $caller_blog_id) {
+
+		while ( function_exists('ms_is_switched') && ms_is_switched() ) {
+			restore_current_blog();
+		}
+
+		wp_cache_flush();
+		clean_blog_cache($to_site_id);
+
+		if ( $to_site_customer && method_exists($to_site_customer, 'get_user_id') ) {
+			clean_user_cache($to_site_customer->get_user_id());
+		}
+
+		// Restore the caller's blog context rather than leaving the
+		// request in the network root context.
+		if ( get_current_blog_id() !== $caller_blog_id ) {
+			switch_to_blog($caller_blog_id);
+		}
 	}
 
 	/**
@@ -754,6 +877,22 @@ class Site_Duplicator {
 			// Clear compiled CSS so Elementor_Compat::regenerate_css() will
 			// rebuild with the correct Kit settings on wu_duplicate_site.
 			delete_post_meta($kit_id_to, '_elementor_css');
+
+			/*
+			 * Actively regenerate Kit CSS so the frontend reflects
+			 * new colors/typography immediately, without waiting for
+			 * Elementor's lazy rebuild on wu_duplicate_site.
+			 *
+			 * @since 2.4.0
+			 * @see https://github.com/Ultimate-Multisite/ultimate-multisite/pull/1082
+			 */
+			if ( class_exists('\Elementor\Core\Files\CSS\Post') ) {
+				try {
+					( new \Elementor\Core\Files\CSS\Post($kit_id_to) )->update();
+				} catch ( \Throwable $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
+					// Non-fatal — CSS will be rebuilt on next page load.
+				}
+			}
 		}
 
 		restore_current_blog();
