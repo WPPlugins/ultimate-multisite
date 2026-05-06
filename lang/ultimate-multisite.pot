@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.10.0\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.10.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-06T01:37:21+00:00\n"
+"POT-Creation-Date: 2026-05-06T05:05:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -3717,7 +3717,7 @@ msgstr ""
 #: inc/admin-pages/class-payment-edit-admin-page.php:246
 #: inc/admin-pages/class-payment-edit-admin-page.php:409
 #: inc/admin-pages/class-payment-edit-admin-page.php:1023
-#: inc/gateways/class-base-stripe-gateway.php:3928
+#: inc/gateways/class-base-stripe-gateway.php:3952
 #: inc/gateways/class-paypal-rest-gateway.php:2163
 #: inc/managers/class-gateway-manager.php:628
 msgid "Payment not found."
@@ -8597,7 +8597,7 @@ msgstr ""
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:299
 #: inc/checkout/signup-fields/class-signup-field-steps.php:216
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:365
-#: inc/ui/class-template-switching-element.php:520
+#: inc/ui/class-template-switching-element.php:548
 msgid "Template does not exist."
 msgstr ""
 
@@ -16512,123 +16512,127 @@ msgstr ""
 msgid "Amount adjustment based on custom deal."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:1721
+#: inc/gateways/class-base-stripe-gateway.php:1622
+msgid "Could not create or retrieve a Stripe customer record."
+msgstr ""
+
+#: inc/gateways/class-base-stripe-gateway.php:1745
 msgid "Invalid payment method"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:1948
+#: inc/gateways/class-base-stripe-gateway.php:1972
 #: inc/gateways/class-paypal-gateway.php:593
 #: inc/gateways/class-paypal-gateway.php:598
 msgid "Account credit and other discounts"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2485
+#: inc/gateways/class-base-stripe-gateway.php:2509
 #: inc/gateways/class-paypal-gateway.php:729
 msgid "Gateway payment ID not found. Cannot process refund automatically."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2504
+#: inc/gateways/class-base-stripe-gateway.php:2528
 msgid "Gateway payment ID not valid."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2647
+#: inc/gateways/class-base-stripe-gateway.php:2671
 msgid "An unknown error has occurred."
 msgstr ""
 
 #. translators: 1 is the error code and 2 the message.
-#: inc/gateways/class-base-stripe-gateway.php:2670
+#: inc/gateways/class-base-stripe-gateway.php:2694
 #, php-format
 msgid "An error has occurred (code: %1$s; message: %2$s)."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2712
+#: inc/gateways/class-base-stripe-gateway.php:2736
 msgid "Event ID not found."
 msgstr ""
 
 #. translators: %s is the customer ID.
-#: inc/gateways/class-base-stripe-gateway.php:2821
+#: inc/gateways/class-base-stripe-gateway.php:2845
 #, php-format
 msgid "Exiting Stripe webhook - This call must be handled by %s webhook"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3120
+#: inc/gateways/class-base-stripe-gateway.php:3144
 msgid "Duplicate payment."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3133
+#: inc/gateways/class-base-stripe-gateway.php:3157
 msgid "Payment not found on refund webhook call."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3139
+#: inc/gateways/class-base-stripe-gateway.php:3163
 msgid "Payment is not refundable."
 msgstr ""
 
 #. translators: %s is the Stripe subscription status (e.g. "past_due").
-#: inc/gateways/class-base-stripe-gateway.php:3226
+#: inc/gateways/class-base-stripe-gateway.php:3250
 #, php-format
 msgid "Membership expired via Stripe webhook — subscription status: %s."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3241
+#: inc/gateways/class-base-stripe-gateway.php:3265
 msgid "Membership cancelled via Stripe webhook (subscription.updated)."
 msgstr ""
 
 #. translators: %s is the Stripe subscription status (e.g. "active").
-#: inc/gateways/class-base-stripe-gateway.php:3292
+#: inc/gateways/class-base-stripe-gateway.php:3316
 #, php-format
 msgid "Membership renewed via Stripe webhook — subscription recovered to status: %s."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3325
+#: inc/gateways/class-base-stripe-gateway.php:3349
 msgid "Membership cancelled via Stripe webhook."
 msgstr ""
 
 #. translators: 1 is the card brand (e.g. VISA), and 2 is the last 4 digits.
-#: inc/gateways/class-base-stripe-gateway.php:3354
+#: inc/gateways/class-base-stripe-gateway.php:3378
 #, php-format
 msgid "%1$s ending in %2$s"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3384
+#: inc/gateways/class-base-stripe-gateway.php:3408
 msgid "Name on Card"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3531
+#: inc/gateways/class-base-stripe-gateway.php:3555
 msgid "Missing plan name or price."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3552
+#: inc/gateways/class-base-stripe-gateway.php:3576
 msgid "Empty plan ID."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3632
+#: inc/gateways/class-base-stripe-gateway.php:3656
 msgid "Missing product name."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3644
+#: inc/gateways/class-base-stripe-gateway.php:3668
 msgid "Empty product ID."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3936
+#: inc/gateways/class-base-stripe-gateway.php:3960
 #: inc/gateways/class-paypal-rest-gateway.php:2170
 msgid "Payment already completed."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3945
+#: inc/gateways/class-base-stripe-gateway.php:3969
 msgid "Payment is not in pending status."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3956
+#: inc/gateways/class-base-stripe-gateway.php:3980
 msgid "No Stripe payment intent found for this payment."
 msgstr ""
 
 #. translators: %s is the intent status from Stripe.
-#: inc/gateways/class-base-stripe-gateway.php:3979
+#: inc/gateways/class-base-stripe-gateway.php:4003
 #, php-format
 msgid "Payment intent status is: %s"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:4007
+#: inc/gateways/class-base-stripe-gateway.php:4031
 msgid "Payment verified and completed successfully."
 msgstr ""
 
@@ -17321,15 +17325,19 @@ msgstr ""
 msgid "This is the URL Stripe should send webhook calls to."
 msgstr ""
 
-#: inc/gateways/class-stripe-checkout-gateway.php:376
+#: inc/gateways/class-stripe-checkout-gateway.php:242
+msgid "We could not create or retrieve your Stripe customer record. Please try again, or contact support if the problem persists."
+msgstr ""
+
+#: inc/gateways/class-stripe-checkout-gateway.php:396
 msgid "No payable items for Stripe Checkout. The order total may be zero."
 msgstr ""
 
-#: inc/gateways/class-stripe-checkout-gateway.php:446
+#: inc/gateways/class-stripe-checkout-gateway.php:466
 msgid "You will be redirected to a checkout to complete the purchase."
 msgstr ""
 
-#: inc/gateways/class-stripe-checkout-gateway.php:468
+#: inc/gateways/class-stripe-checkout-gateway.php:488
 #: inc/gateways/class-stripe-gateway.php:837
 msgid "Saved Cards"
 msgstr ""
@@ -23666,11 +23674,11 @@ msgstr ""
 msgid "Could not switch the template. Please contact your network administrator."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:750
+#: inc/ui/class-template-switching-element.php:778
 msgid "Template switching is not available right now. Please contact your network administrator for help with this site."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:764
+#: inc/ui/class-template-switching-element.php:792
 msgid "This site is not currently linked to a membership, so plan-specific template restrictions do not apply."
 msgstr ""
 
@@ -25793,23 +25801,23 @@ msgid "Switch to %s"
 msgstr ""
 
 #: views/ui/template-switching-current.php:45
-#: views/ui/template-switching-current.php:94
+#: views/ui/template-switching-current.php:115
 msgid "Current Template"
 msgstr ""
 
-#: views/ui/template-switching-current.php:82
+#: views/ui/template-switching-current.php:103
 msgid "Re-apply this template, overwriting the site with a fresh copy."
 msgstr ""
 
-#: views/ui/template-switching-current.php:84
+#: views/ui/template-switching-current.php:105
 msgid "Reset Current Template"
 msgstr ""
 
-#: views/ui/template-switching-current.php:97
+#: views/ui/template-switching-current.php:118
 msgid "This site is not currently based on a template. Choose one below to apply it."
 msgstr ""
 
-#: views/ui/template-switching-current.php:107
+#: views/ui/template-switching-current.php:128
 msgid "Available Templates"
 msgstr ""
 
