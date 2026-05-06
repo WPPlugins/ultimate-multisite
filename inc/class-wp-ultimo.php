@@ -31,7 +31,7 @@ final class WP_Ultimo {
 	 * @since 2.1.0
 	 * @var string
 	 */
-	const VERSION = '2.9.3';
+	const VERSION = '2.10.0';
 
 	/**
 	 * Core log handle for Ultimate Multisite.
@@ -851,6 +851,9 @@ final class WP_Ultimo {
 		new WP_Ultimo\Admin_Pages\Template_Previewer_Customize_Admin_Page();
 
 		new WP_Ultimo\Admin_Pages\Hosting_Integration_Wizard_Admin_Page();
+
+		$paypal_setup_wizard = new WP_Ultimo\Admin_Pages\PayPal_Setup_Wizard_Admin_Page();
+		$paypal_setup_wizard->register_ajax_handlers();
 
 		new WP_Ultimo\Admin_Pages\Event_List_Admin_Page();
 

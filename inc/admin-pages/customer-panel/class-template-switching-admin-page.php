@@ -141,6 +141,27 @@ class Template_Switching_Admin_Page extends \WP_Ultimo\Admin_Pages\Base_Customer
 	 */
 	public function output(): void {
 		/*
+		 * Pick the success label that matches the action just performed.
+		 * The AJAX handler in Template_Switching_Element::switch_template()
+		 * sets ?wu_template_action=reset when the customer re-applied
+		 * their existing template and ?wu_template_action=switch when
+		 * they moved to a different one. We use a namespaced query var
+		 * (rather than the generic `?action`) because wp-admin/admin.php
+		 * intercepts and rewrites generic `action=` requests as admin-
+		 * action dispatches, which would drop our companion `updated=1`
+		 * flag from the URL and silently break the notice.
+		 *
+		 * Falling back to the switch wording keeps the message correct
+		 * for legacy callers that may redirect with only ?updated=1.
+		 *
+		 * phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag, no state change.
+		 */
+		$action  = isset($_GET['wu_template_action']) ? sanitize_key(wp_unslash($_GET['wu_template_action'])) : '';
+		$message = 'reset' === $action
+			? __('Template reset successfully!', 'ultimate-multisite')
+			: __('Template switched successfully!', 'ultimate-multisite');
+
+		/*
 		 * Renders the base edit page layout, with the columns and everything else =)
 		 */
 		wu_get_template(
@@ -151,7 +172,7 @@ class Template_Switching_Admin_Page extends \WP_Ultimo\Admin_Pages\Base_Customer
 				'has_full_position' => false,
 				'content'           => '',
 				'labels'            => [
-					'updated_message' => __('Template switched successfully!', 'ultimate-multisite'),
+					'updated_message' => $message,
 				],
 			]
 		);
@@ -164,7 +185,30 @@ class Template_Switching_Admin_Page extends \WP_Ultimo\Admin_Pages\Base_Customer
 	 * @return void
 	 */
 	public function register_widgets(): void {
-		\WP_Ultimo\UI\Simple_Text_Element::get_instance()->as_inline_content(get_current_screen()->id, 'wu_dash_before_metaboxes');
-		\WP_Ultimo\UI\Template_Switching_Element::get_instance()->as_inline_content(get_current_screen()->id, 'wu_dash_before_metaboxes');
+		add_action(
+			'wu_dash_before_metaboxes',
+			function () {
+				$screen_id = get_current_screen()->id;
+
+				ob_start();
+
+				\WP_Ultimo\UI\Simple_Text_Element::get_instance()->as_inline_content($screen_id, 'wu_template_switching_content');
+				\WP_Ultimo\UI\Template_Switching_Element::get_instance()->as_inline_content($screen_id, 'wu_template_switching_content');
+
+				do_action('wu_template_switching_content');
+
+				$content = ob_get_clean();
+
+				if (trim($content)) {
+					echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered widget output is escaped by each element.
+					return;
+				}
+
+				printf(
+					'<div class="notice notice-info wu-m-0 wu-p-4"><p>%s</p></div>',
+					esc_html__('Template switching is not available right now. Please contact your network administrator.', 'ultimate-multisite')
+				);
+			}
+		);
 	}
 }

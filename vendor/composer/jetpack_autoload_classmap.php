@@ -6525,6 +6525,10 @@ return array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-multisite-setup-admin-page.php'
 	),
+	'WP_Ultimo\\Admin_Pages\\PayPal_Setup_Wizard_Admin_Page' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/admin-pages/class-paypal-setup-wizard-admin-page.php'
+	),
 	'WP_Ultimo\\Admin_Pages\\Payment_Edit_Admin_Page' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/admin-pages/class-payment-edit-admin-page.php'

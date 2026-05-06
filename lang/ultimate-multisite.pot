@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.9.3\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-05T02:38:19+00:00\n"
+"POT-Creation-Date: 2026-05-06T01:37:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -132,9 +132,9 @@ msgid "Growth & Scaling"
 msgstr ""
 
 #: inc/admin-pages/class-addons-admin-page.php:472
-#: inc/class-settings.php:1711
-#: inc/class-settings.php:1712
-#: inc/class-settings.php:2172
+#: inc/class-settings.php:1750
+#: inc/class-settings.php:1751
+#: inc/class-settings.php:2211
 msgid "Integrations"
 msgstr ""
 
@@ -794,7 +794,7 @@ msgstr ""
 #: inc/admin-pages/class-checkout-form-edit-admin-page.php:1245
 #: inc/admin-pages/class-discount-code-edit-admin-page.php:252
 #: inc/admin-pages/class-email-edit-admin-page.php:294
-#: inc/class-settings.php:1933
+#: inc/class-settings.php:1972
 msgid "Advanced Options"
 msgstr ""
 
@@ -1039,7 +1039,7 @@ msgid "Add Checkout Form"
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:114
-#: inc/managers/class-site-manager.php:1435
+#: inc/managers/class-site-manager.php:1453
 msgid "Security check failed. Please try again."
 msgstr ""
 
@@ -1184,7 +1184,7 @@ msgstr ""
 #: inc/admin-pages/class-product-edit-admin-page.php:843
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:216
 #: inc/checkout/signup-fields/class-signup-field-select.php:179
-#: inc/class-settings.php:1192
+#: inc/class-settings.php:1231
 #: inc/list-tables/class-membership-line-item-list-table.php:139
 #: inc/list-tables/class-payment-line-item-list-table.php:82
 #: views/checkout/templates/order-bump/simple.php:49
@@ -1277,9 +1277,9 @@ msgstr ""
 #: inc/admin-pages/class-membership-list-admin-page.php:311
 #: inc/admin-pages/class-membership-list-admin-page.php:322
 #: inc/admin-pages/class-membership-list-admin-page.php:333
-#: inc/class-settings.php:1005
-#: inc/class-settings.php:1006
-#: inc/class-settings.php:2148
+#: inc/class-settings.php:1044
+#: inc/class-settings.php:1045
+#: inc/class-settings.php:2187
 #: inc/debug/class-debug.php:197
 #: inc/list-tables/class-customer-list-table.php:244
 #: inc/list-tables/class-membership-list-table-widget.php:42
@@ -1300,9 +1300,9 @@ msgstr ""
 #: inc/admin-pages/class-membership-edit-admin-page.php:435
 #: inc/admin-pages/class-product-edit-admin-page.php:704
 #: inc/admin-pages/class-template-previewer-customize-admin-page.php:132
-#: inc/class-settings.php:592
-#: inc/class-settings.php:593
-#: inc/class-settings.php:2140
+#: inc/class-settings.php:631
+#: inc/class-settings.php:632
+#: inc/class-settings.php:2179
 #: inc/ui/class-account-summary-element.php:149
 #: inc/ui/class-account-summary-element.php:150
 #: inc/ui/class-billing-info-element.php:163
@@ -1374,9 +1374,9 @@ msgstr ""
 #: inc/admin-pages/class-payment-list-admin-page.php:540
 #: inc/admin-pages/class-payment-list-admin-page.php:551
 #: inc/admin-pages/class-top-admin-nav-menu.php:115
-#: inc/class-settings.php:1507
-#: inc/class-settings.php:1508
-#: inc/class-settings.php:2156
+#: inc/class-settings.php:1546
+#: inc/class-settings.php:1547
+#: inc/class-settings.php:2195
 #: inc/debug/class-debug.php:265
 #: inc/list-tables/class-payment-list-table-widget.php:42
 #: inc/list-tables/class-payment-list-table.php:42
@@ -1389,9 +1389,9 @@ msgstr ""
 #: inc/admin-pages/class-site-list-admin-page.php:521
 #: inc/admin-pages/class-site-list-admin-page.php:532
 #: inc/admin-pages/class-site-list-admin-page.php:543
-#: inc/class-settings.php:1252
-#: inc/class-settings.php:1253
-#: inc/class-settings.php:2152
+#: inc/class-settings.php:1291
+#: inc/class-settings.php:1292
+#: inc/class-settings.php:2191
 #: inc/debug/class-debug.php:214
 #: inc/list-tables/class-site-list-table.php:45
 #: inc/managers/class-limitation-manager.php:280
@@ -1972,7 +1972,7 @@ msgstr ""
 #: inc/admin-pages/class-product-edit-admin-page.php:543
 #: inc/admin-pages/class-product-edit-admin-page.php:870
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:242
-#: inc/class-settings.php:1443
+#: inc/class-settings.php:1482
 #: inc/functions/date.php:119
 msgid "Days"
 msgstr ""
@@ -1987,7 +1987,7 @@ msgstr ""
 #: inc/admin-pages/class-product-edit-admin-page.php:544
 #: inc/admin-pages/class-product-edit-admin-page.php:871
 #: inc/checkout/signup-fields/class-signup-field-period-selection.php:243
-#: inc/class-settings.php:1444
+#: inc/class-settings.php:1483
 msgid "Weeks"
 msgstr ""
 
@@ -3208,7 +3208,7 @@ msgstr ""
 #: inc/admin-pages/class-membership-edit-admin-page.php:1505
 #: inc/admin-pages/class-membership-edit-admin-page.php:1670
 #: inc/admin-pages/class-site-edit-admin-page.php:268
-#: inc/gateways/class-paypal-rest-gateway.php:2134
+#: inc/gateways/class-paypal-rest-gateway.php:2180
 #: inc/ui/class-current-membership-element.php:519
 msgid "Membership not found."
 msgstr ""
@@ -3717,8 +3717,8 @@ msgstr ""
 #: inc/admin-pages/class-payment-edit-admin-page.php:246
 #: inc/admin-pages/class-payment-edit-admin-page.php:409
 #: inc/admin-pages/class-payment-edit-admin-page.php:1023
-#: inc/gateways/class-base-stripe-gateway.php:3909
-#: inc/gateways/class-paypal-rest-gateway.php:2117
+#: inc/gateways/class-base-stripe-gateway.php:3928
+#: inc/gateways/class-paypal-rest-gateway.php:2163
 #: inc/managers/class-gateway-manager.php:628
 msgid "Payment not found."
 msgstr ""
@@ -4178,6 +4178,104 @@ msgstr ""
 
 #: inc/admin-pages/class-payment-list-admin-page.php:570
 msgid "Send Invoice"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:107
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:118
+msgid "PayPal Setup"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:131
+#: inc/admin-pages/class-setup-wizard-admin-page.php:345
+msgid "Welcome"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:136
+msgid "Get Credentials"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:140
+msgid "Configure"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:145
+msgid "Test Connection"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:149
+msgid "Done"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:234
+#: inc/gateways/class-paypal-rest-gateway.php:1874
+#: views/wizards/paypal-setup/instructions.php:14
+#: views/wizards/paypal-setup/test.php:64
+msgid "Sandbox"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:235
+#: inc/gateways/class-paypal-rest-gateway.php:1875
+#: views/wizards/paypal-setup/instructions.php:15
+#: views/wizards/paypal-setup/test.php:64
+msgid "Live"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:253
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:384
+#: inc/gateways/class-paypal-oauth-handler.php:114
+#: inc/gateways/class-paypal-oauth-handler.php:387
+#: inc/gateways/class-paypal-rest-gateway.php:2459
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:265
+msgid "Please paste both the Client ID and the Client Secret before continuing."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:319
+#: views/wizards/paypal-setup/test.php:26
+msgid "Verifying your credentials with PayPal…"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:320
+#: views/wizards/paypal-setup/test.php:32
+msgid "Your credentials were accepted by PayPal."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:321
+msgid "We installed the webhook automatically."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:322
+msgid "PayPal rejected the credentials. Double-check the Client ID and Secret on the previous step."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:398
+msgid "Credentials are missing. Please return to the previous step."
+msgstr ""
+
+#. translators: %s: transport-level error message
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:427
+#, php-format
+msgid "Could not reach PayPal: %s"
+msgstr ""
+
+#. translators: %s: PayPal error message
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:459
+#, php-format
+msgid "PayPal rejected the credentials: %s"
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:462
+msgid "PayPal rejected the credentials. Please double-check the Client ID and Secret."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:479
+msgid "Webhook installed."
+msgstr ""
+
+#: inc/admin-pages/class-paypal-setup-wizard-admin-page.php:494
+msgid "Credentials accepted by PayPal."
 msgstr ""
 
 #: inc/admin-pages/class-placeholders-admin-page.php:73
@@ -4801,8 +4899,8 @@ msgid "This action cannot be undone. Make sure you have a backup of your current
 msgstr ""
 
 #: inc/admin-pages/class-settings-admin-page.php:739
-#: inc/class-settings.php:1793
-#: inc/class-settings.php:1806
+#: inc/class-settings.php:1832
+#: inc/class-settings.php:1845
 msgid "Import Settings"
 msgstr ""
 
@@ -4853,10 +4951,6 @@ msgstr ""
 
 #: inc/admin-pages/class-setup-wizard-admin-page.php:332
 msgid "Ultimate Multisite Install"
-msgstr ""
-
-#: inc/admin-pages/class-setup-wizard-admin-page.php:345
-msgid "Welcome"
 msgstr ""
 
 #: inc/admin-pages/class-setup-wizard-admin-page.php:349
@@ -5090,7 +5184,7 @@ msgstr ""
 
 #: inc/admin-pages/class-site-edit-admin-page.php:264
 #: inc/list-tables/class-site-list-table.php:483
-#: inc/managers/class-site-manager.php:529
+#: inc/managers/class-site-manager.php:548
 #: inc/site-exporter/class-site-exporter.php:713
 msgid "Site not found."
 msgstr ""
@@ -5120,7 +5214,7 @@ msgid "Tell your customers what this site is about."
 msgstr ""
 
 #: inc/admin-pages/class-site-edit-admin-page.php:371
-#: inc/class-settings.php:1262
+#: inc/class-settings.php:1301
 msgid "Site Options"
 msgstr ""
 
@@ -5326,7 +5420,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:592
 #: inc/models/class-checkout-form.php:713
 #: inc/models/class-checkout-form.php:813
-#: inc/models/class-checkout-form.php:1730
+#: inc/models/class-checkout-form.php:1771
 #: inc/ui/class-current-site-element.php:421
 msgid "Site Title"
 msgstr ""
@@ -5423,7 +5517,7 @@ msgstr ""
 #: inc/admin-pages/class-system-info-admin-page.php:479
 #: inc/admin-pages/class-system-info-admin-page.php:484
 #: inc/admin-pages/class-system-info-admin-page.php:489
-#: inc/class-settings.php:1922
+#: inc/class-settings.php:1961
 msgid "Disabled"
 msgstr ""
 
@@ -5480,7 +5574,7 @@ msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
 #: inc/checkout/class-checkout.php:2236
-#: inc/objects/class-billing-address.php:312
+#: inc/objects/class-billing-address.php:329
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
 msgid "Country"
@@ -5488,7 +5582,7 @@ msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
 #: inc/checkout/class-checkout.php:2238
-#: inc/objects/class-billing-address.php:322
+#: inc/objects/class-billing-address.php:339
 msgid "State / Province"
 msgstr ""
 
@@ -6026,6 +6120,8 @@ msgid "Section"
 msgstr ""
 
 #: inc/admin-pages/class-wizard-admin-page.php:339
+#: views/wizards/paypal-setup/test.php:94
+#: views/wizards/paypal-setup/welcome.php:87
 msgid "Continue &rarr;"
 msgstr ""
 
@@ -6034,6 +6130,8 @@ msgstr ""
 #: inc/checkout/signup-fields/class-signup-field-submit-button.php:156
 #: inc/functions/admin.php:27
 #: views/wizards/host-integrations/test.php:64
+#: views/wizards/paypal-setup/configure.php:111
+#: views/wizards/paypal-setup/test.php:81
 msgid "&larr; Go Back"
 msgstr ""
 
@@ -6077,7 +6175,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:921
 #: inc/models/class-checkout-form.php:1140
 #: inc/models/class-checkout-form.php:1385
-#: inc/models/class-checkout-form.php:1641
+#: inc/models/class-checkout-form.php:1665
 #: inc/ui/class-checkout-element.php:112
 msgid "Checkout"
 msgstr ""
@@ -6096,11 +6194,20 @@ msgstr ""
 
 #: inc/admin-pages/customer-panel/class-template-switching-admin-page.php:98
 #: inc/admin-pages/customer-panel/class-template-switching-admin-page.php:109
+#: views/ui/template-switching-confirm.php:101
 msgid "Switch Template"
 msgstr ""
 
-#: inc/admin-pages/customer-panel/class-template-switching-admin-page.php:154
+#: inc/admin-pages/customer-panel/class-template-switching-admin-page.php:161
+msgid "Template reset successfully!"
+msgstr ""
+
+#: inc/admin-pages/customer-panel/class-template-switching-admin-page.php:162
 msgid "Template switched successfully!"
+msgstr ""
+
+#: inc/admin-pages/customer-panel/class-template-switching-admin-page.php:209
+msgid "Template switching is not available right now. Please contact your network administrator."
 msgstr ""
 
 #: inc/admin-pages/debug/class-debug-admin-page.php:86
@@ -7570,7 +7677,7 @@ msgstr ""
 #: inc/apis/trait-rest-api.php:329
 #: inc/apis/trait-rest-api.php:387
 #: inc/models/class-base-model.php:650
-#: inc/models/class-site.php:1734
+#: inc/models/class-site.php:1765
 msgid "Item not found."
 msgstr ""
 
@@ -7948,6 +8055,7 @@ msgstr ""
 #: inc/site-exporter/class-site-exporter.php:784
 #: inc/site-exporter/class-site-exporter.php:856
 #: views/dashboard-widgets/current-membership.php:315
+#: views/ui/template-switching-confirm.php:186
 msgid "Cancel"
 msgstr ""
 
@@ -8033,7 +8141,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:602
 #: inc/models/class-checkout-form.php:723
 #: inc/models/class-checkout-form.php:823
-#: inc/models/class-checkout-form.php:1741
+#: inc/models/class-checkout-form.php:1782
 #: views/emails/admin/demo-site-expiring.php:30
 #: views/emails/admin/domain-created.php:79
 #: views/emails/admin/site-published.php:30
@@ -8055,8 +8163,8 @@ msgstr ""
 #: inc/models/class-checkout-form.php:733
 #: inc/models/class-checkout-form.php:834
 #: inc/models/class-checkout-form.php:1041
-#: inc/models/class-checkout-form.php:1677
-#: inc/models/class-checkout-form.php:1694
+#: inc/models/class-checkout-form.php:1718
+#: inc/models/class-checkout-form.php:1735
 msgid "Template Selection"
 msgstr ""
 
@@ -8087,7 +8195,7 @@ msgid "OFF"
 msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:252
-#: inc/models/class-membership.php:972
+#: inc/models/class-membership.php:1002
 #: inc/models/class-product.php:767
 #: inc/models/class-product.php:859
 #: views/checkout/templates/pricing-table/legacy.php:163
@@ -8189,7 +8297,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:183
 #: inc/list-tables/class-membership-list-table.php:142
 #: inc/list-tables/class-product-list-table.php:149
-#: inc/models/class-membership.php:895
+#: inc/models/class-membership.php:925
 #: inc/models/class-product.php:940
 #, php-format
 msgid "every %1$s %2$s"
@@ -8489,7 +8597,7 @@ msgstr ""
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:299
 #: inc/checkout/signup-fields/class-signup-field-steps.php:216
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:365
-#: inc/ui/class-template-switching-element.php:365
+#: inc/ui/class-template-switching-element.php:520
 msgid "Template does not exist."
 msgstr ""
 
@@ -8521,14 +8629,14 @@ msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-order-summary.php:180
 #: inc/checkout/signup-fields/class-signup-field-steps.php:166
-#: inc/ui/class-template-switching-element.php:144
-#: inc/ui/class-template-switching-element.php:145
+#: inc/ui/class-template-switching-element.php:179
+#: inc/ui/class-template-switching-element.php:180
 msgid "Layout"
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-order-summary.php:181
 #: inc/checkout/signup-fields/class-signup-field-steps.php:167
-#: inc/ui/class-template-switching-element.php:156
+#: inc/ui/class-template-switching-element.php:191
 msgid "Select your Layout"
 msgstr ""
 
@@ -9241,10 +9349,10 @@ msgstr ""
 #: inc/models/class-checkout-form.php:907
 #: inc/models/class-checkout-form.php:1369
 #: inc/models/class-checkout-form.php:1429
-#: inc/models/class-checkout-form.php:1623
+#: inc/models/class-checkout-form.php:1647
 #: inc/ui/class-payment-methods-element.php:113
 #: inc/ui/class-payment-methods-element.php:147
-#: views/dashboard-widgets/billing-info.php:105
+#: views/dashboard-widgets/billing-info.php:116
 #: views/invoice/template.php:177
 msgid "Payment Method"
 msgstr ""
@@ -9430,7 +9538,7 @@ msgstr ""
 
 #: inc/class-orphaned-tables-manager.php:140
 #: inc/class-orphaned-users-manager.php:133
-#: inc/class-settings.php:1830
+#: inc/class-settings.php:1869
 #: inc/site-exporter/class-site-exporter.php:624
 msgid "Warning:"
 msgstr ""
@@ -9698,676 +9806,676 @@ msgid "%d years"
 msgstr ""
 
 #: inc/class-settings.php:242
-#: inc/class-settings.php:479
+#: inc/class-settings.php:493
 msgid "Dashes are no longer supported when registering a setting. You should change it to underscores in later versions."
 msgstr ""
 
-#: inc/class-settings.php:601
+#: inc/class-settings.php:640
 msgid "Your Business"
 msgstr ""
 
-#: inc/class-settings.php:602
+#: inc/class-settings.php:641
 msgid "General information about your business.."
 msgstr ""
 
-#: inc/class-settings.php:612
-#: inc/objects/class-billing-address.php:282
+#: inc/class-settings.php:651
+#: inc/objects/class-billing-address.php:299
 msgid "Company Name"
 msgstr ""
 
-#: inc/class-settings.php:613
+#: inc/class-settings.php:652
 msgid "This name is used when generating invoices, for example."
 msgstr ""
 
-#: inc/class-settings.php:624
+#: inc/class-settings.php:663
 msgid "Upload Company Logo"
 msgstr ""
 
-#: inc/class-settings.php:625
+#: inc/class-settings.php:664
 msgid "Add your company logo to be used on the login page and other places."
 msgstr ""
 
-#: inc/class-settings.php:636
+#: inc/class-settings.php:675
 msgid "Company Email Address"
 msgstr ""
 
-#: inc/class-settings.php:637
+#: inc/class-settings.php:676
 msgid "This email is used when generating invoices, for example."
 msgstr ""
 
-#: inc/class-settings.php:648
+#: inc/class-settings.php:687
 msgid "Company Address"
 msgstr ""
 
-#: inc/class-settings.php:649
+#: inc/class-settings.php:688
 msgid "This address is used when generating invoices."
 msgstr ""
 
-#: inc/class-settings.php:664
+#: inc/class-settings.php:703
 msgid "Company Country"
 msgstr ""
 
-#: inc/class-settings.php:665
+#: inc/class-settings.php:704
 msgid "This info is used when generating invoices, as well as for calculating when taxes apply in some contexts."
 msgstr ""
 
-#: inc/class-settings.php:677
+#: inc/class-settings.php:716
 msgid "Currency Options"
 msgstr ""
 
-#: inc/class-settings.php:678
-#: inc/class-settings.php:1518
+#: inc/class-settings.php:717
+#: inc/class-settings.php:1557
 msgid "The following options affect how prices are displayed on the frontend, the backend and in reports."
 msgstr ""
 
-#: inc/class-settings.php:688
+#: inc/class-settings.php:727
 msgid "Currency"
 msgstr ""
 
-#: inc/class-settings.php:689
+#: inc/class-settings.php:728
 msgid "Select the currency to be used in Ultimate Multisite."
 msgstr ""
 
-#: inc/class-settings.php:701
+#: inc/class-settings.php:740
 msgid "Currency Position"
 msgstr ""
 
-#: inc/class-settings.php:702
-#: inc/class-settings.php:720
-#: inc/class-settings.php:732
-#: inc/class-settings.php:745
+#: inc/class-settings.php:741
+#: inc/class-settings.php:759
+#: inc/class-settings.php:771
+#: inc/class-settings.php:784
 msgid "This setting affects all prices displayed across the plugin elements."
 msgstr ""
 
-#: inc/class-settings.php:706
+#: inc/class-settings.php:745
 msgid "Left ($99.99)"
 msgstr ""
 
-#: inc/class-settings.php:707
+#: inc/class-settings.php:746
 msgid "Right (99.99$)"
 msgstr ""
 
-#: inc/class-settings.php:708
+#: inc/class-settings.php:747
 msgid "Left with space ($ 99.99)"
 msgstr ""
 
-#: inc/class-settings.php:709
+#: inc/class-settings.php:748
 msgid "Right with space (99.99 $)"
 msgstr ""
 
-#: inc/class-settings.php:719
+#: inc/class-settings.php:758
 msgid "Decimal Separator"
 msgstr ""
 
-#: inc/class-settings.php:731
+#: inc/class-settings.php:770
 msgid "Thousand Separator"
 msgstr ""
 
-#: inc/class-settings.php:744
+#: inc/class-settings.php:783
 msgid "Number of Decimals"
 msgstr ""
 
-#: inc/class-settings.php:757
+#: inc/class-settings.php:796
 msgid "Beta Updates"
 msgstr ""
 
-#: inc/class-settings.php:758
+#: inc/class-settings.php:797
 msgid "Opt in to receive pre-release versions of Ultimate Multisite and its add-ons. Beta versions may contain bugs or incomplete features."
 msgstr ""
 
-#: inc/class-settings.php:773
-#: inc/class-settings.php:774
-#: inc/class-settings.php:2144
+#: inc/class-settings.php:812
+#: inc/class-settings.php:813
+#: inc/class-settings.php:2183
 msgid "Login & Registration"
 msgstr ""
 
-#: inc/class-settings.php:783
+#: inc/class-settings.php:822
 msgid "Login and Registration Options"
 msgstr ""
 
-#: inc/class-settings.php:784
+#: inc/class-settings.php:823
 msgid "Options related to registration and login behavior."
 msgstr ""
 
-#: inc/class-settings.php:793
+#: inc/class-settings.php:832
 msgid "Enable Registration"
 msgstr ""
 
-#: inc/class-settings.php:794
+#: inc/class-settings.php:833
 msgid "Turning this toggle off will disable registration in all checkout forms across the network."
 msgstr ""
 
-#: inc/class-settings.php:804
+#: inc/class-settings.php:843
 msgid "Email verification"
 msgstr ""
 
-#: inc/class-settings.php:805
+#: inc/class-settings.php:844
 msgid "Controls if email verification is required during registration. If set, sites will not be created until the customer email verification status is changed to verified."
 msgstr ""
 
-#: inc/class-settings.php:808
+#: inc/class-settings.php:847
 msgid "Never require email verification"
 msgstr ""
 
-#: inc/class-settings.php:809
+#: inc/class-settings.php:848
 msgid "Only for free plans"
 msgstr ""
 
-#: inc/class-settings.php:810
+#: inc/class-settings.php:849
 msgid "Always require email verification"
 msgstr ""
 
-#: inc/class-settings.php:831
+#: inc/class-settings.php:870
 msgid "Default Registration Page"
 msgstr ""
 
-#: inc/class-settings.php:832
-#: inc/class-settings.php:864
-#: inc/class-settings.php:1017
-#: inc/class-settings.php:1274
+#: inc/class-settings.php:871
+#: inc/class-settings.php:903
+#: inc/class-settings.php:1056
+#: inc/class-settings.php:1313
 msgid "Search pages on the main site..."
 msgstr ""
 
-#: inc/class-settings.php:833
-#: inc/class-settings.php:1018
-#: inc/class-settings.php:1275
+#: inc/class-settings.php:872
+#: inc/class-settings.php:1057
+#: inc/class-settings.php:1314
 msgid "Only published pages on the main site are available for selection, and you need to make sure they contain a [wu_checkout] shortcode."
 msgstr ""
 
-#: inc/class-settings.php:851
+#: inc/class-settings.php:890
 msgid "Use Custom Login Page"
 msgstr ""
 
-#: inc/class-settings.php:852
+#: inc/class-settings.php:891
 msgid "Turn this toggle on to select a custom page to be used as the login page."
 msgstr ""
 
-#: inc/class-settings.php:863
+#: inc/class-settings.php:902
 msgid "Default Login Page"
 msgstr ""
 
-#: inc/class-settings.php:865
+#: inc/class-settings.php:904
 msgid "Only published pages on the main site are available for selection, and you need to make sure they contain a [wu_login_form] shortcode."
 msgstr ""
 
-#: inc/class-settings.php:885
+#: inc/class-settings.php:924
 msgid "Obfuscate the Original Login URL (wp-login.php)"
 msgstr ""
 
-#: inc/class-settings.php:886
+#: inc/class-settings.php:925
 msgid "If this option is enabled, we will display a 404 error when a user tries to access the original wp-login.php link. This is useful to prevent brute-force attacks."
 msgstr ""
 
-#: inc/class-settings.php:899
+#: inc/class-settings.php:938
 msgid "Use Sub-site logo on Login Page"
 msgstr ""
 
-#: inc/class-settings.php:900
+#: inc/class-settings.php:939
 msgid "Toggle this option to replace the WordPress logo on the sub-site login page with the logo set for that sub-site. If unchecked, the network logo will be used instead."
 msgstr ""
 
-#: inc/class-settings.php:913
+#: inc/class-settings.php:952
 msgid "Force Synchronous Site Publication"
 msgstr ""
 
-#: inc/class-settings.php:914
+#: inc/class-settings.php:953
 msgid "By default, when a new pending site needs to be converted into a real network site, the publishing process happens via Job Queue, asynchronously. Enable this option to force the publication to happen in the same request as the signup. Be careful, as this can cause timeouts depending on the size of the site templates being copied."
 msgstr ""
 
-#: inc/class-settings.php:924
+#: inc/class-settings.php:963
 msgid "Password Strength"
 msgstr ""
 
-#: inc/class-settings.php:925
+#: inc/class-settings.php:964
 msgid "Configure password strength requirements for user registration."
 msgstr ""
 
-#: inc/class-settings.php:934
+#: inc/class-settings.php:973
 msgid "Minimum Password Strength"
 msgstr ""
 
-#: inc/class-settings.php:935
+#: inc/class-settings.php:974
 msgid "Set the minimum password strength required during registration and password reset. \"Weak\" allows most passwords; \"Medium\" rejects common patterns (e.g. P@ssw0rd); \"Super Strong\" requires 12+ characters with mixed case, numbers, and symbols."
 msgstr ""
 
-#: inc/class-settings.php:939
+#: inc/class-settings.php:978
 msgid "Weak"
 msgstr ""
 
-#: inc/class-settings.php:940
+#: inc/class-settings.php:979
 msgid "Medium"
 msgstr ""
 
-#: inc/class-settings.php:941
+#: inc/class-settings.php:980
 msgid "Strong"
 msgstr ""
 
-#: inc/class-settings.php:942
+#: inc/class-settings.php:981
 msgid "Super Strong (12+ chars, mixed case, numbers, symbols)"
 msgstr ""
 
-#: inc/class-settings.php:951
-#: inc/class-settings.php:1848
-#: inc/class-settings.php:1849
-#: inc/class-settings.php:2181
+#: inc/class-settings.php:990
+#: inc/class-settings.php:1887
+#: inc/class-settings.php:1888
+#: inc/class-settings.php:2220
 msgid "Other Options"
 msgstr ""
 
-#: inc/class-settings.php:952
+#: inc/class-settings.php:991
 msgid "Other registration-related options."
 msgstr ""
 
-#: inc/class-settings.php:961
+#: inc/class-settings.php:1000
 msgid "Default Role"
 msgstr ""
 
-#: inc/class-settings.php:962
+#: inc/class-settings.php:1001
 msgid "Set the role to be applied to the user during the signup process."
 msgstr ""
 
-#: inc/class-settings.php:973
+#: inc/class-settings.php:1012
 msgid "Add Users to the Main Site as well?"
 msgstr ""
 
-#: inc/class-settings.php:974
+#: inc/class-settings.php:1013
 msgid "Enabling this option will also add the user to the main site of your network."
 msgstr ""
 
-#: inc/class-settings.php:984
+#: inc/class-settings.php:1023
 msgid "Add to Main Site with Role..."
 msgstr ""
 
-#: inc/class-settings.php:985
+#: inc/class-settings.php:1024
 msgid "Select the role Ultimate Multisite should use when adding the user to the main site of your network. Be careful."
 msgstr ""
 
-#: inc/class-settings.php:1016
+#: inc/class-settings.php:1055
 msgid "Default Membership Update Page"
 msgstr ""
 
-#: inc/class-settings.php:1036
+#: inc/class-settings.php:1075
 msgid "Block Frontend Access"
 msgstr ""
 
-#: inc/class-settings.php:1037
+#: inc/class-settings.php:1076
 msgid "Block the frontend access of network sites after a membership is no longer active."
 msgstr ""
 
-#: inc/class-settings.php:1038
+#: inc/class-settings.php:1077
 msgid "By default, if a user does not pay and the account goes inactive, only the admin panel will be blocked, but the user's site will still be accessible on the frontend. If enabled, this option will also block frontend access in those cases."
 msgstr ""
 
-#: inc/class-settings.php:1048
+#: inc/class-settings.php:1087
 msgid "Frontend Block Grace Period"
 msgstr ""
 
-#: inc/class-settings.php:1049
+#: inc/class-settings.php:1088
 msgid "Select the number of days Ultimate Multisite should wait after the membership goes inactive before blocking the frontend access. Leave 0 to block immediately after the membership becomes inactive."
 msgstr ""
 
-#: inc/class-settings.php:1063
+#: inc/class-settings.php:1102
 msgid "Frontend Block Page"
 msgstr ""
 
-#: inc/class-settings.php:1064
+#: inc/class-settings.php:1103
 msgid "Select a page on the main site to redirect user if access is blocked"
 msgstr ""
 
-#: inc/class-settings.php:1084
+#: inc/class-settings.php:1123
 msgid "Enable Multiple Memberships per Customer"
 msgstr ""
 
-#: inc/class-settings.php:1085
+#: inc/class-settings.php:1124
 msgid "Enabling this option will allow your users to create more than one membership."
 msgstr ""
 
-#: inc/class-settings.php:1095
+#: inc/class-settings.php:1134
 msgid "Enable Multiple Sites per Membership"
 msgstr ""
 
-#: inc/class-settings.php:1096
+#: inc/class-settings.php:1135
 msgid "Enabling this option will allow your customers to create more than one site. You can limit how many sites your users can create in a per plan basis."
 msgstr ""
 
-#: inc/class-settings.php:1106
+#: inc/class-settings.php:1145
 msgid "Block Sites on Downgrade"
 msgstr ""
 
-#: inc/class-settings.php:1107
+#: inc/class-settings.php:1146
 msgid "Choose how Ultimate Multisite should handle client sites above their plan quota on downgrade."
 msgstr ""
 
-#: inc/class-settings.php:1111
+#: inc/class-settings.php:1150
 msgid "Keep sites as is (do nothing)"
 msgstr ""
 
-#: inc/class-settings.php:1112
+#: inc/class-settings.php:1151
 msgid "Block only frontend access"
 msgstr ""
 
-#: inc/class-settings.php:1113
+#: inc/class-settings.php:1152
 msgid "Block only backend access"
 msgstr ""
 
-#: inc/class-settings.php:1114
+#: inc/class-settings.php:1153
 msgid "Block both frontend and backend access"
 msgstr ""
 
-#: inc/class-settings.php:1126
+#: inc/class-settings.php:1165
 msgid "Move Posts on Downgrade"
 msgstr ""
 
-#: inc/class-settings.php:1127
+#: inc/class-settings.php:1166
 msgid "Select how you want to handle the posts above the quota on downgrade. This will apply to all post types with quotas set."
 msgstr ""
 
-#: inc/class-settings.php:1131
+#: inc/class-settings.php:1170
 msgid "Keep posts as is (do nothing)"
 msgstr ""
 
-#: inc/class-settings.php:1132
+#: inc/class-settings.php:1171
 msgid "Move posts above the new quota to the Trash"
 msgstr ""
 
-#: inc/class-settings.php:1133
+#: inc/class-settings.php:1172
 msgid "Mark posts above the new quota as Drafts"
 msgstr ""
 
-#: inc/class-settings.php:1143
+#: inc/class-settings.php:1182
 msgid "Emulated Post Types"
 msgstr ""
 
-#: inc/class-settings.php:1144
+#: inc/class-settings.php:1183
 msgid "Emulates the registering of a custom post type to be able to create limits for it without having to activate plugins on the main site."
 msgstr ""
 
-#: inc/class-settings.php:1153
+#: inc/class-settings.php:1192
 msgid "By default, Ultimate Multisite only allows super admins to limit post types that are registered on the main site. This makes sense from a technical stand-point but it also forces you to have plugins network-activated in order to be able to set limitations for their custom post types. Using this option, you can emulate the registering of a post type. This will register them on the main site and allow you to create limits for them on your products."
 msgstr ""
 
-#: inc/class-settings.php:1164
+#: inc/class-settings.php:1203
 msgid "Add the first post type using the button below."
 msgstr ""
 
-#: inc/class-settings.php:1198
+#: inc/class-settings.php:1237
 msgid "Post Type Slug"
 msgstr ""
 
-#: inc/class-settings.php:1199
+#: inc/class-settings.php:1238
 msgid "e.g. product"
 msgstr ""
 
-#: inc/class-settings.php:1208
+#: inc/class-settings.php:1247
 msgid "Post Type Label"
 msgstr ""
 
-#: inc/class-settings.php:1209
+#: inc/class-settings.php:1248
 msgid "e.g. Products"
 msgstr ""
 
-#: inc/class-settings.php:1225
+#: inc/class-settings.php:1264
 msgid "+ Add Post Type"
 msgstr ""
 
-#: inc/class-settings.php:1263
+#: inc/class-settings.php:1302
 msgid "Configure certain aspects of how network Sites behave."
 msgstr ""
 
-#: inc/class-settings.php:1273
+#: inc/class-settings.php:1312
 msgid "Default New Site Page"
 msgstr ""
 
-#: inc/class-settings.php:1293
+#: inc/class-settings.php:1332
 msgid "Enable Visits Limitation & Counting"
 msgstr ""
 
-#: inc/class-settings.php:1294
+#: inc/class-settings.php:1333
 msgid "Enabling this option will add visits limitation settings to the plans and add the functionality necessary to count site visits on the front-end."
 msgstr ""
 
-#: inc/class-settings.php:1304
+#: inc/class-settings.php:1343
 msgid "Enable Screenshot Generator"
 msgstr ""
 
-#: inc/class-settings.php:1305
+#: inc/class-settings.php:1344
 msgid "With this option is enabled, Ultimate Multisite will take a screenshot for every newly created site on your network and set the resulting image as that site's featured image. This features requires a valid license key to work and it is not supported for local sites."
 msgstr ""
 
-#: inc/class-settings.php:1315
+#: inc/class-settings.php:1354
 msgid "WordPress Features"
 msgstr ""
 
-#: inc/class-settings.php:1316
+#: inc/class-settings.php:1355
 msgid "Override default WordPress settings for network Sites."
 msgstr ""
 
-#: inc/class-settings.php:1325
+#: inc/class-settings.php:1364
 msgid "Enable Plugins Menu"
 msgstr ""
 
-#: inc/class-settings.php:1326
+#: inc/class-settings.php:1365
 msgid "Do you want to let users on the network to have access to the Plugins page, activating plugins for their sites? If this option is disabled, the customer will not be able to manage the site plugins."
 msgstr ""
 
-#: inc/class-settings.php:1327
+#: inc/class-settings.php:1366
 msgid "You can select which plugins the user will be able to use for each plan."
 msgstr ""
 
-#: inc/class-settings.php:1337
+#: inc/class-settings.php:1376
 msgid "Add New Users"
 msgstr ""
 
-#: inc/class-settings.php:1338
+#: inc/class-settings.php:1377
 msgid "Allow site administrators to add new users to their site via the \"Users → Add New\" page."
 msgstr ""
 
-#: inc/class-settings.php:1339
+#: inc/class-settings.php:1378
 msgid "You can limit the number of users allowed for each plan."
 msgstr ""
 
-#: inc/class-settings.php:1349
+#: inc/class-settings.php:1388
 msgid "Site Template Options"
 msgstr ""
 
-#: inc/class-settings.php:1350
+#: inc/class-settings.php:1389
 msgid "Configure certain aspects of how Site Templates behave."
 msgstr ""
 
-#: inc/class-settings.php:1359
+#: inc/class-settings.php:1398
 msgid "Allow Template Switching"
 msgstr ""
 
-#: inc/class-settings.php:1360
+#: inc/class-settings.php:1399
 msgid "Enabling this option will add an option on your client's dashboard to switch their site template to another one available on the catalog of available templates. The data is lost after a switch as the data from the new template is copied over."
 msgstr ""
 
-#: inc/class-settings.php:1370
+#: inc/class-settings.php:1409
 msgid "Allow Users to use their own Sites as Templates"
 msgstr ""
 
-#: inc/class-settings.php:1371
+#: inc/class-settings.php:1410
 msgid "Enabling this option will add the user own sites to the template screen, allowing them to create a new site based on the content and customizations they made previously."
 msgstr ""
 
-#: inc/class-settings.php:1384
+#: inc/class-settings.php:1423
 msgid "Copy Media on Template Duplication?"
 msgstr ""
 
-#: inc/class-settings.php:1385
+#: inc/class-settings.php:1424
 msgid "Checking this option will copy the media uploaded on the template site to the newly created site. This can be overridden on each of the plans."
 msgstr ""
 
-#: inc/class-settings.php:1395
+#: inc/class-settings.php:1434
 msgid "Prevent Search Engines from indexing Site Templates"
 msgstr ""
 
-#: inc/class-settings.php:1396
+#: inc/class-settings.php:1435
 msgid "Checking this option will discourage search engines from indexing all the Site Templates on your network."
 msgstr ""
 
-#: inc/class-settings.php:1412
+#: inc/class-settings.php:1451
 msgid "Demo Sites"
 msgstr ""
 
-#: inc/class-settings.php:1413
+#: inc/class-settings.php:1452
 msgid "Configure demo/sandbox site behavior. Demo sites are temporary sites that automatically expire and get deleted after a set period."
 msgstr ""
 
-#: inc/class-settings.php:1422
+#: inc/class-settings.php:1461
 msgid "Demo Duration"
 msgstr ""
 
-#: inc/class-settings.php:1423
+#: inc/class-settings.php:1462
 msgid "How long demo sites should remain active before being automatically deleted. Set to 0 to disable automatic deletion."
 msgstr ""
 
-#: inc/class-settings.php:1437
+#: inc/class-settings.php:1476
 msgid "Demo Duration Unit"
 msgstr ""
 
-#: inc/class-settings.php:1438
+#: inc/class-settings.php:1477
 msgid "The time unit for demo duration."
 msgstr ""
 
-#: inc/class-settings.php:1442
+#: inc/class-settings.php:1481
 msgid "Hours"
 msgstr ""
 
-#: inc/class-settings.php:1453
+#: inc/class-settings.php:1492
 msgid "Delete Customer After Demo Expires"
 msgstr ""
 
-#: inc/class-settings.php:1454
+#: inc/class-settings.php:1493
 msgid "When enabled, the customer account will also be deleted when their demo site expires (only if they have no other memberships)."
 msgstr ""
 
-#: inc/class-settings.php:1464
+#: inc/class-settings.php:1503
 msgid "Send Expiration Warning Email"
 msgstr ""
 
-#: inc/class-settings.php:1465
+#: inc/class-settings.php:1504
 msgid "When enabled, customers will receive an email notification before their demo site expires."
 msgstr ""
 
-#: inc/class-settings.php:1475
+#: inc/class-settings.php:1514
 msgid "Warning Time Before Expiration"
 msgstr ""
 
-#: inc/class-settings.php:1476
+#: inc/class-settings.php:1515
 msgid "How long before the demo expires should the warning email be sent. Uses the same time unit as demo duration."
 msgstr ""
 
-#: inc/class-settings.php:1490
+#: inc/class-settings.php:1529
 msgid "Go Live URL"
 msgstr ""
 
-#: inc/class-settings.php:1491
+#: inc/class-settings.php:1530
 msgid "The URL customers are sent to when they click \"Go Live\" on a keep-until-live demo site. Typically this is your checkout form page URL. Leave empty to use the built-in instant activation (no payment collected)."
 msgstr ""
 
-#: inc/class-settings.php:1517
+#: inc/class-settings.php:1556
 msgid "Payment Settings"
 msgstr ""
 
-#: inc/class-settings.php:1528
+#: inc/class-settings.php:1567
 msgid "Force Auto-Renew"
 msgstr ""
 
-#: inc/class-settings.php:1529
+#: inc/class-settings.php:1568
 msgid "Enable this option if you want to make sure memberships are created with auto-renew activated whenever the selected gateway supports it. Disabling this option will show an auto-renew option during checkout."
 msgstr ""
 
-#: inc/class-settings.php:1540
+#: inc/class-settings.php:1579
 msgid "Allow Trials without Payment Method"
 msgstr ""
 
-#: inc/class-settings.php:1541
+#: inc/class-settings.php:1580
 msgid "By default, Ultimate Multisite asks customers to add a payment method on sign-up even if a trial period is present. Enable this option to only ask for a payment method when the trial period is over."
 msgstr ""
 
-#: inc/class-settings.php:1552
+#: inc/class-settings.php:1591
 msgid "Send Invoice on Payment Confirmation"
 msgstr ""
 
-#: inc/class-settings.php:1553
+#: inc/class-settings.php:1592
 msgid "Enabling this option will attach a PDF invoice (marked paid) with the payment confirmation email. This option does not apply to the Manual Gateway, which sends invoices regardless of this option."
 msgstr ""
 
-#: inc/class-settings.php:1554
+#: inc/class-settings.php:1593
 msgid "The invoice files will be saved on the wp-content/uploads/wu-invoices folder."
 msgstr ""
 
-#: inc/class-settings.php:1564
+#: inc/class-settings.php:1603
 msgid "Invoice Numbering Scheme"
 msgstr ""
 
-#: inc/class-settings.php:1565
+#: inc/class-settings.php:1604
 msgid "What should Ultimate Multisite use as the invoice number?"
 msgstr ""
 
-#: inc/class-settings.php:1570
+#: inc/class-settings.php:1609
 msgid "Payment Reference Code"
 msgstr ""
 
-#: inc/class-settings.php:1571
+#: inc/class-settings.php:1610
 msgid "Sequential Number"
 msgstr ""
 
-#: inc/class-settings.php:1580
+#: inc/class-settings.php:1619
 msgid "Next Invoice Number"
 msgstr ""
 
-#: inc/class-settings.php:1581
+#: inc/class-settings.php:1620
 msgid "This number will be used as the invoice number for the next invoice generated on the system. It is incremented by one every time a new invoice is created. You can change it and save it to reset the invoice sequential number to a specific value."
 msgstr ""
 
-#: inc/class-settings.php:1595
+#: inc/class-settings.php:1634
 msgid "Invoice Number Prefix"
 msgstr ""
 
-#: inc/class-settings.php:1596
+#: inc/class-settings.php:1635
 msgid "INV00"
 msgstr ""
 
 #. translators: %%YEAR%%, %%MONTH%%, and %%DAY%% are placeholders but are replaced before shown to the user but are used as examples.
-#: inc/class-settings.php:1598
+#: inc/class-settings.php:1637
 #, php-format
 msgid "Use %%YEAR%%, %%MONTH%%, and %%DAY%% to create a dynamic placeholder. E.g. %%YEAR%%-%%MONTH%%-INV will become %s."
 msgstr ""
 
-#: inc/class-settings.php:1612
+#: inc/class-settings.php:1651
 msgid "Payment Gateways"
 msgstr ""
 
-#: inc/class-settings.php:1613
+#: inc/class-settings.php:1652
 msgid "Activate and configure the installed payment gateways in this section."
 msgstr ""
 
-#: inc/class-settings.php:1628
-#: inc/class-settings.php:1629
-#: inc/class-settings.php:2160
+#: inc/class-settings.php:1667
+#: inc/class-settings.php:1668
+#: inc/class-settings.php:2199
 #: inc/list-tables/class-broadcast-list-table.php:481
 #: inc/list-tables/class-email-list-table.php:40
 msgid "Emails"
 msgstr ""
 
-#: inc/class-settings.php:1640
+#: inc/class-settings.php:1679
 msgid "Transactional Email Delivery"
 msgstr ""
 
-#: inc/class-settings.php:1641
+#: inc/class-settings.php:1680
 msgid "Configure how WordPress sends transactional email (password resets, notifications, admin alerts) on a per-site basis. When a provider is configured, outbound email is routed through the provider using each site's own domain as the from-address."
 msgstr ""
 
 #. translators: %s is a link to the Integrations settings page.
-#: inc/class-settings.php:1654
+#: inc/class-settings.php:1693
 #, php-format
 msgid "To configure a transactional email provider (e.g. Amazon SES), go to the <a href=\"%s\">Integrations settings</a> and set up the provider there."
 msgstr ""
 
-#: inc/class-settings.php:1679
-#: inc/class-settings.php:1680
-#: inc/class-settings.php:2164
+#: inc/class-settings.php:1718
+#: inc/class-settings.php:1719
+#: inc/class-settings.php:2203
 #: inc/integrations/providers/bunnynet/class-bunnynet-domain-mapping.php:42
 #: inc/integrations/providers/closte/class-closte-domain-mapping.php:48
 #: inc/integrations/providers/cloudflare/class-cloudflare-domain-mapping.php:47
@@ -10387,149 +10495,149 @@ msgstr ""
 msgid "Domain Mapping"
 msgstr ""
 
-#: inc/class-settings.php:1695
-#: inc/class-settings.php:1696
-#: inc/class-settings.php:2168
+#: inc/class-settings.php:1734
+#: inc/class-settings.php:1735
+#: inc/class-settings.php:2207
 msgid "Single Sign-On"
 msgstr ""
 
-#: inc/class-settings.php:1721
+#: inc/class-settings.php:1760
 msgid "Hosting or Panel Providers"
 msgstr ""
 
-#: inc/class-settings.php:1722
+#: inc/class-settings.php:1761
 msgid "Configure and manage the integration with your Hosting or Panel Provider."
 msgstr ""
 
-#: inc/class-settings.php:1738
-#: inc/class-settings.php:2176
+#: inc/class-settings.php:1777
+#: inc/class-settings.php:2215
 msgid "Import/Export"
 msgstr ""
 
-#: inc/class-settings.php:1739
+#: inc/class-settings.php:1778
 msgid "Export your settings to a JSON file or import settings from a previously exported file."
 msgstr ""
 
-#: inc/class-settings.php:1750
-#: inc/class-settings.php:1775
+#: inc/class-settings.php:1789
+#: inc/class-settings.php:1814
 msgid "Export Settings"
 msgstr ""
 
-#: inc/class-settings.php:1751
+#: inc/class-settings.php:1790
 msgid "Download all your Ultimate Multisite settings as a JSON file for backup or migration purposes."
 msgstr ""
 
-#: inc/class-settings.php:1763
+#: inc/class-settings.php:1802
 msgid "The exported file will contain all ultimate multisite settings defined on this page. This includes general settings, payment gateway configurations, email settings, domain mapping settings, and all other plugin configurations. It does not include products, sites, domains, customers and other entities."
 msgstr ""
 
-#: inc/class-settings.php:1794
+#: inc/class-settings.php:1833
 msgid "Upload a previously exported JSON file to restore settings."
 msgstr ""
 
-#: inc/class-settings.php:1807
+#: inc/class-settings.php:1846
 msgid "Import and Replace All Settings"
 msgstr ""
 
-#: inc/class-settings.php:1831
+#: inc/class-settings.php:1870
 msgid "Importing settings will replace ALL current settings with the values from the uploaded file. This action cannot be undone. We recommend exporting your current settings as a backup before importing."
 msgstr ""
 
-#: inc/class-settings.php:1859
+#: inc/class-settings.php:1898
 msgid "Miscellaneous"
 msgstr ""
 
-#: inc/class-settings.php:1860
+#: inc/class-settings.php:1899
 msgid "Other options that do not fit anywhere else."
 msgstr ""
 
-#: inc/class-settings.php:1871
+#: inc/class-settings.php:1910
 msgid "Hide UI Tours"
 msgstr ""
 
-#: inc/class-settings.php:1872
+#: inc/class-settings.php:1911
 msgid "The UI tours showed by Ultimate Multisite should permanently hide themselves after being seen but if they persist for whatever reason, toggle this option to force them into their viewed state - which will prevent them from showing up again."
 msgstr ""
 
-#: inc/class-settings.php:1884
+#: inc/class-settings.php:1923
 msgid "Disable \"Hover to Zoom\""
 msgstr ""
 
-#: inc/class-settings.php:1885
+#: inc/class-settings.php:1924
 msgid "By default, Ultimate Multisite adds a \"hover to zoom\" feature, allowing network admins to see larger version of site screenshots and other images across the UI in full-size when hovering over them. You can disable that feature here. Preview tags like the above are not affected."
 msgstr ""
 
-#: inc/class-settings.php:1895
+#: inc/class-settings.php:1934
 msgid "Enable Jumper"
 msgstr ""
 
-#: inc/class-settings.php:1896
+#: inc/class-settings.php:1935
 msgid "The Jumper is a command-palette overlay that lets network admins quickly navigate to any site or admin page. Disable it here if you prefer not to show it."
 msgstr ""
 
-#: inc/class-settings.php:1906
+#: inc/class-settings.php:1945
 msgid "Logging"
 msgstr ""
 
-#: inc/class-settings.php:1907
+#: inc/class-settings.php:1946
 msgid "Log Ultimate Multisite data. This is useful for debugging purposes."
 msgstr ""
 
-#: inc/class-settings.php:1916
+#: inc/class-settings.php:1955
 msgid "Logging Level"
 msgstr ""
 
-#: inc/class-settings.php:1917
+#: inc/class-settings.php:1956
 msgid "Select the level of logging you want to use."
 msgstr ""
 
-#: inc/class-settings.php:1921
+#: inc/class-settings.php:1960
 msgid "PHP Default"
 msgstr ""
 
-#: inc/class-settings.php:1923
+#: inc/class-settings.php:1962
 msgid "Errors Only"
 msgstr ""
 
-#: inc/class-settings.php:1924
+#: inc/class-settings.php:1963
 msgid "Everything"
 msgstr ""
 
-#: inc/class-settings.php:1934
+#: inc/class-settings.php:1973
 msgid "Change the plugin and wordpress behavior."
 msgstr ""
 
-#: inc/class-settings.php:1949
+#: inc/class-settings.php:1988
 msgid "Run Migration Again"
 msgstr ""
 
-#: inc/class-settings.php:1951
+#: inc/class-settings.php:1990
 msgid "Rerun the Migration Wizard if you experience data-loss after migrate."
 msgstr ""
 
-#: inc/class-settings.php:1954
+#: inc/class-settings.php:1993
 msgid "<b>Important:</b> This process can have unexpected behavior with your current Ultimo models.<br>We recommend that you create a backup before continue."
 msgstr ""
 
-#: inc/class-settings.php:1957
+#: inc/class-settings.php:1996
 msgid "Migrate"
 msgstr ""
 
-#: inc/class-settings.php:1980
+#: inc/class-settings.php:2019
 msgid "Security Mode"
 msgstr ""
 
 #. Translators: Placeholder adds the security mode key and current site url with query string
-#: inc/class-settings.php:1982
+#: inc/class-settings.php:2021
 #, php-format
 msgid "Only Ultimate Multisite and other must-use plugins will run on your WordPress install while this option is enabled.<div class=\"wu-mt-2\"><b>Important:</b> Copy the following URL to disable security mode if something goes wrong and this page becomes unavailable:<code>%2$s</code></div>"
 msgstr ""
 
-#: inc/class-settings.php:1993
+#: inc/class-settings.php:2032
 msgid "Remove Data on Uninstall"
 msgstr ""
 
-#: inc/class-settings.php:1994
+#: inc/class-settings.php:2033
 msgid "Remove all saved data for Ultimate Multisite when the plugin is uninstalled."
 msgstr ""
 
@@ -10713,16 +10821,16 @@ msgid "Replace all occurrences of the word \"Sites\" with a different word."
 msgstr ""
 
 #. translators: 1: addon name, 2: required version, 3: installed version
-#: inc/class-wp-ultimo.php:1311
+#: inc/class-wp-ultimo.php:1314
 #, php-format
 msgid "%1$s requires Ultimate Multisite %2$s or higher. You are running %3$s. Please update Ultimate Multisite to avoid errors."
 msgstr ""
 
-#: inc/class-wp-ultimo.php:1449
+#: inc/class-wp-ultimo.php:1452
 msgid "Site Exporter addon automatically deactivated"
 msgstr ""
 
-#: inc/class-wp-ultimo.php:1452
+#: inc/class-wp-ultimo.php:1455
 msgid "The Site Exporter functionality is now included in Ultimate Multisite core. The addon has been automatically deactivated to prevent conflicts. You can safely delete the addon."
 msgstr ""
 
@@ -10773,7 +10881,7 @@ msgstr ""
 #: inc/compat/class-legacy-shortcodes.php:372
 #: inc/list-tables/class-product-list-table.php:317
 #: inc/models/class-checkout-form.php:553
-#: inc/models/class-checkout-form.php:1580
+#: inc/models/class-checkout-form.php:1604
 msgid "Plans"
 msgstr ""
 
@@ -14558,7 +14666,7 @@ msgstr ""
 
 #: inc/database/memberships/class-membership-status.php:72
 #: inc/list-tables/class-membership-list-table.php:311
-#: inc/models/class-site.php:1673
+#: inc/models/class-site.php:1704
 msgid "Expired"
 msgstr ""
 
@@ -16201,15 +16309,15 @@ msgstr ""
 msgid "Iranian Rial"
 msgstr ""
 
-#: inc/functions/customer.php:173
+#: inc/functions/customer.php:176
 msgid "The email address is invalid."
 msgstr ""
 
-#: inc/functions/customer.php:189
+#: inc/functions/customer.php:192
 msgid "We were not able to create a new user with the provided username and email address combination."
 msgstr ""
 
-#: inc/functions/customer.php:196
+#: inc/functions/customer.php:199
 msgid "We were not able to find a user with the given user_id."
 msgstr ""
 
@@ -16408,119 +16516,119 @@ msgstr ""
 msgid "Invalid payment method"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:1929
+#: inc/gateways/class-base-stripe-gateway.php:1948
 #: inc/gateways/class-paypal-gateway.php:593
 #: inc/gateways/class-paypal-gateway.php:598
 msgid "Account credit and other discounts"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2466
+#: inc/gateways/class-base-stripe-gateway.php:2485
 #: inc/gateways/class-paypal-gateway.php:729
 msgid "Gateway payment ID not found. Cannot process refund automatically."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2485
+#: inc/gateways/class-base-stripe-gateway.php:2504
 msgid "Gateway payment ID not valid."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2628
+#: inc/gateways/class-base-stripe-gateway.php:2647
 msgid "An unknown error has occurred."
 msgstr ""
 
 #. translators: 1 is the error code and 2 the message.
-#: inc/gateways/class-base-stripe-gateway.php:2651
+#: inc/gateways/class-base-stripe-gateway.php:2670
 #, php-format
 msgid "An error has occurred (code: %1$s; message: %2$s)."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:2693
+#: inc/gateways/class-base-stripe-gateway.php:2712
 msgid "Event ID not found."
 msgstr ""
 
 #. translators: %s is the customer ID.
-#: inc/gateways/class-base-stripe-gateway.php:2802
+#: inc/gateways/class-base-stripe-gateway.php:2821
 #, php-format
 msgid "Exiting Stripe webhook - This call must be handled by %s webhook"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3101
+#: inc/gateways/class-base-stripe-gateway.php:3120
 msgid "Duplicate payment."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3114
+#: inc/gateways/class-base-stripe-gateway.php:3133
 msgid "Payment not found on refund webhook call."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3120
+#: inc/gateways/class-base-stripe-gateway.php:3139
 msgid "Payment is not refundable."
 msgstr ""
 
 #. translators: %s is the Stripe subscription status (e.g. "past_due").
-#: inc/gateways/class-base-stripe-gateway.php:3207
+#: inc/gateways/class-base-stripe-gateway.php:3226
 #, php-format
 msgid "Membership expired via Stripe webhook — subscription status: %s."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3222
+#: inc/gateways/class-base-stripe-gateway.php:3241
 msgid "Membership cancelled via Stripe webhook (subscription.updated)."
 msgstr ""
 
 #. translators: %s is the Stripe subscription status (e.g. "active").
-#: inc/gateways/class-base-stripe-gateway.php:3273
+#: inc/gateways/class-base-stripe-gateway.php:3292
 #, php-format
 msgid "Membership renewed via Stripe webhook — subscription recovered to status: %s."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3306
+#: inc/gateways/class-base-stripe-gateway.php:3325
 msgid "Membership cancelled via Stripe webhook."
 msgstr ""
 
 #. translators: 1 is the card brand (e.g. VISA), and 2 is the last 4 digits.
-#: inc/gateways/class-base-stripe-gateway.php:3335
+#: inc/gateways/class-base-stripe-gateway.php:3354
 #, php-format
 msgid "%1$s ending in %2$s"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3365
+#: inc/gateways/class-base-stripe-gateway.php:3384
 msgid "Name on Card"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3512
+#: inc/gateways/class-base-stripe-gateway.php:3531
 msgid "Missing plan name or price."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3533
+#: inc/gateways/class-base-stripe-gateway.php:3552
 msgid "Empty plan ID."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3613
+#: inc/gateways/class-base-stripe-gateway.php:3632
 msgid "Missing product name."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3625
+#: inc/gateways/class-base-stripe-gateway.php:3644
 msgid "Empty product ID."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3917
-#: inc/gateways/class-paypal-rest-gateway.php:2124
+#: inc/gateways/class-base-stripe-gateway.php:3936
+#: inc/gateways/class-paypal-rest-gateway.php:2170
 msgid "Payment already completed."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3926
+#: inc/gateways/class-base-stripe-gateway.php:3945
 msgid "Payment is not in pending status."
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3937
+#: inc/gateways/class-base-stripe-gateway.php:3956
 msgid "No Stripe payment intent found for this payment."
 msgstr ""
 
 #. translators: %s is the intent status from Stripe.
-#: inc/gateways/class-base-stripe-gateway.php:3960
+#: inc/gateways/class-base-stripe-gateway.php:3979
 #, php-format
 msgid "Payment intent status is: %s"
 msgstr ""
 
-#: inc/gateways/class-base-stripe-gateway.php:3988
+#: inc/gateways/class-base-stripe-gateway.php:4007
 msgid "Payment verified and completed successfully."
 msgstr ""
 
@@ -16804,54 +16912,48 @@ msgstr ""
 msgid "An unexpected PayPal error occurred. Error message: %s."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:104
-#: inc/gateways/class-paypal-oauth-handler.php:377
-#: inc/gateways/class-paypal-rest-gateway.php:2413
-msgid "You do not have permission to do this."
-msgstr ""
-
-#: inc/gateways/class-paypal-oauth-handler.php:148
+#: inc/gateways/class-paypal-oauth-handler.php:158
 msgid "Could not reach the PayPal Connect service. Please check that your server can make outbound HTTPS requests and try again."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:157
+#: inc/gateways/class-paypal-oauth-handler.php:167
 msgid "Failed to initiate PayPal onboarding"
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:227
+#: inc/gateways/class-paypal-oauth-handler.php:237
 msgid "Invalid onboarding session. Please try again."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:238
+#: inc/gateways/class-paypal-oauth-handler.php:248
 msgid "PayPal permissions were not granted. Please try again and approve the required permissions."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:248
+#: inc/gateways/class-paypal-oauth-handler.php:258
 msgid "Failed to verify your PayPal account status. Please try again."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:290
+#: inc/gateways/class-paypal-oauth-handler.php:300
 msgid "Your PayPal account is not yet able to receive payments. Please complete your PayPal account setup and try connecting again."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:295
+#: inc/gateways/class-paypal-oauth-handler.php:305
 msgid "Your PayPal account email address is not confirmed. Please confirm your email with PayPal and try connecting again."
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:298
+#: inc/gateways/class-paypal-oauth-handler.php:308
 msgid "PayPal account connected successfully!"
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:356
+#: inc/gateways/class-paypal-oauth-handler.php:366
 msgid "Failed to verify merchant status"
 msgstr ""
 
-#: inc/gateways/class-paypal-oauth-handler.php:432
+#: inc/gateways/class-paypal-oauth-handler.php:442
 msgid "PayPal account disconnected successfully."
 msgstr ""
 
 #: inc/gateways/class-paypal-rest-gateway.php:336
-#: inc/gateways/class-paypal-rest-gateway.php:1890
+#: inc/gateways/class-paypal-rest-gateway.php:1910
 msgid "Connected via PayPal"
 msgstr ""
 
@@ -16964,69 +17066,69 @@ msgstr ""
 msgid "Toggle to manually enter API keys instead of using PayPal Connect. Use this for backwards compatibility or advanced configurations."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1762
+#: inc/gateways/class-paypal-rest-gateway.php:1744
+msgid "Guided setup"
+msgstr ""
+
+#: inc/gateways/class-paypal-rest-gateway.php:1745
+msgid "Walk through PayPal credential creation step by step, with verification and automatic webhook installation."
+msgstr ""
+
+#: inc/gateways/class-paypal-rest-gateway.php:1778
 msgid "Sandbox Client ID"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1763
-#: inc/gateways/class-paypal-rest-gateway.php:1791
+#: inc/gateways/class-paypal-rest-gateway.php:1779
+#: inc/gateways/class-paypal-rest-gateway.php:1807
 msgid "e.g. AX7MV..."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1776
+#: inc/gateways/class-paypal-rest-gateway.php:1792
 msgid "Sandbox Client Secret"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1777
-#: inc/gateways/class-paypal-rest-gateway.php:1805
+#: inc/gateways/class-paypal-rest-gateway.php:1793
+#: inc/gateways/class-paypal-rest-gateway.php:1821
 msgid "e.g. EK4jT..."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1790
+#: inc/gateways/class-paypal-rest-gateway.php:1806
 msgid "Live Client ID"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1804
+#: inc/gateways/class-paypal-rest-gateway.php:1820
 msgid "Live Client Secret"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1815
+#: inc/gateways/class-paypal-rest-gateway.php:1831
 msgid "Webhooks are automatically configured when you connect your PayPal account or save settings with valid API credentials."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1822
+#: inc/gateways/class-paypal-rest-gateway.php:1845
 #: inc/gateways/class-stripe-checkout-gateway.php:177
 #: inc/gateways/class-stripe-gateway.php:285
 msgid "Webhook Listener URL"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1824
+#: inc/gateways/class-paypal-rest-gateway.php:1847
 msgid "This is the URL PayPal should send webhook calls to."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1854
-msgid "Sandbox"
-msgstr ""
-
-#: inc/gateways/class-paypal-rest-gateway.php:1855
-msgid "Live"
-msgstr ""
-
-#: inc/gateways/class-paypal-rest-gateway.php:1869
+#: inc/gateways/class-paypal-rest-gateway.php:1889
 msgid "Attention: You currently cannot receive payments due to restriction on your PayPal account. Please reach out to PayPal Customer Support or connect to https://www.paypal.com for more information."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1876
+#: inc/gateways/class-paypal-rest-gateway.php:1896
 msgid "Attention: Please confirm your email address on https://www.paypal.com/businessprofile/settings in order to receive payments! You currently cannot receive payments."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1891
+#: inc/gateways/class-paypal-rest-gateway.php:1911
 msgid "Merchant ID:"
 msgstr ""
 
 #. translators: %1$s: the current user display name, %2$s: their password.
-#: inc/gateways/class-paypal-rest-gateway.php:1894
-#: inc/gateways/class-stripe-gateway.php:920
+#: inc/gateways/class-paypal-rest-gateway.php:1914
+#: inc/gateways/class-stripe-gateway.php:941
 #: views/base/addons.php:69
 #: views/external-cron/dashboard.php:119
 #: views/external-cron/dashboard.php:243
@@ -17035,83 +17137,95 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1911
+#: inc/gateways/class-paypal-rest-gateway.php:1931
 msgid "Connect your PayPal account with one click. Webhooks will be configured automatically."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1912
-#: inc/gateways/class-paypal-rest-gateway.php:2021
-#: inc/gateways/class-paypal-rest-gateway.php:2025
+#: inc/gateways/class-paypal-rest-gateway.php:1932
+#: inc/gateways/class-paypal-rest-gateway.php:2067
+#: inc/gateways/class-paypal-rest-gateway.php:2071
 msgid "Connect with PayPal"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1913
+#: inc/gateways/class-paypal-rest-gateway.php:1933
 msgid "You will be redirected to PayPal to securely authorize the connection."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1920
+#: inc/gateways/class-paypal-rest-gateway.php:1940
 msgid "Use the Direct API Keys option below to enter your PayPal credentials manually."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1966
+#: inc/gateways/class-paypal-rest-gateway.php:1989
+msgid "First time setting up PayPal?"
+msgstr ""
+
+#: inc/gateways/class-paypal-rest-gateway.php:1990
+msgid "The guided wizard walks you through creating PayPal API credentials, verifies them, and installs the webhook automatically — no copy-and-paste from the PayPal docs required."
+msgstr ""
+
+#: inc/gateways/class-paypal-rest-gateway.php:1992
+msgid "Open setup wizard"
+msgstr ""
+
+#: inc/gateways/class-paypal-rest-gateway.php:2012
 msgid "Unsupported Currency"
 msgstr ""
 
 #. translators: %s: currency code such as "NGN"
-#: inc/gateways/class-paypal-rest-gateway.php:1969
+#: inc/gateways/class-paypal-rest-gateway.php:2015
 #, php-format
 msgid "Your store currency (%s) is not supported by PayPal. PayPal will be hidden from the checkout until the currency is changed to a supported one."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:1973
+#: inc/gateways/class-paypal-rest-gateway.php:2019
 msgid "View supported currencies"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2010
+#: inc/gateways/class-paypal-rest-gateway.php:2056
 #: views/external-cron/dashboard.php:206
 msgid "Connecting..."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2020
-#: inc/gateways/class-paypal-rest-gateway.php:2024
+#: inc/gateways/class-paypal-rest-gateway.php:2066
+#: inc/gateways/class-paypal-rest-gateway.php:2070
 msgid "Connection failed. Please try again."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2031
+#: inc/gateways/class-paypal-rest-gateway.php:2077
 msgid "Disconnecting your PayPal account will prevent you from offering PayPal services and products on your website. Do you wish to continue?"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2144
+#: inc/gateways/class-paypal-rest-gateway.php:2190
 msgid "No PayPal subscription ID found."
 msgstr ""
 
 #. translators: %s is the PayPal subscription status.
-#: inc/gateways/class-paypal-rest-gateway.php:2167
+#: inc/gateways/class-paypal-rest-gateway.php:2213
 #, php-format
 msgid "PayPal subscription status: %s"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2178
+#: inc/gateways/class-paypal-rest-gateway.php:2224
 msgid "PayPal subscription approved, waiting for first payment to process."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2219
+#: inc/gateways/class-paypal-rest-gateway.php:2265
 msgid "Payment confirmed."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2335
+#: inc/gateways/class-paypal-rest-gateway.php:2381
 msgid "Webhook created but no ID returned"
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2424
+#: inc/gateways/class-paypal-rest-gateway.php:2470
 msgid "PayPal credentials are not configured."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2434
+#: inc/gateways/class-paypal-rest-gateway.php:2480
 msgid "Webhook configured successfully."
 msgstr ""
 
-#: inc/gateways/class-paypal-rest-gateway.php:2446
+#: inc/gateways/class-paypal-rest-gateway.php:2492
 msgid "Failed to configure webhook. Please try again."
 msgstr ""
 
@@ -17216,7 +17330,7 @@ msgid "You will be redirected to a checkout to complete the purchase."
 msgstr ""
 
 #: inc/gateways/class-stripe-checkout-gateway.php:468
-#: inc/gateways/class-stripe-gateway.php:816
+#: inc/gateways/class-stripe-gateway.php:837
 msgid "Saved Cards"
 msgstr ""
 
@@ -17259,55 +17373,55 @@ msgstr ""
 msgid "Error creating Stripe customer: %s"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:597
+#: inc/gateways/class-stripe-gateway.php:618
 msgid "Missing Stripe payment intent, please try again or contact support if the issue persists."
 msgstr ""
 
 #. translators: first is the customer id, then the customer email.
-#: inc/gateways/class-stripe-gateway.php:632
+#: inc/gateways/class-stripe-gateway.php:653
 #, php-format
 msgid "Customer ID: %1$d - User Email: %2$s"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:749
+#: inc/gateways/class-stripe-gateway.php:770
 msgid "Add new card"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:754
+#: inc/gateways/class-stripe-gateway.php:775
 msgid "Saved Payment Methods"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:916
+#: inc/gateways/class-stripe-gateway.php:937
 msgid "Connected via Stripe Connect"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:917
+#: inc/gateways/class-stripe-gateway.php:938
 msgid "Account ID:"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:942
+#: inc/gateways/class-stripe-gateway.php:963
 msgid "Connect your Stripe account with one click."
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:943
+#: inc/gateways/class-stripe-gateway.php:964
 msgid "Connect with Stripe"
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:944
+#: inc/gateways/class-stripe-gateway.php:965
 msgid "You will be redirected to Stripe to securely authorize the connection."
 msgstr ""
 
 #. translators: %s: the fee percentage
-#: inc/gateways/class-stripe-gateway.php:957
+#: inc/gateways/class-stripe-gateway.php:978
 #, php-format
 msgid "There is a %s%% fee per-transaction to use the Stripe integration included in the free Ultimate Multisite plugin."
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:962
+#: inc/gateways/class-stripe-gateway.php:983
 msgid "Remove this fee by purchasing any addon and connecting your store."
 msgstr ""
 
-#: inc/gateways/class-stripe-gateway.php:967
+#: inc/gateways/class-stripe-gateway.php:988
 msgid "No application fee — thank you for your support!"
 msgstr ""
 
@@ -17365,28 +17479,40 @@ msgstr ""
 msgid "Attempt to duplicate site %1$d successful - New site id: %2$d"
 msgstr ""
 
+#. translators: %d is the source template site ID.
+#: inc/helpers/class-site-duplicator.php:100
+#, php-format
+msgid "Source template site %d not found. Cannot override site."
+msgstr ""
+
+#. translators: %d is the destination site ID.
+#: inc/helpers/class-site-duplicator.php:111
+#, php-format
+msgid "Destination site %d not found. Cannot override site."
+msgstr ""
+
 #. translators: %s id the template site id and %s is the error message returned.
-#: inc/helpers/class-site-duplicator.php:196
-#: inc/helpers/class-site-duplicator.php:236
+#: inc/helpers/class-site-duplicator.php:211
+#: inc/helpers/class-site-duplicator.php:238
 #, php-format
 msgid "Attempt to override site %1$d with data from site %2$d failed: %3$s"
 msgstr ""
 
-#. translators: %1$d is the ID of the site template used, and %2$d is the ID of the overriden site.
-#: inc/helpers/class-site-duplicator.php:248
+#. translators: %1$d is the ID of the site template used, and %2$d is the ID of the overridden site.
+#: inc/helpers/class-site-duplicator.php:250
 #, php-format
-msgid "Attempt to override site %1$d with data from site %2$d successful."
-msgstr ""
-
-#: inc/helpers/class-site-duplicator.php:337
-msgid "You need to provide a valid site to duplicate."
+msgid "Attempt to override destination site %2$d with data from source template site %1$d successful."
 msgstr ""
 
 #: inc/helpers/class-site-duplicator.php:359
+msgid "You need to provide a valid site to duplicate."
+msgstr ""
+
+#: inc/helpers/class-site-duplicator.php:381
 msgid "An attempt to create a new site failed."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:497
+#: inc/helpers/class-site-duplicator.php:519
 msgid "We were not able to create a new admin user for the site being duplicated."
 msgstr ""
 
@@ -19938,7 +20064,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:192
 #: inc/list-tables/class-membership-list-table.php:151
 #: inc/list-tables/class-product-list-table.php:158
-#: inc/models/class-membership.php:957
+#: inc/models/class-membership.php:987
 #: inc/models/class-product.php:890
 #, php-format
 msgid "for %s cycle"
@@ -21347,123 +21473,123 @@ msgstr ""
 msgid "Site names can only contain lowercase letters (a-z), numbers, and hyphens."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:239
+#: inc/managers/class-site-manager.php:259
 msgid "You do not have the necessary permissions to add a site to this membership"
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:344
+#: inc/managers/class-site-manager.php:364
 #, php-format
 msgid "Demo site #%d created in keep-until-live mode (no expiration set)."
 msgstr ""
 
 #. translators: %1$d is site ID, %2$s is expiration datetime.
-#: inc/managers/class-site-manager.php:356
+#: inc/managers/class-site-manager.php:376
 #, php-format
 msgid "Demo site #%1$d created, expires at %2$s"
 msgstr ""
 
 #. translators: %s: link to the login page
-#: inc/managers/class-site-manager.php:411
+#: inc/managers/class-site-manager.php:431
 #, php-format
 msgid "This site is currently in demo mode and is not yet available to the public.<br><small>If you are the site owner, <a href=\"%s\">log in</a> to access your dashboard.</small>"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:415
+#: inc/managers/class-site-manager.php:435
 msgid "Site in Demo Mode"
 msgstr ""
 
 #. translators: %s: link to the login page
-#: inc/managers/class-site-manager.php:480
+#: inc/managers/class-site-manager.php:499
 #, php-format
 msgid "This site is not available at the moment.<br><small>If you are the site admin, click <a href=\"%s\">here</a> to login.</small>"
 msgstr ""
 
 #. translators: %s: link to the login page
-#: inc/managers/class-site-manager.php:481
+#: inc/managers/class-site-manager.php:500
 msgid "Site not available"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:539
+#: inc/managers/class-site-manager.php:558
 msgid "We were not able to fetch the screenshot."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:578
+#: inc/managers/class-site-manager.php:597
 msgid "Ultimate Multisite - Search Engines"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:595
+#: inc/managers/class-site-manager.php:614
 msgid "Your Ultimate Multisite settings are configured to <strong>prevent search engines such as Google from indexing your template sites</strong>."
 msgstr ""
 
 #. translators: %s: link to the settings page
-#: inc/managers/class-site-manager.php:598
+#: inc/managers/class-site-manager.php:617
 #, php-format
 msgid "If you are experiencing negative SEO impacts on other sites in your network, consider disabling this setting <a href=\"%s\">here</a>."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:695
+#: inc/managers/class-site-manager.php:714
 msgid "Hey there! We highly recommend managing your network sites using the Ultimate Multisite &rarr; Sites page. <br>If you want to avoid confusion, you can also hide this page from the admin panel completely on the Ultimate Multisite &rarr; Settings &rarr; Whitelabel options."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:704
+#: inc/managers/class-site-manager.php:723
 msgid "Go to the Ultimate Multisite Sites page &rarr;"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:708
+#: inc/managers/class-site-manager.php:727
 msgid "Go to the Whitelabel Settings &rarr;"
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:1278
+#: inc/managers/class-site-manager.php:1296
 #, php-format
 msgid "Failed to delete demo site #%d; skipping related cleanup."
 msgstr ""
 
 #. translators: %1$d is site ID, %2$d is blog ID.
-#: inc/managers/class-site-manager.php:1326
+#: inc/managers/class-site-manager.php:1344
 #, php-format
 msgid "Deleted expired demo site #%1$d (blog_id: %2$d)"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1383
+#: inc/managers/class-site-manager.php:1401
 msgid "Demo Mode"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1386
+#: inc/managers/class-site-manager.php:1404
 msgid "This site is in demo mode. The frontend is not visible to visitors."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1396
+#: inc/managers/class-site-manager.php:1414
 msgid "Go Live &rarr;"
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1399
+#: inc/managers/class-site-manager.php:1417
 msgid "Activate your site and make it visible to visitors."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1409
+#: inc/managers/class-site-manager.php:1427
 msgid "Visitors cannot see this site yet."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1439
+#: inc/managers/class-site-manager.php:1457
 msgid "You do not have permission to activate this site."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1470
+#: inc/managers/class-site-manager.php:1488
 msgid "Demo site not found."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1474
+#: inc/managers/class-site-manager.php:1492
 msgid "This site is not a keep-until-live demo site."
 msgstr ""
 
-#: inc/managers/class-site-manager.php:1496
+#: inc/managers/class-site-manager.php:1514
 msgid "Failed to activate the demo site. Please try again."
 msgstr ""
 
 #. translators: %d is the site ID.
-#: inc/managers/class-site-manager.php:1503
+#: inc/managers/class-site-manager.php:1521
 #, php-format
 msgid "Demo site #%d converted to live (customer-owned)."
 msgstr ""
@@ -21496,7 +21622,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:742
 #: inc/models/class-checkout-form.php:899
 #: inc/models/class-checkout-form.php:1361
-#: inc/models/class-checkout-form.php:1615
+#: inc/models/class-checkout-form.php:1639
 msgid "Your Order"
 msgstr ""
 
@@ -21550,12 +21676,12 @@ msgstr ""
 msgid "Pay Invoice"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1629
+#: inc/models/class-checkout-form.php:1653
 msgid "Complete Checkout"
 msgstr ""
 
-#: inc/models/class-checkout-form.php:1752
-#: inc/models/class-checkout-form.php:1760
+#: inc/models/class-checkout-form.php:1793
+#: inc/models/class-checkout-form.php:1801
 msgid "Create Site"
 msgstr ""
 
@@ -21615,50 +21741,50 @@ msgstr ""
 msgid "No Message"
 msgstr ""
 
-#: inc/models/class-membership.php:712
-#: inc/models/class-membership.php:804
+#: inc/models/class-membership.php:742
+#: inc/models/class-membership.php:834
 msgid "Swap Cart is invalid."
 msgstr ""
 
-#: inc/models/class-membership.php:800
+#: inc/models/class-membership.php:830
 msgid "Schedule date is invalid."
 msgstr ""
 
 #. translators: times billed / subscription duration in cycles. e.g. 1/12 cycles
-#: inc/models/class-membership.php:909
+#: inc/models/class-membership.php:939
 #, php-format
 msgid "%1$s / %2$s cycles"
 msgstr ""
 
 #. translators: the place holder is the number of times the membership was billed.
-#: inc/models/class-membership.php:914
+#: inc/models/class-membership.php:944
 #, php-format
 msgid "%1$s / until cancelled"
 msgstr ""
 
 #. translators: %1$s: the formatted price, %2$s: the duration unit (day, week, month, etc).
-#: inc/models/class-membership.php:938
+#: inc/models/class-membership.php:968
 #: inc/models/class-product.php:871
 #, php-format
 msgid "%1$s / %2$s"
 msgstr ""
 
 #. translators: %1$s: the formatted price, %2$s: the duration number, %3$s: the duration unit (days, weeks, months, etc).
-#: inc/models/class-membership.php:945
+#: inc/models/class-membership.php:975
 #: inc/models/class-product.php:878
 #, php-format
 msgid "%1$s every %2$s %3$s"
 msgstr ""
 
 #. translators: %1$s is the formatted price of the product
-#: inc/models/class-membership.php:966
+#: inc/models/class-membership.php:996
 #: inc/models/class-product.php:899
 #, php-format
 msgid "%1$s one time payment"
 msgstr ""
 
 #. translators: %s full error message.
-#: inc/models/class-membership.php:2021
+#: inc/models/class-membership.php:2051
 #, php-format
 msgid "Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s"
 msgstr ""
@@ -21705,55 +21831,55 @@ msgstr ""
 msgid "one-time payment"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:283
+#: inc/objects/class-billing-address.php:300
 msgid "E.g. Google (optional)"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:289
+#: inc/objects/class-billing-address.php:306
 msgid "Billing Email"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:290
+#: inc/objects/class-billing-address.php:307
 msgid "E.g. john@company.com"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:297
+#: inc/objects/class-billing-address.php:314
 msgid "Address Line 1"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:298
+#: inc/objects/class-billing-address.php:315
 msgid "E.g. 555 1st Avenue"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:305
+#: inc/objects/class-billing-address.php:322
 msgid "Address Line 2"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:306
+#: inc/objects/class-billing-address.php:323
 msgid "E.g. Apartment 10a"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:313
+#: inc/objects/class-billing-address.php:330
 msgid "E.g. US"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:323
+#: inc/objects/class-billing-address.php:340
 msgid "E.g. NY"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:329
+#: inc/objects/class-billing-address.php:346
 msgid "City / Town"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:330
+#: inc/objects/class-billing-address.php:347
 msgid "E.g. New York City"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:336
+#: inc/objects/class-billing-address.php:353
 msgid "ZIP / Postal Code"
 msgstr ""
 
-#: inc/objects/class-billing-address.php:337
+#: inc/objects/class-billing-address.php:354
 msgid "E.g. 10009"
 msgstr ""
 
@@ -23498,46 +23624,54 @@ msgstr ""
 msgid "This template is not available"
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:84
+#: inc/ui/class-template-switching-element.php:116
 msgid "Template Switching"
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:95
+#: inc/ui/class-template-switching-element.php:127
 msgid "Allows customers to switch their site to a different template design."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:155
+#: inc/ui/class-template-switching-element.php:160
+msgid "Re-apply your current template? This will overwrite your site content with a fresh copy of the template. This cannot be undone."
+msgstr ""
+
+#: inc/ui/class-template-switching-element.php:190
 msgid "Template Selector Layout"
 msgstr ""
 
 #. translators: %s the doc url
-#: inc/ui/class-template-switching-element.php:173
+#: inc/ui/class-template-switching-element.php:208
 #, php-format
 msgid "Want to add customized template selection templates?<br><a target=\"_blank\" class=\"wu-no-underline\" href=\"%s\">See how you can do that here</a>."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:281
+#: inc/ui/class-template-switching-element.php:316
+msgid "Could not determine which site to switch. Please reload the page and try again."
+msgstr ""
+
+#: inc/ui/class-template-switching-element.php:321
+msgid "You are not allowed to switch templates for this site."
+msgstr ""
+
+#: inc/ui/class-template-switching-element.php:331
 msgid "You are not allowed to use this template."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:285
+#: inc/ui/class-template-switching-element.php:336
 msgid "You need to provide a valid template to duplicate."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:389
-msgid "&larr; Back to Template Selection"
+#: inc/ui/class-template-switching-element.php:361
+msgid "Could not switch the template. Please contact your network administrator."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:399
-msgid "Confirm template switch?"
+#: inc/ui/class-template-switching-element.php:750
+msgid "Template switching is not available right now. Please contact your network administrator for help with this site."
 msgstr ""
 
-#: inc/ui/class-template-switching-element.php:400
-msgid "Switching your current template completely overwrites the content of your site with the contents of the newly chosen template. All customizations will be lost. This action cannot be undone."
-msgstr ""
-
-#: inc/ui/class-template-switching-element.php:414
-msgid "Process Switch"
+#: inc/ui/class-template-switching-element.php:764
+msgid "This site is not currently linked to a membership, so plan-specific template restrictions do not apply."
 msgstr ""
 
 #: inc/ui/class-thank-you-element.php:175
@@ -24411,23 +24545,24 @@ msgstr ""
 msgid "Next Page"
 msgstr ""
 
-#. translators: %s: Billing address link.
-#: views/dashboard-widgets/billing-info.php:34
-#: views/dashboard-widgets/billing-info.php:55
-#: views/dashboard-widgets/billing-info.php:114
+#: views/dashboard-widgets/billing-info.php:36
+#: views/dashboard-widgets/billing-info.php:61
+#: views/dashboard-widgets/billing-info.php:125
 #: views/dashboard-widgets/login-form.php:51
 msgid "Update Billing Address"
 msgstr ""
 
-#: views/dashboard-widgets/billing-info.php:39
-#: views/dashboard-widgets/billing-info.php:119
+#: views/dashboard-widgets/billing-info.php:41
+#: views/dashboard-widgets/billing-info.php:130
 msgid "Update"
 msgstr ""
 
-#. translators: %s: Billing address link.
-#: views/dashboard-widgets/billing-info.php:55
-#, php-format
-msgid "No billing address found. Click <a title=\"%1$s\" href=\"%2$s\" class=\"wubox wu-no-underline\">here</a> to add one."
+#: views/dashboard-widgets/billing-info.php:57
+msgid "No billing address found. Add one now so your invoices and payment details stay up to date."
+msgstr ""
+
+#: views/dashboard-widgets/billing-info.php:65
+msgid "Add Billing Address"
 msgstr ""
 
 #: views/dashboard-widgets/current-membership-product-details.php:43
@@ -25617,6 +25752,67 @@ msgstr ""
 msgid "Site Template Preview will go here!"
 msgstr ""
 
+#: views/ui/template-switching-confirm.php:39
+msgid "Switching your template completely overwrites the content of your site with the contents of the newly chosen template. All customizations will be lost. This action cannot be undone."
+msgstr ""
+
+#: views/ui/template-switching-confirm.php:40
+msgid "Resetting re-applies your current template, overwriting your site with a fresh copy. All customizations will be lost. This action cannot be undone."
+msgstr ""
+
+#: views/ui/template-switching-confirm.php:99
+msgid "Reset Template"
+msgstr ""
+
+#. translators: %s: template name
+#: views/ui/template-switching-confirm.php:109
+#, php-format
+msgid "Reset to %s?"
+msgstr ""
+
+#. translators: %s: template name
+#: views/ui/template-switching-confirm.php:112
+#, php-format
+msgid "Switch to %s?"
+msgstr ""
+
+#: views/ui/template-switching-confirm.php:159
+msgid "Could not switch template"
+msgstr ""
+
+#. translators: %s: template name
+#: views/ui/template-switching-confirm.php:212
+#, php-format
+msgid "Reset to %s"
+msgstr ""
+
+#. translators: %s: template name
+#: views/ui/template-switching-confirm.php:215
+#, php-format
+msgid "Switch to %s"
+msgstr ""
+
+#: views/ui/template-switching-current.php:45
+#: views/ui/template-switching-current.php:94
+msgid "Current Template"
+msgstr ""
+
+#: views/ui/template-switching-current.php:82
+msgid "Re-apply this template, overwriting the site with a fresh copy."
+msgstr ""
+
+#: views/ui/template-switching-current.php:84
+msgid "Reset Current Template"
+msgstr ""
+
+#: views/ui/template-switching-current.php:97
+msgid "This site is not currently based on a template. Choose one below to apply it."
+msgstr ""
+
+#: views/ui/template-switching-current.php:107
+msgid "Available Templates"
+msgstr ""
+
 #: views/ui/toolbox.php:20
 msgid "Toggle Toolbox"
 msgstr ""
@@ -25634,6 +25830,7 @@ msgid "Activate %s Integration"
 msgstr ""
 
 #: views/wizards/host-integrations/activation.php:37
+#: views/wizards/paypal-setup/welcome.php:36
 msgid "This integration will:"
 msgstr ""
 
@@ -25643,6 +25840,7 @@ msgstr ""
 
 #: views/wizards/host-integrations/activation.php:84
 #: views/wizards/host-integrations/configuration-results.php:45
+#: views/wizards/paypal-setup/welcome.php:82
 msgid "&larr; Cancel"
 msgstr ""
 
@@ -26343,6 +26541,7 @@ msgid "The integration with %s was correctly setup and is now ready! Now, every 
 msgstr ""
 
 #: views/wizards/host-integrations/ready.php:30
+#: views/wizards/paypal-setup/done.php:41
 msgid "Finish!"
 msgstr ""
 
@@ -26570,6 +26769,7 @@ msgid "Something wrong happened... We might need to make some adjustments to mak
 msgstr ""
 
 #: views/wizards/host-integrations/test.php:43
+#: views/wizards/paypal-setup/test.php:55
 msgid "Troubleshooting"
 msgstr ""
 
@@ -26585,6 +26785,209 @@ msgstr ""
 
 #: views/wizards/host-integrations/test.php:54
 msgid "If you are sure everything is right, take a screenshot of this screen and contact support."
+msgstr ""
+
+#: views/wizards/paypal-setup/configure.php:21
+msgid "Paste your credentials"
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/configure.php:27
+#, php-format
+msgid "Paste the %s Client ID and Secret you copied from the PayPal Developer Dashboard. We will keep them safe and verify them with PayPal on the next step."
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/configure.php:46
+#, php-format
+msgid "%s Client ID"
+msgstr ""
+
+#: views/wizards/paypal-setup/configure.php:56
+msgid "e.g. AX7MV-tjPVrGHM3..."
+msgstr ""
+
+#: views/wizards/paypal-setup/configure.php:64
+msgid "Starts with “A”. Visible at the top of your PayPal app detail page."
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/configure.php:73
+#, php-format
+msgid "%s Client Secret"
+msgstr ""
+
+#: views/wizards/paypal-setup/configure.php:83
+msgid "e.g. EK4jT-_NA12..."
+msgstr ""
+
+#: views/wizards/paypal-setup/configure.php:91
+msgid "Click “Show” next to Secret on the app detail page to reveal it before copying."
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/configure.php:99
+#, php-format
+msgid "These values are stored as %s credentials. Switching to the other mode later will not overwrite them."
+msgstr ""
+
+#: views/wizards/paypal-setup/configure.php:116
+msgid "Save and test &rarr;"
+msgstr ""
+
+#: views/wizards/paypal-setup/done.php:16
+msgid "PayPal is ready to take payments!"
+msgstr ""
+
+#: views/wizards/paypal-setup/done.php:21
+msgid "Sandbox mode is active. Run a test checkout end-to-end, then come back here to switch to live credentials when you are ready."
+msgstr ""
+
+#: views/wizards/paypal-setup/done.php:23
+msgid "Live mode is active. PayPal will accept real payments from your customers from this moment."
+msgstr ""
+
+#: views/wizards/paypal-setup/done.php:35
+msgid "Open Payments settings"
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:17
+msgid "Get your PayPal API credentials"
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:23
+#, php-format
+msgid "Follow these four steps to copy a Client ID and Secret out of the PayPal Developer Dashboard. You are setting up the %s environment."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:31
+msgid "You will need a PayPal Business account."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:32
+msgid "Personal accounts cannot create REST apps. If you do not have a Business account yet, you can upgrade your existing PayPal account or create a new one for free."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:39
+msgid "Open the PayPal Developer Dashboard."
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/instructions.php:44
+#, php-format
+msgid "Click the button below to open the %s applications page in a new tab. Sign in with your PayPal Business credentials when prompted."
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/instructions.php:54
+#, php-format
+msgid "Open PayPal Developer (%s)"
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:62
+msgid "Create a new REST API app."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:66
+msgid "Click <strong>Create App</strong>, give it a name like <code>Ultimate Multisite</code>, and select <strong>Merchant</strong> as the app type. PayPal will generate a Client ID and Secret immediately."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:77
+msgid "Copy the Client ID and Secret."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:81
+msgid "On the app detail page, you will see <strong>Client ID</strong> at the top. Click <strong>Show</strong> next to <strong>Secret</strong> to reveal it. Copy both values — you will paste them into Ultimate Multisite on the next step."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:91
+msgid "Confirm the required features are enabled."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:95
+msgid "Scroll down to <strong>Features</strong> on the same page. Make sure <strong>Accept payments</strong> is checked. <strong>Subscriptions</strong> should also be checked if you plan to sell recurring memberships. Save the change if you toggled anything."
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:109
+msgid "Need a sandbox buyer account to test payments?"
+msgstr ""
+
+#: views/wizards/paypal-setup/instructions.php:112
+msgid "PayPal automatically creates one when you generate sandbox credentials. Find it under <strong>Sandbox &rarr; Accounts</strong> on the same dashboard."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:16
+msgid "Verifying your credentials with PayPal"
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:19
+msgid "We are sending a test request to PayPal using the credentials you saved. This confirms PayPal accepts them and gives us a chance to install the webhook automatically."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:34
+msgid "Webhook installed automatically."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:37
+msgid "Webhook auto-install did not complete — you can retry it from the Payments settings."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:49
+msgid "Show response details"
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:57
+msgid "Go back to the previous step and re-paste the Client ID and Secret. PayPal sometimes adds whitespace when copying — make sure both fields have no leading or trailing spaces."
+msgstr ""
+
+#. translators: %s: "Sandbox" or "Live"
+#: views/wizards/paypal-setup/test.php:63
+#, php-format
+msgid "Confirm you copied <strong>%s</strong> credentials, not the other mode. Sandbox keys do not work against the live API and vice versa."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:72
+msgid "Confirm “Accept payments” is enabled under the Features section of your PayPal app."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:73
+msgid "If your server cannot make outbound HTTPS requests, the test will time out. Ask your host to allow connections to api-m.paypal.com and api-m.sandbox.paypal.com."
+msgstr ""
+
+#: views/wizards/paypal-setup/test.php:86
+msgid "Retry"
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:12
+msgid "Set up PayPal"
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:15
+msgid "This wizard walks you through connecting Ultimate Multisite to your PayPal Business account in three short steps. We will give you the exact links to copy your API credentials, then verify the connection automatically."
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:42
+msgid "Accept one-time and recurring payments via PayPal Checkout."
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:46
+msgid "Auto-install the webhook so payment status updates flow back into Ultimate Multisite."
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:50
+msgid "Verify the credentials with PayPal before completing setup."
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:65
+msgid "Use sandbox (test) mode"
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:67
+msgid "Recommended for the first run. Sandbox uses fake money so you can confirm the flow before going live."
+msgstr ""
+
+#: views/wizards/paypal-setup/welcome.php:73
+msgid "You can switch between sandbox and live later from the Payments settings. Each mode has its own pair of API credentials."
 msgstr ""
 
 #: views/wizards/setup/alert.php:14

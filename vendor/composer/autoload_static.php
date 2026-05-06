@@ -1997,6 +1997,7 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Admin_Pages\\Membership_List_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-membership-list-admin-page.php',
         'WP_Ultimo\\Admin_Pages\\Migration_Alert_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-migration-alert-admin-page.php',
         'WP_Ultimo\\Admin_Pages\\Multisite_Setup_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-multisite-setup-admin-page.php',
+        'WP_Ultimo\\Admin_Pages\\PayPal_Setup_Wizard_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-paypal-setup-wizard-admin-page.php',
         'WP_Ultimo\\Admin_Pages\\Payment_Edit_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-payment-edit-admin-page.php',
         'WP_Ultimo\\Admin_Pages\\Payment_List_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-payment-list-admin-page.php',
         'WP_Ultimo\\Admin_Pages\\Placeholders_Admin_Page' => __DIR__ . '/../..' . '/inc/admin-pages/class-placeholders-admin-page.php',
