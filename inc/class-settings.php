@@ -515,9 +515,17 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 				 */
 				$declared_default = $atts['default'] ?? null;
 
+				$get_resolved_default = static function () use ($declared_default) {
+					return is_callable($declared_default) ? call_user_func($declared_default) : $declared_default;
+				};
+
 				if (null === $declared_default) {
 					$type             = $atts['type'] ?? 'text';
 					$declared_default = in_array($type, ['toggle', 'checkbox'], true) ? false : '';
+
+					$get_resolved_default = static function () use ($declared_default) {
+						return $declared_default;
+					};
 				}
 
 				$atts = wp_parse_args(
@@ -532,8 +540,8 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 						'wrapper_html_attr' => [],
 						'require'           => [],
 						'html_attr'         => [],
-						'value'             => fn() => wu_get_setting($field_slug, $declared_default),
-						'display_value'     => fn() => wu_get_setting($field_slug, $declared_default),
+						'value'             => fn() => wu_get_setting($field_slug, $get_resolved_default()),
+						'display_value'     => fn() => wu_get_setting($field_slug, $get_resolved_default()),
 						'img'               => function () use ($field_slug) {
 
 							$img_id = wu_get_setting($field_slug);
@@ -1779,6 +1787,29 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 				'icon'  => 'dashicons-wu-download',
 				'order' => 995,
 			]
+		);
+
+		// Scope notice — clarify that this page is for plugin settings only,
+		// and that site (subsite) export/import lives in a different tool.
+		$site_export_url = is_multisite()
+			? network_admin_url('sites.php?page=wu-site-export')
+			: admin_url('tools.php?page=wu-site-export');
+
+		$this->add_field(
+			'import-export',
+			'scope_notice',
+			[
+				'type'    => 'note',
+				'desc'    => sprintf(
+					'<strong>%s</strong> %s <a href="%s">%s</a>.',
+					esc_html__('Note:', 'ultimate-multisite'),
+					esc_html__('This page is for exporting and importing Ultimate Multisite plugin settings only. To export or import an individual site (subsite) and its content, use the Site Export tool:', 'ultimate-multisite'),
+					esc_url($site_export_url),
+					esc_html__('Go to Site Export', 'ultimate-multisite')
+				),
+				'classes' => 'wu-bg-blue-50 wu-border-l-4 wu-border-blue-500 wu-p-4',
+			],
+			5
 		);
 
 		// Export Settings Header

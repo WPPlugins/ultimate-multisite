@@ -31,7 +31,7 @@ return array(
 		'path'    => $vendorDir . '/amphp/process/lib/functions.php'
 	),
 	'3da389f428d8ee50333e4391c3f45046' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/functions.php'
 	),
 	'6e3fae29631ef280660b3cdad06f25a8' => array(
@@ -59,7 +59,7 @@ return array(
 		'path'    => $vendorDir . '/league/uri-parser/src/functions_include.php'
 	),
 	'a4a119a56e50fbb293281d9a48007e0e' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/bootstrap.php'
 	),
 	'3d8ee50db78074a9235f0c2008c26b42' => array(
@@ -67,11 +67,11 @@ return array(
 		'path'    => $vendorDir . '/amphp/http/src/functions.php'
 	),
 	'd4e415514e4352172d58f02433fa50e4' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/functions.php'
 	),
 	'1c2dcb9d6851a7abaae89f9586ddd460' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/Internal/functions.php'
 	),
 	'37a3dc5111fe8f707ab4c132ef1dbc62' => array(
@@ -91,19 +91,19 @@ return array(
 		'path'    => $vendorDir . '/mpdf/mpdf/src/functions.php'
 	),
 	'23c18046f52bef3eea034657bafda50f' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php81/bootstrap.php'
 	),
 	'5897ea0ac4cccf14d323035e65887801' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/bootstrap.php'
 	),
 	'662a729f963d39afe703c9d9b7ab4a8c' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/bootstrap.php'
 	),
 	'9d2b9fc6db0f153a0a149fefb182415e' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/bootstrap.php'
 	),
 	'2d223b650b5c56928c1affa16ee5cfe2' => array(

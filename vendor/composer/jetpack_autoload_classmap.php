@@ -10,7 +10,7 @@ $baseDir   = dirname($vendorDir);
 
 return array(
 	'AllowDynamicProperties' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/AllowDynamicProperties.php'
 	),
 	'Amp\\ByteStream\\Base64\\Base64DecodingInputStream' => array(
@@ -514,11 +514,11 @@ return array(
 		'path'    => $vendorDir . '/amphp/http/src/Cookie/ResponseCookie.php'
 	),
 	'Amp\\Http\\HPack' => array(
-		'version' => '3.2.1.0',
+		'version' => '3.2.2.0',
 		'path'    => $vendorDir . '/amphp/hpack/src/HPack.php'
 	),
 	'Amp\\Http\\HPackException' => array(
-		'version' => '3.2.1.0',
+		'version' => '3.2.2.0',
 		'path'    => $vendorDir . '/amphp/hpack/src/HPackException.php'
 	),
 	'Amp\\Http\\Http2\\Http2ConnectionException' => array(
@@ -538,11 +538,11 @@ return array(
 		'path'    => $vendorDir . '/amphp/http/src/Http2/Http2StreamException.php'
 	),
 	'Amp\\Http\\Internal\\HPackNative' => array(
-		'version' => '3.2.1.0',
+		'version' => '3.2.2.0',
 		'path'    => $vendorDir . '/amphp/hpack/src/Internal/HPackNative.php'
 	),
 	'Amp\\Http\\Internal\\HPackNghttp2' => array(
-		'version' => '3.2.1.0',
+		'version' => '3.2.2.0',
 		'path'    => $vendorDir . '/amphp/hpack/src/Internal/HPackNghttp2.php'
 	),
 	'Amp\\Http\\InvalidHeaderException' => array(
@@ -730,115 +730,115 @@ return array(
 		'path'    => $vendorDir . '/amphp/amp/lib/Promise.php'
 	),
 	'Amp\\Serialization\\CompressingSerializer' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/CompressingSerializer.php'
 	),
 	'Amp\\Serialization\\JsonSerializer' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/JsonSerializer.php'
 	),
 	'Amp\\Serialization\\NativeSerializer' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/NativeSerializer.php'
 	),
 	'Amp\\Serialization\\PassthroughSerializer' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/PassthroughSerializer.php'
 	),
 	'Amp\\Serialization\\SerializationException' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/SerializationException.php'
 	),
 	'Amp\\Serialization\\Serializer' => array(
-		'version' => '1.0.0.0',
+		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/Serializer.php'
 	),
 	'Amp\\Socket\\BindContext' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/BindContext.php'
 	),
 	'Amp\\Socket\\Certificate' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/Certificate.php'
 	),
 	'Amp\\Socket\\ClientTlsContext' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/ClientTlsContext.php'
 	),
 	'Amp\\Socket\\ConnectContext' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/ConnectContext.php'
 	),
 	'Amp\\Socket\\ConnectException' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/ConnectException.php'
 	),
 	'Amp\\Socket\\Connector' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/Connector.php'
 	),
 	'Amp\\Socket\\DatagramSocket' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/DatagramSocket.php'
 	),
 	'Amp\\Socket\\DnsConnector' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/DnsConnector.php'
 	),
 	'Amp\\Socket\\EncryptableSocket' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/EncryptableSocket.php'
 	),
 	'Amp\\Socket\\PendingAcceptError' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/PendingAcceptError.php'
 	),
 	'Amp\\Socket\\PendingReceiveError' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/PendingReceiveError.php'
 	),
 	'Amp\\Socket\\ResourceSocket' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/ResourceSocket.php'
 	),
 	'Amp\\Socket\\Server' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/Server.php'
 	),
 	'Amp\\Socket\\ServerTlsContext' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/ServerTlsContext.php'
 	),
 	'Amp\\Socket\\Socket' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/Socket.php'
 	),
 	'Amp\\Socket\\SocketAddress' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/SocketAddress.php'
 	),
 	'Amp\\Socket\\SocketException' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/SocketException.php'
 	),
 	'Amp\\Socket\\SocketPool' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/SocketPool.php'
 	),
 	'Amp\\Socket\\StaticConnector' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/StaticConnector.php'
 	),
 	'Amp\\Socket\\TlsException' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/TlsException.php'
 	),
 	'Amp\\Socket\\TlsInfo' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/TlsInfo.php'
 	),
 	'Amp\\Socket\\UnlimitedSocketPool' => array(
-		'version' => '1.2.1.0',
+		'version' => '1.2.2.0',
 		'path'    => $vendorDir . '/amphp/socket/src/UnlimitedSocketPool.php'
 	),
 	'Amp\\Struct' => array(
@@ -954,39 +954,39 @@ return array(
 		'path'    => $vendorDir . '/rpnzl/arrch/src/Arrch/Arrch.php'
 	),
 	'Attribute' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/Attribute.php'
 	),
 	'Autoloader' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-autoloader.php'
 	),
 	'Autoloader_Handler' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-autoloader-handler.php'
 	),
 	'Autoloader_Locator' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-autoloader-locator.php'
 	),
 	'Automattic\\Jetpack\\Autoloader\\AutoloadFileWriter' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/AutoloadFileWriter.php'
 	),
 	'Automattic\\Jetpack\\Autoloader\\AutoloadGenerator' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/AutoloadGenerator.php'
 	),
 	'Automattic\\Jetpack\\Autoloader\\AutoloadProcessor' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/AutoloadProcessor.php'
 	),
 	'Automattic\\Jetpack\\Autoloader\\CustomAutoloaderPlugin' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/CustomAutoloaderPlugin.php'
 	),
 	'Automattic\\Jetpack\\Autoloader\\ManifestGenerator' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/ManifestGenerator.php'
 	),
 	'BerlinDB\\Database\\Base' => array(
@@ -1026,47 +1026,47 @@ return array(
 		'path'    => $vendorDir . '/berlindb/core/src/Database/Table.php'
 	),
 	'CURLStringFile' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php81/Resources/stubs/CURLStringFile.php'
 	),
 	'Container' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-container.php'
 	),
 	'DateError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateError.php'
 	),
 	'DateException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateException.php'
 	),
 	'DateInvalidOperationException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateInvalidOperationException.php'
 	),
 	'DateInvalidTimeZoneException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateInvalidTimeZoneException.php'
 	),
 	'DateMalformedIntervalStringException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateMalformedIntervalStringException.php'
 	),
 	'DateMalformedPeriodStringException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateMalformedPeriodStringException.php'
 	),
 	'DateMalformedStringException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateMalformedStringException.php'
 	),
 	'DateObjectError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateObjectError.php'
 	),
 	'DateRangeError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/DateRangeError.php'
 	),
 	'DeepCopy\\DeepCopy' => array(
@@ -1186,7 +1186,7 @@ return array(
 		'path'    => $vendorDir . '/delight-im/http/src/ResponseHeader.php'
 	),
 	'Deprecated' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Deprecated.php'
 	),
 	'Doctrine\\Deprecations\\Deprecation' => array(
@@ -1546,7 +1546,7 @@ return array(
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Utils.php'
 	),
 	'Hook_Manager' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-hook-manager.php'
 	),
 	'Ifsnop\\Mysqldump\\CompressBzip2' => array(
@@ -1674,7 +1674,7 @@ return array(
 		'path'    => $vendorDir . '/kelunik/certificate/src/Profile.php'
 	),
 	'Latest_Autoloader_Guard' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-latest-autoloader-guard.php'
 	),
 	'League\\Uri\\Contracts\\AuthorityInterface' => array(
@@ -2054,7 +2054,7 @@ return array(
 		'path'    => $baseDir . '/inc/duplication/option.php'
 	),
 	'Manifest_Reader' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-manifest-reader.php'
 	),
 	'MaxMind\\Db\\Reader' => array(
@@ -3114,7 +3114,7 @@ return array(
 		'path'    => $vendorDir . '/nyholm/psr7/src/Uri.php'
 	),
 	'Override' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/Override.php'
 	),
 	'PHPStan\\PhpDocParser\\Ast\\AbstractNodeVisitor' => array(
@@ -3478,23 +3478,47 @@ return array(
 		'path'    => $vendorDir . '/phpstan/phpdoc-parser/src/Printer/Printer.php'
 	),
 	'PHP_Autoloader' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-php-autoloader.php'
 	),
 	'Path_Processor' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-path-processor.php'
 	),
+	'Pdo\\Dblib' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Dblib.php'
+	),
+	'Pdo\\Firebird' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Firebird.php'
+	),
+	'Pdo\\Mysql' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Mysql.php'
+	),
+	'Pdo\\Odbc' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Odbc.php'
+	),
+	'Pdo\\Pgsql' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Pgsql.php'
+	),
+	'Pdo\\Sqlite' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Pdo/Sqlite.php'
+	),
 	'PhpToken' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php'
 	),
 	'Plugin_Locator' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-plugin-locator.php'
 	),
 	'Plugins_Handler' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-plugins-handler.php'
 	),
 	'Pondermatic\\ComposerArchiveProject\\ArchiveProjectCommand' => array(
@@ -3910,27 +3934,27 @@ return array(
 		'path'    => $vendorDir . '/rakit/validation/src/Validator.php'
 	),
 	'Random\\BrokenRandomEngineError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/BrokenRandomEngineError.php'
 	),
 	'Random\\CryptoSafeEngine' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/CryptoSafeEngine.php'
 	),
 	'Random\\Engine' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/Engine.php'
 	),
 	'Random\\Engine\\Secure' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/Engine/Secure.php'
 	),
 	'Random\\RandomError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/RandomError.php'
 	),
 	'Random\\RandomException' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/Random/RandomException.php'
 	),
 	'Rector\\Tests\\TypeDeclaration\\Rector\\YodaConditionsRector\\YodaConditionsRectorTest' => array(
@@ -3938,7 +3962,7 @@ return array(
 		'path'    => $baseDir . '/utils/rector/tests/Rector/YodaConditionsRector/YodaConditionsRectorTest.php'
 	),
 	'ReflectionConstant' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/ReflectionConstant.php'
 	),
 	'RemotelyLiving\\PHPDNS\\Entities\\CAAData' => array(
@@ -4174,11 +4198,15 @@ return array(
 		'path'    => $vendorDir . '/remotelyliving/php-dns/src/Services/LocalSystemDNS.php'
 	),
 	'ReturnTypeWillChange' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php81/Resources/stubs/ReturnTypeWillChange.php'
 	),
+	'RoundingMode' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/RoundingMode.php'
+	),
 	'SQLite3Exception' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Resources/stubs/SQLite3Exception.php'
 	),
 	'ScssPhp\\ScssPhp\\Base\\Range' => array(
@@ -4382,15 +4410,15 @@ return array(
 		'path'    => $vendorDir . '/scssphp/scssphp/src/Warn.php'
 	),
 	'SensitiveParameter' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/SensitiveParameter.php'
 	),
 	'SensitiveParameterValue' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/SensitiveParameterValue.php'
 	),
 	'Shutdown_Handler' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-shutdown-handler.php'
 	),
 	'Spatie\\Dns\\Dns' => array(
@@ -4406,7 +4434,7 @@ return array(
 		'path'    => $vendorDir . '/spatie/dns/src/Exceptions/InvalidArgument.php'
 	),
 	'Stringable' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/Stringable.php'
 	),
 	'Stripe\\Account' => array(
@@ -6050,39 +6078,39 @@ return array(
 		'path'    => $vendorDir . '/symfony/event-dispatcher-contracts/EventDispatcherInterface.php'
 	),
 	'Symfony\\Polyfill\\Php80\\Php80' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Php80.php'
 	),
 	'Symfony\\Polyfill\\Php80\\PhpToken' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/PhpToken.php'
 	),
 	'Symfony\\Polyfill\\Php81\\Php81' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php81/Php81.php'
 	),
 	'Symfony\\Polyfill\\Php82\\NoDynamicProperties' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/NoDynamicProperties.php'
 	),
 	'Symfony\\Polyfill\\Php82\\Php82' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Php82.php'
 	),
 	'Symfony\\Polyfill\\Php82\\Random\\Engine\\Secure' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/Random/Engine/Secure.php'
 	),
 	'Symfony\\Polyfill\\Php82\\SensitiveParameterValue' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php82/SensitiveParameterValue.php'
 	),
 	'Symfony\\Polyfill\\Php83\\Php83' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php83/Php83.php'
 	),
 	'Symfony\\Polyfill\\Php84\\Php84' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/Php84.php'
 	),
 	'TenUp\\MU_Migration\\Commands\\ExportCommand' => array(
@@ -6110,7 +6138,7 @@ return array(
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-users.php'
 	),
 	'UnhandledMatchError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php'
 	),
 	'Utils\\Rector\\Rector\\YodaConditionsRector' => array(
@@ -6118,15 +6146,15 @@ return array(
 		'path'    => $baseDir . '/utils/rector/src/Rector/YodaConditionsRector.php'
 	),
 	'ValueError' => array(
-		'version' => '1.33.0.0',
+		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/ValueError.php'
 	),
 	'Version_Loader' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-version-loader.php'
 	),
 	'Version_Selector' => array(
-		'version' => '5.0.16',
+		'version' => '5.0.17',
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-version-selector.php'
 	),
 	'WP\\MCP\\Abilities\\DiscoverAbilitiesAbility' => array(
@@ -8152,6 +8180,14 @@ return array(
 	'WP_Ultimo\\Site_Exporter\\Export_Download_Handler' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/class-export-download-handler.php'
+	),
+	'WP_Ultimo\\Site_Exporter\\Network_Exporter' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/class-network-exporter.php'
+	),
+	'WP_Ultimo\\Site_Exporter\\Self_Boot_Builder' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/class-self-boot-builder.php'
 	),
 	'WP_Ultimo\\Site_Exporter\\Site_Exporter' => array(
 		'version' => '2.5.0.0',
