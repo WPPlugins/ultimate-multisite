@@ -7605,6 +7605,14 @@ return array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/integrations/providers/hestia/class-hestia-integration.php'
 	),
+	'WP_Ultimo\\Integrations\\Providers\\Hostinger\\Hostinger_Domain_Mapping' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/integrations/providers/hostinger/class-hostinger-domain-mapping.php'
+	),
+	'WP_Ultimo\\Integrations\\Providers\\Hostinger\\Hostinger_Integration' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/integrations/providers/hostinger/class-hostinger-integration.php'
+	),
 	'WP_Ultimo\\Integrations\\Providers\\LaravelForge\\LaravelForge_Domain_Mapping' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/integrations/providers/laravel-forge/class-laravel-forge-domain-mapping.php'
@@ -8184,6 +8192,10 @@ return array(
 	'WP_Ultimo\\Site_Exporter\\Network_Exporter' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/class-network-exporter.php'
+	),
+	'WP_Ultimo\\Site_Exporter\\Network_Importer' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/class-network-importer.php'
 	),
 	'WP_Ultimo\\Site_Exporter\\Self_Boot_Builder' => array(
 		'version' => '2.5.0.0',
