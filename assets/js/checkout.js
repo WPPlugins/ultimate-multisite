@@ -167,10 +167,13 @@
 			stored_templates: {},
 			state_list: [],
 			city_list: [],
+			uses_postal_code: true,
 			labels: {},
 			show_login_prompt: false,
 			login_prompt_field: '',
 			checking_user_exists: false,
+			is_submitting: false,
+			checkout_successful: false,
 			logging_in: false,
 			login_error: '',
 			inline_login_password: '',
@@ -481,6 +484,7 @@
 					delete data.stored_templates;
 					delete data.state_list;
 					delete data.city_list;
+					delete data.uses_postal_code;
 					delete data.labels;
 
 					_request('wu_create_order', this.filter_for_request(data, 'wu_create_order'), function (results) {
@@ -490,6 +494,18 @@
 						that.state_list = results.data.states;
 
 						that.city_list = results.data.cities;
+
+						/*
+						 * Whether the currently selected country uses postal codes.
+						 * Drives the v-if on the billing_zip_code field so the ZIP
+						 * input is hidden for countries that don't issue postcodes
+						 * (UPU "no postcode in use" list — Angola, Hong Kong, UAE,
+						 * etc.). Falls back to true when the server omits the flag
+						 * (older addon, custom AJAX handler).
+						 */
+						that.uses_postal_code = typeof results.data.uses_postal_code === 'undefined'
+							? true
+							: !! results.data.uses_postal_code;
 
 						that.labels = results.data.labels;
 
@@ -555,6 +571,8 @@
 
 						fields.cart_type = results.data.cart_type;
 
+						const form = this.$el;
+
 						// Append the hidden fields
 						jQuery.each(Object.assign({}, fields), function (index, value) {
 
@@ -566,7 +584,7 @@
 
 							hidden.value = value;
 
-							jQuery('#wu_form').append(hidden);
+							jQuery(form).append(hidden);
 
 						});
 
@@ -599,12 +617,27 @@
 					 * username, password on step 4) from blocking submission of
 					 * earlier steps that do not include those fields.
 					 *
-					 * Falls back to all rules when step_fields is unavailable
-					 * (legacy single-step forms).
+					 * Falls back to the rendered form fields when step_fields is
+					 * unavailable or stale. This keeps multi-step guest checkouts from
+					 * validating account fields that were already submitted on a prior
+					 * step and are no longer present in the DOM.
 					 */
 					const stepFields = (typeof wu_checkout !== 'undefined' && wu_checkout.step_fields) ? wu_checkout.step_fields : null;
 					const currentStep = jQuery('input[name="checkout_step"]').val();
+					const renderedFields = [];
 					let rules = allRules;
+
+					jQuery('#wu_form').serializeArray().forEach(function (field) {
+
+						const fieldName = field.name.replace(/\[\]$/, '');
+
+						if (allRules[ fieldName ] && renderedFields.indexOf(fieldName) === -1) {
+
+							renderedFields.push(fieldName);
+
+						}
+
+					});
 
 					if (stepFields && currentStep && stepFields[ currentStep ]) {
 
@@ -612,13 +645,23 @@
 
 						rules = {};
 
-						allowedFields.forEach(function(fieldId) {
+						allowedFields.forEach(function (fieldId) {
 
 							if (allRules[ fieldId ]) {
 
 								rules[ fieldId ] = allRules[ fieldId ];
 
 							}
+
+						});
+
+					} else if (currentStep && renderedFields.length) {
+
+						rules = {};
+
+						renderedFields.forEach(function (fieldId) {
+
+							rules[ fieldId ] = allRules[ fieldId ];
 
 						});
 
@@ -847,8 +890,13 @@
 				validate_form() {
 
 					this.errors = [];
+					this.is_submitting = true;
 
-					const form_data_obj = jQuery('#wu_form').serializeArray().reduce(function (json, { name, value }) {
+					if (this.check_user_exists_debounced.cancel) {
+						this.check_user_exists_debounced.cancel();
+					}
+
+					const form_data_obj = jQuery(this.$el).serializeArray().reduce(function (json, { name, value }) {
 
 						// Get products from this
 						if (name !== 'products[]') {
@@ -880,6 +928,7 @@
 					if (client_errors.length) {
 
 						this.errors = client_errors;
+						this.is_submitting = false;
 
 						this.unblock();
 
@@ -925,6 +974,7 @@
 						if (results.success === false) {
 
 							that.errors = [].concat(that.errors, results.data);
+							that.is_submitting = false;
 
 							that.unblock();
 
@@ -933,6 +983,8 @@
 						} // end if;
 
 						if (! that.errors.length) {
+
+							that.checkout_successful = true;
 
 							that.form_success(results);
 
@@ -944,6 +996,8 @@
 
 						} else {
 
+							that.is_submitting = false;
+
 							that.unblock();
 
 						} // end if;
@@ -953,10 +1007,12 @@
 				},
 				resubmit() {
 
-					jQuery('#wu_form').get(0).submit();
+					jQuery(this.$el).get(0).submit();
 
 				},
 				handle_errors(errors) {
+
+					this.is_submitting = false;
 
 					this.unblock();
 
@@ -1031,19 +1087,24 @@
 					this.create_order();
 
 				},
-				block() {
+				block(message) {
 
 					/*
-           * Get the first bg color from a parent.
-           */
+            * Get the first bg color from a parent.
+            */
 					const bg_color = jQuery(this.$el).parents().filter(function () {
 
 						return $(this).css('backgroundColor') !== 'rgba(0, 0, 0, 0)';
 
 					}).first().css('backgroundColor');
 
+					// Default message if none provided
+					if (! message) {
+						message = '<div class="spinner is-active wu-float-none" style="float: none !important;"></div>';
+					}
+
 					jQuery(this.$el).wu_block({
-						message: '<div class="spinner is-active wu-float-none" style="float: none !important;"></div>',
+						message,
 						overlayCSS: {
 							backgroundColor: bg_color ? bg_color : '#ffffff',
 							opacity: 0.6,
@@ -1067,6 +1128,9 @@
 				unblock() {
 
 					jQuery(this.$el).wu_unblock();
+
+					// Re-enable submit buttons when unblocking (e.g., on validation errors or API failures)
+					jQuery(this.$el).find('button[type="submit"]').prop('disabled', false);
 
 				},
 				request(action, data, success_handler, error_handler) {
@@ -1126,6 +1190,14 @@
 				}, 500),
 				check_user_exists(field_type, value) {
 
+					// Ignore delayed existence checks once checkout submission starts.
+					// The email watcher is debounced, so it can otherwise run after
+					// wu_validate_form has already created the customer and show a false
+					// "customer already exists" prompt for the newly-created account.
+					if (this.is_submitting || this.checkout_successful) {
+						return;
+					}
+
 					// Don't let other field checks interfere with an active email prompt
 					if (this.show_login_prompt && this.login_prompt_field === 'email' && field_type !== 'email') {
 						return;
@@ -1151,10 +1223,14 @@
 					this.request('wu_check_user_exists', {
 						field_type,
 						value,
-						_wpnonce: jQuery('[name="_wpnonce"]').val()
+						_wpnonce: jQuery(this.$el).find('[name="_wpnonce"]').val()
 					}, function(results) {
 
 						that.checking_user_exists = false;
+
+						if (that.is_submitting || that.checkout_successful) {
+							return;
+						}
 
 						if (results.success && results.data.exists) {
 
@@ -1264,7 +1340,7 @@
 					const login_data = hooks.applyFilters('wu_inline_login_data', {
 						username_or_email,
 						password: this.inline_login_password,
-						_wpnonce: jQuery('[name="_wpnonce"]').val()
+						_wpnonce: jQuery(this.$el).find('[name="_wpnonce"]').val()
 					}, field_type);
 
 					this.request('wu_inline_login', login_data, function(results) {
@@ -1470,7 +1546,7 @@
 							const inline_login_data = hooks.applyFilters('wu_inline_login_data', {
 								username_or_email,
 								password,
-								_wpnonce: jQuery('[name="_wpnonce"]').val()
+								_wpnonce: jQuery(that.$el).find('[name="_wpnonce"]').val()
 							}, fieldType);
 
 							jQuery.ajax({
@@ -1622,7 +1698,18 @@
 
 					} // end if;
 
-					that.block();
+					// Disable all submit buttons to prevent double-clicks
+					jQuery(this).find('button[type="submit"]').prop('disabled', true);
+
+					// Show loading message with status text
+					const loadingMessage = '<div style="text-align: center;">' +
+					'<div class="spinner is-active wu-float-none" style="float: none !important; margin-bottom: 12px;"></div>' +
+					'<div style="font-size: 14px; line-height: 1.5;">' +
+					(wu_checkout.i18n.provisioning_site || 'Provisioning your site — this can take up to 60 seconds.') +
+					'</div>' +
+					'</div>';
+
+					that.block(loadingMessage);
 
 					try {
 

@@ -351,6 +351,18 @@ class Cart implements \JsonSerializable {
 		 */
 		$this->attributes = (object) $args;
 
+		$skip_initialization = apply_filters('wu_cart_skip_initialization', false, $args, $this);
+
+		if ($skip_initialization) {
+			if ($skip_initialization instanceof \WP_Error) {
+				$this->errors->merge_from($skip_initialization);
+			} elseif ( ! $this->errors->has_errors()) {
+				$this->errors->add('cart_initialization_skipped', __('This checkout is not available.', 'ultimate-multisite'));
+			}
+
+			return;
+		}
+
 		/**
 		 * Allow developers to make additional changes to
 		 * the checkout object.
@@ -854,7 +866,6 @@ class Cart implements \JsonSerializable {
 		];
 
 		if (in_array($membership->get_status(), $inactive_statuses, true)) {
-
 			$this->cart_type = 'reactivation';
 
 			/*
@@ -2241,7 +2252,6 @@ class Cart implements \JsonSerializable {
 	 * @return bool
 	 */
 	public function has_trial() {
-
 		/*
 		 * Reactivation carts never get a trial period.
 		 *

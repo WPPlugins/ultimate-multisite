@@ -352,6 +352,10 @@ class Current_Site_Element extends Base_Element {
 	 */
 	public function output($atts, $content = null) {
 
+		if (apply_filters('wu_current_site_skip_output', false, $atts, $content, $this)) {
+			return;
+		}
+
 		$this->ensure_setup();
 
 		// Return empty if no site available (e.g., during SEO processing)

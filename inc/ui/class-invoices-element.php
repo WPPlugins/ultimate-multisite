@@ -272,6 +272,10 @@ class Invoices_Element extends Base_Element {
 	 */
 	public function output($atts, $content = null) {
 
+		if (apply_filters('wu_invoices_skip_output', false, $atts, $content, $this)) {
+			return;
+		}
+
 		$this->ensure_setup();
 
 		// Return empty if no membership available (e.g., during SEO processing)

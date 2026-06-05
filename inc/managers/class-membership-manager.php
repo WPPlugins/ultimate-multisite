@@ -89,9 +89,22 @@ class Membership_Manager extends Base_Manager {
 		add_action('wu_async_membership_swap', [$this, 'async_membership_swap'], 10);
 
 		/*
-		 * Deal with pending sites creation
+		 * Deal with pending sites creation.
+		 *
+		 * `publish_pending_site` is also registered on the nopriv hook
+		 * because the loopback fast-path called by
+		 * Membership::publish_pending_site_async() uses
+		 * wp_remote_request() — which does not forward auth cookies, so
+		 * admin-ajax.php dispatches `wp_ajax_nopriv_wu_publish_pending_site`.
+		 * Without a nopriv listener the dispatch falls through to
+		 * `wp_die('0')` and admin-ajax returns HTTP 400 on every loopback,
+		 * forcing the slower Action Scheduler fallback for every site
+		 * creation. Security on the nopriv path is enforced by the HMAC
+		 * token verified in publish_pending_site(); the admin-modal
+		 * (logged-in) path keeps the nonce check.
 		 */
 		add_action('wp_ajax_wu_publish_pending_site', [$this, 'publish_pending_site']);
+		add_action('wp_ajax_nopriv_wu_publish_pending_site', [$this, 'publish_pending_site']);
 
 		add_action('wp_ajax_wu_check_pending_site_created', [$this, 'check_pending_site_created']);
 
@@ -110,7 +123,30 @@ class Membership_Manager extends Base_Manager {
 	 */
 	public function publish_pending_site(): void {
 
-		check_ajax_referer('wu_publish_pending_site');
+		// Check for HMAC token (loopback fast-path) or nonce (admin modal).
+		$wu_token   = wu_request('wu_token');
+		$wu_expires = wu_request('wu_expires');
+
+		if ($wu_token && $wu_expires) {
+			// Verify HMAC token for loopback requests.
+			$membership_id = wu_request('membership_id');
+			$expires       = (int) $wu_expires;
+
+			// Token must not be expired.
+			if ($expires < time()) {
+				wp_die('0', 400);
+			}
+
+			// Verify HMAC.
+			$expected_token = hash_hmac('sha256', $membership_id . '|' . $expires, wp_salt('auth'));
+			if (! hash_equals($expected_token, $wu_token)) {
+				wp_die('0', 400);
+			}
+		} else {
+			// Fall back to nonce check for admin modal / manual flow.
+			check_ajax_referer('wu_publish_pending_site');
+			$membership_id = wu_request('membership_id');
+		}
 
 		ignore_user_abort(true);
 
@@ -126,8 +162,6 @@ class Membership_Manager extends Base_Manager {
 		}
 		// Note: When fastcgi_finish_request is unavailable, the client will wait
 		// for the operation to complete but still receives the JSON response.
-
-		$membership_id = wu_request('membership_id');
 
 		$this->async_publish_pending_site($membership_id);
 
@@ -190,6 +224,14 @@ class Membership_Manager extends Base_Manager {
 		if ( ! $membership) {
 			return new \WP_Error('error', __('An unexpected error happened.', 'ultimate-multisite'));
 		}
+
+		/*
+		 * The async publish loopback can run in a different long-lived PHP
+		 * worker than this polling request. Clear this worker's in-process
+		 * membership meta cache before reading pending_site so stale cached
+		 * data cannot keep the thank-you page stuck after creation completes.
+		 */
+		wp_cache_delete($membership->get_id(), 'wu_membership_meta');
 
 		$pending_site = $membership->get_pending_site();
 

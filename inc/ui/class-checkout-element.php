@@ -698,6 +698,10 @@ class Checkout_Element extends Base_Element {
 	 */
 	public function output($atts, $content = null) {
 
+		if (apply_filters('wu_checkout_skip_output', false, $atts, $content, $this)) {
+			return;
+		}
+
 		if (wu_is_update_page()) {
 			$atts = [
 				'slug'          => apply_filters('wu_membership_update_form', 'wu-checkout'),

@@ -323,6 +323,10 @@ class My_Sites_Element extends Base_Element {
 	 */
 	public function output($atts, $content = null) {
 
+		if (apply_filters('wu_my_sites_skip_output', false, $atts, $content, $this)) {
+			return;
+		}
+
 		$atts['customer'] = $this->customer;
 
 		$atts['sites'] = $this->get_sites(wu_get_isset($atts, 'site_show'));

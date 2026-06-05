@@ -563,6 +563,10 @@ class Checkout {
 	 */
 	public function maybe_handle_order_submission(): void {
 
+		if (apply_filters('wu_checkout_skip_order_submission', false, $this)) {
+			return;
+		}
+
 		$this->setup_checkout();
 
 		check_ajax_referer('wu_checkout');
@@ -750,15 +754,17 @@ class Checkout {
 			$existing_customer = wu_get_current_customer();
 
 			if ($existing_customer) {
-				$active_memberships = wu_get_memberships([
-					'customer_id' => $existing_customer->get_id(),
-					'status__in'  => [
-						Membership_Status::ACTIVE,
-						Membership_Status::TRIALING,
-						Membership_Status::ON_HOLD,
-					],
-					'number'      => 1,
-				]);
+				$active_memberships = wu_get_memberships(
+					[
+						'customer_id' => $existing_customer->get_id(),
+						'status__in'  => [
+							Membership_Status::ACTIVE,
+							Membership_Status::TRIALING,
+							Membership_Status::ON_HOLD,
+						],
+						'number'      => 1,
+					]
+					);
 
 				if ( ! empty($active_memberships)) {
 					$existing_membership = reset($active_memberships);
@@ -1183,23 +1189,27 @@ class Checkout {
 					'email'              => wp_get_current_user()->user_email,
 					'email_verification' => 'verified',
 				];
-			} elseif (isset($customer_data['email']) && ($existing_wp_user = get_user_by('email', $customer_data['email']))) {
-				/*
-				 * A WP user already exists with this email.
-				 *
-				 * Only block checkout when a customer record also exists for
-				 * that user — the email is genuinely in use. If no customer
-				 * exists yet, the previous checkout attempt created the WP
-				 * user but failed before saving the customer (partial /
-				 * orphaned state). Allow the retry to proceed by passing the
-				 * existing user's ID to wu_create_customer(), which will skip
-				 * WP user creation and link the new customer to it instead.
-				 */
-				if (wu_get_customer_by_user_id($existing_wp_user->ID)) {
-					return new \WP_Error('email_exists', __('The email address you entered is already in use.', 'ultimate-multisite'));
-				}
+			} else {
+				$existing_wp_user = isset($customer_data['email']) ? get_user_by('email', $customer_data['email']) : false;
 
-				$customer_data['user_id'] = $existing_wp_user->ID;
+				if ($existing_wp_user) {
+					/*
+					 * A WP user already exists with this email.
+					 *
+					 * Only block checkout when a customer record also exists for
+					 * that user — the email is genuinely in use. If no customer
+					 * exists yet, the previous checkout attempt created the WP
+					 * user but failed before saving the customer (partial /
+					 * orphaned state). Allow the retry to proceed by passing the
+					 * existing user's ID to wu_create_customer(), which will skip
+					 * WP user creation and link the new customer to it instead.
+					 */
+					if (wu_get_customer_by_user_id($existing_wp_user->ID)) {
+						return new \WP_Error('email_exists', __('The email address you entered is already in use.', 'ultimate-multisite'));
+					}
+
+					$customer_data['user_id'] = $existing_wp_user->ID;
+				}
 			}
 
 			/*
@@ -1838,6 +1848,10 @@ class Checkout {
 	 */
 	public function create_order(): void {
 
+		if (apply_filters('wu_checkout_skip_create_order', false, $this)) {
+			return;
+		}
+
 		$this->setup_checkout();
 
 		// Set billing address to be used on the order
@@ -1876,10 +1890,11 @@ class Checkout {
 
 		wp_send_json_success(
 			[
-				'order'  => $cart->done(),
-				'states' => wu_key_map_to_array($country_data->get_states_as_options(), 'code', 'name'),
-				'cities' => wu_key_map_to_array($country_data->get_cities_as_options($state), 'code', 'name'),
-				'labels' => [
+				'order'            => $cart->done(),
+				'states'           => wu_key_map_to_array($country_data->get_states_as_options(), 'code', 'name'),
+				'cities'           => wu_key_map_to_array($country_data->get_cities_as_options($state), 'code', 'name'),
+				'uses_postal_code' => $country_data->get_uses_postal_code(),
+				'labels'           => [
 					'state_field' => $country_data->get_administrative_division_name(null, true),
 					'city_field'  => $country_data->get_municipality_name(null, true),
 				],
@@ -1897,6 +1912,10 @@ class Checkout {
 	 * @return void
 	 */
 	public function check_user_exists(): void {
+
+		if (apply_filters('wu_checkout_skip_user_exists_check', false, $this)) {
+			return;
+		}
 
 		check_ajax_referer('wu_checkout');
 
@@ -1949,6 +1968,10 @@ class Checkout {
 	 * @return void
 	 */
 	public function handle_inline_login(): void {
+
+		if (apply_filters('wu_checkout_skip_inline_login', false, $this)) {
+			return;
+		}
 
 		check_ajax_referer('wu_checkout');
 
@@ -2084,21 +2107,22 @@ class Checkout {
 			'forgot_password'      => __('Forgot password?', 'ultimate-multisite'),
 			'cancel'               => __('Cancel', 'ultimate-multisite'),
 			'email_exists'         => __('A customer with the same email address or username already exists.', 'ultimate-multisite'),
+			'provisioning_site'    => __('Provisioning your site — this can take up to 60 seconds.', 'ultimate-multisite'),
 			// Client-side validation messages (%s = field label, %d = numeric limit).
 			/* translators: %s: field label */
 			'field_required'       => __('%s is required.', 'ultimate-multisite'),
 			/* translators: %s: field label */
 			'field_invalid_email'  => __('%s must be a valid email address.', 'ultimate-multisite'),
 			/* translators: 1: field label, 2: minimum character count */
-			'field_min_length'     => __('%s must be at least %d characters.', 'ultimate-multisite'),
+			'field_min_length'     => __('%1$s must be at least %2$d characters.', 'ultimate-multisite'),
 			/* translators: 1: field label, 2: maximum character count */
-			'field_max_length'     => __('%s must not exceed %d characters.', 'ultimate-multisite'),
+			'field_max_length'     => __('%1$s must not exceed %2$d characters.', 'ultimate-multisite'),
 			/* translators: %s: field label */
 			'field_alpha_dash'     => __('%s may only contain letters, numbers, dashes, and underscores.', 'ultimate-multisite'),
 			/* translators: %s: field label */
 			'field_lowercase'      => __('%s must be lowercase.', 'ultimate-multisite'),
 			/* translators: 1: field label, 2: other field label */
-			'field_same'           => __('%s must match %s.', 'ultimate-multisite'),
+			'field_same'           => __('%1$s must match %2$s.', 'ultimate-multisite'),
 			/* translators: %s: field label */
 			'field_integer'        => __('%s must be a whole number.', 'ultimate-multisite'),
 			/* translators: %s: field label */
@@ -2300,9 +2324,23 @@ class Checkout {
 		if ($this->checkout_form) {
 			foreach ($this->checkout_form->get_steps_to_show() as $step) {
 				if ( ! empty($step['id']) && ! empty($step['fields'])) {
-					$step_fields[ $step['id'] ] = array_values(
-						array_filter(array_column($step['fields'], 'id'))
-					);
+					$field_ids = [];
+
+					foreach ($step['fields'] as $field) {
+						if ( ! empty($field['id'])) {
+							$field_ids[] = $field['id'];
+						}
+
+						if ('template_selection' === wu_get_isset($field, 'type')) {
+							$field_ids[] = 'template_id';
+						}
+
+						if ('pricing_table' === wu_get_isset($field, 'type')) {
+							$field_ids[] = 'products';
+						}
+					}
+
+					$step_fields[ $step['id'] ] = array_values(array_unique(array_filter($field_ids)));
 				}
 			}
 		}
@@ -2572,6 +2610,7 @@ class Checkout {
 		 *
 		 * First, let's set upm the general rules:
 		 */
+
 		/*
 		 * When the password field is set to auto-generate, the customer does
 		 * not submit a password value, so we must not require it.
@@ -2706,6 +2745,23 @@ class Checkout {
 			$validation_rules['billing_zip_code'] = '';
 			$validation_rules['billing_state']    = '';
 			$validation_rules['billing_city']     = '';
+		}
+
+		/*
+		 * Skip the billing_zip_code rule when the selected country does not
+		 * use postal codes. The Vue layer already removes the field from
+		 * the DOM in that case, but a defensive server-side check protects
+		 * against clients (REST, custom forms, automated tests) that bypass
+		 * the v-if hiding.
+		 */
+		$submitted_country = wu_request('billing_country');
+
+		if ($submitted_country && isset($validation_rules['billing_zip_code'])) {
+			$resolved_country = wu_get_country($submitted_country);
+
+			if ($resolved_country && ! $resolved_country->get_uses_postal_code()) {
+				$validation_rules['billing_zip_code'] = '';
+			}
 		}
 
 		/**

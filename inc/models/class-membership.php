@@ -9,6 +9,7 @@
 
 namespace WP_Ultimo\Models;
 
+use Psr\Log\LogLevel;
 use WP_Ultimo\Checkout\Cart;
 use WP_Ultimo\Database\Memberships\Membership_Status;
 use WP_Ultimo\Models\Interfaces\Billable;
@@ -1435,6 +1436,100 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	}
 
 	/**
+	 * Verify the active gateway has a usable renewal credential before this
+	 * membership is persisted with `auto_renew=1`.
+	 *
+	 * Runs only when the membership claims to auto-renew (recurring + auto_renew
+	 * + a real paid gateway). Gateway integrations answer via the
+	 * `wu_membership_has_renewal_credential` filter:
+	 *
+	 *  - `true`  → credential verified; persist unchanged.
+	 *  - `false` → no credential / known-broken signature; the membership is
+	 *              still saved but `auto_renew` is forced off and a meta flag is
+	 *              recorded so admin/support can recover the buyer before the
+	 *              renewal cron fires (otherwise renewal would silently fail
+	 *              weeks later and cancel the membership with a thin audit trail).
+	 *  - `null`  → no opinion (default); behaviour unchanged.
+	 *
+	 * Free / manual / empty-gateway memberships and non-recurring memberships
+	 * skip the check entirely.
+	 *
+	 * @since 2.5.2
+	 * @return void
+	 */
+	protected function maybe_downgrade_auto_renew_without_credential() {
+
+		if ( ! $this->should_auto_renew() || ! $this->is_recurring()) {
+			return;
+		}
+
+		$gateway = (string) $this->get_gateway();
+
+		if ('' === $gateway || 'free' === $gateway || 'manual' === $gateway) {
+			return;
+		}
+
+		/*
+		 * Already flagged on a prior save — keep auto_renew off but don't re-log
+		 * or fire the event again. Admin/buyer recovery flow clears the meta
+		 * explicitly when re-authorization succeeds.
+		 */
+		if ($this->get_meta('wu_renewal_credential_missing')) {
+			$this->set_auto_renew(false);
+
+			return;
+		}
+
+		/**
+		 * Filters whether the active gateway has a usable renewal credential
+		 * stored for this membership.
+		 *
+		 * Gateways should add a listener that returns `true` when they have
+		 * persisted a renewable token / subscription id / billing agreement,
+		 * and `false` when the checkout completed but the recurring credential
+		 * was NOT saved (e.g. PPCP intent=CAPTURE on a recurring cart with no
+		 * vault reference). Leave the default `null` to opt out.
+		 *
+		 * @since 2.5.2
+		 *
+		 * @param bool|null                    $verified   `true`, `false`, or `null` (unknown).
+		 * @param \WP_Ultimo\Models\Membership $membership The membership being saved.
+		 */
+		$verified = apply_filters('wu_membership_has_renewal_credential', null, $this);
+
+		if (false !== $verified) {
+			return;
+		}
+
+		$id                      = $this->get_id();
+		$gateway_subscription_id = (string) $this->get_gateway_subscription_id();
+
+		wu_log_add(
+			"membership-{$id}",
+			sprintf(
+				'Membership #%1$d: gateway "%2$s" reported no renewal credential at save time (gateway_subscription_id=%3$s). Forcing auto_renew=0; admin notification queued so the buyer can re-authorize before the renewal cron fires.',
+				$id,
+				$gateway,
+				'' !== $gateway_subscription_id ? $gateway_subscription_id : '(empty)'
+			),
+			LogLevel::WARNING
+		);
+
+		$this->set_auto_renew(false);
+		$this->update_meta('wu_renewal_credential_missing', gmdate('Y-m-d H:i:s'));
+
+		/**
+		 * Fires when a membership save was about to claim auto-renewal but the
+		 * gateway integration could not confirm a renewal credential.
+		 *
+		 * @since 2.5.2
+		 *
+		 * @param \WP_Ultimo\Models\Membership $membership The membership.
+		 */
+		do_action('wu_membership_renewal_credential_missing', $this);
+	}
+
+	/**
 	 * Get the discount code applied if exist.
 	 *
 	 * @since 2.0.20
@@ -2012,43 +2107,66 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			return;
 		}
 
-		// We first try to generate the site through request to start earlier as possible.
-		$rest_path = add_query_arg(
-			[
-				'action'        => 'wu_publish_pending_site',
-				'_ajax_nonce'   => wp_create_nonce('wu_publish_pending_site'),
-				'membership_id' => $this->get_id(),
-			],
-			admin_url('admin-ajax.php')
-		);
-		$headers   = array(
-			'Cache-Control' => 'no-cache',
-		);
+		/**
+		 * Filter whether pending-site publish should try the admin-ajax loopback fast-path.
+		 *
+		 * Integrations that require a specific execution context for site creation can return
+		 * false to rely solely on the Action Scheduler fallback enqueued below.
+		 *
+		 * @since 2.5.x
+		 *
+		 * @param bool       $use_loopback Whether to trigger the loopback request.
+		 * @param Membership $membership   The membership publishing its pending site.
+		 */
+		$use_loopback = (bool) apply_filters('wu_publish_pending_site_use_loopback', true, $this);
 
-		// Include Basic auth in loopback requests.
-		if ( isset($_SERVER['PHP_AUTH_USER']) && isset($_SERVER['PHP_AUTH_PW']) ) {
-			$headers['Authorization'] = 'Basic ' . base64_encode(sanitize_text_field(wp_unslash($_SERVER['PHP_AUTH_USER'])) . ':' . sanitize_text_field(wp_unslash($_SERVER['PHP_AUTH_PW']))); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
-		}
-		$request_args = [
-			'cookies'   => wp_unslash($_COOKIE), // Cookies are needed for nonce check to work.
-			'timeout'   => 10,
-			/** This filter is documented in wp-includes/class-wp-http-streams.php */
-			'sslverify' => apply_filters('https_local_ssl_verify', false),
-			'headers'   => $headers,
-		];
+		if ($use_loopback) {
+			// We first try to generate the site through request to start earlier as possible.
+			// Generate a short-lived HMAC token for the loopback request.
+			$expires   = time() + 60;
+			$token     = hash_hmac('sha256', $this->get_id() . '|' . $expires, wp_salt('auth'));
+			$rest_path = add_query_arg(
+				[
+					'action'        => 'wu_publish_pending_site',
+					'membership_id' => $this->get_id(),
+					'wu_token'      => $token,
+					'wu_expires'    => $expires,
+				],
+				admin_url('admin-ajax.php')
+			);
+			$headers   = array(
+				'Cache-Control' => 'no-cache',
+			);
 
-		if ( ! function_exists('fastcgi_finish_request')) {
-			// We do not have fastcgi but can make the request continue without listening with blocking = false.
-			$request_args['blocking'] = false;
-		}
-		$result = wp_remote_request(
-			$rest_path,
-			$request_args
-		);
+			$request_args = [
+				'timeout'   => 10,
+				/** This filter is documented in wp-includes/class-wp-http-streams.php */
+				'sslverify' => apply_filters('https_local_ssl_verify', false),
+				'headers'   => $headers,
+			];
 
-		if (is_wp_error($result)) {
-			// translators: %s full error message.
-			wu_log_add("membership-{$this->get_id()}", sprintf(__('Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s', 'ultimate-multisite'), $result->get_error_message()));
+			if ( ! function_exists('fastcgi_finish_request')) {
+				// We do not have fastcgi but can make the request continue without listening with blocking = false.
+				$request_args['blocking'] = false;
+			}
+			$result = wp_remote_request(
+				$rest_path,
+				$request_args
+			);
+
+			if (is_wp_error($result)) {
+				// translators: %s full error message.
+				wu_log_add("membership-{$this->get_id()}", sprintf(__('Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s', 'ultimate-multisite'), $result->get_error_message()));
+			} else {
+				$code = (int) wp_remote_retrieve_response_code($result);
+				if ($code < 200 || $code >= 300) {
+					wu_log_add(
+						"membership-{$this->get_id()}",
+						// translators: %d HTTP status code.
+						sprintf(__('Loopback fast-path returned HTTP %d — falling back to Action Scheduler.', 'ultimate-multisite'), $code)
+					);
+				}
+			}
 		}
 
 		wu_enqueue_async_action('wu_async_publish_pending_site', ['membership_id' => $this->get_id()], 'membership');
@@ -2061,6 +2179,9 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	 * @return true|\WP_Error
 	 */
 	public function publish_pending_site() {
+
+		$profile_total = microtime(true);
+
 		/*
 		 * Trigger event before the publication of a site.
 		 */
@@ -2075,7 +2196,41 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		$is_publishing = $pending_site->is_publishing();
 
 		if ($is_publishing) {
-			return true;
+			/*
+			 * If is_publishing has been true for longer than the stale
+			 * timeout (default 5 minutes), the PHP process that set the
+			 * flag is presumed dead (OOM, max_execution_time, fatal,
+			 * server restart). The poller resets the flag in that case,
+			 * but if a competing call (e.g. a duplicate checkout order)
+			 * lands here while the flag is still set we would otherwise
+			 * silently bail and the "Creating your site" overlay would
+			 * hang until the next Action Scheduler retry — which often
+			 * never fires because the duplicate caller never reschedules.
+			 *
+			 * Detect the stale flag here and fall through to the publish
+			 * path so the second caller can finish the job the first
+			 * caller never completed. Site::is_publishing_stale() was
+			 * added in 2.5.3; method_exists() keeps this safe for any
+			 * pre-2.5.3 serialized Site objects deserialized from meta.
+			 *
+			 * @since 2.5.4
+			 */
+			$is_stale = method_exists($pending_site, 'is_publishing_stale')
+				? $pending_site->is_publishing_stale()
+				: false;
+
+			if ( ! $is_stale) {
+				return true;
+			}
+
+			wu_log_add(
+				"membership-{$this->get_id()}",
+				sprintf(
+					// translators: %d: membership ID.
+					__('Detected stale is_publishing flag on pending site for membership %d during publish_pending_site(); the previous publish attempt appears to have been killed before completing. Proceeding with retry.', 'ultimate-multisite'),
+					$this->get_id()
+				)
+			);
 		}
 
 		$pending_site->set_publishing(true);
@@ -2102,7 +2257,20 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		}
 
 		try {
-			$saved = $pending_site->save();
+			$profile_stage = microtime(true);
+			$saved         = $pending_site->save();
+
+			if ( ! is_wp_error($saved) && is_numeric($saved) && class_exists('\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider')) {
+				\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider::profile_stage(
+					(int) $saved,
+					'um_membership.publish_pending_site_save',
+					microtime(true) - $profile_stage,
+					array(
+						'ok'            => true,
+						'membership_id' => (int) $this->get_id(),
+					)
+				);
+			}
 		} catch (\Throwable $e) {
 			/*
 			 * Reset is_publishing when Site::save() or a downstream hook throws,
@@ -2143,12 +2311,37 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			return $saved;
 		}
 
+		$profile_stage = microtime(true);
 		$this->delete_pending_site();
+		if (is_numeric($saved) && class_exists('\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider')) {
+			\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider::profile_stage(
+				(int) $saved,
+				'um_membership.delete_pending_site',
+				microtime(true) - $profile_stage,
+				array('membership_id' => (int) $this->get_id())
+			);
+		}
 
 		/*
 		 * Trigger event that marks the publication of a site.
 		 */
+		$profile_stage = microtime(true);
 		do_action('wu_pending_site_published', $pending_site, $this);
+		if (is_numeric($saved) && class_exists('\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider')) {
+			\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider::profile_stage(
+				(int) $saved,
+				'um_membership.pending_site_published_hooks',
+				microtime(true) - $profile_stage,
+				array('membership_id' => (int) $this->get_id())
+			);
+
+			\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider::profile_stage(
+				(int) $saved,
+				'um_membership.publish_pending_site_total',
+				microtime(true) - $profile_total,
+				array('membership_id' => (int) $this->get_id())
+			);
+		}
 
 		return true;
 	}
@@ -2156,12 +2349,21 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	/**
 	 * Removes a pending site of a membership.
 	 *
+	 * Explicitly clears the membership meta cache after the delete attempt so
+	 * cross-process pending-site pollers cannot keep reading a stale
+	 * `pending_site` value from persistent object cache when the meta row was
+	 * already removed by another worker.
+	 *
 	 * @since 2.0.0
 	 * @return bool
 	 */
 	public function delete_pending_site() {
 
-		return $this->delete_meta('pending_site');
+		$result = $this->delete_meta(self::META_PENDING_SITE);
+
+		wp_cache_delete($this->get_id(), 'wu_membership_meta');
+
+		return $result;
 	}
 
 	/**
@@ -2321,6 +2523,51 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			 * @since 2.0.0
 			 */
 			$expiration = apply_filters('wu_membership_renewal_expiration_date', $expiration, $plan, $this->get_id(), $this);
+		} elseif ($this->is_recurring() && ! $this->is_free()) {
+			/*
+			 * Defensive guard against a non-advancing expiration on a recurring
+			 * renewal.
+			 *
+			 * Callers (e.g. payment gateway integrations) may pass an explicit
+			 * $expiration derived from a subscription's "next payment" date. If
+			 * that source date has not been advanced yet at the time renew() is
+			 * called, the passed expiration can be equal to or earlier than the
+			 * membership's current expiration. Accepting it verbatim "renews" the
+			 * membership to an already-due date, so it expires immediately even
+			 * though a payment just succeeded.
+			 *
+			 * When the passed expiration does not move the current expiration
+			 * forward, fall back to the plan-derived expiration so a paid renewal
+			 * always extends access. Non-recurring/free memberships and explicit
+			 * future dates are left untouched.
+			 *
+			 * @since 2.5.1
+			 */
+			$current_expiration = $this->get_date_expiration();
+
+			if ( ! empty($current_expiration) && '0000-00-00 00:00:00' !== $current_expiration) {
+				$passed_ts  = strtotime($expiration);
+				$current_ts = strtotime($current_expiration);
+
+				if ($passed_ts && $current_ts && $passed_ts <= $current_ts) {
+					$fallback = $this->calculate_expiration(! $this->is_recurring());
+
+					if ($fallback && strtotime($fallback) > $current_ts) {
+						wu_log_add(
+							"membership-{$id}",
+							sprintf(
+								'Renewal received a non-advancing expiration (%s <= current %s) for membership #%d; using plan-derived expiration %s instead.',
+								$expiration,
+								$current_expiration,
+								$id,
+								$fallback
+							)
+						);
+
+						$expiration = $fallback;
+					}
+				}
+			}
 		}
 
 		/**
@@ -2628,7 +2875,7 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		$keys_to_compare = ['gateway', 'gateway_subscription_id'];
 
 		foreach ($keys_to_compare as $key) {
-			$current_value  = $key === 'gateway' ? $this->get_gateway() : $this->get_gateway_subscription_id();
+			$current_value  = 'gateway' === $key ? $this->get_gateway() : $this->get_gateway_subscription_id();
 			$snapshot_value = $this->gateway_info[ $key ] ?? null;
 
 			if ($current_value !== $snapshot_value) {
@@ -2762,6 +3009,8 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 				}
 			}
 		}
+
+		$this->maybe_downgrade_auto_renew_without_credential();
 
 		return parent::save();
 	}

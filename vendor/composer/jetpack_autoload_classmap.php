@@ -1601,62 +1601,6 @@ return array(
 		'version' => '2.12.0.0',
 		'path'    => $vendorDir . '/ifsnop/mysqldump-php/src/Ifsnop/Mysqldump/Mysqldump.php'
 	),
-	'Jasny\\Immutable\\NoDynamicProperties' => array(
-		'version' => '2.1.0.0',
-		'path'    => $vendorDir . '/jasny/immutable/src/NoDynamicProperties.php'
-	),
-	'Jasny\\Immutable\\With' => array(
-		'version' => '2.1.0.0',
-		'path'    => $vendorDir . '/jasny/immutable/src/With.php'
-	),
-	'Jasny\\SSO\\Broker\\Broker' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Broker/Broker.php'
-	),
-	'Jasny\\SSO\\Broker\\Cookies' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Broker/Cookies.php'
-	),
-	'Jasny\\SSO\\Broker\\Curl' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Broker/Curl.php'
-	),
-	'Jasny\\SSO\\Broker\\NotAttachedException' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Broker/NotAttachedException.php'
-	),
-	'Jasny\\SSO\\Broker\\RequestException' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Broker/RequestException.php'
-	),
-	'Jasny\\SSO\\Broker\\Session' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Broker/Session.php'
-	),
-	'Jasny\\SSO\\Server\\BrokerException' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Server/BrokerException.php'
-	),
-	'Jasny\\SSO\\Server\\ExceptionInterface' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Server/ExceptionInterface.php'
-	),
-	'Jasny\\SSO\\Server\\GlobalSession' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Server/GlobalSession.php'
-	),
-	'Jasny\\SSO\\Server\\Server' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Server/Server.php'
-	),
-	'Jasny\\SSO\\Server\\ServerException' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Server/ServerException.php'
-	),
-	'Jasny\\SSO\\Server\\SessionInterface' => array(
-		'version' => '0.4.2.0',
-		'path'    => $vendorDir . '/jasny/sso/src/Server/SessionInterface.php'
-	),
 	'Kelunik\\Certificate\\Certificate' => array(
 		'version' => '1.1.3.0',
 		'path'    => $vendorDir . '/kelunik/certificate/src/Certificate.php'
@@ -3676,18 +3620,6 @@ return array(
 	'Psr\\Log\\Test\\TestLogger' => array(
 		'version' => '1.1.4.0',
 		'path'    => $vendorDir . '/psr/log/Psr/Log/Test/TestLogger.php'
-	),
-	'Psr\\SimpleCache\\CacheException' => array(
-		'version' => '1.0.1.0',
-		'path'    => $vendorDir . '/psr/simple-cache/src/CacheException.php'
-	),
-	'Psr\\SimpleCache\\CacheInterface' => array(
-		'version' => '1.0.1.0',
-		'path'    => $vendorDir . '/psr/simple-cache/src/CacheInterface.php'
-	),
-	'Psr\\SimpleCache\\InvalidArgumentException' => array(
-		'version' => '1.0.1.0',
-		'path'    => $vendorDir . '/psr/simple-cache/src/InvalidArgumentException.php'
 	),
 	'Rakit\\Validation\\Attribute' => array(
 		'version' => 'dev-master',
@@ -8129,6 +8061,58 @@ return array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/sso/exception/class-sso-session-exception.php'
 	),
+	'WP_Ultimo\\SSO\\Jasny\\Broker\\Broker' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Broker/Broker.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Broker\\Cookies' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Broker/Cookies.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Broker\\Curl' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Broker/Curl.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Broker\\NotAttachedException' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Broker/NotAttachedException.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Broker\\RequestException' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Broker/RequestException.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Broker\\Session' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Broker/Session.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Server\\BrokerException' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Server/BrokerException.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Server\\ExceptionInterface' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Server/ExceptionInterface.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Server\\GlobalSession' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Server/GlobalSession.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Server\\Server' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Server/Server.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Server\\ServerException' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Server/ServerException.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\Server\\SessionInterface' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/Server/SessionInterface.php'
+	),
+	'WP_Ultimo\\SSO\\Jasny\\With' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/sso/jasny/With.php'
+	),
 	'WP_Ultimo\\SSO\\Magic_Link' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/sso/class-magic-link.php'
@@ -8148,10 +8132,6 @@ return array(
 	'WP_Ultimo\\SSO\\SSO_Session_Handler' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/sso/class-sso-session-handler.php'
-	),
-	'WP_Ultimo\\SSO\\WordPress_Simple_Cache' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/sso/class-wordpress-simple-cache.php'
 	),
 	'WP_Ultimo\\Scripts' => array(
 		'version' => '2.5.0.0',

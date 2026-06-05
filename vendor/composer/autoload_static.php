@@ -75,7 +75,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         ),
         'P' =>
         array (
-            'Psr\\SimpleCache\\' => 16,
             'Psr\\Log\\' => 8,
             'Psr\\Http\\Message\\' => 17,
             'Psr\\Http\\Client\\' => 16,
@@ -103,11 +102,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'K' =>
         array (
             'Kelunik\\Certificate\\' => 20,
-        ),
-        'J' =>
-        array (
-            'Jasny\\SSO\\' => 10,
-            'Jasny\\Immutable\\' => 16,
         ),
         'I' =>
         array (
@@ -227,10 +221,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         array (
             0 => __DIR__ . '/..' . '/rakit/validation/src',
         ),
-        'Psr\\SimpleCache\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/psr/simple-cache/src',
-        ),
         'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
@@ -293,14 +283,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Kelunik\\Certificate\\' =>
         array (
             0 => __DIR__ . '/..' . '/kelunik/certificate/src',
-        ),
-        'Jasny\\SSO\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/jasny/sso/src',
-        ),
-        'Jasny\\Immutable\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/jasny/immutable/src',
         ),
         'Ifsnop\\' =>
         array (
@@ -786,20 +768,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'GuzzleHttp\\TransferStats' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/TransferStats.php',
         'GuzzleHttp\\Utils' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Utils.php',
         'Ifsnop\\Mysqldump\\Mysqldump' => __DIR__ . '/..' . '/ifsnop/mysqldump-php/src/Ifsnop/Mysqldump/Mysqldump.php',
-        'Jasny\\Immutable\\NoDynamicProperties' => __DIR__ . '/..' . '/jasny/immutable/src/NoDynamicProperties.php',
-        'Jasny\\Immutable\\With' => __DIR__ . '/..' . '/jasny/immutable/src/With.php',
-        'Jasny\\SSO\\Broker\\Broker' => __DIR__ . '/..' . '/jasny/sso/src/Broker/Broker.php',
-        'Jasny\\SSO\\Broker\\Cookies' => __DIR__ . '/..' . '/jasny/sso/src/Broker/Cookies.php',
-        'Jasny\\SSO\\Broker\\Curl' => __DIR__ . '/..' . '/jasny/sso/src/Broker/Curl.php',
-        'Jasny\\SSO\\Broker\\NotAttachedException' => __DIR__ . '/..' . '/jasny/sso/src/Broker/NotAttachedException.php',
-        'Jasny\\SSO\\Broker\\RequestException' => __DIR__ . '/..' . '/jasny/sso/src/Broker/RequestException.php',
-        'Jasny\\SSO\\Broker\\Session' => __DIR__ . '/..' . '/jasny/sso/src/Broker/Session.php',
-        'Jasny\\SSO\\Server\\BrokerException' => __DIR__ . '/..' . '/jasny/sso/src/Server/BrokerException.php',
-        'Jasny\\SSO\\Server\\ExceptionInterface' => __DIR__ . '/..' . '/jasny/sso/src/Server/ExceptionInterface.php',
-        'Jasny\\SSO\\Server\\GlobalSession' => __DIR__ . '/..' . '/jasny/sso/src/Server/GlobalSession.php',
-        'Jasny\\SSO\\Server\\Server' => __DIR__ . '/..' . '/jasny/sso/src/Server/Server.php',
-        'Jasny\\SSO\\Server\\ServerException' => __DIR__ . '/..' . '/jasny/sso/src/Server/ServerException.php',
-        'Jasny\\SSO\\Server\\SessionInterface' => __DIR__ . '/..' . '/jasny/sso/src/Server/SessionInterface.php',
         'Kelunik\\Certificate\\Certificate' => __DIR__ . '/..' . '/kelunik/certificate/src/Certificate.php',
         'Kelunik\\Certificate\\FieldNotSupportedException' => __DIR__ . '/..' . '/kelunik/certificate/src/FieldNotSupportedException.php',
         'Kelunik\\Certificate\\InvalidCertificateException' => __DIR__ . '/..' . '/kelunik/certificate/src/InvalidCertificateException.php',
@@ -1299,9 +1267,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Psr\\Log\\Test\\DummyTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/DummyTest.php',
         'Psr\\Log\\Test\\LoggerInterfaceTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/LoggerInterfaceTest.php',
         'Psr\\Log\\Test\\TestLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/TestLogger.php',
-        'Psr\\SimpleCache\\CacheException' => __DIR__ . '/..' . '/psr/simple-cache/src/CacheException.php',
-        'Psr\\SimpleCache\\CacheInterface' => __DIR__ . '/..' . '/psr/simple-cache/src/CacheInterface.php',
-        'Psr\\SimpleCache\\InvalidArgumentException' => __DIR__ . '/..' . '/psr/simple-cache/src/InvalidArgumentException.php',
         'Rakit\\Validation\\Attribute' => __DIR__ . '/..' . '/rakit/validation/src/Attribute.php',
         'Rakit\\Validation\\ErrorBag' => __DIR__ . '/..' . '/rakit/validation/src/ErrorBag.php',
         'Rakit\\Validation\\Helper' => __DIR__ . '/..' . '/rakit/validation/src/Helper.php',
@@ -2398,12 +2363,24 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\SSO\\Admin_Bar_Magic_Links' => __DIR__ . '/../..' . '/inc/sso/class-admin-bar-magic-links.php',
         'WP_Ultimo\\SSO\\Exception\\SSO_Exception' => __DIR__ . '/../..' . '/inc/sso/exception/class-sso-exception.php',
         'WP_Ultimo\\SSO\\Exception\\SSO_Session_Exception' => __DIR__ . '/../..' . '/inc/sso/exception/class-sso-session-exception.php',
+        'WP_Ultimo\\SSO\\Jasny\\Broker\\Broker' => __DIR__ . '/../..' . '/inc/sso/jasny/Broker/Broker.php',
+        'WP_Ultimo\\SSO\\Jasny\\Broker\\Cookies' => __DIR__ . '/../..' . '/inc/sso/jasny/Broker/Cookies.php',
+        'WP_Ultimo\\SSO\\Jasny\\Broker\\Curl' => __DIR__ . '/../..' . '/inc/sso/jasny/Broker/Curl.php',
+        'WP_Ultimo\\SSO\\Jasny\\Broker\\NotAttachedException' => __DIR__ . '/../..' . '/inc/sso/jasny/Broker/NotAttachedException.php',
+        'WP_Ultimo\\SSO\\Jasny\\Broker\\RequestException' => __DIR__ . '/../..' . '/inc/sso/jasny/Broker/RequestException.php',
+        'WP_Ultimo\\SSO\\Jasny\\Broker\\Session' => __DIR__ . '/../..' . '/inc/sso/jasny/Broker/Session.php',
+        'WP_Ultimo\\SSO\\Jasny\\Server\\BrokerException' => __DIR__ . '/../..' . '/inc/sso/jasny/Server/BrokerException.php',
+        'WP_Ultimo\\SSO\\Jasny\\Server\\ExceptionInterface' => __DIR__ . '/../..' . '/inc/sso/jasny/Server/ExceptionInterface.php',
+        'WP_Ultimo\\SSO\\Jasny\\Server\\GlobalSession' => __DIR__ . '/../..' . '/inc/sso/jasny/Server/GlobalSession.php',
+        'WP_Ultimo\\SSO\\Jasny\\Server\\Server' => __DIR__ . '/../..' . '/inc/sso/jasny/Server/Server.php',
+        'WP_Ultimo\\SSO\\Jasny\\Server\\ServerException' => __DIR__ . '/../..' . '/inc/sso/jasny/Server/ServerException.php',
+        'WP_Ultimo\\SSO\\Jasny\\Server\\SessionInterface' => __DIR__ . '/../..' . '/inc/sso/jasny/Server/SessionInterface.php',
+        'WP_Ultimo\\SSO\\Jasny\\With' => __DIR__ . '/../..' . '/inc/sso/jasny/With.php',
         'WP_Ultimo\\SSO\\Magic_Link' => __DIR__ . '/../..' . '/inc/sso/class-magic-link.php',
         'WP_Ultimo\\SSO\\Nav_Menu_Subsite_Links' => __DIR__ . '/../..' . '/inc/sso/class-nav-menu-subsite-links.php',
         'WP_Ultimo\\SSO\\SSO' => __DIR__ . '/../..' . '/inc/sso/class-sso.php',
         'WP_Ultimo\\SSO\\SSO_Broker' => __DIR__ . '/../..' . '/inc/sso/class-sso-broker.php',
         'WP_Ultimo\\SSO\\SSO_Session_Handler' => __DIR__ . '/../..' . '/inc/sso/class-sso-session-handler.php',
-        'WP_Ultimo\\SSO\\WordPress_Simple_Cache' => __DIR__ . '/../..' . '/inc/sso/class-wordpress-simple-cache.php',
         'WP_Ultimo\\Scripts' => __DIR__ . '/../..' . '/inc/class-scripts.php',
         'WP_Ultimo\\Session_Cookie' => __DIR__ . '/../..' . '/inc/class-session-cookie.php',
         'WP_Ultimo\\Settings' => __DIR__ . '/../..' . '/inc/class-settings.php',

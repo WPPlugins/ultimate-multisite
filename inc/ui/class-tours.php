@@ -67,6 +67,130 @@ class Tours {
 	}
 
 	/**
+	 * Returns the user meta key used to record a finished tour.
+	 *
+	 * We persist the finished flag in user meta (not just the WordPress
+	 * `wp-settings-*` cookie) because `set_user_setting()` / `wp_set_all_user_settings()`
+	 * only update the user-settings cookie on regular admin page requests via
+	 * `wp_user_settings()` — they do NOT set the cookie during AJAX. When the
+	 * tour dismissal arrives as an AJAX `wu_mark_tour_as_finished` call, the
+	 * browser is never sent a `Set-Cookie` header, so the next page request
+	 * sees a stale or missing `wp-settings-{uid}` cookie and `get_user_setting()`
+	 * returns `false`, re-showing the tour. Storing the flag in user meta gives
+	 * us a cookie-independent source of truth that AJAX writes can persist
+	 * immediately and any subsequent request can read.
+	 *
+	 * @since 2.5.2
+	 *
+	 * @param string $id The tour ID.
+	 * @return string The user meta key.
+	 */
+	protected function get_meta_key($id) {
+
+		return 'wu_tour_finished_' . str_replace('-', '_', $id);
+	}
+
+	/**
+	 * Returns legacy user-settings keys that may hold a finished tour flag.
+	 *
+	 * Older tour persistence used WordPress user settings directly. Depending
+	 * on the WordPress version and whether the value travelled through the
+	 * wp-settings-* cookie sanitizer, hyphenated tour IDs may have been stored
+	 * either with underscores or with hyphens stripped entirely. Check both
+	 * shapes so users who already dismissed those tours do not see them again.
+	 *
+	 * @since 2.5.2
+	 *
+	 * @param string $id The tour ID.
+	 * @return array
+	 */
+	protected function get_legacy_setting_keys($id) {
+
+		return array_values(
+			array_unique(
+				[
+					$this->get_setting_key($id),
+					'wu_tour_' . preg_replace('/[^A-Za-z0-9_]/', '', $id),
+				]
+			)
+		);
+	}
+
+	/**
+	 * Whether a legacy user-settings value marks the tour as finished.
+	 *
+	 * @since 2.5.2
+	 *
+	 * @param string $id      The tour ID.
+	 * @param int    $user_id User ID.
+	 * @return bool
+	 */
+	protected function is_legacy_tour_finished($id, $user_id) {
+
+		if (get_current_user_id() === (int) $user_id) {
+			foreach ($this->get_legacy_setting_keys($id) as $setting_key) {
+				if (get_user_setting($setting_key, false)) {
+					return true;
+				}
+			}
+		}
+
+		$stored_settings = get_user_option('user-settings', $user_id);
+
+		if ( ! is_string($stored_settings) || '' === $stored_settings) {
+			return false;
+		}
+
+		$parsed_settings = [];
+
+		parse_str($stored_settings, $parsed_settings);
+
+		foreach ($this->get_legacy_setting_keys($id) as $setting_key) {
+			if ( ! empty($parsed_settings[ $setting_key ])) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether the tour has been finished for the current user.
+	 *
+	 * Checks user meta first (the authoritative cookie-independent flag) and
+	 * falls back to the legacy `get_user_setting()` lookup for users who
+	 * dismissed a tour before the meta-based persistence was introduced.
+	 *
+	 * @since 2.5.2
+	 *
+	 * @param string $id The tour ID.
+	 * @param int    $user_id Optional. Defaults to the current user.
+	 * @return bool
+	 */
+	protected function is_tour_finished($id, $user_id = 0) {
+
+		$user_id = $user_id ? (int) $user_id : get_current_user_id();
+
+		if ( ! $user_id) {
+			return false;
+		}
+
+		$meta_value = get_user_meta($user_id, $this->get_meta_key($id), true);
+
+		if ($meta_value) {
+			return true;
+		}
+
+		$legacy_finished = $this->is_legacy_tour_finished($id, $user_id);
+
+		if ($legacy_finished) {
+			update_user_meta($user_id, $this->get_meta_key($id), 1);
+		}
+
+		return $legacy_finished;
+	}
+
+	/**
 	 * Mark the tour as finished for a particular user.
 	 *
 	 * @since 2.0.0
@@ -79,6 +203,22 @@ class Tours {
 		$id = wu_request('tour_id');
 
 		if ($id) {
+			$user_id = get_current_user_id();
+
+			if ($user_id) {
+				/*
+				 * Persist the flag in user meta so the next request can read it
+				 * regardless of the wp-settings-* cookie state. AJAX requests do
+				 * not pass through wp_user_settings() (which is what normally
+				 * syncs the cookie from user meta), so writing only to
+				 * set_user_setting() / wp_set_all_user_settings() would leave the
+				 * browser cookie stale and the tour would re-appear on the next
+				 * page load.
+				 */
+				update_user_meta($user_id, $this->get_meta_key($id), 1);
+			}
+
+			// Keep the legacy user-settings write for backward compatibility.
 			set_user_setting($this->get_setting_key($id), true);
 			if (\function_exists('save_user_settings')) {
 				\save_user_settings();
@@ -191,9 +331,9 @@ class Tours {
 					return;
 				}
 
-				$finished = (bool) get_user_setting($this->get_setting_key($id), false);
+				$pre_filter_finished = $this->is_tour_finished($id);
 
-				$finished = apply_filters('wu_tour_finished', $finished, $id, get_current_user_id());
+				$finished = apply_filters('wu_tour_finished', $pre_filter_finished, $id, get_current_user_id());
 
 				if ( ! $finished || ! $once) {
 					foreach ($steps as &$step) {
@@ -203,6 +343,26 @@ class Tours {
 					}
 
 					$this->tours[ $id ] = $steps;
+
+					/*
+					 * Persist the finished flag as soon as the tour is queued for
+					 * display. Previously the flag was only written when the user
+					 * clicked through to the last step (Shepherd's complete / cancel
+					 * events). Users who simply navigate away — or refresh the page —
+					 * before completing the walkthrough would see the same tour on
+					 * every page load. Marking the tour finished here ensures the
+					 * one-shot semantics hold even when the user does not explicitly
+					 * close the modal. The Shepherd event handlers in tours.js still
+					 * fire markTourFinished for completeness (the operation is
+					 * idempotent).
+					 */
+					if (true === $once && false === $pre_filter_finished && false === $finished) {
+						$user_id = get_current_user_id();
+
+						if ($user_id) {
+							update_user_meta($user_id, $this->get_meta_key($id), 1);
+						}
+					}
 				}
 			}
 		);

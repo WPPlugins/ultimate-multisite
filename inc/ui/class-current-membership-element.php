@@ -300,6 +300,10 @@ class Current_Membership_Element extends Base_Element {
 	 */
 	public function output($atts, $content = null) {
 
+		if (apply_filters('wu_current_membership_skip_output', false, $atts, $content, $this)) {
+			return;
+		}
+
 		$atts['membership'] = $this->membership;
 		$atts['plan']       = $this->plan;
 		$atts['element']    = $this;

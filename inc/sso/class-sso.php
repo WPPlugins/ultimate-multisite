@@ -19,14 +19,13 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use WP_Ultimo\Helpers\Hash;
-use Jasny\SSO\Server\Server;
-use Jasny\SSO\Server\ServerException;
-use Jasny\SSO\Server\BrokerException;
-use Jasny\SSO\Broker\NotAttachedException;
+use WP_Ultimo\SSO\Jasny\Server\Server;
+use WP_Ultimo\SSO\Jasny\Server\ServerException;
+use WP_Ultimo\SSO\Jasny\Server\BrokerException;
+use WP_Ultimo\SSO\Jasny\Broker\NotAttachedException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use WP_Ultimo\SSO\Exception\SSO_Exception;
 use WP_Ultimo\SSO\Exception\SSO_Session_Exception;
-use WP_Ultimo\SSO\WordPress_Simple_Cache;
 
 defined('ABSPATH') || exit;
 
@@ -40,14 +39,6 @@ class SSO {
 	use \WP_Ultimo\Traits\Singleton;
 
 	const LOG_FILE_NAME = 'sso';
-
-	/**
-	 * The cache system for sessions.
-	 *
-	 * @since 2.0.11
-	 * @var \Psr\SimpleCache\CacheInterface
-	 */
-	protected $cache;
 
 	/**
 	 * The logger class to be used.
@@ -244,6 +235,14 @@ class SSO {
 		add_action('wu_sso_handle_sso_grant', [$this, 'handle_server']);
 
 		add_action('wu_sso_handle_sso', [$this, 'handle_broker'], 20);
+
+		add_action('wu_sso_handle_sso_logout_grant', [$this, 'handle_server_logout']);
+
+		add_action('wu_sso_handle_sso_logout', [$this, 'handle_broker_logout']);
+
+		add_filter('logout_redirect', [$this, 'handle_logout_redirect'], 10, 3);
+
+		add_action('wp_login', [$this, 'clear_sso_denied_cookie'], 10, 0);
 
 		add_filter('allowed_http_origins', [$this, 'add_additional_origins']);
 
@@ -447,7 +446,7 @@ class SSO {
 		$threshold = (int) apply_filters('wu_sso_redirect_loop_threshold', 3);
 		$window    = (int) apply_filters('wu_sso_redirect_loop_window', 120);
 
-		if ($threshold < 1 || $window < 1) {
+		if ($threshold < 1 || $window < 1 || ! $this->is_sso_loop_request()) {
 			return false;
 		}
 
@@ -476,6 +475,34 @@ class SSO {
 	}
 
 	/**
+	 * Check if the current request looks like an SSO loop hop.
+	 *
+	 * Plain logged-out visits to protected URLs can call auth_redirect()
+	 * repeatedly without ever entering the SSO flow. Only requests carrying an
+	 * SSO fingerprint should consume the redirect-loop budget.
+	 *
+	 * @since 2.0.11
+	 * @return bool True when the request carries an SSO fingerprint.
+	 */
+	private function is_sso_loop_request(): bool {
+
+		if ($this->input('wu_sso_token') || 'login' === $this->input('sso') || $this->input('return_url') || $this->input('_jsonp')) {
+			return true;
+		}
+
+		$referer = wp_get_referer();
+
+		if ( ! $referer) {
+			return false;
+		}
+
+		$referer_path = (string) wp_parse_url($referer, PHP_URL_PATH);
+		$sso_path     = '/' . ltrim($this->get_url_path(), '/');
+
+		return 0 === strpos($referer_path, $sso_path);
+	}
+
+	/**
 	 * Listens for SSO requests and route them to the correct handler.
 	 *
 	 * @since 2.0.11
@@ -496,6 +523,8 @@ class SSO {
 		status_header(200);
 
 		$return_type = wp_is_jsonp_request() ? 'jsonp' : 'redirect';
+
+		$action = (string) preg_replace('/-grant\/?$/', '', $action);
 
 		$action = str_replace($this->get_url_path(), 'sso', $action);
 
@@ -557,9 +586,41 @@ class SSO {
 			exit;
 		}
 
-		// Get the return URL (subsite) to redirect to after login.
-		// Just let WordPress show the login page - don't exit.
-		// The login form will have redirect_to parameter.
+		/*
+		 * Not logged in on the main site. Anonymous visitors must not
+		 * be forced through wp-login.php — the broker page they came
+		 * from may be intentionally anonymous (free-checkout, landing
+		 * pages, public marketing pages, etc.). The earlier "Just let
+		 * WordPress show the login page - don't exit" comment that used
+		 * to live here predated the must-redirect flow #1309 enabled
+		 * and was incorrect: /sso-grant is not wp-login.php, so falling
+		 * through has WordPress render its 404 template instead.
+		 *
+		 * Re-use the existing denial-signalling pattern already
+		 * implemented in handle_broker() (see the `'invalid' ===
+		 * $verify_code` branch a few hundred lines below): redirect
+		 * back to the broker's /sso URL with sso_verify=invalid
+		 * appended. handle_broker() recognises the signal, sets
+		 * wu_sso_denied=1 on the broker domain for 5 minutes, and
+		 * redirects the user to their original return_url. sso.js
+		 * then sees the cookie (assets/js/sso.js:22) and skips the
+		 * JSONP probe entirely, so the user browses anonymously
+		 * without further SSO disruption.
+		 *
+		 * If the broker URL is missing (malformed grant request) we
+		 * just exit; the request was malformed so an empty response
+		 * is preferable to either a 404 or a forced login.
+		 */
+		$broker_url = $this->input('return_url', '');
+
+		if (empty($broker_url)) {
+			exit;
+		}
+
+		$denial_url = add_query_arg('sso_verify', 'invalid', $broker_url);
+
+		wp_safe_redirect($denial_url, 302, 'WP-Ultimo-SSO');
+		exit;
 	}
 
 	/**
@@ -602,6 +663,318 @@ class SSO {
 
 		wp_safe_redirect($url, 302, 'WP-Ultimo-SSO');
 		exit;
+	}
+
+	/**
+	 * Add a broker logout token to customer-site logout redirects.
+	 *
+	 * Customer-site logouts must also clear the main SSO server session. We keep
+	 * the browser on the customer site, add a short-lived logout token to the
+	 * redirect URL, and let the logged-out page call the main-site SSO logout
+	 * endpoint in the background.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string   $redirect_to The requested logout redirect URL.
+	 * @param string   $requested_redirect_to The raw requested redirect URL.
+	 * @param \WP_User $user The user being logged out.
+	 * @return string
+	 */
+	public function handle_logout_redirect($redirect_to, $requested_redirect_to, $user) {
+
+		if (is_main_site() || ! $user instanceof \WP_User || empty($user->ID)) {
+			return $redirect_to;
+		}
+
+		$this->set_sso_denied_cookie();
+
+		if (empty($redirect_to) || $this->is_admin_redirect_url($redirect_to)) {
+			$redirect_to = home_url('/');
+		}
+
+		return add_query_arg(
+			[
+				'loggedout'           => 'true',
+				'wu_sso_logout'       => '1',
+				'wu_sso_logout_token' => $this->generate_sso_logout_token((int) $user->ID),
+			],
+			$redirect_to
+		);
+	}
+
+	/**
+	 * Handle background SSO logout requests on the main site.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $response_type Redirect, JSON, or JSONP.
+	 * @return void
+	 */
+	public function handle_server_logout($response_type = 'redirect'): void {
+
+		nocache_headers();
+
+		$result = $this->validate_sso_logout_token($this->input('wu_sso_logout_token', ''));
+
+		if (is_wp_error($result)) {
+			$this->send_sso_logout_response($response_type, 403, $result->get_error_message());
+		}
+
+		$user_id         = (int) $result['user_id'];
+		$current_user_id = get_current_user_id();
+
+		if ($current_user_id && $current_user_id === $user_id) {
+			wp_logout();
+			delete_site_transient('wu_sso_logout_' . $result['jti']);
+		}
+
+		$this->set_sso_denied_cookie();
+		$this->send_sso_logout_response($response_type, 200, 'logged-out');
+	}
+
+	/**
+	 * Check whether a logout redirect points back into a protected admin area.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $redirect_to Logout redirect URL.
+	 * @return bool
+	 */
+	private function is_admin_redirect_url(string $redirect_to): bool {
+
+		$path = (string) wp_parse_url($redirect_to, PHP_URL_PATH);
+
+		return false !== strpos($path, '/wp-admin') || false !== strpos($path, 'wp-login.php');
+	}
+
+	/**
+	 * Set the short SSO-denial cookie used to avoid immediate re-login loops.
+	 *
+	 * @since 2.0.11
+	 * @return void
+	 */
+	private function set_sso_denied_cookie(): void {
+
+		if ( ! headers_sent()) {
+			setcookie('wu_sso_denied', '1', time() + 300, COOKIEPATH, COOKIE_DOMAIN);
+		}
+
+		$_COOKIE['wu_sso_denied'] = '1';
+	}
+
+	/**
+	 * Clear the temporary SSO-denial cookie after an intentional login.
+	 *
+	 * @since 2.0.11
+	 * @return void
+	 */
+	public function clear_sso_denied_cookie(): void {
+
+		if ( ! headers_sent()) {
+			setcookie('wu_sso_denied', '', 1, COOKIEPATH, COOKIE_DOMAIN);
+		}
+
+		unset($_COOKIE['wu_sso_denied']);
+	}
+
+	/**
+	 * Generate a short-lived token for clearing the main SSO session.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param int $user_id User ID being logged out.
+	 * @return string
+	 */
+	private function generate_sso_logout_token(int $user_id): string {
+
+		$expiry = time() + 300;
+		$jti    = wp_generate_uuid4();
+
+		$payload = wp_json_encode(
+			[
+				'user_id' => $user_id,
+				'exp'     => $expiry,
+				'jti'     => $jti,
+			]
+		);
+
+		set_site_transient('wu_sso_logout_' . $jti, $user_id, 300);
+
+		$hmac = hash_hmac('sha256', $payload, wp_salt('auth'));
+
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encodes an HMAC-signed SSO logout token for URL transport.
+		return rtrim(strtr(base64_encode($hmac . '::' . $payload), '+/', '-_'), '=');
+	}
+
+	/**
+	 * Validate a short-lived main SSO logout token.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $token Logout token.
+	 * @return array|\WP_Error
+	 */
+	private function validate_sso_logout_token(string $token) {
+
+		if (empty($token)) {
+			return new \WP_Error('missing_token', __('Missing SSO logout token.', 'ultimate-multisite'));
+		}
+
+		$token   = strtr($token, '-_', '+/');
+		$padding = strlen($token) % 4;
+
+		if ($padding) {
+			$token .= str_repeat('=', 4 - $padding);
+		}
+
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Decodes the URL-safe HMAC-signed SSO logout token generated above.
+		$decoded = base64_decode($token, true);
+
+		if ( ! $decoded || false === strpos($decoded, '::')) {
+			return new \WP_Error('invalid_token', __('Invalid SSO logout token format.', 'ultimate-multisite'));
+		}
+
+		[$expected_hmac, $payload_json] = explode('::', $decoded, 2);
+		$hmac                           = hash_hmac('sha256', $payload_json, wp_salt('auth'));
+
+		if ( ! hash_equals($hmac, $expected_hmac)) {
+			return new \WP_Error('invalid_signature', __('Invalid SSO logout token signature.', 'ultimate-multisite'));
+		}
+
+		$payload = json_decode($payload_json, true);
+
+		if (json_last_error() !== JSON_ERROR_NONE) {
+			return new \WP_Error('invalid_payload', __('Invalid SSO logout token payload.', 'ultimate-multisite'));
+		}
+
+		if (empty($payload['exp']) || $payload['exp'] < time()) {
+			return new \WP_Error('token_expired', __('SSO logout token has expired.', 'ultimate-multisite'));
+		}
+
+		$jti     = (string) ($payload['jti'] ?? '');
+		$user_id = (int) ($payload['user_id'] ?? 0);
+
+		if (empty($jti) || $user_id <= 0 || (int) get_site_transient('wu_sso_logout_' . $jti) !== $user_id) {
+			return new \WP_Error('invalid_token', __('SSO logout token has already been used or is invalid.', 'ultimate-multisite'));
+		}
+
+		if ( ! get_user_by('id', $user_id)) {
+			return new \WP_Error('user_not_found', __('User not found.', 'ultimate-multisite'));
+		}
+
+		return [
+			'user_id' => $user_id,
+			'jti'     => $jti,
+		];
+	}
+
+	/**
+	 * Send the background logout endpoint response.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $response_type Response transport.
+	 * @param int    $status Response status code.
+	 * @param string $message Response message.
+	 * @return void
+	 */
+	private function send_sso_logout_response(string $response_type, int $status, string $message): void {
+
+		status_header($status);
+
+		$payload = [
+			'code'    => $status,
+			'message' => $message,
+		];
+
+		if ('jsonp' === $response_type) {
+			header('Content-Type: application/javascript; charset=utf-8');
+
+			printf(
+				'window.wu&&window.wu.sso_logout&&window.wu.sso_logout(%s);',
+				wp_json_encode($payload)
+			);
+
+			exit;
+		}
+
+		header('Content-Type: application/json; charset=utf-8');
+
+		echo wp_json_encode($payload); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		exit;
+	}
+
+	/**
+	 * Handle customer-site SSO logout endpoint requests.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $response_type Redirect, JSON, or JSONP.
+	 * @return void
+	 */
+	public function handle_broker_logout($response_type = 'redirect'): void {
+
+		nocache_headers();
+
+		$this->get_broker()->clearToken();
+		$this->set_sso_denied_cookie();
+		$this->send_sso_logout_response($response_type, 200, 'logged-out');
+	}
+
+	/**
+	 * Build the main-site SSO logout endpoint URL.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $token Logout token.
+	 * @return string
+	 */
+	private function get_sso_logout_url(string $token): string {
+
+		return add_query_arg(
+			[
+				'_jsonp'              => 'wu_sso_logout',
+				'wu_sso_logout_token' => $token,
+			],
+			get_home_url(get_main_site_id(), $this->get_url_path('logout'))
+		);
+	}
+
+	/**
+	 * Enqueue the logged-out page script that clears the main SSO session.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $token Logout token.
+	 * @return void
+	 */
+	private function enqueue_sso_logout_script(string $token): void {
+
+		if (empty($token)) {
+			return;
+		}
+
+		$logout_url   = $this->get_sso_logout_url($token);
+		$filtered_url = remove_query_arg(
+			[
+				'wu_sso_logout',
+				'wu_sso_logout_token',
+			],
+			$this->get_current_url()
+		);
+
+		wp_register_script('wu-sso-logout', '', [], wu_get_version(), true);
+
+		wp_add_inline_script(
+			'wu-sso-logout',
+			sprintf(
+				'(function(){window.wu=window.wu||{};window.wu.sso_logout=function(){};var s=document.createElement("script");s.async=true;s.defer=true;s.src=%1$s;document.head.appendChild(s);if(window.history&&window.history.replaceState){window.history.replaceState(null,null,%2$s+window.location.hash);}}());',
+				wp_json_encode($logout_url),
+				wp_json_encode($filtered_url)
+			)
+		);
+
+		wp_enqueue_script('wu-sso-logout');
 	}
 
 	/**
@@ -663,6 +1036,7 @@ class SSO {
 		// HMAC-signed token.
 		$hmac = hash_hmac('sha256', $payload, wp_salt('auth'));
 
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encodes an HMAC-signed SSO token for URL transport.
 		return rtrim(strtr(base64_encode($hmac . '::' . $payload), '+/', '-_'), '=');
 	}
 
@@ -694,9 +1068,10 @@ class SSO {
 	private function get_sso_return_url(string $fallback = ''): string {
 		$return_url  = $this->input('return_url', '');
 		$redirect_to = $this->input('redirect_to', $fallback);
+		$return_url  = $this->unwrap_sso_handoff_url($return_url);
 
 		if ( ! empty($redirect_to) && $this->is_cross_domain_url($redirect_to) ) {
-			return esc_url_raw($redirect_to);
+			return esc_url_raw($this->unwrap_sso_handoff_url($redirect_to));
 		}
 
 		if ( empty($return_url) && ! empty($redirect_to) ) {
@@ -726,8 +1101,16 @@ class SSO {
 		$redirect_to = $this->input('redirect_to', '');
 
 		if ( ! empty($redirect_to) && $this->is_cross_domain_url($redirect_to) ) {
-			return esc_url_raw($redirect_to);
+			return esc_url_raw($this->unwrap_sso_handoff_url($redirect_to));
 		}
+
+		$unwrapped_return_url = $this->unwrap_sso_handoff_url($return_url);
+
+		if ($unwrapped_return_url !== $return_url) {
+			return esc_url_raw($unwrapped_return_url);
+		}
+
+		$return_url = $unwrapped_return_url;
 
 		if ( ! empty($return_url) && $this->is_cross_domain_url($return_url) ) {
 			return esc_url_raw(rtrim($return_url, '/') . '/wp/wp-admin/');
@@ -760,6 +1143,7 @@ class SSO {
 
 		wp_set_auth_cookie($user_id, true);
 		wp_set_current_user($user_id);
+		$this->clear_sso_denied_cookie();
 
 		$redirect_to = $this->input('redirect_to', admin_url());
 		$redirect_to = remove_query_arg('wu_sso_token', $redirect_to);
@@ -784,6 +1168,7 @@ class SSO {
 			$token .= str_repeat('=', 4 - $padding);
 		}
 
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Decodes the URL-safe HMAC-signed SSO token generated above.
 		$decoded = base64_decode($token, true);
 
 		if ( ! $decoded || false === strpos($decoded, '::') ) {
@@ -847,6 +1232,63 @@ class SSO {
 		$scheme    = strtolower((string) wp_parse_url($url, PHP_URL_SCHEME));
 
 		return ! empty($host) && ! empty($main_host) && $host !== $main_host && in_array($scheme, ['http', 'https'], true);
+	}
+
+	/**
+	 * Extract the real target URL from a broker /sso handoff URL.
+	 *
+	 * The must-redirect flow navigates through the broker's /sso endpoint with
+	 * the visitor's intended target nested in return_url/redirect_to. When the
+	 * main SSO server is already authenticated, the cookie-less token must be
+	 * attached to that intended target, not back to /sso, otherwise the target
+	 * broker re-enters the attach flow before init can consume the token.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $url URL that may point to the broker SSO endpoint.
+	 * @return string Unwrapped URL when available, otherwise the original URL.
+	 */
+	private function unwrap_sso_handoff_url(string $url): string {
+		if (empty($url) || ! $this->is_sso_handoff_url($url)) {
+			return $url;
+		}
+
+		$query = (string) wp_parse_url($url, PHP_URL_QUERY);
+
+		if (empty($query)) {
+			return $url;
+		}
+
+		parse_str($query, $query_params);
+
+		foreach (['redirect_to', 'return_url'] as $param) {
+			$nested_url = isset($query_params[ $param ]) ? esc_url_raw((string) $query_params[ $param ]) : '';
+
+			if ( ! empty($nested_url) && $this->is_cross_domain_url($nested_url) && ! $this->is_sso_handoff_url($nested_url)) {
+				return $nested_url;
+			}
+		}
+
+		return $url;
+	}
+
+	/**
+	 * Check whether a URL points at this SSO broker endpoint.
+	 *
+	 * @since 2.0.11
+	 *
+	 * @param string $url URL to inspect.
+	 * @return bool True when the URL path ends at the SSO endpoint.
+	 */
+	private function is_sso_handoff_url(string $url): bool {
+		$path     = trim((string) wp_parse_url($url, PHP_URL_PATH), '/');
+		$sso_path = trim($this->get_url_path(), '/');
+
+		if (empty($path) || empty($sso_path)) {
+			return false;
+		}
+
+		return (bool) preg_match('/(?:^|\/)' . preg_quote($sso_path, '/') . '\/?$/', $path);
 	}
 
 	/**
@@ -955,12 +1397,29 @@ class SSO {
 		// Attach through redirect if the client isn't attached yet.
 		if ( ! $broker->isAttached()) {
 			/*
-			 * For JSONP requests (initiated by a <script> tag), we must NOT
-			 * redirect — the browser follows 302s transparently for script
-			 * tags, but the final response from the server will be a redirect
-			 * (not JavaScript), so the wu.sso() callback never fires.
-			 * Instead, return a JSONP error so the JS can handle it gracefully
-			 * and set the wu_sso_denied cookie to prevent further attempts.
+			 * For JSONP requests (initiated by a <script> tag) we cannot
+			 * 302 to HTML — the browser follows the redirect transparently
+			 * but the final response is HTML, not JavaScript, so the
+			 * wu.sso() callback never fires.
+			 *
+			 * Previously this branch returned `{code: 0, message: "Broker
+			 * not attached"}`, which sso.js treats as a denial and uses
+			 * to set the `wu_sso_denied` cookie for 5 minutes (see
+			 * window.wu.sso() in assets/js/sso.js, lines 101-117). The
+			 * effect was that the very first subsite front-end page-load
+			 * silently disabled auto-SSO for the next 5 minutes, even
+			 * though the user was in fact logged in on the main site and
+			 * the only reason the broker wasn't attached was that this
+			 * was the JSONP attach probe itself.
+			 *
+			 * Return `verify: must-redirect` instead so the already
+			 * present sso.js branch (assets/js/sso.js, lines 93-95)
+			 * performs a top-level navigation to
+			 * `<broker>/sso?return_url=<original_page>`. That request
+			 * re-enters handle_broker() as a regular page load (not
+			 * JSONP) and falls through to the non-JSONP redirect below,
+			 * which after #1301 reaches the cookie-less server handler
+			 * via `getAttachUrl()` and completes the SSO round-trip.
 			 */
 			if ('jsonp' === $response_type) {
 				header('Content-Type: application/javascript; charset=utf-8');
@@ -969,8 +1428,8 @@ class SSO {
 					'wu.sso(%s, %d);',
 					wp_json_encode(
 						[
-							'code'    => 0,
-							'message' => 'Broker not attached',
+							'code'   => 200,
+							'verify' => 'must-redirect',
 						]
 					),
 					200
@@ -1162,6 +1621,8 @@ class SSO {
 	public function add_sso_removable_query_args($removable_query_args) {
 
 		$removable_query_args[] = $this->get_url_path();
+		$removable_query_args[] = 'wu_sso_logout';
+		$removable_query_args[] = 'wu_sso_logout_token';
 
 		return $removable_query_args;
 	}
@@ -1176,6 +1637,11 @@ class SSO {
 	public function enqueue_script(): void {
 
 		if (is_main_site()) {
+			return;
+		}
+
+		if ($this->input('wu_sso_logout') && $this->input('wu_sso_logout_token')) {
+			$this->enqueue_sso_logout_script($this->input('wu_sso_logout_token'));
 			return;
 		}
 
@@ -1320,7 +1786,7 @@ class SSO {
 
 		$sso_path = $this->get_url_path();
 
-		$pattern = "/\/?{$sso_path}(-grant)?\/?$/";
+		$pattern = "/\/?{$sso_path}(-grant|-logout)?\/?$/";
 
 		$m = [];
 
@@ -1339,6 +1805,10 @@ class SSO {
 		}
 
 		if ( ! $action) {
+			$action = $this->input("$sso_path-logout", 'done') !== 'done' ? "$sso_path-logout" : '';
+		}
+
+		if ( ! $action) {
 			$action = $this->input("{$sso_path}_verify", '') !== '' ? $sso_path : '';
 		}
 
@@ -1353,22 +1823,6 @@ class SSO {
 	 */
 	public function salt() {
 		return apply_filters('wu_sso_salt', wp_salt(), $this);
-	}
-
-	/**
-	 * Returns a PSR16-compatible cache implementation.
-	 *
-	 * @since 2.0.11
-	 * @return \Psr\SimpleCache\CacheInterface
-	 */
-	public function cache() {
-
-		if (null === $this->cache) {
-			// Use WordPress transients-based PSR-16 cache implementation
-			$this->cache = new WordPress_Simple_Cache('wu_sso_');
-		}
-
-		return apply_filters('wu_sso_cache', $this->cache, $this);
 	}
 
 	/**
@@ -1454,7 +1908,7 @@ class SSO {
 
 		$session_handler = new SSO_Session_Handler($this);
 
-		$server = (new Server([$this, 'get_broker_by_id'], $this->cache()))->withSession($session_handler);
+		$server = (new Server([$this, 'get_broker_by_id']))->withSession($session_handler);
 
 		return apply_filters('wu_sso_get_server', $server, $this);
 	}

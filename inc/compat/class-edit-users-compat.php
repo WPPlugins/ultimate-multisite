@@ -35,6 +35,11 @@ class Edit_Users_Compat {
 	 * @since 2.4.4
 	 */
 	public function init(): void {
+
+		if ( apply_filters('wu_edit_users_skip_compat', false, $this) ) {
+			return;
+		}
+
 		// Add the settings to enable or disable this feature.
 		add_action('wu_settings_login', [$this, 'add_settings'], 10);
 

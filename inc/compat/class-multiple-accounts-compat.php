@@ -51,6 +51,10 @@ class Multiple_Accounts_Compat {
 	 */
 	public function init(): void {
 
+		if ( apply_filters('wu_multiple_accounts_skip_compat', false, $this) ) {
+			return;
+		}
+
 		// Add the settings to enable or disable this feature.
 		add_action('wu_settings_login', [$this, 'add_settings'], 10);
 
