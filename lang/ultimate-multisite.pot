@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.13.0\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.13.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-05T20:11:10+00:00\n"
+"POT-Creation-Date: 2026-06-09T01:33:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -775,7 +775,7 @@ msgstr ""
 #: inc/admin-pages/class-customer-edit-admin-page.php:602
 #: inc/admin-pages/class-email-edit-admin-page.php:158
 #: inc/list-tables/class-product-list-table.php:278
-#: inc/ui/class-checkout-element.php:159
+#: inc/ui/class-checkout-element.php:184
 #: views/base/checkout-forms/js-templates.php:131
 msgid "Slug"
 msgstr ""
@@ -1307,8 +1307,8 @@ msgstr ""
 #: inc/ui/class-account-summary-element.php:150
 #: inc/ui/class-billing-info-element.php:163
 #: inc/ui/class-billing-info-element.php:164
-#: inc/ui/class-checkout-element.php:153
-#: inc/ui/class-checkout-element.php:154
+#: inc/ui/class-checkout-element.php:178
+#: inc/ui/class-checkout-element.php:179
 #: inc/ui/class-current-membership-element.php:171
 #: inc/ui/class-current-membership-element.php:172
 #: inc/ui/class-current-site-element.php:152
@@ -1530,7 +1530,7 @@ msgid "Delete Customer"
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:1288
-#: inc/ui/class-checkout-element.php:405
+#: inc/ui/class-checkout-element.php:1006
 #: inc/ui/class-thank-you-element.php:140
 msgid "Verification email sent!"
 msgstr ""
@@ -6190,7 +6190,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:1138
 #: inc/models/class-checkout-form.php:1383
 #: inc/models/class-checkout-form.php:1663
-#: inc/ui/class-checkout-element.php:112
+#: inc/ui/class-checkout-element.php:137
 msgid "Checkout"
 msgstr ""
 
@@ -8217,7 +8217,7 @@ msgid "OFF"
 msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:252
-#: inc/models/class-membership.php:1003
+#: inc/models/class-membership.php:1010
 #: inc/models/class-product.php:767
 #: inc/models/class-product.php:859
 #: views/checkout/templates/pricing-table/legacy.php:163
@@ -8319,7 +8319,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:183
 #: inc/list-tables/class-membership-list-table.php:142
 #: inc/list-tables/class-product-list-table.php:149
-#: inc/models/class-membership.php:926
+#: inc/models/class-membership.php:933
 #: inc/models/class-product.php:940
 #, php-format
 msgid "every %1$s %2$s"
@@ -9666,7 +9666,7 @@ msgstr ""
 
 #. translators: %s is a placeholder for the Network Admin plugins page URL with link text.
 #: inc/class-requirements.php:346
-#: inc/ui/class-checkout-element.php:540
+#: inc/ui/class-checkout-element.php:1141
 msgid "here"
 msgstr ""
 
@@ -10895,7 +10895,7 @@ msgstr ""
 msgid "Add the user without sending an email that requires their confirmation"
 msgstr ""
 
-#: inc/compat/class-general-compat.php:273
+#: inc/compat/class-general-compat.php:275
 msgid "WP Typography \"Smart Quotes\" replacement is not compatible with Ultimate Multisite and will be automatically disabled."
 msgstr ""
 
@@ -20189,7 +20189,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:192
 #: inc/list-tables/class-membership-list-table.php:151
 #: inc/list-tables/class-product-list-table.php:158
-#: inc/models/class-membership.php:988
+#: inc/models/class-membership.php:995
 #: inc/models/class-product.php:890
 #, php-format
 msgid "for %s cycle"
@@ -21431,12 +21431,12 @@ msgstr ""
 msgid "This is the number of sites the customer will be able to create under this membership."
 msgstr ""
 
-#: inc/managers/class-membership-manager.php:197
-#: inc/managers/class-membership-manager.php:225
-#: inc/managers/class-membership-manager.php:303
-#: inc/managers/class-membership-manager.php:310
-#: inc/managers/class-membership-manager.php:570
-#: inc/managers/class-membership-manager.php:641
+#: inc/managers/class-membership-manager.php:251
+#: inc/managers/class-membership-manager.php:279
+#: inc/managers/class-membership-manager.php:357
+#: inc/managers/class-membership-manager.php:364
+#: inc/managers/class-membership-manager.php:624
+#: inc/managers/class-membership-manager.php:695
 #: inc/managers/class-payment-manager.php:375
 #: inc/managers/class-payment-manager.php:420
 #: inc/ui/class-site-actions-element.php:659
@@ -21446,7 +21446,7 @@ msgid "An unexpected error happened."
 msgstr ""
 
 #. translators: %d: membership ID.
-#: inc/managers/class-membership-manager.php:265
+#: inc/managers/class-membership-manager.php:319
 #, php-format
 msgid "Reset stale is_publishing flag for membership %d. The site creation process appears to have been killed before completing."
 msgstr ""
@@ -21874,62 +21874,62 @@ msgstr ""
 msgid "No Message"
 msgstr ""
 
-#: inc/models/class-membership.php:743
-#: inc/models/class-membership.php:835
+#: inc/models/class-membership.php:750
+#: inc/models/class-membership.php:842
 msgid "Swap Cart is invalid."
 msgstr ""
 
-#: inc/models/class-membership.php:831
+#: inc/models/class-membership.php:838
 msgid "Schedule date is invalid."
 msgstr ""
 
 #. translators: times billed / subscription duration in cycles. e.g. 1/12 cycles
-#: inc/models/class-membership.php:940
+#: inc/models/class-membership.php:947
 #, php-format
 msgid "%1$s / %2$s cycles"
 msgstr ""
 
 #. translators: the place holder is the number of times the membership was billed.
-#: inc/models/class-membership.php:945
+#: inc/models/class-membership.php:952
 #, php-format
 msgid "%1$s / until cancelled"
 msgstr ""
 
 #. translators: %1$s: the formatted price, %2$s: the duration unit (day, week, month, etc).
-#: inc/models/class-membership.php:969
+#: inc/models/class-membership.php:976
 #: inc/models/class-product.php:871
 #, php-format
 msgid "%1$s / %2$s"
 msgstr ""
 
 #. translators: %1$s: the formatted price, %2$s: the duration number, %3$s: the duration unit (days, weeks, months, etc).
-#: inc/models/class-membership.php:976
+#: inc/models/class-membership.php:983
 #: inc/models/class-product.php:878
 #, php-format
 msgid "%1$s every %2$s %3$s"
 msgstr ""
 
 #. translators: %1$s is the formatted price of the product
-#: inc/models/class-membership.php:997
+#: inc/models/class-membership.php:1004
 #: inc/models/class-product.php:899
 #, php-format
 msgid "%1$s one time payment"
 msgstr ""
 
 #. translators: %s full error message.
-#: inc/models/class-membership.php:2159
+#: inc/models/class-membership.php:2170
 #, php-format
 msgid "Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s"
 msgstr ""
 
 #. translators: %d HTTP status code.
-#: inc/models/class-membership.php:2166
+#: inc/models/class-membership.php:2179
 #, php-format
 msgid "Loopback fast-path returned HTTP %d — falling back to Action Scheduler."
 msgstr ""
 
 #. translators: %d: membership ID.
-#: inc/models/class-membership.php:2230
+#: inc/models/class-membership.php:2301
 #, php-format
 msgid "Detected stale is_publishing flag on pending site for membership %d during publish_pending_site(); the previous publish attempt appears to have been killed before completing. Proceeding with retry."
 msgstr ""
@@ -23055,108 +23055,152 @@ msgstr ""
 msgid "Enter your billing address here. This info will be used on your invoices."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:128
+#: inc/ui/class-checkout-element.php:153
 msgid "Adds a checkout form block to the page."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:160
+#: inc/ui/class-checkout-element.php:185
 msgid "The checkout form slug."
 msgstr ""
 
+#: inc/ui/class-checkout-element.php:190
+msgid "Defer Checkout Loading"
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:191
+msgid "Outputs a cache-safe placeholder first, then loads fresh checkout markup after visitor intent."
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:196
+msgid "Deferred Loading Trigger"
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:197
+msgid "Choose when the deferred checkout placeholder should request the live checkout form."
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:200
+msgid "When the placeholder enters the viewport"
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:201
+msgid "Only after a click or focus"
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:202
+msgid "As soon as the page loads"
+msgstr ""
+
 #. translators: %s the error message.
-#: inc/ui/class-checkout-element.php:274
+#: inc/ui/class-checkout-element.php:374
 #, php-format
 msgid "An error occurred while compiling scss: %s"
 msgstr ""
 
+#: inc/ui/class-checkout-element.php:682
+msgid "We could not load the checkout form. Please refresh the page and try again."
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:685
+msgid "Checkout is ready when you are."
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:687
+msgid "Start checkout"
+msgstr ""
+
+#: inc/ui/class-checkout-element.php:690
+msgid "Loading checkout..."
+msgstr ""
+
 #. Translators: Placeholder receives the customer display name
-#: inc/ui/class-checkout-element.php:360
+#: inc/ui/class-checkout-element.php:961
 #, php-format
 msgid "Hi %s. You have a pending payment for your membership!"
 msgstr ""
 
 #. Translators: The link to registration url with payment hash
-#: inc/ui/class-checkout-element.php:370
+#: inc/ui/class-checkout-element.php:971
 #, php-format
 msgid "Click <a href=\"%s\">here</a> to pay."
 msgstr ""
 
 #. Translators: Placeholder receives the customer display name
-#: inc/ui/class-checkout-element.php:388
+#: inc/ui/class-checkout-element.php:989
 #, php-format
 msgid "Hi %s. You cannot take action on your membership while it is not active!"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:404
+#: inc/ui/class-checkout-element.php:1005
 #: inc/ui/class-thank-you-element.php:139
 msgid "Resending verification email..."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:412
+#: inc/ui/class-checkout-element.php:1013
 msgid "Check your inbox and verify your email address."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:414
+#: inc/ui/class-checkout-element.php:1015
 msgid "Resend verification email"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:437
+#: inc/ui/class-checkout-element.php:1038
 msgid "You already have a membership!"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:443
+#: inc/ui/class-checkout-element.php:1044
 msgid "Go to my account"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:452
+#: inc/ui/class-checkout-element.php:1053
 msgid "You are not allowed to change this membership!"
 msgstr ""
 
 #. Translators: Placeholder receives the limit name
-#: inc/ui/class-checkout-element.php:484
+#: inc/ui/class-checkout-element.php:1085
 #, php-format
 msgid "You reached your membership %s limit!"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:492
+#: inc/ui/class-checkout-element.php:1093
 msgid "Buy a new membership"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:517
+#: inc/ui/class-checkout-element.php:1118
 msgid "Upgrade your account"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:532
+#: inc/ui/class-checkout-element.php:1133
 msgid "You need to be the account owner to complete this payment."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:534
+#: inc/ui/class-checkout-element.php:1135
 msgid "You need to be logged in to complete a payment"
 msgstr ""
 
 #. Translators: %s is replaced with <a href="{login_url}">here</a>
-#: inc/ui/class-checkout-element.php:538
+#: inc/ui/class-checkout-element.php:1139
 #, php-format
 msgid "Click %s to sign in."
 msgstr ""
 
 #. translators: %s is the id of the form. e.g. main-form
-#: inc/ui/class-checkout-element.php:555
+#: inc/ui/class-checkout-element.php:1156
 #, php-format
 msgid "Checkout form %s not found."
 msgstr ""
 
 #. translators: %s is the id of the form. e.g. main-form
-#: inc/ui/class-checkout-element.php:562
+#: inc/ui/class-checkout-element.php:1163
 #, php-format
 msgid "Checkout form %s contains no fields."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:567
+#: inc/ui/class-checkout-element.php:1168
 msgid "Registration is not available at this time."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:575
+#: inc/ui/class-checkout-element.php:1176
 msgid "Registration is closed for your location."
 msgstr ""
 
