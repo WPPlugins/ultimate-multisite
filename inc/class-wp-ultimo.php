@@ -31,7 +31,7 @@ final class WP_Ultimo {
 	 * @since 2.1.0
 	 * @var string
 	 */
-	const VERSION = '2.13.1';
+	const VERSION = '2.14.0';
 
 	/**
 	 * Core log handle for Ultimate Multisite.
@@ -485,11 +485,11 @@ final class WP_Ultimo {
 		require_once wu_path('inc/functions/danger.php');
 
 		/*
-		 * Admin helper functions
+		 * Admin helper functions used by admin templates.
 		 */
-		if (is_admin()) {
-			require_once wu_path('inc/functions/admin.php');
+		require_once wu_path('inc/functions/admin.php');
 
+		if (is_admin()) {
 			/*
 			 * Configuration Checker for multisite setup issues
 			 */
@@ -560,6 +560,12 @@ final class WP_Ultimo {
 		 */
 		WP_Ultimo\UI\Thank_You_Element::get_instance();
 		WP_Ultimo\UI\Checkout_Element::get_instance();
+
+		/*
+		 * Loads native passwordless/passkey authentication before login surfaces.
+		 */
+		WP_Ultimo\Auth\Passwordless_Auth_Manager::get_instance();
+
 		WP_Ultimo\UI\Login_Form_Element::get_instance();
 		WP_Ultimo\UI\Simple_Text_Element::get_instance();
 

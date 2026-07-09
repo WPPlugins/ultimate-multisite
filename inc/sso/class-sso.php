@@ -246,6 +246,16 @@ class SSO {
 
 		add_filter('allowed_http_origins', [$this, 'add_additional_origins']);
 
+		/*
+		 * Domain_Mapping registers the network-owned redirect-host allow-list used
+		 * by wp_safe_redirect(). SSO grant requests can run in contexts where domain
+		 * mapping has not otherwise been instantiated, so load the singleton here
+		 * instead of duplicating its redirect-host logic.
+		 */
+		if (class_exists('\WP_Ultimo\Domain_Mapping')) {
+			\WP_Ultimo\Domain_Mapping::get_instance();
+		}
+
 		/**
 		 * Authorize a user via a bearer, and converts it into a regular cookie
 		 * authenticated user
@@ -617,9 +627,19 @@ class SSO {
 			exit;
 		}
 
-		$denial_url = add_query_arg('sso_verify', 'invalid', $broker_url);
+		$denial_args = [
+			'sso_verify' => 'invalid',
+		];
 
-		wp_safe_redirect($denial_url, 302, 'WP-Ultimo-SSO');
+		$redirect_to = $this->input('redirect_to', '');
+
+		if ( ! empty($redirect_to) && $this->is_admin_redirect_url($redirect_to)) {
+			$denial_args['redirect_to'] = $redirect_to;
+		}
+
+		$denial_url = add_query_arg($denial_args, $broker_url);
+
+		wp_safe_redirect($denial_url, 303, 'WP-Ultimo-SSO');
 		exit;
 	}
 
@@ -661,7 +681,7 @@ class SSO {
 		$url = $this->add_cookie_less_sso_token($return_url, get_current_user_id());
 		$url = add_query_arg('redirect_to', $redirect_to, $url);
 
-		wp_safe_redirect($url, 302, 'WP-Ultimo-SSO');
+		wp_safe_redirect($url, 303, 'WP-Ultimo-SSO');
 		exit;
 	}
 
@@ -999,7 +1019,10 @@ class SSO {
 
 		if ( ! empty($return_url) ) {
 			$url = $this->add_cookie_less_sso_token($return_url, $user->ID);
-			return add_query_arg('redirect_to', $redirect_to, $url);
+
+			if ($return_url !== $url) {
+				return add_query_arg('redirect_to', $redirect_to, $url);
+			}
 		}
 
 		// Default: send to the subsite dashboard or main site admin.
@@ -1374,10 +1397,18 @@ class SSO {
 
 		if ($verify_code) {
 			if ('invalid' === $verify_code) {
-				setcookie('wu_sso_denied', '1', time() + 300, COOKIEPATH, COOKIE_DOMAIN);
+				if ( ! headers_sent()) {
+					setcookie('wu_sso_denied', '1', time() + 300, COOKIEPATH, COOKIE_DOMAIN);
+				}
+
 				$_COOKIE['wu_sso_denied'] = '1';
 
-				$return_url = $this->input('return_url', get_home_url());
+				$return_url  = $this->input('return_url', get_home_url());
+				$redirect_to = $this->input('redirect_to', '');
+
+				if ( ! empty($redirect_to) && $this->is_admin_redirect_url($redirect_to)) {
+					$return_url = wp_login_url($redirect_to, true);
+				}
 
 				wp_safe_redirect($return_url, 302, 'WP-Ultimo-SSO');
 

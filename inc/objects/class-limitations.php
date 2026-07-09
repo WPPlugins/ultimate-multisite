@@ -213,6 +213,35 @@ class Limitations implements \JsonSerializable {
 	}
 
 	/**
+	 * Returns all user role quotas.
+	 *
+	 * Older integrations call this method through limitable models. The current
+	 * customer-user-role limitation stores a single role instead of per-role
+	 * quotas, so keep the compatibility API array-shaped without inventing quota
+	 * values.
+	 *
+	 * @since 2.0.0
+	 * @return array
+	 */
+	public function get_user_role_quotas() {
+
+		return [];
+	}
+
+	/**
+	 * Returns the customer roles allowed by these limitations.
+	 *
+	 * @since 2.0.0
+	 * @return array
+	 */
+	public function get_allowed_user_roles() {
+
+		$role = $this->customer_user_role->get_limit();
+
+		return empty($role) ? [] : [$role];
+	}
+
+	/**
 	 * Merges limitations from other entities.
 	 *
 	 * This is what we use to combine different limitations from
@@ -477,6 +506,18 @@ class Limitations implements \JsonSerializable {
 	public static function remove_limitations($slug, $id): void {
 
 		global $wpdb;
+
+		/*
+		 * $slug is used to build the meta table and column names below, so it
+		 * must never be taken from request input verbatim. Validate it against
+		 * a fixed allow-list of the models that actually carry limitations to
+		 * prevent SQL injection through the identifier.
+		 */
+		$allowed_models = ['membership', 'product', 'customer', 'site'];
+
+		if ( ! in_array($slug, $allowed_models, true)) {
+			return;
+		}
 
 		$wu_prefix = 'wu_';
 

@@ -257,15 +257,7 @@ class Gateway_Manager extends Base_Manager {
 
 					wu_log_add("wu-{$gateway_id}-webhook-errors", $message, LogLevel::ERROR);
 
-					/*
-					 * Force a 500.
-					 *
-					 * Most gateways will try again later when
-					 * a non-200 code is returned.
-					 */
-					http_response_code(500);
-
-					wp_send_json_error(new \WP_Error('webhook-error', $message));
+					wp_send_json_error(new \WP_Error('webhook-error', $message), 500);
 				}
 			}
 		}
@@ -634,6 +626,22 @@ class Gateway_Manager extends Base_Manager {
 		$payment = wu_get_payment_by_hash($payment_hash);
 
 		if (! $payment) {
+			wp_send_json_error(['message' => __('Payment not found.', 'ultimate-multisite')]);
+		}
+
+		/*
+		 * Enforce ownership. The payment hash is a reversible identifier (not a
+		 * secret), and the polling nonce is a static value localised into every
+		 * checkout/thank-you page, so neither binds the request to a payment.
+		 * Without this check any logged-in user could poll the status of — and
+		 * trigger gateway verification on — arbitrary payments. Only the owning
+		 * customer (or a network admin) may proceed.
+		 */
+		$current_customer = wu_get_current_customer();
+
+		$is_owner = $current_customer && (int) $payment->get_customer_id() === (int) $current_customer->get_id();
+
+		if ( ! $is_owner && ! current_user_can('manage_network')) {
 			wp_send_json_error(['message' => __('Payment not found.', 'ultimate-multisite')]);
 		}
 

@@ -1202,347 +1202,367 @@ return array(
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/features/bootstrap/FeatureContext.php'
 	),
 	'GuzzleHttp\\BodySummarizer' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/BodySummarizer.php'
 	),
 	'GuzzleHttp\\BodySummarizerInterface' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/BodySummarizerInterface.php'
 	),
 	'GuzzleHttp\\Client' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Client.php'
 	),
 	'GuzzleHttp\\ClientInterface' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/ClientInterface.php'
 	),
 	'GuzzleHttp\\ClientTrait' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/ClientTrait.php'
 	),
 	'GuzzleHttp\\Cookie\\CookieJar' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Cookie/CookieJar.php'
 	),
 	'GuzzleHttp\\Cookie\\CookieJarInterface' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Cookie/CookieJarInterface.php'
 	),
 	'GuzzleHttp\\Cookie\\FileCookieJar' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Cookie/FileCookieJar.php'
 	),
 	'GuzzleHttp\\Cookie\\SessionCookieJar' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Cookie/SessionCookieJar.php'
 	),
 	'GuzzleHttp\\Cookie\\SetCookie' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Cookie/SetCookie.php'
 	),
 	'GuzzleHttp\\Exception\\BadResponseException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/BadResponseException.php'
 	),
 	'GuzzleHttp\\Exception\\ClientException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/ClientException.php'
 	),
 	'GuzzleHttp\\Exception\\ConnectException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/ConnectException.php'
 	),
 	'GuzzleHttp\\Exception\\GuzzleException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/GuzzleException.php'
 	),
 	'GuzzleHttp\\Exception\\InvalidArgumentException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/InvalidArgumentException.php'
 	),
 	'GuzzleHttp\\Exception\\RequestException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/RequestException.php'
 	),
 	'GuzzleHttp\\Exception\\ServerException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/ServerException.php'
 	),
 	'GuzzleHttp\\Exception\\TooManyRedirectsException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/TooManyRedirectsException.php'
 	),
 	'GuzzleHttp\\Exception\\TransferException' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Exception/TransferException.php'
 	),
 	'GuzzleHttp\\HandlerStack' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/HandlerStack.php'
 	),
 	'GuzzleHttp\\Handler\\CurlFactory' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/CurlFactory.php'
 	),
 	'GuzzleHttp\\Handler\\CurlFactoryInterface' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/CurlFactoryInterface.php'
 	),
 	'GuzzleHttp\\Handler\\CurlHandler' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/CurlHandler.php'
 	),
 	'GuzzleHttp\\Handler\\CurlMultiHandler' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php'
 	),
+	'GuzzleHttp\\Handler\\CurlShareHandleState' => array(
+		'version' => '7.12.1.0',
+		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/CurlShareHandleState.php'
+	),
+	'GuzzleHttp\\Handler\\CurlVersion' => array(
+		'version' => '7.12.1.0',
+		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/CurlVersion.php'
+	),
 	'GuzzleHttp\\Handler\\EasyHandle' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/EasyHandle.php'
 	),
 	'GuzzleHttp\\Handler\\HeaderProcessor' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/HeaderProcessor.php'
 	),
 	'GuzzleHttp\\Handler\\MockHandler' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/MockHandler.php'
 	),
 	'GuzzleHttp\\Handler\\Proxy' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/Proxy.php'
 	),
+	'GuzzleHttp\\Handler\\ProxyEnvironment' => array(
+		'version' => '7.12.1.0',
+		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/ProxyEnvironment.php'
+	),
 	'GuzzleHttp\\Handler\\StreamHandler' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Handler/StreamHandler.php'
 	),
 	'GuzzleHttp\\MessageFormatter' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/MessageFormatter.php'
 	),
 	'GuzzleHttp\\MessageFormatterInterface' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/MessageFormatterInterface.php'
 	),
 	'GuzzleHttp\\Middleware' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Middleware.php'
 	),
 	'GuzzleHttp\\Pool' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Pool.php'
 	),
 	'GuzzleHttp\\PrepareBodyMiddleware' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/PrepareBodyMiddleware.php'
 	),
 	'GuzzleHttp\\Promise\\AggregateException' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/AggregateException.php'
 	),
 	'GuzzleHttp\\Promise\\CancellationException' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/CancellationException.php'
 	),
 	'GuzzleHttp\\Promise\\Coroutine' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/Coroutine.php'
 	),
 	'GuzzleHttp\\Promise\\Create' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/Create.php'
 	),
 	'GuzzleHttp\\Promise\\Each' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/Each.php'
 	),
 	'GuzzleHttp\\Promise\\EachPromise' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/EachPromise.php'
 	),
 	'GuzzleHttp\\Promise\\FulfilledPromise' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/FulfilledPromise.php'
 	),
 	'GuzzleHttp\\Promise\\Is' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/Is.php'
 	),
 	'GuzzleHttp\\Promise\\Promise' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/Promise.php'
 	),
 	'GuzzleHttp\\Promise\\PromiseInterface' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/PromiseInterface.php'
 	),
 	'GuzzleHttp\\Promise\\PromisorInterface' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/PromisorInterface.php'
 	),
 	'GuzzleHttp\\Promise\\RejectedPromise' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/RejectedPromise.php'
 	),
 	'GuzzleHttp\\Promise\\RejectionException' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/RejectionException.php'
 	),
 	'GuzzleHttp\\Promise\\TaskQueue' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/TaskQueue.php'
 	),
 	'GuzzleHttp\\Promise\\TaskQueueInterface' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/TaskQueueInterface.php'
 	),
 	'GuzzleHttp\\Promise\\Utils' => array(
-		'version' => '1.5.3.0',
+		'version' => '2.5.0.0',
 		'path'    => $vendorDir . '/guzzlehttp/promises/src/Utils.php'
 	),
 	'GuzzleHttp\\Psr7\\AppendStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/AppendStream.php'
 	),
 	'GuzzleHttp\\Psr7\\BufferStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/BufferStream.php'
 	),
 	'GuzzleHttp\\Psr7\\CachingStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/CachingStream.php'
 	),
 	'GuzzleHttp\\Psr7\\DroppingStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/DroppingStream.php'
 	),
 	'GuzzleHttp\\Psr7\\Exception\\MalformedUriException' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Exception/MalformedUriException.php'
 	),
 	'GuzzleHttp\\Psr7\\FnStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/FnStream.php'
 	),
 	'GuzzleHttp\\Psr7\\Header' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Header.php'
 	),
 	'GuzzleHttp\\Psr7\\HttpFactory' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/HttpFactory.php'
 	),
 	'GuzzleHttp\\Psr7\\InflateStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/InflateStream.php'
 	),
 	'GuzzleHttp\\Psr7\\LazyOpenStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/LazyOpenStream.php'
 	),
 	'GuzzleHttp\\Psr7\\LimitStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/LimitStream.php'
 	),
 	'GuzzleHttp\\Psr7\\Message' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Message.php'
 	),
 	'GuzzleHttp\\Psr7\\MessageTrait' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/MessageTrait.php'
 	),
 	'GuzzleHttp\\Psr7\\MimeType' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/MimeType.php'
 	),
 	'GuzzleHttp\\Psr7\\MultipartStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/MultipartStream.php'
 	),
 	'GuzzleHttp\\Psr7\\NoSeekStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/NoSeekStream.php'
 	),
 	'GuzzleHttp\\Psr7\\PumpStream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/PumpStream.php'
 	),
 	'GuzzleHttp\\Psr7\\Query' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Query.php'
 	),
 	'GuzzleHttp\\Psr7\\Request' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Request.php'
 	),
 	'GuzzleHttp\\Psr7\\Response' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Response.php'
 	),
+	'GuzzleHttp\\Psr7\\Rfc3986' => array(
+		'version' => '2.12.1.0',
+		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Rfc3986.php'
+	),
 	'GuzzleHttp\\Psr7\\Rfc7230' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Rfc7230.php'
 	),
 	'GuzzleHttp\\Psr7\\ServerRequest' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/ServerRequest.php'
 	),
 	'GuzzleHttp\\Psr7\\Stream' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Stream.php'
 	),
 	'GuzzleHttp\\Psr7\\StreamDecoratorTrait' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/StreamDecoratorTrait.php'
 	),
 	'GuzzleHttp\\Psr7\\StreamWrapper' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/StreamWrapper.php'
 	),
 	'GuzzleHttp\\Psr7\\UploadedFile' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/UploadedFile.php'
 	),
 	'GuzzleHttp\\Psr7\\Uri' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Uri.php'
 	),
 	'GuzzleHttp\\Psr7\\UriComparator' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/UriComparator.php'
 	),
 	'GuzzleHttp\\Psr7\\UriNormalizer' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/UriNormalizer.php'
 	),
 	'GuzzleHttp\\Psr7\\UriResolver' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/UriResolver.php'
 	),
 	'GuzzleHttp\\Psr7\\Utils' => array(
-		'version' => '2.9.0.0',
+		'version' => '2.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/psr7/src/Utils.php'
 	),
 	'GuzzleHttp\\RedirectMiddleware' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/RedirectMiddleware.php'
 	),
 	'GuzzleHttp\\RequestOptions' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/RequestOptions.php'
 	),
 	'GuzzleHttp\\RetryMiddleware' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/RetryMiddleware.php'
 	),
 	'GuzzleHttp\\TransferStats' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/TransferStats.php'
 	),
+	'GuzzleHttp\\TransportSharing' => array(
+		'version' => '7.12.1.0',
+		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/TransportSharing.php'
+	),
 	'GuzzleHttp\\Utils' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/Utils.php'
 	),
 	'Hook_Manager' => array(
@@ -6301,6 +6321,10 @@ return array(
 		'version' => '0.4.1.0',
 		'path'    => $vendorDir . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/SessionManager.php'
 	),
+	'WP_CLI' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/wp-cli-polyfill.php'
+	),
 	'WP_CLI\\Process' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/features/bootstrap/Process.php'
@@ -6308,6 +6332,10 @@ return array(
 	'WP_CLI\\ProcessRun' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/mu-migration/features/bootstrap/ProcessRun.php'
+	),
+	'WP_CLI_Command' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/wp-cli-polyfill.php'
 	),
 	'WP_Ultimo' => array(
 		'version' => '2.5.0.0',
@@ -6596,6 +6624,30 @@ return array(
 	'WP_Ultimo\\Async_Calls' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/class-async-calls.php'
+	),
+	'WP_Ultimo\\Auth\\Email_OTP_Service' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/auth/class-email-otp-service.php'
+	),
+	'WP_Ultimo\\Auth\\Passkey_Credential_Store' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/auth/class-passkey-credential-store.php'
+	),
+	'WP_Ultimo\\Auth\\Passkey_Service' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/auth/class-passkey-service.php'
+	),
+	'WP_Ultimo\\Auth\\Passwordless_Auth_Manager' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/auth/class-passwordless-auth-manager.php'
+	),
+	'WP_Ultimo\\Auth\\WebAuthn_Challenge_Store' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/auth/class-webauthn-challenge-store.php'
+	),
+	'WP_Ultimo\\Auth\\WebAuthn_Helper' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/auth/class-webauthn-helper.php'
 	),
 	'WP_Ultimo\\Autoloader' => array(
 		'version' => '2.5.0.0',
@@ -7005,6 +7057,14 @@ return array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/database/domains/class-domains-table.php'
 	),
+	'WP_Ultimo\\Database\\Email_OTP_Attempts\\Email_OTP_Attempts_Schema' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/database/email-otp-attempts/class-email-otp-attempts-schema.php'
+	),
+	'WP_Ultimo\\Database\\Email_OTP_Attempts\\Email_OTP_Attempts_Table' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/database/email-otp-attempts/class-email-otp-attempts-table.php'
+	),
 	'WP_Ultimo\\Database\\Emails\\Email_Query' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/database/emails/class-email-query.php'
@@ -7068,6 +7128,14 @@ return array(
 	'WP_Ultimo\\Database\\Memberships\\Memberships_Table' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/database/memberships/class-memberships-table.php'
+	),
+	'WP_Ultimo\\Database\\Passkey_Credentials\\Passkey_Credentials_Schema' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/database/passkey-credentials/class-passkey-credentials-schema.php'
+	),
+	'WP_Ultimo\\Database\\Passkey_Credentials\\Passkey_Credentials_Table' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/database/passkey-credentials/class-passkey-credentials-table.php'
 	),
 	'WP_Ultimo\\Database\\Payments\\Payment_Query' => array(
 		'version' => '2.5.0.0',
@@ -7144,6 +7212,14 @@ return array(
 	'WP_Ultimo\\Database\\Sites\\Sites_Table' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/database/sites/class-sites-table.php'
+	),
+	'WP_Ultimo\\Database\\WebAuthn_Challenges\\WebAuthn_Challenges_Schema' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/database/webauthn-challenges/class-webauthn-challenges-schema.php'
+	),
+	'WP_Ultimo\\Database\\WebAuthn_Challenges\\WebAuthn_Challenges_Table' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/database/webauthn-challenges/class-webauthn-challenges-table.php'
 	),
 	'WP_Ultimo\\Database\\Webhooks\\Webhook_Query' => array(
 		'version' => '2.5.0.0',
@@ -7288,6 +7364,10 @@ return array(
 	'WP_Ultimo\\Helpers\\Hash' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/helpers/class-hash.php'
+	),
+	'WP_Ultimo\\Helpers\\OCI_Signer' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/helpers/class-oci-signer.php'
 	),
 	'WP_Ultimo\\Helpers\\Screenshot' => array(
 		'version' => '2.5.0.0',
@@ -7552,6 +7632,14 @@ return array(
 	'WP_Ultimo\\Integrations\\Providers\\LaravelForge\\LaravelForge_Integration' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/integrations/providers/laravel-forge/class-laravel-forge-integration.php'
+	),
+	'WP_Ultimo\\Integrations\\Providers\\OCI_Email\\OCI_Email_Integration' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/integrations/providers/oci-email/class-oci-email-integration.php'
+	),
+	'WP_Ultimo\\Integrations\\Providers\\OCI_Email\\OCI_Email_Transactional_Email' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/integrations/providers/oci-email/class-oci-email-transactional-email.php'
 	),
 	'WP_Ultimo\\Integrations\\Providers\\Plesk\\Plesk_Domain_Mapping' => array(
 		'version' => '2.5.0.0',
@@ -8168,6 +8256,10 @@ return array(
 	'WP_Ultimo\\Site_Exporter\\Export_Download_Handler' => array(
 		'version' => '2.5.0.0',
 		'path'    => $baseDir . '/inc/site-exporter/class-export-download-handler.php'
+	),
+	'WP_Ultimo\\Site_Exporter\\Main_Site_Promoter' => array(
+		'version' => '2.5.0.0',
+		'path'    => $baseDir . '/inc/site-exporter/class-main-site-promoter.php'
 	),
 	'WP_Ultimo\\Site_Exporter\\Network_Exporter' => array(
 		'version' => '2.5.0.0',
@@ -9038,207 +9130,207 @@ return array(
 		'path'    => $vendorDir . '/phpdocumentor/reflection-docblock/src/Utils.php'
 	),
 	'setasign\\Fpdi\\FpdfTpl' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/FpdfTpl.php'
 	),
 	'setasign\\Fpdi\\FpdfTplTrait' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/FpdfTplTrait.php'
 	),
 	'setasign\\Fpdi\\FpdfTrait' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/FpdfTrait.php'
 	),
 	'setasign\\Fpdi\\Fpdi' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/Fpdi.php'
 	),
 	'setasign\\Fpdi\\FpdiException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/FpdiException.php'
 	),
 	'setasign\\Fpdi\\FpdiTrait' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/FpdiTrait.php'
 	),
 	'setasign\\Fpdi\\GraphicsState' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/GraphicsState.php'
 	),
 	'setasign\\Fpdi\\Math\\Matrix' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/Math/Matrix.php'
 	),
 	'setasign\\Fpdi\\Math\\Vector' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/Math/Vector.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\CrossReference\\AbstractReader' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/CrossReference/AbstractReader.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\CrossReference\\CrossReference' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/CrossReference/CrossReference.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\CrossReference\\CrossReferenceException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/CrossReference/CrossReferenceException.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\CrossReference\\FixedReader' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/CrossReference/FixedReader.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\CrossReference\\LineReader' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/CrossReference/LineReader.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\CrossReference\\ReaderInterface' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/CrossReference/ReaderInterface.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\Ascii85' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/Ascii85.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\Ascii85Exception' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\AsciiHex' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\FilterException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/FilterException.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\FilterInterface' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/FilterInterface.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\Flate' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/Flate.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\FlateException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/FlateException.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\Lzw' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/Lzw.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Filter\\LzwException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Filter/LzwException.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\PdfParser' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/PdfParser.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\PdfParserException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/PdfParserException.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\StreamReader' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/StreamReader.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Tokenizer' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Tokenizer.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfArray' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfArray.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfBoolean' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfDictionary' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfHexString' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfHexString.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfIndirectObject' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfIndirectObjectReference' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfName' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfName.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfNull' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfNull.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfNumeric' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfStream' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfStream.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfString' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfString.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfToken' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfToken.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfType' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfType.php'
 	),
 	'setasign\\Fpdi\\PdfParser\\Type\\PdfTypeException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php'
 	),
 	'setasign\\Fpdi\\PdfReader\\DataStructure\\Rectangle' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfReader/DataStructure/Rectangle.php'
 	),
 	'setasign\\Fpdi\\PdfReader\\Page' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfReader/Page.php'
 	),
 	'setasign\\Fpdi\\PdfReader\\PageBoundaries' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfReader/PageBoundaries.php'
 	),
 	'setasign\\Fpdi\\PdfReader\\PdfReader' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfReader/PdfReader.php'
 	),
 	'setasign\\Fpdi\\PdfReader\\PdfReaderException' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/PdfReader/PdfReaderException.php'
 	),
 	'setasign\\Fpdi\\TcpdfFpdi' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/TcpdfFpdi.php'
 	),
 	'setasign\\Fpdi\\Tcpdf\\Fpdi' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/Tcpdf/Fpdi.php'
 	),
 	'setasign\\Fpdi\\Tfpdf\\FpdfTpl' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/Tfpdf/FpdfTpl.php'
 	),
 	'setasign\\Fpdi\\Tfpdf\\Fpdi' => array(
-		'version' => '2.6.6.0',
+		'version' => '2.6.8.0',
 		'path'    => $vendorDir . '/setasign/fpdi/src/Tfpdf/Fpdi.php'
 	),
 );

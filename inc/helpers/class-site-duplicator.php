@@ -58,10 +58,17 @@ class Site_Duplicator {
 	 */
 	public static function duplicate_site($from_site_id, $title, $args = []) {
 
-		$args['from_site_id'] = $from_site_id;
-		$args['title']        = $title;
+		$from_site = get_site($from_site_id);
 
-		$duplicate_site = self::process_duplication($args);
+		if ( ! $from_site) {
+			// translators: %d is the source template site ID.
+			$duplicate_site = new \WP_Error('source_template_site_not_found', sprintf(__('Source template site %d not found. Cannot duplicate site.', 'ultimate-multisite'), $from_site_id));
+		} else {
+			$args['from_site_id'] = $from_site_id;
+			$args['title']        = $title;
+
+			$duplicate_site = self::process_duplication($args);
+		}
 
 		if (is_wp_error($duplicate_site)) {
 
@@ -790,17 +797,22 @@ class Site_Duplicator {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		$wpdb->query(
 			"INSERT INTO {$to_prefix}postmeta (post_id, meta_key, meta_value)
-			SELECT src.post_id, src.meta_key, src.meta_value
+			SELECT tgt.ID, src.meta_key, src.meta_value
 			FROM {$from_prefix}postmeta src
+			INNER JOIN {$from_prefix}posts src_post
+					ON src_post.ID = src.post_id
 			INNER JOIN {$to_prefix}posts tgt
-					ON tgt.ID = src.post_id
+					ON tgt.post_type = src_post.post_type
+					AND tgt.ID = src.post_id
 			WHERE NOT EXISTS (
 				SELECT 1 FROM {$to_prefix}postmeta tpm
-				WHERE tpm.post_id = src.post_id
+				WHERE tpm.post_id = tgt.ID
 				  AND tpm.meta_key = src.meta_key
 			)"
 		);
 		// phpcs:enable
+
+		wp_cache_flush();
 	}
 
 	/**
@@ -843,21 +855,26 @@ class Site_Duplicator {
 		$wpdb->query(
 			$wpdb->prepare(
 				"INSERT INTO {$to_prefix}postmeta (post_id, meta_key, meta_value)
-				SELECT src.post_id, src.meta_key, src.meta_value
+				SELECT tgt.ID, src.meta_key, src.meta_value
 				FROM {$from_prefix}postmeta src
+				INNER JOIN {$from_prefix}posts src_post
+						ON src_post.ID = src.post_id
+						AND src_post.post_type = 'nav_menu_item'
 				INNER JOIN {$to_prefix}posts tgt
-						ON tgt.ID = src.post_id
-						AND tgt.post_type = 'nav_menu_item'
+						ON tgt.post_type = src_post.post_type
+						AND tgt.ID = src.post_id
 				WHERE src.meta_key IN ({$placeholders})
 				  AND NOT EXISTS (
 					  SELECT 1 FROM {$to_prefix}postmeta tpm
-					  WHERE tpm.post_id = src.post_id
+					  WHERE tpm.post_id = tgt.ID
 						AND tpm.meta_key = src.meta_key
 					  )", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				...$meta_keys
 			)
 		);
 		// phpcs:enable
+
+		wp_cache_flush();
 	}
 
 	/**
@@ -886,18 +903,23 @@ class Site_Duplicator {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$wpdb->query(
 			"INSERT INTO {$to_prefix}postmeta (post_id, meta_key, meta_value)
-			SELECT src.post_id, src.meta_key, src.meta_value
+			SELECT tgt.ID, src.meta_key, src.meta_value
 			FROM {$from_prefix}postmeta src
+			INNER JOIN {$from_prefix}posts src_post
+					ON src_post.ID = src.post_id
+					AND src_post.post_type = 'attachment'
 			INNER JOIN {$to_prefix}posts tgt
-					ON tgt.ID = src.post_id
-					AND tgt.post_type = 'attachment'
+					ON tgt.post_type = src_post.post_type
+					AND tgt.ID = src.post_id
 			WHERE NOT EXISTS (
 				SELECT 1 FROM {$to_prefix}postmeta tpm
-				WHERE tpm.post_id = src.post_id
+				WHERE tpm.post_id = tgt.ID
 				  AND tpm.meta_key = src.meta_key
 			)"
 		);
 		// phpcs:enable
+
+		wp_cache_flush();
 	}
 
 	/**
@@ -929,20 +951,25 @@ class Site_Duplicator {
 		$wpdb->query(
 			$wpdb->prepare(
 				"INSERT INTO {$to_prefix}postmeta (post_id, meta_key, meta_value)
-				SELECT src.post_id, src.meta_key, src.meta_value
+				SELECT tgt.ID, src.meta_key, src.meta_value
 				FROM {$from_prefix}postmeta src
+				INNER JOIN {$from_prefix}posts src_post
+						ON src_post.ID = src.post_id
 				INNER JOIN {$to_prefix}posts tgt
-						ON tgt.ID = src.post_id
+						ON tgt.post_type = src_post.post_type
+						AND tgt.ID = src.post_id
 				WHERE src.meta_key LIKE %s
 				  AND NOT EXISTS (
 					  SELECT 1 FROM {$to_prefix}postmeta tpm
-					  WHERE tpm.post_id = src.post_id
+					  WHERE tpm.post_id = tgt.ID
 						AND tpm.meta_key = src.meta_key
 				  )",
 				$like_pattern
 			)
 		);
 		// phpcs:enable
+
+		wp_cache_flush();
 	}
 
 	/**

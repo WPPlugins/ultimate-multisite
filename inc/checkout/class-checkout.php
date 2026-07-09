@@ -579,6 +579,14 @@ class Checkout {
 				wp_send_json_error($validation);
 			}
 
+			/*
+			 * Persist the validated step immediately. The front-end still performs a
+			 * native form submit to advance the browser to the next step, but relying on
+			 * that second request can lose first-step account fields before final AJAX
+			 * validation in some multi-step flows.
+			 */
+			$this->persist_current_step_to_session();
+
 			// Auto-save progress to draft payment
 			$this->save_draft_progress();
 
@@ -989,7 +997,11 @@ class Checkout {
 		 * let's check if the user is logged in,
 		 * and if not, let's do that.
 		 */
-		$this->login_customer_after_checkout();
+		$login_result = $this->login_customer_after_checkout();
+
+		if (is_wp_error($login_result)) {
+			return $login_result;
+		}
 
 		/*
 		 * Action time.
@@ -2108,6 +2120,7 @@ class Checkout {
 			'cancel'               => __('Cancel', 'ultimate-multisite'),
 			'email_exists'         => __('A customer with the same email address or username already exists.', 'ultimate-multisite'),
 			'provisioning_site'    => __('Provisioning your site — this can take up to 60 seconds.', 'ultimate-multisite'),
+			'recording_responses'  => __('Recording Your Responses...', 'ultimate-multisite'),
 			// Client-side validation messages (%s = field label, %d = numeric limit).
 			/* translators: %s: field label */
 			'field_required'       => __('%s is required.', 'ultimate-multisite'),
@@ -2200,6 +2213,7 @@ class Checkout {
 			'needs_billing_info' => true,
 			'auto_renew'         => true,
 			'products'           => array_unique($products),
+			'is_last_step'       => $this->is_last_step(),
 		];
 
 		/*
@@ -2402,7 +2416,7 @@ class Checkout {
 	 * just created in this very request and the credential is not available.
 	 *
 	 * @since 2.6.0
-	 * @return void
+	 * @return \WP_Error|null
 	 */
 	protected function login_customer_after_checkout() {
 
@@ -2426,7 +2440,24 @@ class Checkout {
 			);
 
 			// Sign in the user as if they used the login form.
-			wp_signon($user_credentials, is_ssl());
+			$signed_in_user = wp_signon($user_credentials, is_ssl());
+
+			if (is_wp_error($signed_in_user)) {
+				$login_error_message = wp_strip_all_tags($signed_in_user->get_error_message());
+
+				if (empty($login_error_message)) {
+					$login_error_message = __('Unknown login error.', 'ultimate-multisite');
+				}
+
+				return new \WP_Error(
+					'checkout_login_failed',
+					sprintf(
+						/* translators: %s is the login failure message returned by WordPress or another plugin. */
+						__('We could not log you in automatically during checkout. Please try again or contact support before continuing. Login error: %s', 'ultimate-multisite'),
+						$login_error_message
+					)
+				);
+			}
 
 			return;
 		}
@@ -2737,6 +2768,33 @@ class Checkout {
 		}
 
 		/*
+		 * Relax the base billing rules for billing-address fields rendered by an
+		 * optional billing-address element. The base ZIP/Country rules use
+		 * required_with:<same field>, and Rakit treats an empty submitted field as
+		 * "present", so optional visible fields would still fail validation.
+		 */
+		$submitted_billing_country = trim((string) wu_request('billing_country', ''));
+
+		$optional_billing_rules = [
+			'billing_country'  => '' === $submitted_billing_country ? '' : 'country',
+			'billing_zip_code' => '',
+		];
+
+		$billing_rule_fields = $this->checkout_form ? $this->checkout_form->get_all_fields() : $this->step['fields'];
+
+		foreach ($billing_rule_fields as $field_key => $field) {
+			if ( ! is_array($field)) {
+				continue;
+			}
+
+			$field_id = wu_get_isset($field, 'id', is_string($field_key) ? $field_key : '');
+
+			if (isset($optional_billing_rules[ $field_id ]) && ! wu_get_isset($field, 'required')) {
+				$validation_rules[ $field_id ] = $optional_billing_rules[ $field_id ];
+			}
+		}
+
+		/*
 		 * Relax billing field requirements when payment is not needed
 		 * (e.g. free trials with allow_trial_without_payment_method enabled).
 		 * Country is kept required for tax calculation at renewal time.
@@ -2754,7 +2812,11 @@ class Checkout {
 		 * against clients (REST, custom forms, automated tests) that bypass
 		 * the v-if hiding.
 		 */
-		$submitted_country = wu_request('billing_country');
+		$submitted_country = trim((string) wu_request('billing_country', ''));
+
+		if ('' === $submitted_country) {
+			$submitted_country = trim((string) wu_request('country', ''));
+		}
 
 		if ($submitted_country && isset($validation_rules['billing_zip_code'])) {
 			$resolved_country = wu_get_country($submitted_country);
@@ -2935,26 +2997,7 @@ class Checkout {
 			* for later.
 			*/
 		} else {
-			/*
-			 * Cleans data and add it to the session.
-			 *
-			 * Here we remove the items that either
-			 * have checkout_ on their name or start
-			 * with an underscore.
-			 */
-			$to_save = array_filter($_POST, fn($item) => ! str_starts_with((string) $item, 'checkout_') && ! str_starts_with((string) $item, '_'), ARRAY_FILTER_USE_KEY); // phpcs:ignore WordPress.Security.NonceVerification
-
-			if (isset($to_save['pre-flight'])) {
-				unset($to_save['pre-flight']);
-				$this->session->add_values('signup', ['pre_selected' => $to_save]);
-			}
-
-			/*
-			 * Append the cleaned date to the
-			 * active session.
-			 */
-			$this->session->add_values('signup', $to_save);
-			$this->session->commit();
+			$this->persist_current_step_to_session();
 
 			/**
 			 * Whether we should advance to the next step.
@@ -3018,6 +3061,20 @@ class Checkout {
 		 * It ensure that the cart is the same used in beginning of the process.
 		 */
 		$this->order = $payment->get_meta('wu_original_cart');
+
+		/*
+		 * The original cart is only stored for payments created through the
+		 * normal checkout flow (process_order). Payments created elsewhere
+		 * (webhooks, admin, the register API) have no 'wu_original_cart' meta,
+		 * so get_meta() returns its `false` default. Bail cleanly instead of
+		 * fatally calling a method on a boolean.
+		 */
+		if ( ! ($this->order instanceof \WP_Ultimo\Checkout\Cart)) {
+			$this->errors = new \WP_Error('no-cart', __('This checkout session has expired or cannot be resumed. Please start over.', 'ultimate-multisite'));
+
+			return false;
+		}
+
 		$this->order->set_membership($membership);
 		$this->order->set_customer($customer);
 		$this->order->set_payment($payment);
@@ -3037,7 +3094,7 @@ class Checkout {
 				$gateway = wu_get_gateway($payment->get_gateway());
 			} elseif ($this->order->should_collect_payment() === false) {
 				$gateway = wu_get_gateway('free');
-			} elseif ($gateway->get_id() === 'free') {
+			} elseif ($gateway && $gateway->get_id() === 'free') {
 					$this->errors = new \WP_Error('no-gateway', __('Payment gateway not registered.', 'ultimate-multisite'));
 
 					return false;
@@ -3259,7 +3316,16 @@ class Checkout {
 		// Enqueue password styles (includes dashicons as dependency).
 		wp_enqueue_style('wu-password');
 
-		wp_register_script('wu-checkout', wu_get_asset('checkout.js', 'js'), ['jquery-core', 'wu-vue', 'moment', 'wu-block-ui', 'wu-functions', 'password-strength-meter', 'wu-password-strength', 'underscore', 'wp-polyfill', 'wp-hooks', 'wu-cookie-helpers', 'wu-password-toggle'], wu_get_version(), true);
+		$script_dependencies = ['jquery-core', 'wu-vue', 'moment', 'wu-block-ui', 'wu-functions', 'password-strength-meter', 'wu-password-strength', 'underscore', 'wp-polyfill', 'wp-hooks', 'wu-cookie-helpers', 'wu-password-toggle'];
+
+		$passwordless_auth = \WP_Ultimo\Auth\Passwordless_Auth_Manager::get_instance();
+
+		if ($passwordless_auth->is_enabled()) {
+			$passwordless_auth->enqueue_assets();
+			$script_dependencies[] = 'wu-passwordless-auth';
+		}
+
+		wp_register_script('wu-checkout', wu_get_asset('checkout.js', 'js'), $script_dependencies, wu_get_version(), true);
 
 		wp_set_script_translations('wu-password-toggle', 'ultimate-multisite');
 
@@ -3306,9 +3372,13 @@ class Checkout {
 	 */
 	public function get_next_step_name() {
 
-		$steps = $this->steps;
+		$steps = $this->get_steps_or_empty_array();
 
 		$keys = array_column($steps, 'id');
+
+		if (empty($keys)) {
+			return $this->step_name;
+		}
 
 		$current_step_index = array_search($this->step_name, array_values($keys), true);
 
@@ -3334,7 +3404,7 @@ class Checkout {
 	 */
 	public function is_first_step() {
 
-		$step_names = array_column($this->steps, 'id');
+		$step_names = array_column($this->get_steps_or_empty_array(), 'id');
 
 		if (empty($step_names)) {
 			return true;
@@ -3372,13 +3442,29 @@ class Checkout {
 			return false;
 		}
 
-		$step_names = array_column($this->steps, 'id');
+		$step_names = array_column($this->get_steps_or_empty_array(), 'id');
 
 		if (empty($step_names)) {
 			return true;
 		}
 
 		return array_pop($step_names) === $this->step_name;
+	}
+
+	/**
+	 * Returns checkout steps as an array.
+	 *
+	 * Payment return and thank-you requests can enqueue checkout scripts after the
+	 * checkout form context has been cleared, leaving the public steps property
+	 * unset/null. Treat that state as an empty one-step flow instead of fataling
+	 * when navigation helpers call array_column().
+	 *
+	 * @since 2.13.2
+	 * @return array
+	 */
+	protected function get_steps_or_empty_array() {
+
+		return is_array($this->steps) ? $this->steps : [];
 	}
 
 	/**
@@ -3548,6 +3634,64 @@ class Checkout {
 			$payment->update_meta('checkout_session', $this->session->get());
 			$this->session->commit();
 		}
+	}
+
+	/**
+	 * Returns the current step values that should be stored in the signup session.
+	 *
+	 * Checkout control fields and private nonce fields are intentionally excluded
+	 * so only customer-entered checkout data is carried across steps.
+	 *
+	 * @since 2.6.0
+	 * @return array
+	 */
+	protected function get_current_step_session_values() {
+
+		return array_filter(
+			$_POST, // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			fn($key) => ! str_starts_with((string) $key, 'checkout_') && ! str_starts_with((string) $key, '_'),
+			ARRAY_FILTER_USE_KEY
+		);
+	}
+
+	/**
+	 * Persists the current checkout step values in the signup session.
+	 *
+	 * This is used by both the AJAX validation pass and the subsequent native
+	 * step-advance POST. Saving during AJAX prevents first-step account fields
+	 * from being absent when a later step performs final AJAX validation.
+	 *
+	 * @since 2.6.0
+	 * @return array Values stored for the current step.
+	 */
+	protected function persist_current_step_to_session() {
+
+		if (null === $this->session) {
+			$this->session = wu_get_session('signup');
+		}
+
+		$to_save      = $this->get_current_step_session_values();
+		$needs_commit = false;
+
+		if (isset($to_save['pre-flight'])) {
+			unset($to_save['pre-flight']);
+
+			$this->session->add_values('signup', ['pre_selected' => $to_save]);
+
+			$needs_commit = true;
+		}
+
+		if ( ! empty($to_save)) {
+			$this->session->add_values('signup', $to_save);
+
+			$needs_commit = true;
+		}
+
+		if ($needs_commit) {
+			$this->session->commit();
+		}
+
+		return $to_save;
 	}
 
 	/**

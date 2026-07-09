@@ -18,6 +18,14 @@ return array(
 		'version' => '1.8.2.0',
 		'path'    => $vendorDir . '/amphp/byte-stream/lib/functions.php'
 	),
+	'6e3fae29631ef280660b3cdad06f25a8' => array(
+		'version' => '2.5.4.0',
+		'path'    => $vendorDir . '/symfony/deprecation-contracts/function.php'
+	),
+	'a4a119a56e50fbb293281d9a48007e0e' => array(
+		'version' => '1.37.0.0',
+		'path'    => $vendorDir . '/symfony/polyfill-php80/bootstrap.php'
+	),
 	'bcb7d4fc55f4b1a7e10f5806723e9892' => array(
 		'version' => '1.4.2.0',
 		'path'    => $vendorDir . '/amphp/sync/src/functions.php'
@@ -34,17 +42,9 @@ return array(
 		'version' => '1.1.0.0',
 		'path'    => $vendorDir . '/amphp/serialization/src/functions.php'
 	),
-	'6e3fae29631ef280660b3cdad06f25a8' => array(
-		'version' => '2.5.4.0',
-		'path'    => $vendorDir . '/symfony/deprecation-contracts/function.php'
-	),
 	'445532134d762b3cbc25500cac266092' => array(
 		'version' => '2.1.0.0',
 		'path'    => $vendorDir . '/daverandom/libdns/src/functions.php'
-	),
-	'c964ee0ededf28c96ebd9db5099ef910' => array(
-		'version' => '1.5.3.0',
-		'path'    => $vendorDir . '/guzzlehttp/promises/src/functions_include.php'
 	),
 	'7b11c4dc42b3b3023073cb14e519683c' => array(
 		'version' => '3.0.3.0',
@@ -57,10 +57,6 @@ return array(
 	'e1e8b49c332434256b5df11b0f0c2a62' => array(
 		'version' => '1.4.1.0',
 		'path'    => $vendorDir . '/league/uri-parser/src/functions_include.php'
-	),
-	'a4a119a56e50fbb293281d9a48007e0e' => array(
-		'version' => '1.37.0.0',
-		'path'    => $vendorDir . '/symfony/polyfill-php80/bootstrap.php'
 	),
 	'3d8ee50db78074a9235f0c2008c26b42' => array(
 		'version' => '1.7.3.0',
@@ -75,7 +71,7 @@ return array(
 		'path'    => $vendorDir . '/amphp/socket/src/Internal/functions.php'
 	),
 	'37a3dc5111fe8f707ab4c132ef1dbc62' => array(
-		'version' => '7.9.3.0',
+		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/functions_include.php'
 	),
 	'6124b4c8570aa390c21fafd04a26c69f' => array(

@@ -1,4 +1,11 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
+/**
+ * Site duplication data helpers.
+ *
+ * @package WP_Ultimo
+ * @subpackage Duplication
+ * @since 0.2.0
+ */
 
 use Psr\Log\LogLevel;
 
@@ -28,7 +35,7 @@ if ( ! class_exists('MUCD_Data') ) {
 
 			// Copy
 			$saved_options = self::db_copy_tables($from_site_id, $to_site_id);
-			$blog_meta     = self::db_copy_blog_meta($from_site_id, $to_site_id);
+			self::db_copy_blog_meta($from_site_id, $to_site_id);
 			// Update
 			self::db_update_data($from_site_id, $to_site_id, $saved_options);
 		}
@@ -103,17 +110,14 @@ if ( ! class_exists('MUCD_Data') ) {
 				$from_site_table = self::do_sql_query($sql_query, 'col');
 			}
 
-			$tables_to_ignore = [
-				'actionscheduler_actions',
-				'actionscheduler_claims',
-				'actionscheduler_groups',
-				'actionscheduler_logs',
-			];
+			if (empty($from_site_table)) {
+				$from_site_table = self::get_existing_blog_tables($from_site_id);
+			}
 
 			foreach ($from_site_table as $table) {
 				$table_base_name = substr((string) $table, $from_site_prefix_length);
 
-				if (in_array($table_base_name, $tables_to_ignore, true)) {
+				if ( ! self::should_copy_table($table, $table_base_name, $from_site_id, $to_site_id)) {
 					continue;
 				}
 
@@ -134,7 +138,7 @@ if ( ! class_exists('MUCD_Data') ) {
 				self::do_sql_query($create_statement_sql);
 
 				// Populate database with data from source table
-				self::do_sql_query('INSERT `' . $table_name . '` SELECT * FROM `' . $schema . '`.`' . $table . '`');
+				self::do_sql_query('INSERT `' . $table_name . '` SELECT * FROM `' . $table . '`');
 
 				$wpdb->get_results('SET foreign_key_checks = 1'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			}
@@ -143,6 +147,213 @@ if ( ! class_exists('MUCD_Data') ) {
 			self::db_restore_data($to_site_id, $saved_options);
 
 			return $saved_options;
+		}
+
+		/**
+		 * Determine whether a source table should be copied to the duplicated site.
+		 *
+		 * Runtime-only tables are skipped by default because queues, logs, caches,
+		 * analytics, and sessions are regenerated on the destination site. Empty
+		 * optional/custom tables are also skipped to avoid spending most of the
+		 * duplication time cloning schemas with no template data. WordPress core
+		 * content/config tables are always copied because wpmu_create_blog() creates
+		 * destination defaults that must be replaced with template values.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param string $table           Full source table name.
+		 * @param string $table_base_name Source table name without blog prefix.
+		 * @param int    $from_site_id    Source site ID.
+		 * @param int    $to_site_id      Target site ID.
+		 * @return bool Whether the table should be copied.
+		 */
+		public static function should_copy_table($table, $table_base_name, $from_site_id, $to_site_id) {
+
+			$copy = true;
+
+			if (self::is_runtime_table($table_base_name)) {
+				$copy = false;
+			} elseif (self::should_skip_empty_table($table, $table_base_name, $from_site_id, $to_site_id)) {
+				$copy = false;
+			}
+
+			/**
+			 * Filter whether a source table should be copied during site duplication.
+			 *
+			 * Returning true forces a table to be copied; returning false skips it.
+			 * This preserves extension control over custom table duplication while
+			 * keeping the default path optimized for empty/runtime template tables.
+			 *
+			 * @since 2.5.1
+			 *
+			 * @param bool   $copy            Whether the table should be copied.
+			 * @param string $table           Full source table name.
+			 * @param string $table_base_name Source table name without blog prefix.
+			 * @param int    $from_site_id    Source site ID.
+			 * @param int    $to_site_id      Target site ID.
+			 */
+			return (bool) apply_filters('wu_mucd_should_copy_table', $copy, $table, $table_base_name, $from_site_id, $to_site_id);
+		}
+
+		/**
+		 * Check whether a source table is runtime-only data that should not be cloned.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param string $table_base_name Source table name without blog prefix.
+		 * @return bool Whether the table is runtime-only.
+		 */
+		public static function is_runtime_table($table_base_name) {
+
+			$runtime_tables = [
+				'actionscheduler_actions',
+				'actionscheduler_claims',
+				'actionscheduler_groups',
+				'actionscheduler_logs',
+				'blc_filters',
+				'blc_instances',
+				'blc_links',
+				'blc_synch',
+				'ewwwio_images',
+				'icl_background_task',
+				'icl_translate_job',
+				'icl_translation_batches',
+				'litespeed_avatar',
+				'litespeed_img_optm',
+				'litespeed_img_optming',
+				'litespeed_url',
+				'litespeed_url_file',
+				'quform_entries',
+				'quform_entry_data',
+				'quform_entry_entry_labels',
+				'quform_entry_labels',
+				'redirection_404',
+				'redirection_logs',
+				'woocommerce_api_keys',
+				'woocommerce_downloadable_product_permissions',
+				'woocommerce_log',
+				'woocommerce_sessions',
+				'yoast_indexable',
+				'yoast_indexable_hierarchy',
+				'yoast_migrations',
+				'yoast_primary_term',
+				'yoast_seo_links',
+				'yoast_seo_meta',
+			];
+
+			/**
+			 * Filter runtime-only table base names skipped during site duplication.
+			 *
+			 * @since 2.5.1
+			 *
+			 * @param array $runtime_tables Runtime-only table base names.
+			 */
+			$runtime_tables = (array) apply_filters('wu_mucd_runtime_tables_to_ignore', $runtime_tables);
+
+			return in_array($table_base_name, $runtime_tables, true);
+		}
+
+		/**
+		 * Determine whether an empty source table can be skipped.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param string $table           Full source table name.
+		 * @param string $table_base_name Source table name without blog prefix.
+		 * @param int    $from_site_id    Source site ID.
+		 * @param int    $to_site_id      Target site ID.
+		 * @return bool Whether the table should be skipped because it is empty.
+		 */
+		private static function should_skip_empty_table($table, $table_base_name, $from_site_id, $to_site_id) {
+
+			if ( ! self::skip_empty_tables($from_site_id, $to_site_id)) {
+				return false;
+			}
+
+			if (self::is_required_table($table_base_name)) {
+				return false;
+			}
+
+			return ! self::table_has_rows($table);
+		}
+
+		/**
+		 * Check whether empty optional/custom tables should be skipped.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param int $from_site_id Source site ID.
+		 * @param int $to_site_id   Target site ID.
+		 * @return bool Whether empty optional/custom tables should be skipped.
+		 */
+		private static function skip_empty_tables($from_site_id, $to_site_id) {
+
+			/**
+			 * Filter whether empty optional/custom source tables are skipped.
+			 *
+			 * @since 2.5.1
+			 *
+			 * @param bool $skip_empty_tables Whether to skip empty optional tables.
+			 * @param int  $from_site_id      Source site ID.
+			 * @param int  $to_site_id        Target site ID.
+			 */
+			return (bool) apply_filters('wu_mucd_skip_empty_tables', true, $from_site_id, $to_site_id);
+		}
+
+		/**
+		 * Check whether a table is required for a faithful template clone.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param string $table_base_name Source table name without blog prefix.
+		 * @return bool Whether the table should be copied even when empty.
+		 */
+		private static function is_required_table($table_base_name) {
+
+			$required_tables = [
+				'commentmeta',
+				'comments',
+				'links',
+				'options',
+				'postmeta',
+				'posts',
+				'term_relationships',
+				'term_taxonomy',
+				'termmeta',
+				'terms',
+			];
+
+			/**
+			 * Filter required table base names copied even when empty.
+			 *
+			 * @since 2.5.1
+			 *
+			 * @param array $required_tables Required table base names.
+			 */
+			$required_tables = (array) apply_filters('wu_mucd_required_tables_to_copy', $required_tables);
+
+			return in_array($table_base_name, $required_tables, true);
+		}
+
+		/**
+		 * Check whether a source table has rows.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param string $table Full source table name.
+		 * @return bool Whether the source table has rows.
+		 */
+		private static function table_has_rows($table) {
+			global $wpdb;
+
+			$wpdb->last_error = '';
+			$has_rows         = self::do_sql_query('SELECT 1 FROM `' . $table . '` LIMIT 1', 'var', false);
+
+			if ('' !== $wpdb->last_error) {
+				return true;
+			}
+
+			return null !== $has_rows;
 		}
 
 		/**
@@ -161,6 +372,41 @@ if ( ! class_exists('MUCD_Data') ) {
 			}
 
 			return $default_tables;
+		}
+
+		/**
+		 * Get source blog tables that exist on the current database connection.
+		 *
+		 * WordPress PHPUnit uses temporary per-blog tables for multisite fixtures.
+		 * Those tables can be described and copied in the current connection, but
+		 * they do not appear in INFORMATION_SCHEMA or SHOW TABLES. Falling back to
+		 * the canonical WordPress blog table list keeps duplication working in tests
+		 * while preserving the INFORMATION_SCHEMA path for production custom tables.
+		 *
+		 * @since 2.5.1
+		 *
+		 * @param int $site_id Source site ID.
+		 * @return array Existing source blog table names.
+		 */
+		private static function get_existing_blog_tables($site_id) {
+
+			global $wpdb;
+
+			$tables   = [];
+			$site_id  = (int) $site_id;
+			$blog_set = $wpdb->tables('blog', true, $site_id);
+
+			foreach ($blog_set as $table_name) {
+				$suppress_errors = $wpdb->suppress_errors();
+				$exists          = (bool) $wpdb->get_results('DESCRIBE `' . $table_name . '`'); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table names cannot be bound and temporary PHPUnit tables are intentionally probed.
+				$wpdb->suppress_errors($suppress_errors);
+
+				if ($exists) {
+					$tables[] = $table_name;
+				}
+			}
+
+			return $tables;
 		}
 
 
@@ -235,10 +481,13 @@ if ( ! class_exists('MUCD_Data') ) {
 			$to_upload_url_w_network_clean   = wu_replace_scheme($to_upload_url_w_network);
 			$from_blog_url_clean             = wu_replace_scheme($from_blog_url);
 			$to_blog_url_clean               = wu_replace_scheme($to_blog_url);
+			$from_upload_path_segment        = 'wp-content/uploads/sites/' . (int) $from_site_id;
+			$to_upload_path_segment          = 'wp-content/uploads/sites/' . (int) $to_site_id;
 
 			$string_to_replace = [
 				$from_upload_url_clean           => $to_upload_url_clean,
 				$from_upload_url_w_network_clean => $to_upload_url_w_network_clean,
+				$from_upload_path_segment        => $to_upload_path_segment,
 				$from_blog_url_clean             => $to_blog_url_clean,
 				$from_site_prefix                => $to_site_prefix,
 			];
@@ -248,6 +497,7 @@ if ( ! class_exists('MUCD_Data') ) {
 			$json_replacements = [
 				str_replace('/', '\\/', $from_upload_url_clean)           => str_replace('/', '\\/', $to_upload_url_clean),
 				str_replace('/', '\\/', $from_upload_url_w_network_clean) => str_replace('/', '\\/', $to_upload_url_w_network_clean),
+				str_replace('/', '\\/', $from_upload_path_segment)        => str_replace('/', '\\/', $to_upload_path_segment),
 				str_replace('/', '\\/', $from_blog_url_clean)             => str_replace('/', '\\/', $to_blog_url_clean),
 			];
 
@@ -306,10 +556,10 @@ if ( ! class_exists('MUCD_Data') ) {
 			global $wpdb;
 
 			$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				"SHOW KEYS FROM `{$table}` WHERE Key_name = 'PRIMARY'" // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				"SHOW KEYS FROM `{$table}` WHERE Key_name = 'PRIMARY'" // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table names cannot be bound as placeholders.
 			);
 
-			$cache[ $table ] = $row ? $row->Column_name : null;
+			$cache[ $table ] = $row ? $row->Column_name : null; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Column_name is returned by SHOW KEYS.
 
 			return $cache[ $table ];
 		}
@@ -448,9 +698,10 @@ if ( ! class_exists('MUCD_Data') ) {
 		 */
 		public static function try_replace($row, $field, $from_string, $to_string) {
 			if (is_serialized($row[ $field ])) {
-				$double_serialize  = false;
-				$original_value    = $row[ $field ];
-				$row[ $field ]     = @unserialize($row[ $field ]);
+				$double_serialize = false;
+				$original_value   = $row[ $field ];
+				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- Required for legacy serialized option/meta replacement during site duplication.
+				$row[ $field ] = @unserialize($row[ $field ], ['allowed_classes' => false]);
 
 				// Safety: if unserialize failed, return the original value
 				// instead of re-serializing false — which would destroy the data.
@@ -460,7 +711,8 @@ if ( ! class_exists('MUCD_Data') ) {
 
 				// FOR SERIALISED OPTIONS, like in wp_carousel plugin
 				if (is_serialized($row[ $field ])) {
-					$inner_unserialized = @unserialize($row[ $field ]);
+					// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- Required for legacy double-serialized option/meta replacement during site duplication.
+					$inner_unserialized = @unserialize($row[ $field ], ['allowed_classes' => false]);
 
 					if (false === $inner_unserialized && 'b:0;' !== $row[ $field ]) {
 						// Inner unserialize failed — fall back to single-serialized handling.
@@ -471,15 +723,19 @@ if ( ! class_exists('MUCD_Data') ) {
 					}
 				}
 
+				if ($row[ $field ] instanceof __PHP_Incomplete_Class) {
+					return $original_value;
+				}
+
 				if (is_array($row[ $field ])) {
 					$row[ $field ] = self::replace_recursive($row[ $field ], $from_string, $to_string);
-				} elseif (is_object($row[ $field ]) || $row[ $field ] instanceof __PHP_Incomplete_Class) {
+				} elseif (is_object($row[ $field ])) {
 					$array_object = (array) $row[ $field ];
 					$array_object = self::replace_recursive($array_object, $from_string, $to_string);
 					foreach ($array_object as $key => $value) {
 						try {
 							$row[ $field ]->$key = $value;
-						} catch (\Throwable $exception) {
+						} catch (\Throwable $exception) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- Best-effort object property replacement.
 							// ...nothing
 						}
 					}
@@ -487,21 +743,23 @@ if ( ! class_exists('MUCD_Data') ) {
 					$row[ $field ] = self::replace($row[ $field ], $from_string, $to_string);
 				}
 
-				$row[ $field ] = serialize($row[ $field ]);
+				$row[ $field ] = serialize($row[ $field ]); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Required for legacy serialized option/meta replacement during site duplication.
 
 				// Pour des options comme wp_carousel...
 				if ($double_serialize) {
-					$row[ $field ] = serialize($row[ $field ]);
+					$row[ $field ] = serialize($row[ $field ]); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Required for legacy double-serialized option/meta replacement during site duplication.
 				}
 			} elseif (is_array($row[ $field ])) {
 				$row[ $field ] = self::replace_recursive($row[ $field ], $from_string, $to_string);
+			} elseif ($row[ $field ] instanceof __PHP_Incomplete_Class) {
+				return $row[ $field ];
 			} elseif (is_object($row[ $field ])) {
 				$array_object = (array) $row[ $field ];
 				$array_object = self::replace_recursive($array_object, $from_string, $to_string);
 				foreach ($array_object as $key => $value) {
 					try {
 						$row[ $field ]->$key = $value;
-					} catch (\Throwable $exception) {
+					} catch (\Throwable $exception) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- Best-effort object property replacement.
 						// ...nothing
 					}
 				}
@@ -552,7 +810,7 @@ if ( ! class_exists('MUCD_Data') ) {
 				MUCD_Duplicate::write_log('Result :' . var_export($results, true)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
 			}
 
-			if ('' != $wpdb->last_error) {
+			if ('' !== $wpdb->last_error) {
 				self::sql_error($sql_query, $wpdb->last_error);
 			}
 

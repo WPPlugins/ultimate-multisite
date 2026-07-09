@@ -241,7 +241,10 @@ class Hosting_Integration_Wizard_Admin_Page extends Wizard_Admin_Page {
 	 */
 	public function section_configuration(): void {
 
-		$fields = $this->integration->get_fields();
+		$fields                     = $this->integration->get_fields();
+		$configuration_instructions = method_exists($this->integration, 'get_configuration_instructions')
+			? call_user_func([$this->integration, 'get_configuration_instructions'])
+			: [];
 
 		// Aggregate fields from capability modules if this is a new Integration
 		if ($this->integration instanceof \WP_Ultimo\Integrations\Integration) {
@@ -292,10 +295,11 @@ class Hosting_Integration_Wizard_Admin_Page extends Wizard_Admin_Page {
 		wu_get_template(
 			'wizards/host-integrations/configuration',
 			[
-				'screen'      => get_current_screen(),
-				'page'        => $this,
-				'integration' => $this->integration,
-				'form'        => $form,
+				'screen'                     => get_current_screen(),
+				'page'                       => $this,
+				'integration'                => $this->integration,
+				'form'                       => $form,
+				'configuration_instructions' => $configuration_instructions,
 			]
 		);
 	}
@@ -402,6 +406,7 @@ class Hosting_Integration_Wizard_Admin_Page extends Wizard_Admin_Page {
 			'wu-integration-test',
 			'var wu_integration_test_data = {
 				integration_id: "' . esc_js($this->integration->get_id()) . '",
+				nonce: "' . esc_js(wp_create_nonce('wu_test_hosting_integration')) . '",
 				waiting_message: "' . esc_js(__('Waiting for results...', 'ultimate-multisite')) . '",
 				error_message: "' . esc_js(__('Connection test failed. Please try again.', 'ultimate-multisite')) . '"
 			};',
