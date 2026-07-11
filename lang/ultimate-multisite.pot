@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.14.0\n"
+"Project-Id-Version: Ultimate Multisite – WordPress Multisite SaaS & WaaS Platform 2.14.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-09T20:05:54+00:00\n"
+"POT-Creation-Date: 2026-07-11T06:37:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -1553,7 +1553,7 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2307
+#: inc/checkout/class-checkout.php:2312
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
@@ -1589,7 +1589,7 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2308
+#: inc/checkout/class-checkout.php:2313
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
@@ -3241,7 +3241,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2883
+#: inc/checkout/class-checkout.php:2902
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -5613,7 +5613,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2312
+#: inc/checkout/class-checkout.php:2317
 #: inc/objects/class-billing-address.php:329
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5621,13 +5621,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2314
+#: inc/checkout/class-checkout.php:2319
 #: inc/objects/class-billing-address.php:339
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2315
+#: inc/checkout/class-checkout.php:2320
 msgid "City"
 msgstr ""
 
@@ -7927,7 +7927,7 @@ msgid "Login successful. Redirecting..."
 msgstr ""
 
 #: inc/auth/class-passwordless-auth-manager.php:336
-#: inc/checkout/class-checkout.php:2305
+#: inc/checkout/class-checkout.php:2310
 msgid "Email address"
 msgstr ""
 
@@ -8268,8 +8268,8 @@ msgstr ""
 
 #: inc/checkout/class-checkout.php:852
 #: inc/checkout/class-checkout.php:860
-#: inc/checkout/class-checkout.php:3098
-#: inc/checkout/class-checkout.php:3104
+#: inc/checkout/class-checkout.php:3117
+#: inc/checkout/class-checkout.php:3123
 msgid "Payment gateway not registered."
 msgstr ""
 
@@ -8420,20 +8420,20 @@ msgstr ""
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2306
+#: inc/checkout/class-checkout.php:2311
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2309
-#: inc/checkout/class-checkout.php:2880
+#: inc/checkout/class-checkout.php:2314
+#: inc/checkout/class-checkout.php:2899
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2310
+#: inc/checkout/class-checkout.php:2315
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2311
+#: inc/checkout/class-checkout.php:2316
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
@@ -8446,25 +8446,25 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2313
+#: inc/checkout/class-checkout.php:2318
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2449
+#: inc/checkout/class-checkout.php:2454
 msgid "Unknown login error."
 msgstr ""
 
 #. translators: %s is the login failure message returned by WordPress or another plugin.
-#: inc/checkout/class-checkout.php:2456
+#: inc/checkout/class-checkout.php:2461
 #, php-format
 msgid "We could not log you in automatically during checkout. Please try again or contact support before continuing. Login error: %s"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2881
+#: inc/checkout/class-checkout.php:2900
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2882
+#: inc/checkout/class-checkout.php:2901
 #: inc/checkout/class-legacy-checkout.php:423
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
 #: inc/models/class-checkout-form.php:613
@@ -8476,24 +8476,24 @@ msgstr ""
 msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2884
+#: inc/checkout/class-checkout.php:2903
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:3053
+#: inc/checkout/class-checkout.php:3072
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:3073
+#: inc/checkout/class-checkout.php:3092
 msgid "This checkout session has expired or cannot be resumed. Please start over."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:3202
+#: inc/checkout/class-checkout.php:3221
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -8744,7 +8744,16 @@ msgid "Mark this field as required. The checkout will not proceed unless this fi
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-billing-address.php:72
-msgid "Address"
+#: inc/models/class-checkout-form.php:635
+#: inc/models/class-checkout-form.php:756
+#: inc/models/class-checkout-form.php:913
+#: inc/models/class-checkout-form.php:1148
+#: inc/ui/class-billing-info-element.php:171
+#: inc/ui/class-billing-info-element.php:224
+#: views/dashboard-widgets/thank-you.php:456
+#: views/emails/admin/payment-received.php:149
+#: views/emails/admin/site-published.php:115
+msgid "Billing Address"
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-billing-address.php:85
@@ -8753,19 +8762,23 @@ msgid "Adds billing address fields such as country, zip code."
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-billing-address.php:172
+msgid "Payment gateways may collect billing details on their own checkout screens. Use these fields when Ultimate Multisite should collect an address directly, especially for free products."
+msgstr ""
+
+#: inc/checkout/signup-fields/class-signup-field-billing-address.php:177
 msgid "Display only ZIP and Country?"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-signup-field-billing-address.php:173
+#: inc/checkout/signup-fields/class-signup-field-billing-address.php:178
 msgid "Checking this option will only add the ZIP and country fields, instead of all the normal billing address fields."
 msgstr ""
 
-#: inc/checkout/signup-fields/class-signup-field-billing-address.php:178
+#: inc/checkout/signup-fields/class-signup-field-billing-address.php:183
 msgid "Address fields are required?"
 msgstr ""
 
-#: inc/checkout/signup-fields/class-signup-field-billing-address.php:179
-msgid "When enabled, the visible billing address fields must be filled in to complete checkout. Turn this off to make the billing address optional — useful for free plans, donations, or stores that only need a country for tax purposes. Stripe and PayPal still collect whatever billing data their own checkout surface requires (Stripe Payment Element: name, country, postal code; Stripe Checkout & PayPal: full address from their hosted page or the payer's PayPal account)."
+#: inc/checkout/signup-fields/class-signup-field-billing-address.php:184
+msgid "Require customers to enter their address information."
 msgstr ""
 
 #: inc/checkout/signup-fields/class-signup-field-checkbox.php:85
@@ -22302,18 +22315,6 @@ msgstr ""
 #: inc/models/class-checkout-form.php:1359
 #: inc/models/class-checkout-form.php:1637
 msgid "Your Order"
-msgstr ""
-
-#: inc/models/class-checkout-form.php:635
-#: inc/models/class-checkout-form.php:756
-#: inc/models/class-checkout-form.php:913
-#: inc/models/class-checkout-form.php:1148
-#: inc/ui/class-billing-info-element.php:171
-#: inc/ui/class-billing-info-element.php:224
-#: views/dashboard-widgets/thank-you.php:456
-#: views/emails/admin/payment-received.php:149
-#: views/emails/admin/site-published.php:115
-msgid "Billing Address"
 msgstr ""
 
 #: inc/models/class-checkout-form.php:808
