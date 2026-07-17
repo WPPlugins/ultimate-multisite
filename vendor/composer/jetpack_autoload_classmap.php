@@ -1197,10 +1197,6 @@ return array(
 		'version' => '1.1.6.0',
 		'path'    => $vendorDir . '/doctrine/deprecations/src/PHPUnit/VerifyDeprecations.php'
 	),
-	'FeatureContext' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/features/bootstrap/FeatureContext.php'
-	),
 	'GuzzleHttp\\BodySummarizer' => array(
 		'version' => '7.12.1.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/BodySummarizer.php'
@@ -6065,30 +6061,6 @@ return array(
 		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/Php84.php'
 	),
-	'TenUp\\MU_Migration\\Commands\\ExportCommand' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-export.php'
-	),
-	'TenUp\\MU_Migration\\Commands\\ImportCommand' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-import.php'
-	),
-	'TenUp\\MU_Migration\\Commands\\MUMigration' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration.php'
-	),
-	'TenUp\\MU_Migration\\Commands\\MUMigrationBase' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-base.php'
-	),
-	'TenUp\\MU_Migration\\Commands\\PostsCommand' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-posts.php'
-	),
-	'TenUp\\MU_Migration\\Commands\\UsersCommand' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-users.php'
-	),
 	'UnhandledMatchError' => array(
 		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php'
@@ -6320,22 +6292,6 @@ return array(
 	'WP\\MCP\\Transport\\Infrastructure\\SessionManager' => array(
 		'version' => '0.4.1.0',
 		'path'    => $vendorDir . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/SessionManager.php'
-	),
-	'WP_CLI' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/wp-cli-polyfill.php'
-	),
-	'WP_CLI\\Process' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/features/bootstrap/Process.php'
-	),
-	'WP_CLI\\ProcessRun' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/features/bootstrap/ProcessRun.php'
-	),
-	'WP_CLI_Command' => array(
-		'version' => '2.5.0.0',
-		'path'    => $baseDir . '/inc/site-exporter/mu-migration/includes/wp-cli-polyfill.php'
 	),
 	'WP_Ultimo' => array(
 		'version' => '2.5.0.0',
@@ -6879,7 +6835,7 @@ return array(
 	),
 	'WP_Ultimo\\Composer\\WP_Ultimo_Autoloader_Plugin' => array(
 		'version' => 'dev-main',
-		'path'    => $vendorDir . '/wp-ultimo/autoloader-plugin/src/WP_Ultimo_Autoloader_Plugin.php'
+		'path'    => $vendorDir . '/wp-ultimo/autoloader-plugin/src/class-wp-ultimo-autoloader-plugin.php'
 	),
 	'WP_Ultimo\\Contracts\\Session' => array(
 		'version' => '2.5.0.0',

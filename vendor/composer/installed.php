@@ -677,7 +677,7 @@
         'wp-ultimo/autoloader-plugin' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '4177b50593d4ec40b193a6cd3760ec9a26cb7778',
+            'reference' => 'a77f1410ef182a71034d3227c67dc7e86956b023',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/../wp-ultimo/autoloader-plugin',
             'aliases' => array(),

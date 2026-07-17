@@ -50,7 +50,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'W' =>
         array (
             'Webmozart\\Assert\\' => 17,
-            'WP_Ultimo\\Composer\\' => 19,
             'WP\\MCP\\' => 7,
         ),
         'S' =>
@@ -159,10 +158,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Webmozart\\Assert\\' =>
         array (
             0 => __DIR__ . '/..' . '/webmozart/assert/src',
-        ),
-        'WP_Ultimo\\Composer\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/wp-ultimo/autoloader-plugin/src',
         ),
         'WP\\MCP\\' =>
         array (
@@ -679,7 +674,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Deprecated' => __DIR__ . '/..' . '/symfony/polyfill-php84/Resources/stubs/Deprecated.php',
         'Doctrine\\Deprecations\\Deprecation' => __DIR__ . '/..' . '/doctrine/deprecations/src/Deprecation.php',
         'Doctrine\\Deprecations\\PHPUnit\\VerifyDeprecations' => __DIR__ . '/..' . '/doctrine/deprecations/src/PHPUnit/VerifyDeprecations.php',
-        'FeatureContext' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/features/bootstrap/FeatureContext.php',
         'GuzzleHttp\\BodySummarizer' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/BodySummarizer.php',
         'GuzzleHttp\\BodySummarizerInterface' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/BodySummarizerInterface.php',
         'GuzzleHttp\\Client' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Client.php',
@@ -1866,12 +1860,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'Symfony\\Polyfill\\Php82\\SensitiveParameterValue' => __DIR__ . '/..' . '/symfony/polyfill-php82/SensitiveParameterValue.php',
         'Symfony\\Polyfill\\Php83\\Php83' => __DIR__ . '/..' . '/symfony/polyfill-php83/Php83.php',
         'Symfony\\Polyfill\\Php84\\Php84' => __DIR__ . '/..' . '/symfony/polyfill-php84/Php84.php',
-        'TenUp\\MU_Migration\\Commands\\ExportCommand' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-export.php',
-        'TenUp\\MU_Migration\\Commands\\ImportCommand' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-import.php',
-        'TenUp\\MU_Migration\\Commands\\MUMigration' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration.php',
-        'TenUp\\MU_Migration\\Commands\\MUMigrationBase' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-base.php',
-        'TenUp\\MU_Migration\\Commands\\PostsCommand' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-posts.php',
-        'TenUp\\MU_Migration\\Commands\\UsersCommand' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/commands/class-mu-migration-users.php',
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
         'WP\\MCP\\Abilities\\DiscoverAbilitiesAbility' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Abilities/DiscoverAbilitiesAbility.php',
@@ -1927,10 +1915,6 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP\\MCP\\Transport\\Infrastructure\\McpTransportHelperTrait' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/McpTransportHelperTrait.php',
         'WP\\MCP\\Transport\\Infrastructure\\RequestRouter' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/RequestRouter.php',
         'WP\\MCP\\Transport\\Infrastructure\\SessionManager' => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes/Transport/Infrastructure/SessionManager.php',
-        'WP_CLI' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/wp-cli-polyfill.php',
-        'WP_CLI\\Process' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/features/bootstrap/Process.php',
-        'WP_CLI\\ProcessRun' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/features/bootstrap/ProcessRun.php',
-        'WP_CLI_Command' => __DIR__ . '/../..' . '/inc/site-exporter/mu-migration/includes/wp-cli-polyfill.php',
         'WP_Ultimo' => __DIR__ . '/../..' . '/inc/class-wp-ultimo.php',
         'WP_Ultimo\\API' => __DIR__ . '/../..' . '/inc/class-api.php',
         'WP_Ultimo\\API\\Register_Endpoint' => __DIR__ . '/../..' . '/inc/apis/class-register-endpoint.php',
@@ -2066,7 +2050,7 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Compat\\Login_WP_Compat' => __DIR__ . '/../..' . '/inc/compat/class-login-wp-compat.php',
         'WP_Ultimo\\Compat\\Multiple_Accounts_Compat' => __DIR__ . '/../..' . '/inc/compat/class-multiple-accounts-compat.php',
         'WP_Ultimo\\Compat\\WooCommerce_Subscriptions_Compat' => __DIR__ . '/../..' . '/inc/compat/class-woocommerce-subscriptions-compat.php',
-        'WP_Ultimo\\Composer\\WP_Ultimo_Autoloader_Plugin' => __DIR__ . '/..' . '/wp-ultimo/autoloader-plugin/src/WP_Ultimo_Autoloader_Plugin.php',
+        'WP_Ultimo\\Composer\\WP_Ultimo_Autoloader_Plugin' => __DIR__ . '/..' . '/wp-ultimo/autoloader-plugin/src/class-wp-ultimo-autoloader-plugin.php',
         'WP_Ultimo\\Contracts\\Session' => __DIR__ . '/../..' . '/inc/contracts/Session.php',
         'WP_Ultimo\\Country\\Country' => __DIR__ . '/../..' . '/inc/country/class-country.php',
         'WP_Ultimo\\Country\\Country_BR' => __DIR__ . '/../..' . '/inc/country/class-country-br.php',

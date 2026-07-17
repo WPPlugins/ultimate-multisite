@@ -391,6 +391,22 @@ class SSO {
 			return true;
 		}
 
+		/*
+		 * A request that already carries a cookie-less SSO token must not kick
+		 * off a new SSO round-trip: handle_cookie_less_sso_token() (init:4) is
+		 * about to consume it and set the auth cookies. Without this
+		 * short-circuit, wp-admin URLs like customize.php?wu_sso_token=... are
+		 * redirected to the main /login/ BEFORE consumption, the main site mints
+		 * yet another token and the browser loops forever between customize.php
+		 * and /login/ (~2 rounds/sec observed in production access logs). This
+		 * mirrors the $sso_path short-circuit right above.
+		 */
+		$wu_sso_token = $this->input('wu_sso_token', '');
+
+		if (is_string($wu_sso_token) && '' !== $wu_sso_token) {
+			return true;
+		}
+
 		$should_skip_redirect = $this->get_isset($_COOKIE, 'wu_sso_denied', false);
 
 		if ( ! $should_skip_redirect) {
@@ -1136,7 +1152,24 @@ class SSO {
 		$return_url = $unwrapped_return_url;
 
 		if ( ! empty($return_url) && $this->is_cross_domain_url($return_url) ) {
-			return esc_url_raw(rtrim($return_url, '/') . '/wp/wp-admin/');
+			/*
+			 * Send the user back to where they were (the return URL), not to a
+			 * hard-coded '/wp/wp-admin/' suffix. The suffix assumed a Bedrock-style
+			 * install; on standard installs it 404s, and the SSO snippet on the 404
+			 * page restarts the flow, appending one more '/wp/wp-admin/' per round
+			 * (site.com/wp/wp-admin/wp/wp-admin/...). A handful of fast 404s is
+			 * enough for security plugins with a 404 lockout (e.g. Defender) to ban
+			 * the customer's IP. Explicit admin intent still arrives through the
+			 * redirect_to branch above. Suffixes already stacked by previous
+			 * versions are collapsed so in-flight URLs self-heal.
+			 */
+			$clean_url = rtrim($return_url, '/');
+
+			while ( preg_match('#/(wp/)?wp-admin$#', $clean_url) ) {
+				$clean_url = rtrim(preg_replace('#/(wp/)?wp-admin$#', '', $clean_url), '/');
+			}
+
+			return esc_url_raw(trailingslashit($clean_url));
 		}
 
 		return esc_url_raw($redirect_to ?: admin_url());
@@ -1151,7 +1184,7 @@ class SSO {
 	public function handle_cookie_less_sso_token(): void {
 		$token = $this->input('wu_sso_token', '');
 
-		if ( empty($token) ) {
+		if ( ! is_string($token) || empty($token) ) {
 			return;
 		}
 
