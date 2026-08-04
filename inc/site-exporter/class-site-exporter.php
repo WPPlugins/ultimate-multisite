@@ -1420,10 +1420,14 @@ final class Site_Exporter {
 		 * registered on the parent page using event delegation so it is present
 		 * before the modal opens.
 		 *
-		 * Hook: "wp-ultimo_page_wp-ultimo-sites" (network admin submenu under
-		 * parent slug "wp-ultimo", menu slug "wp-ultimo-sites").
+		 * The `wp-ultimo` parent is an admin-bar menu rather than a registered
+		 * WordPress admin-menu parent. WordPress therefore emits
+		 * `admin_page_wp-ultimo-sites` for the network Sites page. Keep the
+		 * legacy submenu hook too for installations that register that parent.
 		 */
-		if ('wp-ultimo_page_wp-ultimo-sites' === $hook) {
+		$wp_sites_hooks = ['admin_page_wp-ultimo-sites', 'wp-ultimo_page_wp-ultimo-sites'];
+
+		if (in_array($hook, $wp_sites_hooks, true)) {
 			wp_enqueue_media();
 
 			wp_add_inline_script(
@@ -2600,12 +2604,20 @@ final class Site_Exporter {
 	 */
 	public function maybe_run_imports(): void {
 
-		if (wu_exporter_get_pending_imports() && ! wp_next_scheduled('wu_import_site')) {
+		$pending_site_imports = wu_exporter_get_pending_imports();
+
+		if ($pending_site_imports && ! wp_next_scheduled('wu_import_site')) {
 			wp_schedule_event(time() + 10, 'wu_site_every_minute', 'wu_import_site');
+		} elseif (! $pending_site_imports && wp_next_scheduled('wu_import_site')) {
+			wp_clear_scheduled_hook('wu_import_site');
 		}
 
-		if (wu_exporter_get_pending_network_imports() && ! wp_next_scheduled('wu_import_network')) {
+		$pending_network_imports = wu_exporter_get_pending_network_imports();
+
+		if ($pending_network_imports && ! wp_next_scheduled('wu_import_network')) {
 			wp_schedule_event(time() + 10, 'wu_site_every_minute', 'wu_import_network');
+		} elseif (! $pending_network_imports && wp_next_scheduled('wu_import_network')) {
+			wp_clear_scheduled_hook('wu_import_network');
 		}
 	}
 
