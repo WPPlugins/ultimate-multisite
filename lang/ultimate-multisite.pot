@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite 2.15.0\n"
+"Project-Id-Version: Ultimate Multisite 2.15.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-04T16:34:28+00:00\n"
+"POT-Creation-Date: 2026-08-18T22:38:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -115,13 +115,13 @@ msgid "Add-ons"
 msgstr ""
 
 #: inc/admin-pages/class-addons-admin-page.php:456
-#: inc/installers/class-default-content-installer.php:330
+#: inc/installers/class-default-content-installer.php:344
 msgid "Premium"
 msgstr ""
 
 #: inc/admin-pages/class-addons-admin-page.php:460
 #: inc/admin-pages/class-product-edit-admin-page.php:300
-#: inc/installers/class-default-content-installer.php:310
+#: inc/installers/class-default-content-installer.php:324
 #: inc/list-tables/class-membership-list-table-widget.php:170
 #: inc/list-tables/class-membership-list-table.php:129
 #: inc/list-tables/class-payment-list-table.php:245
@@ -371,7 +371,7 @@ msgstr ""
 #: inc/admin-pages/class-broadcast-edit-admin-page.php:370
 #: inc/admin-pages/class-edit-admin-page.php:489
 #: inc/admin-pages/class-tax-rates-admin-page.php:193
-#: inc/checkout/class-checkout.php:2111
+#: inc/checkout/class-checkout.php:2121
 #: views/base/edit/widget-tabs.php:106
 #: views/dashboard-statistics/filter.php:28
 #: views/dashboard-statistics/widget-mrr-growth.php:16
@@ -1457,11 +1457,11 @@ msgstr ""
 #: inc/database/sites/class-site-type.php:74
 #: inc/installers/class-core-installer.php:69
 #: inc/installers/class-core-installer.php:79
-#: inc/installers/class-default-content-installer.php:153
-#: inc/installers/class-default-content-installer.php:164
-#: inc/installers/class-default-content-installer.php:175
-#: inc/installers/class-default-content-installer.php:186
-#: inc/installers/class-default-content-installer.php:197
+#: inc/installers/class-default-content-installer.php:154
+#: inc/installers/class-default-content-installer.php:165
+#: inc/installers/class-default-content-installer.php:176
+#: inc/installers/class-default-content-installer.php:187
+#: inc/installers/class-default-content-installer.php:198
 #: inc/installers/class-migrator.php:266
 #: inc/installers/class-migrator.php:279
 #: inc/installers/class-migrator.php:384
@@ -1562,7 +1562,7 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2312
+#: inc/checkout/class-checkout.php:2322
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
@@ -1598,7 +1598,7 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2313
+#: inc/checkout/class-checkout.php:2323
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
@@ -3240,7 +3240,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2919
+#: inc/checkout/class-checkout.php:2934
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -5494,7 +5494,7 @@ msgid "Select an existing site to use as a starting point."
 msgstr ""
 
 #: inc/admin-pages/class-site-list-admin-page.php:419
-#: inc/installers/class-default-content-installer.php:223
+#: inc/installers/class-default-content-installer.php:224
 msgid "Template Site"
 msgstr ""
 
@@ -5611,7 +5611,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2317
+#: inc/checkout/class-checkout.php:2327
 #: inc/objects/class-billing-address.php:329
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5619,13 +5619,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2319
+#: inc/checkout/class-checkout.php:2329
 #: inc/objects/class-billing-address.php:339
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2320
+#: inc/checkout/class-checkout.php:2330
 msgid "City"
 msgstr ""
 
@@ -7883,131 +7883,131 @@ msgstr ""
 msgid "Could not finalize passkey authentication. Please try again."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:222
+#: inc/auth/class-passwordless-auth-manager.php:174
 msgid "Enter your email address to continue."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:223
+#: inc/auth/class-passwordless-auth-manager.php:175
 msgid "Enter the code from your email."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:224
+#: inc/auth/class-passwordless-auth-manager.php:176
 msgid "Follow your browser prompt to continue with your passkey."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:225
+#: inc/auth/class-passwordless-auth-manager.php:177
 msgid "Passkeys are not available in this browser. We can email you a login code instead."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:226
+#: inc/auth/class-passwordless-auth-manager.php:178
 msgid "Sending login code..."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:227
+#: inc/auth/class-passwordless-auth-manager.php:179
 msgid "Verifying code..."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:228
+#: inc/auth/class-passwordless-auth-manager.php:180
 msgid "Creating passkey..."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:229
-#: inc/checkout/class-checkout.php:2115
+#: inc/auth/class-passwordless-auth-manager.php:181
+#: inc/checkout/class-checkout.php:2125
 msgid "Login failed. Please try again."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:230
+#: inc/auth/class-passwordless-auth-manager.php:182
 msgid "Passkey created. Redirecting..."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:231
+#: inc/auth/class-passwordless-auth-manager.php:183
 msgid "Login successful. Redirecting..."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:336
-#: inc/checkout/class-checkout.php:2310
+#: inc/auth/class-passwordless-auth-manager.php:288
+#: inc/checkout/class-checkout.php:2320
 msgid "Email address"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:343
+#: inc/auth/class-passwordless-auth-manager.php:295
 msgid "you@example.com"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:346
+#: inc/auth/class-passwordless-auth-manager.php:298
 msgid "Continue securely with your passkey or an email login code."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:350
+#: inc/auth/class-passwordless-auth-manager.php:302
 #: views/base/wizard/submit-box.php:23
 #: views/wizards/host-integrations/activation.php:104
 msgid "Continue"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:355
+#: inc/auth/class-passwordless-auth-manager.php:307
 msgid "Use your passkey to sign in to Ultimate Multisite."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:357
+#: inc/auth/class-passwordless-auth-manager.php:309
 msgid "Use passkey"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:360
+#: inc/auth/class-passwordless-auth-manager.php:312
 msgid "Email me a code instead"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:366
+#: inc/auth/class-passwordless-auth-manager.php:318
 msgid "Login code"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:378
+#: inc/auth/class-passwordless-auth-manager.php:330
 msgid "Verify code"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:381
+#: inc/auth/class-passwordless-auth-manager.php:333
 msgid "Send a new code"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:386
+#: inc/auth/class-passwordless-auth-manager.php:338
 msgid "Make your next login faster by creating a passkey on this device."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:388
+#: inc/auth/class-passwordless-auth-manager.php:340
 msgid "Create passkey"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:391
+#: inc/auth/class-passwordless-auth-manager.php:343
 msgid "Skip for now"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:397
+#: inc/auth/class-passwordless-auth-manager.php:349
 msgid "Use password instead"
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:452
+#: inc/auth/class-passwordless-auth-manager.php:404
 msgid "If an account exists for that address, we sent a short-lived login code."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:485
-#: inc/auth/class-passwordless-auth-manager.php:518
+#: inc/auth/class-passwordless-auth-manager.php:437
+#: inc/auth/class-passwordless-auth-manager.php:470
 msgid "Login successful."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:507
-#: inc/auth/class-passwordless-auth-manager.php:564
+#: inc/auth/class-passwordless-auth-manager.php:459
+#: inc/auth/class-passwordless-auth-manager.php:516
 #: inc/auth/class-webauthn-helper.php:272
 msgid "Invalid passkey response."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:536
-#: inc/auth/class-passwordless-auth-manager.php:558
+#: inc/auth/class-passwordless-auth-manager.php:488
+#: inc/auth/class-passwordless-auth-manager.php:510
 msgid "You need to be logged in to create a passkey."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:575
+#: inc/auth/class-passwordless-auth-manager.php:527
 msgid "Passkey created."
 msgstr ""
 
-#: inc/auth/class-passwordless-auth-manager.php:603
+#: inc/auth/class-passwordless-auth-manager.php:555
 msgid "Passwordless login is disabled."
 msgstr ""
 
@@ -8259,87 +8259,87 @@ msgid "Checking payment status..."
 msgstr ""
 
 #. translators: %s is a link to the account page.
-#: inc/checkout/class-checkout.php:821
+#: inc/checkout/class-checkout.php:833
 #, php-format
 msgid "You already have an active subscription. To manage your existing subscription, <a href=\"%s\">visit your account page</a>. If you need help, please contact support."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:852
-#: inc/checkout/class-checkout.php:860
-#: inc/checkout/class-checkout.php:3134
-#: inc/checkout/class-checkout.php:3140
+#: inc/checkout/class-checkout.php:864
+#: inc/checkout/class-checkout.php:872
+#: inc/checkout/class-checkout.php:3149
+#: inc/checkout/class-checkout.php:3155
 msgid "Payment gateway not registered."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1220
-msgid "The email address you entered is already in use."
+#: inc/checkout/class-checkout.php:1229
+msgid "The email address you entered is already in use. Please log in to continue checkout with this account."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1307
+#: inc/checkout/class-checkout.php:1317
 msgid "Something wrong happened while attempting to save the customer billing address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1553
-#: inc/checkout/class-checkout.php:1596
+#: inc/checkout/class-checkout.php:1563
+#: inc/checkout/class-checkout.php:1606
 msgid "That site name is already taken. Please choose a different name."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1938
+#: inc/checkout/class-checkout.php:1948
 msgid "Invalid request"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1950
+#: inc/checkout/class-checkout.php:1960
 msgid "Too many requests. Please try again later."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1996
+#: inc/checkout/class-checkout.php:2006
 msgid "Please provide both username/email and password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2009
+#: inc/checkout/class-checkout.php:2019
 msgid "Too many login attempts. Please try again in a few minutes."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2066
+#: inc/checkout/class-checkout.php:2076
 msgid "Invalid username or password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2089
+#: inc/checkout/class-checkout.php:2099
 msgid "Login successful!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2112
+#: inc/checkout/class-checkout.php:2122
 msgid "The item was added!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2113
+#: inc/checkout/class-checkout.php:2123
 msgid "The Password entered is too weak."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2114
+#: inc/checkout/class-checkout.php:2124
 msgid "Password is required"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2116
+#: inc/checkout/class-checkout.php:2126
 msgid "Logging in..."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2117
+#: inc/checkout/class-checkout.php:2127
 #: views/checkout/partials/inline-login-prompt.php:19
 msgid "Already have an account?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2118
+#: inc/checkout/class-checkout.php:2128
 #: views/checkout/partials/inline-login-prompt.php:76
 msgid "Sign in"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2119
+#: inc/checkout/class-checkout.php:2129
 #: views/checkout/partials/inline-login-prompt.php:68
 msgid "Forgot password?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2120
+#: inc/checkout/class-checkout.php:2130
 #: inc/list-tables/class-payment-list-table.php:111
 #: inc/site-exporter/class-site-exporter.php:523
 #: inc/site-exporter/class-site-exporter.php:606
@@ -8351,87 +8351,87 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2121
+#: inc/checkout/class-checkout.php:2131
 #: inc/helpers/validation-rules/class-unique.php:84
 msgid "A customer with the same email address or username already exists."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2122
+#: inc/checkout/class-checkout.php:2132
 msgid "Provisioning your site — this can take up to 60 seconds."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2123
+#: inc/checkout/class-checkout.php:2133
 msgid "Recording Your Responses..."
-msgstr ""
-
-#. translators: %s: field label
-#: inc/checkout/class-checkout.php:2126
-#, php-format
-msgid "%s is required."
-msgstr ""
-
-#. translators: %s: field label
-#: inc/checkout/class-checkout.php:2128
-#, php-format
-msgid "%s must be a valid email address."
-msgstr ""
-
-#. translators: 1: field label, 2: minimum character count
-#: inc/checkout/class-checkout.php:2130
-#, php-format
-msgid "%1$s must be at least %2$d characters."
-msgstr ""
-
-#. translators: 1: field label, 2: maximum character count
-#: inc/checkout/class-checkout.php:2132
-#, php-format
-msgid "%1$s must not exceed %2$d characters."
-msgstr ""
-
-#. translators: %s: field label
-#: inc/checkout/class-checkout.php:2134
-#, php-format
-msgid "%s may only contain letters, numbers, dashes, and underscores."
 msgstr ""
 
 #. translators: %s: field label
 #: inc/checkout/class-checkout.php:2136
 #, php-format
+msgid "%s is required."
+msgstr ""
+
+#. translators: %s: field label
+#: inc/checkout/class-checkout.php:2138
+#, php-format
+msgid "%s must be a valid email address."
+msgstr ""
+
+#. translators: 1: field label, 2: minimum character count
+#: inc/checkout/class-checkout.php:2140
+#, php-format
+msgid "%1$s must be at least %2$d characters."
+msgstr ""
+
+#. translators: 1: field label, 2: maximum character count
+#: inc/checkout/class-checkout.php:2142
+#, php-format
+msgid "%1$s must not exceed %2$d characters."
+msgstr ""
+
+#. translators: %s: field label
+#: inc/checkout/class-checkout.php:2144
+#, php-format
+msgid "%s may only contain letters, numbers, dashes, and underscores."
+msgstr ""
+
+#. translators: %s: field label
+#: inc/checkout/class-checkout.php:2146
+#, php-format
 msgid "%s must be lowercase."
 msgstr ""
 
 #. translators: 1: field label, 2: other field label
-#: inc/checkout/class-checkout.php:2138
+#: inc/checkout/class-checkout.php:2148
 #, php-format
 msgid "%1$s must match %2$s."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:2140
+#: inc/checkout/class-checkout.php:2150
 #, php-format
 msgid "%s must be a whole number."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:2142
+#: inc/checkout/class-checkout.php:2152
 #, php-format
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2311
+#: inc/checkout/class-checkout.php:2321
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2314
-#: inc/checkout/class-checkout.php:2916
+#: inc/checkout/class-checkout.php:2324
+#: inc/checkout/class-checkout.php:2931
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2315
+#: inc/checkout/class-checkout.php:2325
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2316
+#: inc/checkout/class-checkout.php:2326
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
@@ -8444,25 +8444,29 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2318
+#: inc/checkout/class-checkout.php:2328
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2454
+#: inc/checkout/class-checkout.php:2464
 msgid "Unknown login error."
 msgstr ""
 
 #. translators: %s is the login failure message returned by WordPress or another plugin.
-#: inc/checkout/class-checkout.php:2461
+#: inc/checkout/class-checkout.php:2471
 #, php-format
 msgid "We could not log you in automatically during checkout. Please try again or contact support before continuing. Login error: %s"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2917
+#: inc/checkout/class-checkout.php:2494
+msgid "We could not verify that this account was created during the current checkout. Please log in to continue."
+msgstr ""
+
+#: inc/checkout/class-checkout.php:2932
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2918
+#: inc/checkout/class-checkout.php:2933
 #: inc/checkout/class-legacy-checkout.php:423
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
 #: inc/models/class-checkout-form.php:613
@@ -8474,24 +8478,24 @@ msgstr ""
 msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2920
+#: inc/checkout/class-checkout.php:2935
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:3089
+#: inc/checkout/class-checkout.php:3104
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:3109
+#: inc/checkout/class-checkout.php:3124
 msgid "This checkout session has expired or cannot be resumed. Please start over."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:3238
+#: inc/checkout/class-checkout.php:3253
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -9959,32 +9963,32 @@ msgid "Successfully deleted %1$d orphaned users in %2$s seconds."
 msgstr ""
 
 #. translators: the %1$s placeholder is the required PHP version, while the %2$s is the current PHP version, and %3$s is the recommended PHP version.
-#: inc/class-requirements.php:287
+#: inc/class-requirements.php:302
 #, php-format
 msgid "Ultimate Multisite requires at least PHP version %1$s to run. Your current PHP version is %2$s. Please, contact your hosting company support to upgrade your PHP version. If you want maximum performance consider upgrading your PHP to version %3$s or later."
 msgstr ""
 
 #. translators: the %1$s placeholder is the required WP version, while the %2$s is the current WP version.
-#: inc/class-requirements.php:312
+#: inc/class-requirements.php:327
 #, php-format
 msgid "Ultimate Multisite requires at least WordPress version %1$s to run. Your current WordPress version is %2$s."
 msgstr ""
 
-#: inc/class-requirements.php:330
+#: inc/class-requirements.php:345
 msgid "Ultimate Multisite requires a multisite install to run properly."
 msgstr ""
 
-#: inc/class-requirements.php:330
+#: inc/class-requirements.php:345
 msgid "Run the Multisite Setup Wizard"
 msgstr ""
 
 #. translators: %s is a placeholder for the Network Admin plugins page URL with link text.
-#: inc/class-requirements.php:345
+#: inc/class-requirements.php:360
 #, php-format
 msgid "Ultimate Multisite needs to be network active to run properly. You can \"Network Activate\" it %s"
 msgstr ""
 
-#: inc/class-requirements.php:346
+#: inc/class-requirements.php:361
 #: inc/ui/class-checkout-element.php:1190
 msgid "here"
 msgstr ""
@@ -11252,24 +11256,24 @@ msgstr ""
 msgid "<strong>Error:</strong> Incorrect username or password."
 msgstr ""
 
-#: inc/compat/class-multiple-accounts-compat.php:274
-#: inc/compat/class-multiple-accounts-compat.php:302
+#: inc/compat/class-multiple-accounts-compat.php:276
+#: inc/compat/class-multiple-accounts-compat.php:304
 msgid "Multiple Accounts"
 msgstr ""
 
-#: inc/compat/class-multiple-accounts-compat.php:275
+#: inc/compat/class-multiple-accounts-compat.php:277
 msgid "Options related to the Multiple Accounts feature."
 msgstr ""
 
-#: inc/compat/class-multiple-accounts-compat.php:284
+#: inc/compat/class-multiple-accounts-compat.php:286
 msgid "Enable Multiple Accounts"
 msgstr ""
 
-#: inc/compat/class-multiple-accounts-compat.php:285
+#: inc/compat/class-multiple-accounts-compat.php:287
 msgid "Allow users to have accounts in different sites with the same email address. This is useful when running stores with WooCommerce and other plugins, for example."
 msgstr ""
 
-#: inc/compat/class-multiple-accounts-compat.php:285
+#: inc/compat/class-multiple-accounts-compat.php:287
 #: views/base/products/grid-item.php:70
 #: views/wizards/setup/requirements_table.php:39
 #: views/wizards/setup/requirements_table.php:94
@@ -11278,12 +11282,12 @@ msgid "Read More"
 msgstr ""
 
 #. translators: the %d is the account count for that email address.
-#: inc/compat/class-multiple-accounts-compat.php:336
+#: inc/compat/class-multiple-accounts-compat.php:338
 #, php-format
 msgid "%s accounts using this email."
 msgstr ""
 
-#: inc/compat/class-multiple-accounts-compat.php:337
+#: inc/compat/class-multiple-accounts-compat.php:339
 msgid "See all"
 msgstr ""
 
@@ -16728,28 +16732,28 @@ msgstr ""
 msgid "Invalid site ID"
 msgstr ""
 
-#: inc/functions/membership.php:377
-#: inc/functions/membership.php:404
+#: inc/functions/membership.php:398
+#: inc/functions/membership.php:425
 msgid "credit"
 msgstr ""
 
-#: inc/functions/membership.php:377
-#: inc/functions/membership.php:404
+#: inc/functions/membership.php:398
+#: inc/functions/membership.php:425
 msgid "debit"
 msgstr ""
 
 #. translators: %s is the type of adjustment (credit or debit).
-#: inc/functions/membership.php:383
-#: inc/functions/membership.php:410
+#: inc/functions/membership.php:404
+#: inc/functions/membership.php:431
 #, php-format
 msgid "Adjustment %s"
 msgstr ""
 
-#: inc/functions/membership.php:384
+#: inc/functions/membership.php:405
 msgid "Amount adjustment based on previous deal."
 msgstr ""
 
-#: inc/functions/membership.php:411
+#: inc/functions/membership.php:432
 msgid "Initial amount adjustment based on previous deal."
 msgstr ""
 
@@ -17806,40 +17810,40 @@ msgstr ""
 msgid "No application fee — thank you for your support!"
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:136
+#: inc/helpers/class-screenshot.php:172
 msgid "Primary provider (Microlink) failed, trying fallback (thum.io)."
 msgstr ""
 
 #. translators: %s is the API URL.
-#: inc/helpers/class-screenshot.php:158
+#: inc/helpers/class-screenshot.php:194
 #, php-format
 msgid "Downloading image from \"%s\":"
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:183
+#: inc/helpers/class-screenshot.php:219
 msgid "Result is an empty screenshot; not saving."
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:196
-msgid "Result is not a valid image file (expected PNG or JPEG)."
+#: inc/helpers/class-screenshot.php:234
+msgid "Result is not a valid image file (expected PNG, JPEG, or WebP)."
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:202
+#: inc/helpers/class-screenshot.php:240
 msgid "Result is a blank or single-colour screenshot; not saving."
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:222
+#: inc/helpers/class-screenshot.php:260
 msgid "Uploaded screenshot is empty; not saving."
 msgstr ""
 
-#: inc/helpers/class-screenshot.php:259
+#: inc/helpers/class-screenshot.php:297
 #: inc/installers/class-core-installer.php:71
 #: inc/installers/class-core-installer.php:81
-#: inc/installers/class-default-content-installer.php:155
-#: inc/installers/class-default-content-installer.php:166
-#: inc/installers/class-default-content-installer.php:177
-#: inc/installers/class-default-content-installer.php:188
-#: inc/installers/class-default-content-installer.php:199
+#: inc/installers/class-default-content-installer.php:156
+#: inc/installers/class-default-content-installer.php:167
+#: inc/installers/class-default-content-installer.php:178
+#: inc/installers/class-default-content-installer.php:189
+#: inc/installers/class-default-content-installer.php:200
 #: inc/installers/class-migrator.php:268
 #: inc/installers/class-migrator.php:281
 #: inc/installers/class-migrator.php:386
@@ -18095,95 +18099,95 @@ msgstr ""
 msgid "Installation of the table %s failed"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:151
+#: inc/installers/class-default-content-installer.php:152
 msgid "Create Example Template Site"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:152
+#: inc/installers/class-default-content-installer.php:153
 msgid "This will create a template site on your network that you can use as a starting point."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:154
+#: inc/installers/class-default-content-installer.php:155
 msgid "Creating Template Site..."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:162
+#: inc/installers/class-default-content-installer.php:163
 msgid "Create Example Products"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:163
+#: inc/installers/class-default-content-installer.php:164
 msgid "This action will create example products (plans, packages, and services), so you have an starting point."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:165
+#: inc/installers/class-default-content-installer.php:166
 msgid "Creating Products..."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:173
+#: inc/installers/class-default-content-installer.php:174
 msgid "Create a Checkout Form"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:174
+#: inc/installers/class-default-content-installer.php:175
 msgid "This action will create a single-step checkout form that your customers will use to place purchases, as well as the page that goes with it."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:176
+#: inc/installers/class-default-content-installer.php:177
 msgid "Creating Checkout Form and Registration Page..."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:184
+#: inc/installers/class-default-content-installer.php:185
 msgid "Create the System Emails"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:185
+#: inc/installers/class-default-content-installer.php:186
 msgid "This action will create all emails sent by Ultimate Multisite."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:187
+#: inc/installers/class-default-content-installer.php:188
 msgid "Creating System Emails..."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:195
+#: inc/installers/class-default-content-installer.php:196
 msgid "Create Custom Login Page"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:196
+#: inc/installers/class-default-content-installer.php:197
 msgid "This action will create a custom login page and replace the default one."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:198
+#: inc/installers/class-default-content-installer.php:199
 msgid "Creating Custom Login Page..."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:234
+#: inc/installers/class-default-content-installer.php:235
 msgid "Template Site was not created. Maybe a site with the /template path already exists?"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:311
+#: inc/installers/class-default-content-installer.php:325
 msgid "This is an example of a free plan."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:331
+#: inc/installers/class-default-content-installer.php:345
 msgid "This is an example of a paid plan."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:350
+#: inc/installers/class-default-content-installer.php:364
 msgid "SEO Consulting"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:351
+#: inc/installers/class-default-content-installer.php:365
 msgid "This is an example of a service that you can create and charge customers for."
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:395
+#: inc/installers/class-default-content-installer.php:408
 msgid "Registration Form"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:435
+#: inc/installers/class-default-content-installer.php:448
 msgid "Register"
 msgstr ""
 
-#: inc/installers/class-default-content-installer.php:488
+#: inc/installers/class-default-content-installer.php:501
 #: inc/installers/class-migrator.php:2383
 #: inc/ui/class-login-form-element.php:156
 #: inc/ui/class-login-form-element.php:392
@@ -21125,7 +21129,7 @@ msgid "Count"
 msgstr ""
 
 #: inc/list-tables/customer-panel/class-site-list-table.php:63
-#: inc/sso/class-admin-bar-magic-links.php:130
+#: inc/sso/class-admin-bar-magic-links.php:283
 #: views/checkout/templates/template-selection/clean.php:33
 #: views/checkout/templates/template-selection/legacy.php:32
 #: views/checkout/templates/template-selection/minimal.php:28
@@ -23616,22 +23620,33 @@ msgstr ""
 msgid "Placeholders successfully updated!"
 msgstr ""
 
-#. translators: 1: Site title.
-#: inc/sso/class-admin-bar-magic-links.php:111
 #: inc/sso/class-admin-bar-magic-links.php:125
+#: inc/sso/class-admin-bar-magic-links.php:138
+msgid "You do not have permission to access this site."
+msgstr ""
+
+#: inc/sso/class-admin-bar-magic-links.php:132
+#: inc/sso/class-admin-bar-magic-links.php:144
+#: inc/sso/class-admin-bar-magic-links.php:160
+msgid "The requested site link is invalid."
+msgstr ""
+
+#. translators: 1: Site title.
+#: inc/sso/class-admin-bar-magic-links.php:264
+#: inc/sso/class-admin-bar-magic-links.php:278
 #, php-format
 msgid "You attempted to access the \"%1$s\" dashboard, but you do not currently have privileges on this site. If you believe you should be able to access the \"%1$s\" dashboard, please contact your network administrator."
 msgstr ""
 
-#: inc/sso/class-admin-bar-magic-links.php:128
+#: inc/sso/class-admin-bar-magic-links.php:281
 msgid "If you reached this screen by accident and meant to visit one of your own sites, here are some shortcuts to help you find your way."
 msgstr ""
 
-#: inc/sso/class-admin-bar-magic-links.php:144
+#: inc/sso/class-admin-bar-magic-links.php:297
 msgid "Visit Dashboard"
 msgstr ""
 
-#: inc/sso/class-admin-bar-magic-links.php:145
+#: inc/sso/class-admin-bar-magic-links.php:298
 #: views/checkout/templates/template-selection/legacy.php:215
 msgid "View Site"
 msgstr ""
