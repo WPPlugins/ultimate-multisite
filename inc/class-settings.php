@@ -42,6 +42,18 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 	private ?array $settings = null;
 
 	/**
+	 * Network ID associated with the cached settings array.
+	 *
+	 * Long-running requests may switch network context while reusing this
+	 * singleton. Tracking the source network prevents a later save from writing
+	 * another network's cached settings array.
+	 *
+	 * @since 2.15.1
+	 * @var int|null
+	 */
+	private ?int $settings_network_id = null;
+
+	/**
 	 * Holds the sections of the settings page.
 	 *
 	 * @since 2.0.0
@@ -94,7 +106,7 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 
 		global $current_site;
 
-		if ($current_site->id !== $network_id) {
+		if ( ! $current_site || $current_site->id !== $network_id) {
 			return $status;
 		}
 
@@ -139,7 +151,7 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 
 		global $current_site;
 
-		if ($current_site->id !== $network_id) {
+		if ( ! $current_site || $current_site->id !== $network_id) {
 			return $status;
 		}
 
@@ -160,7 +172,7 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 
 		global $current_site;
 
-		if ($current_site->id !== $network_id || is_bool($status)) {
+		if ( ! $current_site || $current_site->id !== $network_id || is_bool($status)) {
 			return $status;
 		}
 
@@ -177,9 +189,13 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 	 */
 	public function get_all($check_caps = false) {
 
-		// Get all the settings
-		if (null === $this->settings) {
-			$this->settings = wu_get_option(self::KEY);
+		$current_network_id = get_current_network_id();
+
+		// Reload after a network-context switch instead of reusing another
+		// network's cached full settings array.
+		if (null === $this->settings || $current_network_id !== $this->settings_network_id) {
+			$this->settings            = wu_get_option(self::KEY);
+			$this->settings_network_id = $current_network_id;
 		}
 
 		if (empty($this->settings)) {
@@ -332,7 +348,8 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 
 		$status = wu_save_option(self::KEY, $settings);
 
-		$this->settings = $settings;
+		$this->settings            = $settings;
+		$this->settings_network_id = get_current_network_id();
 
 		return $status;
 	}
@@ -405,7 +422,8 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 
 		wu_save_option(self::KEY, $settings);
 
-		$this->settings = $settings;
+		$this->settings            = $settings;
+		$this->settings_network_id = get_current_network_id();
 
 		do_action('wu_after_save_settings', $settings, $settings_to_save, $saved_settings);
 
@@ -1411,6 +1429,17 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 
 		$this->add_field(
 			'sites',
+			'optimize_frontend_my_sites_toolbar',
+			[
+				'title'   => __('Optimize the front-end My Sites toolbar', 'ultimate-multisite'),
+				'desc'    => __('Show only the current site in the front-end toolbar to reduce processing on large networks. The complete site list remains available from the My Sites administration page.', 'ultimate-multisite'),
+				'type'    => 'toggle',
+				'default' => 0,
+			]
+		);
+
+		$this->add_field(
+			'sites',
 			'wordpress_features_heading',
 			[
 				'title' => __('WordPress Features', 'ultimate-multisite'),
@@ -2177,6 +2206,7 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 			// Sites
 			'enable_visits_limiting'             => 1,
 			'enable_screenshot_generator'        => 1,
+			'optimize_frontend_my_sites_toolbar' => 0,
 			'menu_items_plugin'                  => 1,
 			'add_new_users'                      => 1,
 			'allow_template_switching'           => 1,
@@ -2202,7 +2232,7 @@ class Settings implements \WP_Ultimo\Interfaces\Singleton {
 			'domain_mapping_instructions'        => '',
 
 			// SSO (registered via hooks)
-			'enable_sso'                         => 1,
+			'enable_sso'                         => 0,
 
 			// Other
 			'hide_tours'                         => 0,

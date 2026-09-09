@@ -71,7 +71,7 @@ return array(
 		'path'    => $vendorDir . '/amphp/socket/src/Internal/functions.php'
 	),
 	'37a3dc5111fe8f707ab4c132ef1dbc62' => array(
-		'version' => '7.15.1.0',
+		'version' => '7.15.5.0',
 		'path'    => $vendorDir . '/guzzlehttp/guzzle/src/functions_include.php'
 	),
 	'6124b4c8570aa390c21fafd04a26c69f' => array(
@@ -102,8 +102,8 @@ return array(
 		'version' => '1.37.0.0',
 		'path'    => $vendorDir . '/symfony/polyfill-php84/bootstrap.php'
 	),
-	'2d223b650b5c56928c1affa16ee5cfe2' => array(
-		'version' => '0.4.0.0',
-		'path'    => $vendorDir . '/wordpress/abilities-api/includes/bootstrap.php'
+	'ac949ce40a981819ba132473518a9a31' => array(
+		'version' => '1.4.6.0',
+		'path'    => $vendorDir . '/wp-cli/wp-config-transformer/src/WPConfigTransformer.php'
 	),
 );

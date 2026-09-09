@@ -623,6 +623,17 @@ class Checkout {
 		$wpdb->query('START TRANSACTION'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		try {
+			/**
+			 * Fires after the checkout database transaction starts.
+			 *
+			 * Site provisioning listeners can use this to defer work that must read
+			 * newly-created checkout records from another database connection.
+			 *
+			 * @since 2.15.2
+			 * @param Checkout $checkout The checkout instance.
+			 */
+			do_action('wu_checkout_transaction_started', $this);
+
 			/*
 			 * Allow developers to intercept an order submission.
 			 */
@@ -658,10 +669,44 @@ class Checkout {
 		if (is_wp_error($this->errors)) {
 			$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
+			/**
+			 * Fires after the checkout database transaction rolls back.
+			 *
+			 * @since 2.15.2
+			 * @param \WP_Error $errors   The checkout errors that caused the rollback.
+			 * @param Checkout  $checkout The checkout instance.
+			 */
+			try {
+				do_action('wu_checkout_transaction_rolled_back', $this->errors, $this);
+			} catch (\Throwable $e) {
+				/*
+				 * The transaction is already rolled back. A lifecycle listener must
+				 * not prevent checkout from returning the original error response.
+				 */
+				wu_maybe_log_error($e);
+			}
+
 			wp_send_json_error($this->errors);
 		}
 
 		$wpdb->query('COMMIT'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		/**
+		 * Fires after the checkout database transaction commits.
+		 *
+		 * @since 2.15.2
+		 * @param array    $results  Checkout result data.
+		 * @param Checkout $checkout The checkout instance.
+		 */
+		try {
+			do_action('wu_checkout_transaction_committed', $results, $this);
+		} catch (\Throwable $e) {
+			/*
+			 * The order is durable at this point. Log extension failures instead
+			 * of returning an error that could prompt a duplicate payment attempt.
+			 */
+			wu_maybe_log_error($e);
+		}
 
 		// Clean up draft payment if it exists
 		$draft_payment_id = $this->session->get('draft_payment_id');
@@ -1045,11 +1090,12 @@ class Checkout {
 
 				if (wu_get_setting('allow_trial_without_payment_method', false) && $this->customer->get_email_verification() !== 'pending') {
 					/*
-					 * In this particular case, we need to set the status to trialing here as we will not update the membership after and then, publish the site.
+					 * In this particular case, we need to set the status to trialing
+					 * here as we will not update the membership afterward. Saving the
+					 * transition lets Membership_Manager defer site publication until
+					 * the surrounding checkout transaction commits.
 					 */
 					$this->membership->set_status(Membership_Status::TRIALING);
-
-					$this->membership->publish_pending_site_async();
 				}
 
 				$this->membership->save();
@@ -1465,16 +1511,23 @@ class Checkout {
 		/*
 		 * Important dates.
 		 *
-		 * For free, non-recurring products the billing start date is null,
-		 * meaning there is no next charge — the membership should be
-		 * treated as lifetime. Passing null into gmdate() silently uses
-		 * the current timestamp, which sets the expiration to *today*
-		 * and causes the membership to expire within hours/days.
+		 * A null billing start date represents a lifetime membership. A zero
+		 * billing start date means a recurring product has no trial and billing
+		 * starts immediately; zero must not be formatted as a Unix timestamp or
+		 * the persisted membership expiration becomes January 1970. Use the next
+		 * charge date as the first cycle expiration in that case.
 		 */
-		$billing_start_date = $this->order->get_billing_start_date();
+		$billing_start_date   = $this->order->get_billing_start_date();
+		$expiration_timestamp = $billing_start_date;
 
-		$membership_data['date_expiration'] = null !== $billing_start_date
-			? gmdate('Y-m-d 23:59:59', (int) $billing_start_date)
+		if (0 === $expiration_timestamp) {
+			$expiration_timestamp = $this->order->has_recurring()
+				? $this->order->get_billing_next_charge_date()
+				: null;
+		}
+
+		$membership_data['date_expiration'] = null !== $expiration_timestamp
+			? gmdate('Y-m-d 23:59:59', (int) $expiration_timestamp)
 			: null;
 
 		$membership = wu_create_membership($membership_data);
@@ -3545,7 +3598,7 @@ class Checkout {
 	}
 
 	/**
-	 * Cleans up expired draft and pending payments (older than 30 days).
+	 * Cleans up draft and pending payments strictly older than 30 days.
 	 *
 	 * When a pending payment is cancelled, the associated membership is also
 	 * cancelled if it is still in the `pending` state. This ensures that any
@@ -3559,21 +3612,23 @@ class Checkout {
 	 */
 	public function cleanup_expired_drafts(): void {
 
-		global $wpdb;
-
-		$expired_date = gmdate('Y-m-d H:i:s', strtotime('-30 days'));
+		$expired_date_query = [
+			'column'    => 'date_created',
+			'before'    => '-30 days',
+			'inclusive' => false,
+		];
 
 		$expired_drafts = wu_get_payments(
 			[
-				'status'           => Payment_Status::DRAFT,
-				'date_created__lt' => $expired_date,
+				'status'     => Payment_Status::DRAFT,
+				'date_query' => $expired_date_query,
 			]
 		);
 
 		$expired_pendings = wu_get_payments(
 			[
-				'status'           => Payment_Status::PENDING,
-				'date_created__lt' => $expired_date,
+				'status'     => Payment_Status::PENDING,
+				'date_query' => $expired_date_query,
 			]
 		);
 
@@ -3584,10 +3639,10 @@ class Checkout {
 
 				/*
 				 * Also cancel the associated membership if it is still in
-				 * `pending` state. A 30-day-old unconfirmed payment means the
-				 * customer never completed the signup; keeping the membership
-				 * in `pending` would leave any pending_site meta orphaned
-				 * because no active membership owns it. Cancelling via
+				 * `pending` state. An unconfirmed payment older than 30 days
+				 * means the customer did not complete the signup; keeping the
+				 * membership in `pending` would leave any pending_site meta
+				 * orphaned because no active membership owns it. Cancelling via
 				 * cancel() fires wu_transition_membership_status, which
 				 * invokes handle_pending_site_on_cancellation() to move the
 				 * pending_site to a 24-hour transient for potential reclaim
