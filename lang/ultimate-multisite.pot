@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite 2.17.0\n"
+"Project-Id-Version: Ultimate Multisite 2.17.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-03T03:57:20+00:00\n"
+"POT-Creation-Date: 2026-10-03T07:10:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -24784,7 +24784,7 @@ msgid "Domain secured with HTTPS"
 msgstr ""
 
 #. translators: The %1$s placeholder is the old type name, the second, the new type name.
-#: inc/ui/class-field.php:223
+#: inc/ui/class-field.php:224
 #, php-format
 msgid "The field type \"%1$s\" is no longer supported, use \"%2$s\" instead."
 msgstr ""

@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'ultimate-multisite/ultimate-multisite',
-        'pretty_version' => '2.17.0',
-        'version' => '2.17.0.0',
+        'pretty_version' => '2.17.1',
+        'version' => '2.17.1.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -621,8 +621,8 @@
             ),
         ),
         'ultimate-multisite/ultimate-multisite' => array(
-            'pretty_version' => '2.17.0',
-            'version' => '2.17.0.0',
+            'pretty_version' => '2.17.1',
+            'version' => '2.17.1.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
