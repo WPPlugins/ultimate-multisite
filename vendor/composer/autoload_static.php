@@ -1994,6 +1994,7 @@ class ComposerStaticInit230080190a3968d4856a2879371108a7
         'WP_Ultimo\\Compat\\Legacy_Shortcodes' => __DIR__ . '/../..' . '/inc/compat/class-legacy-shortcodes.php',
         'WP_Ultimo\\Compat\\Login_WP_Compat' => __DIR__ . '/../..' . '/inc/compat/class-login-wp-compat.php',
         'WP_Ultimo\\Compat\\Multiple_Accounts_Compat' => __DIR__ . '/../..' . '/inc/compat/class-multiple-accounts-compat.php',
+        'WP_Ultimo\\Compat\\Template_Clone_Compat' => __DIR__ . '/../..' . '/inc/compat/class-template-clone-compat.php',
         'WP_Ultimo\\Compat\\WooCommerce_Subscriptions_Compat' => __DIR__ . '/../..' . '/inc/compat/class-woocommerce-subscriptions-compat.php',
         'WP_Ultimo\\Composer\\WP_Ultimo_Autoloader_Plugin' => __DIR__ . '/..' . '/wp-ultimo/autoloader-plugin/src/class-wp-ultimo-autoloader-plugin.php',
         'WP_Ultimo\\Contracts\\Session' => __DIR__ . '/../..' . '/inc/contracts/Session.php',

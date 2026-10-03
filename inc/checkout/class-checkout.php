@@ -810,8 +810,8 @@ class Checkout {
 		 * payment records are created — so there are no orphaned records
 		 * to clean up when the checkout is blocked.
 		 *
-		 * Filterable via `wu_allow_duplicate_signup` for sites that
-		 * intentionally permit re-registration (e.g. multi-membership).
+		 * The multiple-memberships setting supplies the default policy, and
+		 * `wu_allow_duplicate_signup` allows extensions to refine it per checkout.
 		 *
 		 * @since 2.5.1
 		 */
@@ -838,8 +838,8 @@ class Checkout {
 					 * Filters whether to allow a duplicate signup when the
 					 * customer already has an active membership.
 					 *
-					 * Return `true` to allow the checkout to proceed. The
-					 * default is `false` (block the signup).
+					 * Return `true` to allow the checkout to proceed. By default,
+					 * this follows the global multiple-memberships setting.
 					 *
 					 * @since 2.5.1
 					 *
@@ -850,7 +850,7 @@ class Checkout {
 					 */
 					$allow = apply_filters(
 						'wu_allow_duplicate_signup',
-						false,
+						wu_multiple_memberships_enabled(),
 						$existing_membership,
 						$existing_customer,
 						$cart
@@ -1178,7 +1178,8 @@ class Checkout {
 		 * Check if we have
 		 * a customer for the current user.
 		 */
-		$customer = wu_get_current_customer();
+		$this->created_user_id = 0;
+		$customer              = wu_get_current_customer();
 
 		/*
 		 * Get the form slug to save with the customer.
@@ -1196,8 +1197,7 @@ class Checkout {
 		if (empty($customer)) {
 			$this->created_user_id = 0;
 
-			$username         = $this->request_or_session('username');
-			$existing_wp_user = false;
+			$username = $this->request_or_session('username');
 
 			/*
 			 * Handles auto-generation based on the email address.
@@ -1246,7 +1246,8 @@ class Checkout {
 			 */
 			$customer_data = [
 				'username'           => $username,
-				'email'              => $this->request_or_session('email_address'),
+				'email'              => sanitize_email((string) $this->request_or_session('email_address')),
+				'require_new_user'   => true,
 				'password'           => $password_for_user,
 				'email_verification' => $this->get_customer_email_verification_status(),
 				'signup_form'        => $form_slug,
@@ -1255,15 +1256,15 @@ class Checkout {
 
 			/*
 			 * If the user is logged in,
-			 * we use the existing email address to create the customer.
+			 * link only to the authenticated user ID, never a submitted email.
 			 */
 			if ($this->is_existing_user()) {
 				$customer_data = [
-					'email'              => wp_get_current_user()->user_email,
+					'user_id'            => get_current_user_id(),
 					'email_verification' => 'verified',
 				];
 			} else {
-				$existing_wp_user = isset($customer_data['email']) ? get_user_by('email', $customer_data['email']) : false;
+				$existing_wp_user = get_user_by('email', $customer_data['email']);
 
 				if ($existing_wp_user) {
 					/*
@@ -1279,7 +1280,8 @@ class Checkout {
 			/*
 			 * Tries to create it.
 			 */
-			$customer = wu_create_customer($customer_data);
+			$created_user_id = 0;
+			$customer        = wu_create_customer($customer_data, $created_user_id);
 
 			/*
 			 * Something failed, bail.
@@ -1288,8 +1290,8 @@ class Checkout {
 				return $customer;
 			}
 
-			if (empty($existing_wp_user) && ! $this->is_existing_user()) {
-				$this->created_user_id = (int) $customer->get_user_id();
+			if ($created_user_id && ! $this->is_existing_user() && (int) $customer->get_user_id() === $created_user_id) {
+				$this->created_user_id = $created_user_id;
 			}
 
 			/*
@@ -1309,7 +1311,7 @@ class Checkout {
 			if ($auto_generate_password && $generated_password && ! is_wp_error($customer)) {
 				$new_user_id = $customer->get_user_id();
 
-				if ($new_user_id) {
+				if ($this->created_user_id && (int) $new_user_id === $this->created_user_id) {
 					wp_set_password($generated_password, $new_user_id);
 				}
 			}
@@ -3420,7 +3422,7 @@ class Checkout {
 		// Enqueue password styles (includes dashicons as dependency).
 		wp_enqueue_style('wu-password');
 
-		$script_dependencies = ['jquery-core', 'wu-vue', 'moment', 'wu-block-ui', 'wu-functions', 'password-strength-meter', 'wu-password-strength', 'underscore', 'wp-polyfill', 'wp-hooks', 'wu-cookie-helpers', 'wu-password-toggle'];
+		$script_dependencies = ['jquery-core', 'wu-vue', 'moment', 'wu-block-ui', 'wu-functions', 'password-strength-meter', 'wu-password-strength', 'underscore', 'wp-polyfill', 'wp-hooks', 'wp-i18n', 'wu-cookie-helpers', 'wu-password-toggle'];
 
 		$passwordless_auth = \WP_Ultimo\Auth\Passwordless_Auth_Manager::get_instance();
 

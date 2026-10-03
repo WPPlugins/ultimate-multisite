@@ -3137,6 +3137,11 @@
             "time": "2020-08-27T05:07:01+00:00",
             "default-branch": true,
             "type": "library",
+            "extra": {
+                "patches_applied": [
+                    "patches/rakit-validation-php84-compat.patch"
+                ]
+            },
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {

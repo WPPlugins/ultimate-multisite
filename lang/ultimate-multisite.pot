@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ultimate Multisite 2.16.1\n"
+"Project-Id-Version: Ultimate Multisite 2.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-multisite\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-12T05:13:15+00:00\n"
+"POT-Creation-Date: 2026-10-03T03:57:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ultimate-multisite\n"
@@ -372,7 +372,7 @@ msgstr ""
 #: inc/admin-pages/class-broadcast-edit-admin-page.php:370
 #: inc/admin-pages/class-edit-admin-page.php:489
 #: inc/admin-pages/class-tax-rates-admin-page.php:193
-#: inc/checkout/class-checkout.php:2174
+#: inc/checkout/class-checkout.php:2176
 #: views/base/edit/widget-tabs.php:106
 #: views/dashboard-statistics/filter.php:28
 #: views/dashboard-statistics/widget-mrr-growth.php:16
@@ -1408,7 +1408,6 @@ msgstr ""
 #: inc/list-tables/class-site-list-table.php:45
 #: inc/managers/class-limitation-manager.php:280
 #: views/ui/jumper.php:64
-#: views/wizards/host-integrations/gridpane-instructions.php:14
 msgid "Sites"
 msgstr ""
 
@@ -1543,7 +1542,7 @@ msgid "Delete Customer"
 msgstr ""
 
 #: inc/admin-pages/class-customer-edit-admin-page.php:1288
-#: inc/ui/class-checkout-element.php:1055
+#: inc/ui/class-checkout-element.php:1052
 #: inc/ui/class-thank-you-element.php:140
 msgid "Verification email sent!"
 msgstr ""
@@ -1563,7 +1562,7 @@ msgid "Invite New"
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:209
-#: inc/checkout/class-checkout.php:2375
+#: inc/checkout/class-checkout.php:2377
 #: inc/checkout/class-legacy-checkout.php:487
 #: inc/checkout/signup-fields/class-signup-field-username.php:72
 #: inc/models/class-checkout-form.php:571
@@ -1599,7 +1598,7 @@ msgid "If not set, the user will be asked to set a password after accepting the 
 msgstr ""
 
 #: inc/admin-pages/class-customer-list-admin-page.php:236
-#: inc/checkout/class-checkout.php:2376
+#: inc/checkout/class-checkout.php:2378
 #: inc/checkout/class-legacy-checkout.php:509
 #: inc/checkout/signup-fields/class-signup-field-password.php:72
 #: inc/models/class-checkout-form.php:581
@@ -2122,7 +2121,7 @@ msgstr ""
 #: inc/admin-pages/class-domain-edit-admin-page.php:305
 #: inc/admin-pages/class-domain-list-admin-page.php:111
 #: inc/admin-pages/class-site-list-admin-page.php:331
-#: inc/checkout/signup-fields/class-signup-field-site-url.php:383
+#: inc/checkout/signup-fields/class-signup-field-site-url.php:387
 #: inc/list-tables/class-domain-list-table.php:41
 #: inc/list-tables/class-domain-list-table.php:171
 #: inc/ui/class-domain-mapping-element.php:412
@@ -3039,11 +3038,11 @@ msgstr ""
 msgid "Host Provider Integration"
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:146
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:167
 msgid "Activation"
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:151
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:172
 #: inc/ui/class-domain-mapping-element.php:384
 #: views/wizards/host-integrations/bunnynet-instructions.php:10
 #: views/wizards/host-integrations/cloudflare-instructions.php:10
@@ -3057,34 +3056,34 @@ msgstr ""
 msgid "Instructions"
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:155
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:176
 #: inc/integrations/class-integration-registry.php:371
 #: inc/integrations/host-providers/class-base-host-provider.php:218
 msgid "Configuration"
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:160
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:181
 msgid "Testing Integration"
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:164
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:185
 #: inc/admin-pages/class-setup-wizard-admin-page.php:557
 #: views/dashboard-widgets/thank-you.php:282
 msgid "Ready!"
 msgstr ""
 
 #. translators: %s is the constant name, e.g. WU_CLOUDWAYS_API_KEY
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:278
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:299
 #, php-format
 msgid "Defined as <code>%s</code> in wp-config.php. Edit your wp-config.php to change this value."
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:410
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:431
 #: views/wizards/host-integrations/test.php:39
 msgid "Waiting for results..."
 msgstr ""
 
-#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:411
+#: inc/admin-pages/class-hosting-integration-wizard-admin-page.php:432
 msgid "Connection test failed. Please try again."
 msgstr ""
 
@@ -3242,7 +3241,7 @@ msgstr ""
 #: inc/admin-pages/class-product-list-admin-page.php:98
 #: inc/admin-pages/class-product-list-admin-page.php:109
 #: inc/admin-pages/class-top-admin-nav-menu.php:103
-#: inc/checkout/class-checkout.php:2987
+#: inc/checkout/class-checkout.php:2989
 #: inc/checkout/signup-fields/class-signup-field-pricing-table.php:184
 #: inc/checkout/signup-fields/class-signup-field-products.php:149
 #: inc/checkout/signup-fields/class-signup-field-products.php:150
@@ -3513,7 +3512,7 @@ msgstr ""
 #: inc/list-tables/class-product-list-table.php:39
 #: views/checkout/paypal/confirm.php:94
 #: views/dashboard-statistics/widget-revenue.php:70
-#: views/dashboard-widgets/thank-you.php:379
+#: views/dashboard-widgets/thank-you.php:382
 msgid "Product"
 msgstr ""
 
@@ -4157,8 +4156,8 @@ msgstr ""
 #: views/dashboard-widgets/current-membership.php:349
 #: views/dashboard-widgets/thank-you.php:91
 #: views/dashboard-widgets/thank-you.php:199
-#: views/dashboard-widgets/thank-you.php:380
-#: views/dashboard-widgets/thank-you.php:432
+#: views/dashboard-widgets/thank-you.php:383
+#: views/dashboard-widgets/thank-you.php:435
 #: views/emails/customer/renewal-payment-created.php:39
 #: views/invoice/template.php:119
 #: views/payments/tax-details.php:25
@@ -5792,7 +5791,7 @@ msgid "Tax Rates"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:114
-#: inc/checkout/class-checkout.php:2380
+#: inc/checkout/class-checkout.php:2382
 #: inc/objects/class-billing-address.php:329
 #: views/dashboard-statistics/widget-countries.php:19
 #: views/dashboard-statistics/widget-countries.php:54
@@ -5800,13 +5799,13 @@ msgid "Country"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:115
-#: inc/checkout/class-checkout.php:2382
+#: inc/checkout/class-checkout.php:2384
 #: inc/objects/class-billing-address.php:339
 msgid "State / Province"
 msgstr ""
 
 #: inc/admin-pages/class-tax-rates-admin-page.php:116
-#: inc/checkout/class-checkout.php:2383
+#: inc/checkout/class-checkout.php:2385
 msgid "City"
 msgstr ""
 
@@ -6112,7 +6111,7 @@ msgstr ""
 #: inc/admin-pages/class-view-logs-admin-page.php:114
 #: inc/admin-pages/class-webhook-edit-admin-page.php:103
 #: inc/admin-pages/class-webhook-list-admin-page.php:77
-#: inc/class-tracker.php:775
+#: inc/class-tracker.php:774
 msgid "Copied!"
 msgstr ""
 
@@ -8087,7 +8086,7 @@ msgid "Creating passkey..."
 msgstr ""
 
 #: inc/auth/class-passwordless-auth-manager.php:181
-#: inc/checkout/class-checkout.php:2178
+#: inc/checkout/class-checkout.php:2180
 msgid "Login failed. Please try again."
 msgstr ""
 
@@ -8100,7 +8099,7 @@ msgid "Login successful. Redirecting..."
 msgstr ""
 
 #: inc/auth/class-passwordless-auth-manager.php:288
-#: inc/checkout/class-checkout.php:2373
+#: inc/checkout/class-checkout.php:2375
 msgid "Email address"
 msgstr ""
 
@@ -8324,44 +8323,44 @@ msgstr ""
 msgid "Interval %1$s and %2$s do not match."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1899
+#: inc/checkout/class-cart.php:1908
 msgid "The product you are trying to add does not exist."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1919
+#: inc/checkout/class-cart.php:1928
 msgid "The product you are trying to add does not exist for the selected duration."
 msgstr ""
 
-#: inc/checkout/class-cart.php:1934
+#: inc/checkout/class-cart.php:1943
 msgid "There's already a plan in this membership."
 msgstr ""
 
 #. translators: respectively, product name, duration, and duration unit.
-#: inc/checkout/class-cart.php:2020
+#: inc/checkout/class-cart.php:2029
 #, php-format
 msgid "%1$s does not have a valid price variation for that billing period (every %2$s %3$s(s)) and was not added to the cart."
 msgstr ""
 
 #. translators: %1$s is the product name, %2$s is the minimum amount formatted as currency
-#: inc/checkout/class-cart.php:2045
+#: inc/checkout/class-cart.php:2054
 #, php-format
 msgid "The amount for %1$s must be at least %2$s."
 msgstr ""
 
 #. translators: %1$s is the product name, %2$s is the maximum amount formatted as currency
-#: inc/checkout/class-cart.php:2068
+#: inc/checkout/class-cart.php:2077
 #, php-format
 msgid "The amount for %1$s cannot exceed %2$s."
 msgstr ""
 
 #. translators: placeholder is the product name.
-#: inc/checkout/class-cart.php:2182
+#: inc/checkout/class-cart.php:2191
 #, php-format
 msgid "Signup Fee for %s"
 msgstr ""
 
 #. translators: placeholder is the product name.
-#: inc/checkout/class-cart.php:2182
+#: inc/checkout/class-cart.php:2191
 #, php-format
 msgid "Signup Credit for %s"
 msgstr ""
@@ -8441,80 +8440,81 @@ msgstr ""
 
 #: inc/checkout/class-checkout.php:909
 #: inc/checkout/class-checkout.php:917
-#: inc/checkout/class-checkout.php:3202
-#: inc/checkout/class-checkout.php:3208
+#: inc/checkout/class-checkout.php:3204
+#: inc/checkout/class-checkout.php:3210
 msgid "Payment gateway not registered."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1275
+#: inc/checkout/class-checkout.php:1276
+#: inc/functions/customer.php:170
 msgid "The email address you entered is already in use. Please log in to continue checkout with this account."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1363
+#: inc/checkout/class-checkout.php:1365
 msgid "Something wrong happened while attempting to save the customer billing address"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:1616
-#: inc/checkout/class-checkout.php:1659
+#: inc/checkout/class-checkout.php:1618
+#: inc/checkout/class-checkout.php:1661
 msgid "That site name is already taken. Please choose a different name."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2001
+#: inc/checkout/class-checkout.php:2003
 msgid "Invalid request"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2013
+#: inc/checkout/class-checkout.php:2015
 msgid "Too many requests. Please try again later."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2059
+#: inc/checkout/class-checkout.php:2061
 msgid "Please provide both username/email and password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2072
+#: inc/checkout/class-checkout.php:2074
 msgid "Too many login attempts. Please try again in a few minutes."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2129
+#: inc/checkout/class-checkout.php:2131
 msgid "Invalid username or password."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2152
+#: inc/checkout/class-checkout.php:2154
 msgid "Login successful!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2175
+#: inc/checkout/class-checkout.php:2177
 msgid "The item was added!"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2176
+#: inc/checkout/class-checkout.php:2178
 msgid "The Password entered is too weak."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2177
+#: inc/checkout/class-checkout.php:2179
 msgid "Password is required"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2179
+#: inc/checkout/class-checkout.php:2181
 msgid "Logging in..."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2180
+#: inc/checkout/class-checkout.php:2182
 #: views/checkout/partials/inline-login-prompt.php:19
 msgid "Already have an account?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2181
+#: inc/checkout/class-checkout.php:2183
 #: views/checkout/partials/inline-login-prompt.php:76
 msgid "Sign in"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2182
+#: inc/checkout/class-checkout.php:2184
 #: views/checkout/partials/inline-login-prompt.php:68
 msgid "Forgot password?"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2183
+#: inc/checkout/class-checkout.php:2185
 #: inc/list-tables/class-payment-list-table.php:111
 #: inc/site-exporter/class-site-exporter.php:523
 #: inc/site-exporter/class-site-exporter.php:606
@@ -8526,87 +8526,87 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2184
+#: inc/checkout/class-checkout.php:2186
 #: inc/helpers/validation-rules/class-unique.php:84
 msgid "A customer with the same email address or username already exists."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2185
+#: inc/checkout/class-checkout.php:2187
 msgid "Provisioning your site — this can take up to 60 seconds."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2186
+#: inc/checkout/class-checkout.php:2188
 msgid "Recording Your Responses..."
-msgstr ""
-
-#. translators: %s: field label
-#: inc/checkout/class-checkout.php:2189
-#, php-format
-msgid "%s is required."
 msgstr ""
 
 #. translators: %s: field label
 #: inc/checkout/class-checkout.php:2191
 #, php-format
+msgid "%s is required."
+msgstr ""
+
+#. translators: %s: field label
+#: inc/checkout/class-checkout.php:2193
+#, php-format
 msgid "%s must be a valid email address."
 msgstr ""
 
 #. translators: 1: field label, 2: minimum character count
-#: inc/checkout/class-checkout.php:2193
+#: inc/checkout/class-checkout.php:2195
 #, php-format
 msgid "%1$s must be at least %2$d characters."
 msgstr ""
 
 #. translators: 1: field label, 2: maximum character count
-#: inc/checkout/class-checkout.php:2195
+#: inc/checkout/class-checkout.php:2197
 #, php-format
 msgid "%1$s must not exceed %2$d characters."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:2197
+#: inc/checkout/class-checkout.php:2199
 #, php-format
 msgid "%s may only contain letters, numbers, dashes, and underscores."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:2199
+#: inc/checkout/class-checkout.php:2201
 #, php-format
 msgid "%s must be lowercase."
 msgstr ""
 
 #. translators: 1: field label, 2: other field label
-#: inc/checkout/class-checkout.php:2201
+#: inc/checkout/class-checkout.php:2203
 #, php-format
 msgid "%1$s must match %2$s."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:2203
+#: inc/checkout/class-checkout.php:2205
 #, php-format
 msgid "%s must be a whole number."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/checkout/class-checkout.php:2205
+#: inc/checkout/class-checkout.php:2207
 #, php-format
 msgid "%s must be accepted."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2374
+#: inc/checkout/class-checkout.php:2376
 msgid "Email address confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2377
-#: inc/checkout/class-checkout.php:2984
+#: inc/checkout/class-checkout.php:2379
+#: inc/checkout/class-checkout.php:2986
 msgid "Password confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2378
+#: inc/checkout/class-checkout.php:2380
 msgid "Site title"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2379
+#: inc/checkout/class-checkout.php:2381
 #: inc/checkout/class-legacy-checkout.php:534
 #: inc/checkout/signup-fields/class-signup-field-site-url.php:66
 #: inc/models/class-checkout-form.php:602
@@ -8619,29 +8619,29 @@ msgstr ""
 msgid "Site URL"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2381
+#: inc/checkout/class-checkout.php:2383
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2517
+#: inc/checkout/class-checkout.php:2519
 msgid "Unknown login error."
 msgstr ""
 
 #. translators: %s is the login failure message returned by WordPress or another plugin.
-#: inc/checkout/class-checkout.php:2524
+#: inc/checkout/class-checkout.php:2526
 #, php-format
 msgid "We could not log you in automatically during checkout. Please try again or contact support before continuing. Login error: %s"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2547
+#: inc/checkout/class-checkout.php:2549
 msgid "We could not verify that this account was created during the current checkout. Please log in to continue."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2985
+#: inc/checkout/class-checkout.php:2987
 msgid "Email confirmation"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2986
+#: inc/checkout/class-checkout.php:2988
 #: inc/checkout/class-legacy-checkout.php:423
 #: inc/checkout/signup-fields/class-signup-field-template-selection.php:142
 #: inc/models/class-checkout-form.php:613
@@ -8653,24 +8653,24 @@ msgstr ""
 msgid "Template Selection"
 msgstr ""
 
-#: inc/checkout/class-checkout.php:2988
+#: inc/checkout/class-checkout.php:2990
 #: views/emails/admin/payment-failed.php:36
 #: views/emails/customer/payment-failed.php:33
 msgid "Payment Gateway"
 msgstr ""
 
 #. translators: %s payment id.
-#: inc/checkout/class-checkout.php:3157
+#: inc/checkout/class-checkout.php:3159
 #, php-format
 msgid "Payment (%s) not found."
 msgstr ""
 
-#: inc/checkout/class-checkout.php:3177
+#: inc/checkout/class-checkout.php:3179
 msgid "This checkout session has expired or cannot be resumed. Please start over."
 msgstr ""
 
 #. translators: %s is the membership ID
-#: inc/checkout/class-checkout.php:3306
+#: inc/checkout/class-checkout.php:3308
 #, php-format
 msgid "Checkout failed for customer %s: "
 msgstr ""
@@ -8684,7 +8684,7 @@ msgid "OFF"
 msgstr ""
 
 #: inc/checkout/class-legacy-checkout.php:252
-#: inc/models/class-membership.php:1010
+#: inc/models/class-membership.php:1017
 #: inc/models/class-product.php:767
 #: inc/models/class-product.php:859
 #: views/checkout/templates/pricing-table/legacy.php:163
@@ -8785,7 +8785,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:183
 #: inc/list-tables/class-membership-list-table.php:142
 #: inc/list-tables/class-product-list-table.php:149
-#: inc/models/class-membership.php:933
+#: inc/models/class-membership.php:940
 #: inc/models/class-product.php:940
 #: views/checkout/templates/pricing-table/legacy.php:312
 #, php-format
@@ -8926,7 +8926,7 @@ msgstr ""
 #: inc/models/class-checkout-form.php:1148
 #: inc/ui/class-billing-info-element.php:171
 #: inc/ui/class-billing-info-element.php:224
-#: views/dashboard-widgets/thank-you.php:456
+#: views/dashboard-widgets/thank-you.php:459
 #: views/emails/admin/site-published.php:115
 msgid "Billing Address"
 msgstr ""
@@ -9638,7 +9638,7 @@ msgid "Failed to authenticate with UltimateMultisite.com."
 msgstr ""
 
 #: inc/class-admin-notices.php:205
-#: inc/gateways/class-paypal-gateway.php:1116
+#: inc/gateways/class-paypal-gateway.php:1123
 msgid "unknown"
 msgstr ""
 
@@ -10185,7 +10185,7 @@ msgid "Ultimate Multisite needs to be network active to run properly. You can \"
 msgstr ""
 
 #: inc/class-requirements.php:361
-#: inc/ui/class-checkout-element.php:1190
+#: inc/ui/class-checkout-element.php:1187
 msgid "here"
 msgstr ""
 
@@ -11036,7 +11036,7 @@ msgstr ""
 #: inc/integrations/providers/cyberpanel/class-cyberpanel-domain-mapping.php:65
 #: inc/integrations/providers/directadmin/class-directadmin-domain-mapping.php:50
 #: inc/integrations/providers/enhance/class-enhance-domain-mapping.php:46
-#: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:46
+#: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:71
 #: inc/integrations/providers/hestia/class-hestia-domain-mapping.php:38
 #: inc/integrations/providers/hostinger/class-hostinger-domain-mapping.php:63
 #: inc/integrations/providers/laravel-forge/class-laravel-forge-domain-mapping.php:49
@@ -11253,21 +11253,21 @@ msgstr ""
 msgid "Sunrise upgrade attempt succeeded."
 msgstr ""
 
-#: inc/class-tracker.php:479
+#: inc/class-tracker.php:478
 msgid "There has been a critical error on this site."
 msgstr ""
 
-#: inc/class-tracker.php:482
+#: inc/class-tracker.php:481
 msgid "Please contact your network administrator for assistance."
 msgstr ""
 
 #. translators: %s is the admin email address
-#: inc/class-tracker.php:491
+#: inc/class-tracker.php:490
 #, php-format
 msgid "You can reach them at %s."
 msgstr ""
 
-#: inc/class-tracker.php:529
+#: inc/class-tracker.php:528
 #: inc/integrations/providers/amazon-ses/class-amazon-ses-transactional-email.php:241
 #: inc/integrations/providers/enhance/class-enhance-integration.php:90
 #: inc/integrations/providers/oci-email/class-oci-email-transactional-email.php:130
@@ -11275,45 +11275,45 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: inc/class-tracker.php:530
+#: inc/class-tracker.php:529
 msgid "Unknown file"
 msgstr ""
 
-#: inc/class-tracker.php:552
-#: inc/class-tracker.php:584
-#: inc/class-tracker.php:780
+#: inc/class-tracker.php:551
+#: inc/class-tracker.php:583
+#: inc/class-tracker.php:779
 #: inc/site-exporter/class-site-exporter.php:580
 #: inc/site-exporter/class-site-exporter.php:959
 msgid "Unknown"
 msgstr ""
 
 #. translators: %1$s is the type of error message, %2$s is the source plugin
-#: inc/class-tracker.php:743
+#: inc/class-tracker.php:742
 #, php-format
 msgid "[%1$s] in %2$s"
 msgstr ""
 
-#: inc/class-tracker.php:753
+#: inc/class-tracker.php:752
 msgid "Please describe what you were doing when this error occurred:"
 msgstr ""
 
-#: inc/class-tracker.php:773
+#: inc/class-tracker.php:772
 msgid "Show Technical Details"
 msgstr ""
 
-#: inc/class-tracker.php:774
+#: inc/class-tracker.php:773
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: inc/class-tracker.php:776
+#: inc/class-tracker.php:775
 msgid "Get Support from Ultimate Multisite"
 msgstr ""
 
-#: inc/class-tracker.php:777
+#: inc/class-tracker.php:776
 msgid "Source:"
 msgstr ""
 
-#: inc/class-tracker.php:837
+#: inc/class-tracker.php:836
 msgid "Return to the main site"
 msgstr ""
 
@@ -11493,6 +11493,26 @@ msgstr ""
 
 #: inc/compat/class-multiple-accounts-compat.php:339
 msgid "See all"
+msgstr ""
+
+#: inc/compat/class-template-clone-compat.php:36
+msgid "A cloned form definition is invalid."
+msgstr ""
+
+#: inc/compat/class-template-clone-compat.php:42
+msgid "Could not disable cloned form notifications."
+msgstr ""
+
+#: inc/compat/class-template-clone-compat.php:57
+msgid "Could not clear the cloned newsletter identity."
+msgstr ""
+
+#: inc/compat/class-template-clone-compat.php:66
+msgid "Could not clear cloned newsletter subscribers."
+msgstr ""
+
+#: inc/compat/class-template-clone-compat.php:80
+msgid "The template AI plugin clone initializer is unavailable. Install its matching version before cloning."
 msgstr ""
 
 #: inc/country/class-country-br.php:93
@@ -15410,6 +15430,14 @@ msgstr ""
 msgid "Certificate Invalid: %s"
 msgstr ""
 
+#: inc/duplication/files.php:94
+msgid "Could not prepare the cloned upload directory."
+msgstr ""
+
+#: inc/duplication/files.php:102
+msgid "Could not copy all template upload files."
+msgstr ""
+
 #: inc/external-cron/class-external-cron-registration.php:76
 #: inc/external-cron/class-external-cron-registration.php:132
 msgid "Invalid registration response from service."
@@ -16883,15 +16911,15 @@ msgstr ""
 msgid "Iranian Toman"
 msgstr ""
 
-#: inc/functions/customer.php:176
+#: inc/functions/customer.php:184
 msgid "The email address is invalid."
 msgstr ""
 
-#: inc/functions/customer.php:192
+#: inc/functions/customer.php:200
 msgid "We were not able to create a new user with the provided username and email address combination."
 msgstr ""
 
-#: inc/functions/customer.php:199
+#: inc/functions/customer.php:209
 msgid "We were not able to find a user with the given user_id."
 msgstr ""
 
@@ -17098,13 +17126,13 @@ msgid "Invalid payment method"
 msgstr ""
 
 #: inc/gateways/class-base-stripe-gateway.php:2006
-#: inc/gateways/class-paypal-gateway.php:593
-#: inc/gateways/class-paypal-gateway.php:598
+#: inc/gateways/class-paypal-gateway.php:600
+#: inc/gateways/class-paypal-gateway.php:605
 msgid "Account credit and other discounts"
 msgstr ""
 
 #: inc/gateways/class-base-stripe-gateway.php:2543
-#: inc/gateways/class-paypal-gateway.php:729
+#: inc/gateways/class-paypal-gateway.php:736
 msgid "Gateway payment ID not found. Cannot process refund automatically."
 msgstr ""
 
@@ -17402,13 +17430,13 @@ msgstr ""
 msgid "After this payment you will be billed %1$s."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:669
-#: inc/gateways/class-paypal-gateway.php:1462
-#: inc/gateways/class-paypal-gateway.php:1620
+#: inc/gateways/class-paypal-gateway.php:676
+#: inc/gateways/class-paypal-gateway.php:1469
+#: inc/gateways/class-paypal-gateway.php:1627
 msgid "Something has gone wrong, please try again"
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:791
+#: inc/gateways/class-paypal-gateway.php:798
 #: inc/list-tables/class-base-list-table.php:679
 #: inc/managers/class-form-manager.php:572
 #: inc/ui/class-billing-info-element.php:387
@@ -17418,69 +17446,69 @@ msgstr ""
 msgid "Something went wrong."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:806
+#: inc/gateways/class-paypal-gateway.php:813
 msgid "You will be redirected to PayPal to complete the purchase."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:842
+#: inc/gateways/class-paypal-gateway.php:849
 msgid "PayPal token no longer valid."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:856
+#: inc/gateways/class-paypal-gateway.php:863
 msgid "Pending payment does not exist."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:868
+#: inc/gateways/class-paypal-gateway.php:875
 msgid "Original cart does not exist."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:880
+#: inc/gateways/class-paypal-gateway.php:887
 msgid "Missing membership or customer data."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:969
+#: inc/gateways/class-paypal-gateway.php:976
 msgid "Exiting PayPal Express IPN - membership ID not found."
 msgstr ""
 
 #. translators: %s: Transaction ID
-#: inc/gateways/class-paypal-gateway.php:1088
+#: inc/gateways/class-paypal-gateway.php:1095
 #, php-format
 msgid "Transaction ID %s failed in PayPal."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1107
+#: inc/gateways/class-paypal-gateway.php:1114
 msgid "Subscription payment failed"
 msgstr ""
 
 #. translators: %1$s: Transaction ID, %2$s: Pending reason
-#: inc/gateways/class-paypal-gateway.php:1118
+#: inc/gateways/class-paypal-gateway.php:1125
 #, php-format
 msgid "Transaction ID %1$s is pending in PayPal for reason: %2$s"
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1121
+#: inc/gateways/class-paypal-gateway.php:1128
 msgid "Subscription payment pending"
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1168
+#: inc/gateways/class-paypal-gateway.php:1175
 msgid "Initial payment failed in PayPal Express."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1170
+#: inc/gateways/class-paypal-gateway.php:1177
 msgid "Initial payment failed."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1183
+#: inc/gateways/class-paypal-gateway.php:1190
 msgid "Membership cancelled via PayPal Express IPN."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1436
-#: inc/gateways/class-paypal-gateway.php:1597
+#: inc/gateways/class-paypal-gateway.php:1443
+#: inc/gateways/class-paypal-gateway.php:1604
 msgid "Membership reactivation failed."
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1463
-#: inc/gateways/class-paypal-gateway.php:1621
+#: inc/gateways/class-paypal-gateway.php:1470
+#: inc/gateways/class-paypal-gateway.php:1628
 #: inc/managers/class-gateway-manager.php:298
 #: inc/managers/class-gateway-manager.php:327
 #: inc/managers/class-gateway-manager.php:337
@@ -17488,12 +17516,12 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: inc/gateways/class-paypal-gateway.php:1643
+#: inc/gateways/class-paypal-gateway.php:1650
 msgid "Invalid response code from PayPal"
 msgstr ""
 
 #. translators: %s is the paypal error message.
-#: inc/gateways/class-paypal-gateway.php:1646
+#: inc/gateways/class-paypal-gateway.php:1653
 #, php-format
 msgid "An unexpected PayPal error occurred. Error message: %s."
 msgstr ""
@@ -18072,57 +18100,69 @@ msgid "View log"
 msgstr ""
 
 #. translators: %d is the source template site ID.
-#: inc/helpers/class-site-duplicator.php:65
+#: inc/helpers/class-site-duplicator.php:143
 #, php-format
 msgid "Source template site %d not found. Cannot duplicate site."
 msgstr ""
 
 #. translators: %s id the template site id and %s is the error message returned.
-#: inc/helpers/class-site-duplicator.php:76
+#: inc/helpers/class-site-duplicator.php:154
 #, php-format
 msgid "Attempt to duplicate site %1$d failed: %2$s"
 msgstr ""
 
 #. translators: %1$d is the ID of the site template used, and %2$d is the id of the new site.
-#: inc/helpers/class-site-duplicator.php:84
+#: inc/helpers/class-site-duplicator.php:162
 #, php-format
 msgid "Attempt to duplicate site %1$d successful - New site id: %2$d"
 msgstr ""
 
 #. translators: %d is the source template site ID.
-#: inc/helpers/class-site-duplicator.php:107
+#: inc/helpers/class-site-duplicator.php:185
 #, php-format
 msgid "Source template site %d not found. Cannot override site."
 msgstr ""
 
 #. translators: %d is the destination site ID.
-#: inc/helpers/class-site-duplicator.php:118
+#: inc/helpers/class-site-duplicator.php:196
 #, php-format
 msgid "Destination site %d not found. Cannot override site."
 msgstr ""
 
 #. translators: %s id the template site id and %s is the error message returned.
-#: inc/helpers/class-site-duplicator.php:218
-#: inc/helpers/class-site-duplicator.php:245
+#: inc/helpers/class-site-duplicator.php:296
+#: inc/helpers/class-site-duplicator.php:323
 #, php-format
 msgid "Attempt to override site %1$d with data from site %2$d failed: %3$s"
 msgstr ""
 
 #. translators: %1$d is the ID of the site template used, and %2$d is the ID of the overridden site.
-#: inc/helpers/class-site-duplicator.php:257
+#: inc/helpers/class-site-duplicator.php:335
 #, php-format
 msgid "Attempt to override destination site %2$d with data from source template site %1$d successful."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:384
+#: inc/helpers/class-site-duplicator.php:462
 msgid "You need to provide a valid site to duplicate."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:416
+#: inc/helpers/class-site-duplicator.php:494
 msgid "An attempt to create a new site failed."
 msgstr ""
 
-#: inc/helpers/class-site-duplicator.php:637
+#: inc/helpers/class-site-duplicator.php:542
+msgid "Could not copy the complete template database."
+msgstr ""
+
+#: inc/helpers/class-site-duplicator.php:737
+msgid "Clone initialization did not complete."
+msgstr ""
+
+#: inc/helpers/class-site-duplicator.php:758
+msgid "The template clone could not be completed."
+msgstr ""
+
+#: inc/helpers/class-site-duplicator.php:794
 msgid "We were not able to create a new admin user for the site being duplicated."
 msgstr ""
 
@@ -18286,9 +18326,19 @@ msgid "Installing sunrise file..."
 msgstr ""
 
 #. translators: %s is the name of a database table, e.g. wu_memberships.
-#: inc/installers/class-core-installer.php:116
+#: inc/installers/class-core-installer.php:131
 #, php-format
 msgid "Installation of the table %s failed"
+msgstr ""
+
+#. translators: %s is the error returned by the database server.
+#: inc/installers/class-core-installer.php:140
+#, php-format
+msgid "Database error: %s"
+msgstr ""
+
+#: inc/installers/class-core-installer.php:142
+msgid "An unknown error has occurred. Please check the server error logs."
 msgstr ""
 
 #: inc/installers/class-default-content-installer.php:152
@@ -18692,7 +18742,7 @@ msgstr ""
 #: inc/integrations/host-providers/class-base-host-provider.php:578
 #: inc/integrations/providers/closte/class-closte-domain-mapping.php:59
 #: inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php:58
-#: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:57
+#: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:82
 #: inc/integrations/providers/hestia/class-hestia-domain-mapping.php:49
 #: inc/integrations/providers/rocket/class-rocket-domain-mapping.php:58
 #: inc/integrations/providers/runcloud/class-runcloud-domain-mapping.php:57
@@ -18707,7 +18757,7 @@ msgstr ""
 #: inc/integrations/host-providers/class-base-host-provider.php:586
 #: inc/integrations/providers/closte/class-closte-domain-mapping.php:61
 #: inc/integrations/providers/cloudways/class-cloudways-domain-mapping.php:60
-#: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:59
+#: inc/integrations/providers/gridpane/class-gridpane-domain-mapping.php:84
 #: inc/integrations/providers/rocket/class-rocket-domain-mapping.php:60
 #: inc/integrations/providers/runcloud/class-runcloud-domain-mapping.php:59
 #: inc/integrations/providers/serverpilot/class-serverpilot-domain-mapping.php:62
@@ -19770,13 +19820,108 @@ msgstr ""
 msgid "The UUID of the website where domains should be added. You can find this in your Enhance Control Panel URL when viewing a website (e.g., /websites/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)."
 msgstr ""
 
-#: inc/integrations/providers/gridpane/class-gridpane-integration.php:46
-msgid "GridPane is the world's first hosting control panel built exclusively for serious WordPress professionals."
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:67
+msgid "Connect Ultimate Multisite to GridPane to synchronize mapped domains and provision SSL certificates."
 msgstr ""
 
-#: inc/integrations/providers/gridpane/class-gridpane-integration.php:90
-#: inc/integrations/providers/gridpane/class-gridpane-integration.php:94
-msgid "We were not able to successfully establish a connection."
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:129
+msgid "GridPane API Token"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:130
+msgid "Create a token in GridPane under Settings → GridPane API. Ultimate Multisite encrypts the token in the network database."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:132
+msgid "Bearer token"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:138
+msgid "GridPane Site ID"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:139
+msgid "Leave empty to discover the site matching this network during the connection test."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:141
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:147
+msgid "Automatically discovered"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:144
+msgid "GridPane Server ID"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:145
+msgid "Leave empty to discover the server from the selected GridPane site."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:150
+msgid "GridPane DNS Management"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:151
+msgid "Choose a DNS integration only when mapped domains use an account connected to GridPane."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:154
+msgid "Do not manage DNS"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:155
+msgid "Cloudflare (full)"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:156
+msgid "Cloudflare (challenge)"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:157
+msgid "DNS Made Easy (full)"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:158
+msgid "DNS Made Easy (challenge)"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:162
+msgid "GridPane DNS Integration ID"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:163
+msgid "Required when GridPane DNS management uses any connected DNS integration."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:165
+msgid "Optional DNS integration ID"
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:245
+msgid "Could not uniquely match this network to a GridPane site. Enter the GridPane site and server IDs manually."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:294
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:329
+msgid "GridPane returned an invalid API endpoint."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:301
+msgid "GridPane returned too many paginated results to process safely."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:323
+msgid "GridPane API token is not configured."
+msgstr ""
+
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:365
+msgid "GridPane returned a malformed API response."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: GridPane error message.
+#: inc/integrations/providers/gridpane/class-gridpane-integration.php:378
+#, php-format
+msgid "GridPane API error (%1$d): %2$s"
 msgstr ""
 
 #: inc/integrations/providers/hostinger/class-hostinger-domain-mapping.php:77
@@ -20408,6 +20553,18 @@ msgstr ""
 msgid "Limit Reached"
 msgstr ""
 
+#. translators: %s: URL to the Ultimate Multisite plan disk-space limit.
+#: inc/limits/class-disk-space-limits.php:93
+#, php-format
+msgid "This site has reached the disk-space limit defined by its Ultimate Multisite plan. <a href=\"%s\">Update the plan's Disk Space Allowance</a>."
+msgstr ""
+
+#. translators: %s: URL to the current network Upload Settings page.
+#: inc/limits/class-disk-space-limits.php:107
+#, php-format
+msgid "This site has reached its WordPress upload quota. <a href=\"%s\">Update the Upload Settings</a> for this network."
+msgstr ""
+
 #: inc/limits/class-plugin-limits.php:159
 msgid "Always Loaded"
 msgstr ""
@@ -20795,7 +20952,7 @@ msgstr ""
 #. translators: %1$s: lifetime membership label, %2$s: lifetime expiration description.
 #. translators: %1$s: the formatted price, %2$s: the duration unit (day, week, month, etc).
 #: inc/list-tables/class-customers-membership-list-table.php:53
-#: inc/models/class-membership.php:976
+#: inc/models/class-membership.php:983
 #: inc/models/class-product.php:871
 #, php-format
 msgid "%1$s / %2$s"
@@ -21102,7 +21259,7 @@ msgstr ""
 #: inc/list-tables/class-line-item-list-table.php:215
 #: views/checkout/paypal/confirm.php:121
 #: views/checkout/templates/order-summary/simple.php:33
-#: views/dashboard-widgets/thank-you.php:409
+#: views/dashboard-widgets/thank-you.php:412
 #: views/emails/customer/renewal-payment-created.php:27
 msgid "Subtotal"
 msgstr ""
@@ -21131,7 +21288,7 @@ msgstr ""
 #: inc/list-tables/class-membership-list-table-widget.php:192
 #: inc/list-tables/class-membership-list-table.php:151
 #: inc/list-tables/class-product-list-table.php:158
-#: inc/models/class-membership.php:995
+#: inc/models/class-membership.php:1002
 #: inc/models/class-product.php:890
 #, php-format
 msgid "for %s cycle"
@@ -22361,10 +22518,10 @@ msgstr ""
 
 #: inc/managers/class-membership-manager.php:272
 #: inc/managers/class-membership-manager.php:300
-#: inc/managers/class-membership-manager.php:378
-#: inc/managers/class-membership-manager.php:385
-#: inc/managers/class-membership-manager.php:769
-#: inc/managers/class-membership-manager.php:840
+#: inc/managers/class-membership-manager.php:394
+#: inc/managers/class-membership-manager.php:401
+#: inc/managers/class-membership-manager.php:785
+#: inc/managers/class-membership-manager.php:856
 #: inc/managers/class-payment-manager.php:464
 #: inc/managers/class-payment-manager.php:509
 #: inc/ui/class-site-actions-element.php:659
@@ -22374,7 +22531,7 @@ msgid "An unexpected error happened."
 msgstr ""
 
 #. translators: %d: membership ID.
-#: inc/managers/class-membership-manager.php:340
+#: inc/managers/class-membership-manager.php:356
 #, php-format
 msgid "Reset stale is_publishing flag for membership %d. The site creation process appears to have been killed before completing."
 msgstr ""
@@ -22542,7 +22699,7 @@ msgid "You do not have pending payments on your account!"
 msgstr ""
 
 #: inc/managers/class-payment-manager.php:380
-#: views/dashboard-widgets/invoices.php:60
+#: views/dashboard-widgets/invoices.php:62
 #: views/emails/customer/renewal-payment-created.php:14
 msgid "Pay Now"
 msgstr ""
@@ -22892,73 +23049,77 @@ msgstr ""
 msgid "No Message"
 msgstr ""
 
-#: inc/models/class-membership.php:750
-#: inc/models/class-membership.php:842
+#: inc/models/class-membership.php:757
+#: inc/models/class-membership.php:849
 msgid "Swap Cart is invalid."
 msgstr ""
 
-#: inc/models/class-membership.php:838
+#: inc/models/class-membership.php:845
 msgid "Schedule date is invalid."
 msgstr ""
 
 #. translators: times billed / subscription duration in cycles. e.g. 1/12 cycles
-#: inc/models/class-membership.php:947
+#: inc/models/class-membership.php:954
 #, php-format
 msgid "%1$s / %2$s cycles"
 msgstr ""
 
 #. translators: the place holder is the number of times the membership was billed.
-#: inc/models/class-membership.php:952
+#: inc/models/class-membership.php:959
 #, php-format
 msgid "%1$s / until cancelled"
 msgstr ""
 
 #. translators: %1$s: the formatted price, %2$s: the duration number, %3$s: the duration unit (days, weeks, months, etc).
-#: inc/models/class-membership.php:983
+#: inc/models/class-membership.php:990
 #: inc/models/class-product.php:878
 #, php-format
 msgid "%1$s every %2$s %3$s"
 msgstr ""
 
 #. translators: %1$s is the formatted price of the product
-#: inc/models/class-membership.php:1004
+#: inc/models/class-membership.php:1011
 #: inc/models/class-product.php:899
 #, php-format
 msgid "%1$s one time payment"
 msgstr ""
 
 #. translators: %s full error message.
-#: inc/models/class-membership.php:2195
+#: inc/models/class-membership.php:2202
 #, php-format
 msgid "Failed to trigger async site creation. The site will not be created until the next cron run which is much slower: %s"
 msgstr ""
 
 #. translators: %d HTTP status code.
-#: inc/models/class-membership.php:2202
+#: inc/models/class-membership.php:2209
 #, php-format
 msgid "Loopback fast-path returned HTTP %d — falling back to Action Scheduler."
 msgstr ""
 
 #. translators: %d: membership ID.
-#: inc/models/class-membership.php:2324
+#: inc/models/class-membership.php:2368
 #, php-format
 msgid "Detected stale is_publishing flag on pending site for membership %d during publish_pending_site(); the previous publish attempt appears to have been killed before completing. Proceeding with retry."
 msgstr ""
 
-#: inc/models/class-payment.php:971
+#: inc/models/class-membership.php:2517
+msgid "Unable to acquire the pending-site publication lock."
+msgstr ""
+
+#: inc/models/class-payment.php:975
 msgid "(provisional)"
 msgstr ""
 
-#: inc/models/class-payment.php:1091
+#: inc/models/class-payment.php:1095
 msgid "Full Refund"
 msgstr ""
 
-#: inc/models/class-payment.php:1095
+#: inc/models/class-payment.php:1099
 msgid "Partial Refund"
 msgstr ""
 
 #. translators: %s is the date of processing.
-#: inc/models/class-payment.php:1105
+#: inc/models/class-payment.php:1109
 #, php-format
 msgid "Processed on %s"
 msgstr ""
@@ -22992,6 +23153,10 @@ msgstr ""
 #: inc/models/class-site.php:1785
 #, php-format
 msgid "Failed to delete the site: %s"
+msgstr ""
+
+#: inc/models/class-site.php:2096
+msgid "The template clone is still running."
 msgstr ""
 
 #: inc/objects/class-billing-address.php:300
@@ -24265,88 +24430,88 @@ msgstr ""
 msgid "Hi %s. You have a pending payment for your membership!"
 msgstr ""
 
-#. Translators: The link to registration url with payment hash
-#: inc/ui/class-checkout-element.php:1020
+#. translators: %s is the payment URL.
+#: inc/ui/class-checkout-element.php:1016
 #, php-format
 msgid "Click <a href=\"%s\">here</a> to pay."
 msgstr ""
 
 #. Translators: Placeholder receives the customer display name
-#: inc/ui/class-checkout-element.php:1038
+#: inc/ui/class-checkout-element.php:1035
 #, php-format
 msgid "Hi %s. You cannot take action on your membership while it is not active!"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1054
+#: inc/ui/class-checkout-element.php:1051
 #: inc/ui/class-thank-you-element.php:139
 msgid "Resending verification email..."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1062
+#: inc/ui/class-checkout-element.php:1059
 msgid "Check your inbox and verify your email address."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1064
+#: inc/ui/class-checkout-element.php:1061
 msgid "Resend verification email"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1087
+#: inc/ui/class-checkout-element.php:1084
 msgid "You already have a membership!"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1093
+#: inc/ui/class-checkout-element.php:1090
 msgid "Go to my account"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1102
+#: inc/ui/class-checkout-element.php:1099
 msgid "You are not allowed to change this membership!"
 msgstr ""
 
 #. Translators: Placeholder receives the limit name
-#: inc/ui/class-checkout-element.php:1134
+#: inc/ui/class-checkout-element.php:1131
 #, php-format
 msgid "You reached your membership %s limit!"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1142
+#: inc/ui/class-checkout-element.php:1139
 msgid "Buy a new membership"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1167
+#: inc/ui/class-checkout-element.php:1164
 msgid "Upgrade your account"
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1182
+#: inc/ui/class-checkout-element.php:1179
 msgid "You need to be the account owner to complete this payment."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1184
+#: inc/ui/class-checkout-element.php:1181
 msgid "You need to be logged in to complete a payment"
 msgstr ""
 
 #. Translators: %s is replaced with <a href="{login_url}">here</a>
-#: inc/ui/class-checkout-element.php:1188
+#: inc/ui/class-checkout-element.php:1185
 #, php-format
 msgid "Click %s to sign in."
 msgstr ""
 
 #. translators: %s is the id of the form. e.g. main-form
-#: inc/ui/class-checkout-element.php:1205
+#: inc/ui/class-checkout-element.php:1202
 #, php-format
 msgid "Checkout form %s not found."
 msgstr ""
 
 #. translators: %s is the id of the form. e.g. main-form
-#: inc/ui/class-checkout-element.php:1212
+#: inc/ui/class-checkout-element.php:1209
 #, php-format
 msgid "Checkout form %s contains no fields."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1217
+#: inc/ui/class-checkout-element.php:1214
 msgid "Registration is not available at this time."
 msgstr ""
 
-#: inc/ui/class-checkout-element.php:1225
+#: inc/ui/class-checkout-element.php:1222
 msgid "Registration is closed for your location."
 msgstr ""
 
@@ -24513,7 +24678,7 @@ msgid "Toggle to show/hide the WP admin link on the element."
 msgstr ""
 
 #: inc/ui/class-current-site-element.php:388
-#: views/dashboard-widgets/thank-you.php:318
+#: views/dashboard-widgets/thank-you.php:321
 #: views/emails/admin/demo-site-expiring.php:86
 #: views/emails/admin/domain-created.php:54
 #: views/emails/admin/domain-created.php:91
@@ -24619,7 +24784,7 @@ msgid "Domain secured with HTTPS"
 msgstr ""
 
 #. translators: The %1$s placeholder is the old type name, the second, the new type name.
-#: inc/ui/class-field.php:222
+#: inc/ui/class-field.php:223
 #, php-format
 msgid "The field type \"%1$s\" is no longer supported, use \"%2$s\" instead."
 msgstr ""
@@ -25854,7 +26019,7 @@ msgstr ""
 
 #. translators: %s: Tax rate.
 #: views/checkout/paypal/confirm.php:129
-#: views/dashboard-widgets/thank-you.php:417
+#: views/dashboard-widgets/thank-you.php:420
 #, php-format
 msgid "Tax (%s%%)"
 msgstr ""
@@ -26281,7 +26446,7 @@ msgstr ""
 msgid "Download Invoice"
 msgstr ""
 
-#: views/dashboard-widgets/invoices.php:59
+#: views/dashboard-widgets/invoices.php:61
 msgid "Go to payment"
 msgstr ""
 
@@ -26349,24 +26514,28 @@ msgstr ""
 msgid "Order ID"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:307
+#: views/dashboard-widgets/thank-you.php:306
+msgid "Site creation failed."
+msgstr ""
+
+#: views/dashboard-widgets/thank-you.php:310
 msgid "Check Status"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:311
+#: views/dashboard-widgets/thank-you.php:314
 msgid "Creating"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:323
+#: views/dashboard-widgets/thank-you.php:326
 msgid "Visit"
 msgstr ""
 
-#: views/dashboard-widgets/thank-you.php:362
+#: views/dashboard-widgets/thank-you.php:365
 msgid "Order Details"
 msgstr ""
 
 #. translators: %s: Discount code.
-#: views/dashboard-widgets/thank-you.php:426
+#: views/dashboard-widgets/thank-you.php:429
 #, php-format
 msgid "Discount (%s)"
 msgstr ""
@@ -27757,12 +27926,10 @@ msgid "Note: this integration always requests standard (non-wildcard) Let's Encr
 msgstr ""
 
 #: views/wizards/host-integrations/configuration-results.php:10
-#: views/wizards/host-integrations/configuration.php:16
 msgid "We are almost there!"
 msgstr ""
 
 #: views/wizards/host-integrations/configuration-results.php:14
-#: views/wizards/host-integrations/configuration.php:20
 msgid "You should have all the information we need in hand right now. The next step is to configure it."
 msgstr ""
 
@@ -27780,6 +27947,14 @@ msgstr ""
 
 #: views/wizards/host-integrations/configuration-results.php:50
 msgid "Test Integration &rarr;"
+msgstr ""
+
+#: views/wizards/host-integrations/configuration.php:16
+msgid "Configure the integration"
+msgstr ""
+
+#: views/wizards/host-integrations/configuration.php:20
+msgid "Follow the setup notes, enter the required details, then test the connection."
 msgstr ""
 
 #: views/wizards/host-integrations/configuration.php:74
@@ -28093,39 +28268,19 @@ msgid "Customer domains still need DNS records pointing to this server before Di
 msgstr ""
 
 #: views/wizards/host-integrations/gridpane-instructions.php:11
-msgid "Setting up GridPane with WP Ultimo is as easy as toggling a switch"
+msgid "Connect Ultimate Multisite to GridPane using a GridPane API bearer token."
 msgstr ""
 
 #: views/wizards/host-integrations/gridpane-instructions.php:14
-msgid "On the GridPane panel, go to"
+msgid "In GridPane, open Settings, select GridPane API, and create a GridPane Token. Copy the complete token before leaving that screen."
 msgstr ""
 
-#: views/wizards/host-integrations/gridpane-instructions.php:14
-msgid "Click on your network site to bring up the options modal"
+#: views/wizards/host-integrations/gridpane-instructions.php:18
+msgid "Continue to Configuration and paste the token. Ultimate Multisite stores it encrypted in the network database; no wp-config.php or user-configs.php changes are required."
 msgstr ""
 
-#: views/wizards/host-integrations/gridpane-instructions.php:23
-msgid "Go to the"
-msgstr ""
-
-#: views/wizards/host-integrations/gridpane-instructions.php:23
-msgid "Multisite"
-msgstr ""
-
-#: views/wizards/host-integrations/gridpane-instructions.php:23
-msgid "tab and toggle the"
-msgstr ""
-
-#: views/wizards/host-integrations/gridpane-instructions.php:23
-msgid "WP Ultimo Integration"
-msgstr ""
-
-#: views/wizards/host-integrations/gridpane-instructions.php:23
-msgid "switch"
-msgstr ""
-
-#: views/wizards/host-integrations/gridpane-instructions.php:32
-msgid "You're all set"
+#: views/wizards/host-integrations/gridpane-instructions.php:22
+msgid "The connection test automatically discovers the GridPane site and server IDs that match this network. You can enter those IDs manually if automatic discovery cannot find a unique match."
 msgstr ""
 
 #: views/wizards/host-integrations/hostinger-instructions.php:16
