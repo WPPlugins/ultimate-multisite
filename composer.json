@@ -2,7 +2,7 @@
     "name": "ultimate-multisite/ultimate-multisite",
     "homepage": "https://UltimateMultisite.com",
     "description": "The Multisite Website as a Service (WaaS) plugin.",
-    "version": "2.17.2",
+    "version": "2.18.0",
     "authors": [
         {
             "name": "Arindo Duque",
@@ -231,6 +231,9 @@
                 "patches/berlindb-core-src-database-table-php.patch",
                 "patches/berlindb-core-src-database-query-php.patch",
                 "patches/berlindb-core-src-database-column-php.patch"
+            ],
+            "mpdf/mpdf": [
+                "patches/mpdf-mpdf-otl-undefined-shift.patch"
             ],
             "mpdf/psr-log-aware-trait": [
                 "patches/mpdf-psr-log-aware-trait-void-return.patch",

@@ -162,31 +162,17 @@ class My_Sites_Element extends Base_Element {
 			],
 		];
 
-		$pages = get_pages(
+		$fields['custom_manage_page'] = $this->get_page_search_field(
+			__('Current Page', 'ultimate-multisite'),
 			[
-				'exclude' => [get_the_ID()], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
+				'title'    => __('Manage Redirect Page', 'ultimate-multisite'),
+				'desc'     => __('The page to redirect user after select a site.', 'ultimate-multisite'),
+				'tooltip'  => '',
+				'required' => [
+					'site_manage_type' => 'custom_page',
+				],
 			]
 		);
-
-		$pages = $pages ?: [];
-
-		$pages_list = [0 => __('Current Page', 'ultimate-multisite')];
-
-		foreach ($pages as $page) {
-			$pages_list[ $page->ID ] = $page->post_title;
-		}
-
-		$fields['custom_manage_page'] = [
-			'type'     => 'select',
-			'title'    => __('Manage Redirect Page', 'ultimate-multisite'),
-			'value'    => 0,
-			'desc'     => __('The page to redirect user after select a site.', 'ultimate-multisite'),
-			'tooltip'  => '',
-			'required' => [
-				'site_manage_type' => 'custom_page',
-			],
-			'options'  => $pages_list,
-		];
 
 		$fields['columns'] = [
 			'type'    => 'number',

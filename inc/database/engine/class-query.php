@@ -67,13 +67,32 @@ class Query extends \BerlinDB\Database\Query {
 	/**
 	 * The class constructor
 	 *
+	 * On secondary networks the table prefix gains the network ID (`wu_2`) so
+	 * every network keeps its own tables and cache groups. Hook names and the
+	 * meta type stay shared: hooks fire as `wu_*` on every network, and meta
+	 * uses `wu_{item}` (column `wu_{item}_id`, the shared meta schema).
+	 * Table::register_network_meta_table() points `$wpdb->wu_{item}meta` at
+	 * this network's meta table.
+	 *
 	 * @since 2.1.2
 	 * @param string|array $query Optional. An array or string of Query parameters.
 	 * @return void
 	 */
 	public function __construct($query = []) {
 
+		$base_prefix = (string) $this->prefix;
+
 		$this->update_prefix_with_network_id();
+
+		if ($base_prefix !== $this->prefix) {
+			if ('' === $this->hook_prefix) {
+				$this->hook_prefix = $base_prefix;
+			}
+
+			if ('' === $this->meta_type) {
+				$this->meta_type = "{$base_prefix}_{$this->item_name}";
+			}
+		}
 
 		$cache_group = $this->apply_prefix($this->cache_group, '-');
 
@@ -84,6 +103,33 @@ class Query extends \BerlinDB\Database\Query {
 		}
 
 		parent::__construct($query);
+	}
+
+	/**
+	 * Return no items when this network's table is not registered.
+	 *
+	 * Sunrise domain mapping runs on every network, including networks where
+	 * Ultimate Multisite stops before setting up its tables. Querying then
+	 * would build SQL with an empty table name (`FROM  wu_5_d`).
+	 *
+	 * @since 2.18.0
+	 * @param string|array $query Query parameters.
+	 * @return array|int
+	 */
+	public function query($query = []) {
+
+		$db = $this->get_db();
+
+		if ($db && empty($db->{$this->table_name})) {
+			$args = wp_parse_args($query);
+
+			// Grouped counts return an array, like BerlinDB, which also stores the result in items.
+			$this->items = empty($args['count']) || ! empty($args['groupby']) ? [] : 0;
+
+			return $this->items;
+		}
+
+		return parent::query($query);
 	}
 
 	/**

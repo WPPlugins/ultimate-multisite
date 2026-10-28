@@ -2202,6 +2202,11 @@
             },
             "time": "2026-03-11T10:58:44+00:00",
             "type": "library",
+            "extra": {
+                "patches_applied": [
+                    "patches/mpdf-mpdf-otl-undefined-shift.patch"
+                ]
+            },
             "installation-source": "dist",
             "autoload": {
                 "files": [

@@ -143,12 +143,13 @@ class Email_Edit_Admin_Page extends Edit_Admin_Page {
 					'data-wu-app' => 'email_edit_save',
 					'data-state'  => wu_convert_to_state(
 						[
-							'slug'          => $this->edit ? $object->get_slug() : '',
-							'target'        => $this->edit ? $object->get_target() : 'admin',
-							'schedule'      => $this->edit ? $object->has_schedule() : false,
-							'schedule_type' => $this->edit ? $object->get_schedule_type() : 'days',
-							'days'          => $this->edit ? $object->get_send_days() : 1,
-							'hours'         => $this->edit ? $object->get_send_hours() : '12:00',
+							'slug'           => $this->edit ? $object->get_slug() : '',
+							'target'         => $this->edit ? $object->get_target() : 'admin',
+							'schedule'       => $this->edit ? $object->has_schedule() : false,
+							'schedule_type'  => $this->edit ? $object->get_schedule_type() : 'days',
+							'days'           => $this->edit ? $object->get_send_days() : 1,
+							'hours'          => $this->edit ? $object->get_send_hours() : '12:00',
+							'product_filter' => $this->edit ? $object->get_product_filter() : 'all',
 						]
 					),
 				],
@@ -266,7 +267,38 @@ class Email_Edit_Admin_Page extends Edit_Admin_Page {
 							],
 						],
 					],
-
+					'product_filter'     => [
+						'type'      => 'select',
+						'title'     => __('Products', 'ultimate-multisite'),
+						'desc'      => __('Limit this email to customers with certain products, for example to send a welcome series only to free trials. Delayed emails are checked again when they are due, so customers who changed plans in the meantime are skipped.', 'ultimate-multisite'),
+						'value'     => $this->edit ? $object->get_product_filter() : 'all',
+						'options'   => [
+							'all'     => __('Send for all products', 'ultimate-multisite'),
+							'include' => __('Only for the selected products', 'ultimate-multisite'),
+							'exclude' => __('For all products except the selected ones', 'ultimate-multisite'),
+						],
+						'html_attr' => [
+							'v-model' => 'product_filter',
+						],
+					],
+					'products'           => [
+						'type'              => 'model',
+						'title'             => __('Selected Products', 'ultimate-multisite'),
+						'placeholder'       => __('Search Products...', 'ultimate-multisite'),
+						'value'             => implode(',', $this->edit ? $object->get_products() : []),
+						'html_attr'         => [
+							'data-model'        => 'product',
+							'data-value-field'  => 'id',
+							'data-label-field'  => 'name',
+							'data-search-field' => 'name',
+							'data-max-items'    => 99,
+							'data-selected'     => wp_json_encode($this->get_selected_products()),
+						],
+						'wrapper_html_attr' => [
+							'v-show'  => "product_filter != 'all'",
+							'v-cloak' => 1,
+						],
+					],
 				],
 			]
 		);
@@ -297,12 +329,12 @@ class Email_Edit_Admin_Page extends Edit_Admin_Page {
 					'general' => [
 						'title'  => __('General', 'ultimate-multisite'),
 						'icon'   => 'dashicons-wu-lock',
-						'desc'   => __('Rules and limitations to the applicability of this discount code.', 'ultimate-multisite'),
+						'desc'   => __('Formatting options for this email.', 'ultimate-multisite'),
 						'state'  => [
 							'sender' => $this->edit ? $object->get_custom_sender() : 0,
 						],
 						'fields' => [
-							'style' => [
+							'style'          => [
 								'type'        => 'select',
 								'title'       => __('Email Style', 'ultimate-multisite'),
 								'desc'        => __('Choose if email body will be sent using the HTML template or in plain text.', 'ultimate-multisite'),
@@ -313,6 +345,13 @@ class Email_Edit_Admin_Page extends Edit_Admin_Page {
 									'plain'   => __('Plain Emails', 'ultimate-multisite'),
 								],
 								'value'       => $this->edit ? $object->get_style() : 'html',
+							],
+							'subject_prefix' => [
+								'type'  => 'toggle',
+								'title' => __('Start the Subject with the Network Name?', 'ultimate-multisite'),
+								// translators: %s: the network name.
+								'desc'  => sprintf(__('Sends the subject as "%s - Subject". Turn this off when the email speaks for a different brand, such as a subsite with its own name.', 'ultimate-multisite'), esc_html((string) get_network_option(null, 'site_name'))),
+								'value' => $this->edit ? $object->has_subject_prefix() : true,
 							],
 						],
 					],
@@ -357,6 +396,31 @@ class Email_Edit_Admin_Page extends Edit_Admin_Page {
 				],
 			]
 		);
+	}
+
+	/**
+	 * Returns the saved filter products in the format the product selector expects.
+	 *
+	 * @since 2.18.0
+	 * @return array
+	 */
+	protected function get_selected_products(): array {
+
+		if ( ! $this->edit) {
+			return [];
+		}
+
+		$selected = [];
+
+		foreach ($this->get_object()->get_products() as $product_id) {
+			$product = wu_get_product($product_id);
+
+			if ($product) {
+				$selected[] = $product->to_search_results();
+			}
+		}
+
+		return $selected;
 	}
 
 	/**
@@ -484,6 +548,11 @@ class Email_Edit_Admin_Page extends Edit_Admin_Page {
 		$_POST['send_copy_to_admin'] = wu_request('send_copy_to_admin');
 
 		$_POST['custom_sender'] = wu_request('custom_sender');
+
+		$_POST['products'] = wu_request('products', '');
+
+		// Unchecked toggles post nothing; store an explicit 0 so the default (on) doesn't return.
+		$_POST['subject_prefix'] = wu_request('subject_prefix') ? 1 : 0;
 
 		return parent::handle_save();
 	}

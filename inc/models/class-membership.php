@@ -330,7 +330,7 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	protected $network_id;
 
 	/**
-	 * Keep original list of products.
+	 * Keep original list of products, compiled lazily during change detection.
 	 *
 	 * If the products are changed for some reason,
 	 * we need to run additional code to handle updates
@@ -341,9 +341,9 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	 * sub-site belonging to that membership.
 	 *
 	 * @since 2.0.10
-	 * @var array
+	 * @var array|null Null until the original products have been resolved.
 	 */
-	protected $compiled_product_list = [];
+	protected $compiled_product_list;
 
 	/**
 	 * Keep original gateway info.
@@ -381,10 +381,6 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			'gateway_customer_id'     => $this->get_gateway_customer_id(),
 			'gateway_subscription_id' => $this->get_gateway_subscription_id(),
 		];
-
-		if (did_action('plugins_loaded')) {
-			$this->compiled_product_list = $this->get_all_products();
-		}
 	}
 
 	/**
@@ -714,7 +710,7 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		if ($product) {
 			$products[] = [
 				'quantity' => 1,
-				'product'  => $this->get_plan(),
+				'product'  => $product,
 			];
 		}
 
@@ -2116,6 +2112,9 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	 * @return void
 	 */
 	public function publish_pending_site_async(): void {
+
+		$this->start_pending_site_progress();
+
 		/*
 		 * If the force sync setting is on, fallback to the sync version.
 		 */
@@ -2394,9 +2393,12 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			$pending_site->set_template_id($template_id);
 		}
 
+		$this->start_pending_site_progress($pending_site);
+		wu_provisioning_progress_step($this, 'creating');
+
 		try {
 			$profile_stage = microtime(true);
-			$saved         = $pending_site->save();
+			$saved         = wu_with_provisioning_progress($this, fn() => $pending_site->save());
 
 			if ( ! is_wp_error($saved) && is_numeric($saved) && class_exists('\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider')) {
 				\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider::profile_stage(
@@ -2420,6 +2422,8 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 			$this->update_pending_site($pending_site);
 
+			wu_provisioning_progress_step($this, 'creating', ['retrying' => true]);
+
 			return new \WP_Error('pending_site_publish_failed', $e->getMessage());
 		}
 
@@ -2431,6 +2435,8 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 				 * even with is_publishing value as true.
 				 */
 				$this->delete_pending_site();
+
+				wu_provisioning_progress_complete($this);
 
 				return true;
 			}
@@ -2445,6 +2451,8 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			$pending_site->set_publishing(false);
 
 			$this->update_pending_site($pending_site);
+
+			wu_provisioning_progress_step($this, 'creating', ['retrying' => true]);
 
 			return $saved;
 		}
@@ -2483,7 +2491,36 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			);
 		}
 
+		wu_provisioning_progress_complete($this);
+
 		return true;
+	}
+
+	/**
+	 * Starts the customer-facing "site" progress run for the pending site.
+	 *
+	 * Safe to call repeatedly: a run already in progress is kept.
+	 *
+	 * @since 2.18.0
+	 *
+	 * @param Site|false|null $pending_site Pending site, read from meta when omitted.
+	 * @return void
+	 */
+	protected function start_pending_site_progress($pending_site = null) {
+
+		$pending_site = $pending_site ?: $this->get_pending_site();
+
+		if ( ! $pending_site instanceof Site) {
+			return;
+		}
+
+		$template_id = (int) $pending_site->get_template_id();
+
+		wu_provisioning_progress_start(
+			$this,
+			'site',
+			['template' => $template_id ? (string) $template_id : 'blank']
+		);
 	}
 
 	/**
@@ -2724,15 +2761,17 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 			 * Callers (e.g. payment gateway integrations) may pass an explicit
 			 * $expiration derived from a subscription's "next payment" date. If
 			 * that source date has not been advanced yet at the time renew() is
-			 * called, the passed expiration can be equal to or earlier than the
-			 * membership's current expiration. Accepting it verbatim "renews" the
+			 * called, the passed expiration can be earlier than the membership's
+			 * current expiration. Accepting it verbatim "renews" the
 			 * membership to an already-due date, so it expires immediately even
 			 * though a payment just succeeded.
 			 *
-			 * When the passed expiration does not move the current expiration
-			 * forward, fall back to the plan-derived expiration so a paid renewal
-			 * always extends access. Non-recurring/free memberships and explicit
-			 * future dates are left untouched.
+			 * When the passed expiration moves the current expiration backward,
+			 * fall back to the plan-derived expiration so a paid renewal always
+			 * extends access. An equal gateway expiration is idempotent: it can
+			 * represent the first invoice after checkout already set that date.
+			 * Non-recurring/free memberships and explicit future dates are left
+			 * untouched.
 			 *
 			 * @since 2.5.1
 			 */
@@ -2742,14 +2781,14 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 				$passed_ts  = strtotime($expiration);
 				$current_ts = strtotime($current_expiration);
 
-				if ($passed_ts && $current_ts && $passed_ts <= $current_ts) {
+				if ($passed_ts && $current_ts && $passed_ts < $current_ts) {
 					$fallback = $this->calculate_expiration(! $this->is_recurring());
 
 					if ($fallback && strtotime($fallback) > $current_ts) {
 						wu_log_add(
 							"membership-{$id}",
 							sprintf(
-								'Renewal received a non-advancing expiration (%s <= current %s) for membership #%d; using plan-derived expiration %s instead.',
+								'Renewal received an earlier expiration (%s < current %s) for membership #%d; using plan-derived expiration %s instead.',
 								$expiration,
 								$current_expiration,
 								$id,
@@ -3031,6 +3070,28 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 	 * @return boolean
 	 */
 	protected function has_product_changes() {
+
+		if (null === $this->compiled_product_list) {
+			if ( ! did_action('plugins_loaded')) {
+				return false;
+			}
+
+			$original = $this->_get_original();
+
+			$this->compiled_product_list = [];
+
+			if ($original) {
+				// Resolve the original products, not the already-mutated membership.
+				// Cloning avoids construction and preserves overridden product getters.
+				$original_membership = clone $this;
+
+				foreach (['plan_id', 'addon_products', 'duration', 'duration_unit'] as $key) {
+					$original_membership->$key = $original[ $key ];
+				}
+
+				$this->compiled_product_list = $original_membership->get_all_products();
+			}
+		}
 
 		if (empty($this->compiled_product_list)) {
 			return false;

@@ -722,6 +722,20 @@ class Cart implements \JsonSerializable {
 				}
 			}
 
+			/*
+			 * An outstanding invoice is paid exactly as issued. Its line items
+			 * already carry the discount and tax computed at invoice time, in the
+			 * invoice currency; re-applying the coupon's current base-currency
+			 * value would change the amount due.
+			 */
+			if ($payment->is_payable()) {
+				$this->line_items[ $line_item->get_id() ] = $line_item;
+
+				krsort($this->line_items);
+
+				continue;
+			}
+
 			$this->add_line_item($line_item);
 		}
 
@@ -753,13 +767,14 @@ class Cart implements \JsonSerializable {
 		/*
 		 * Check for payment status.
 		 *
-		 * We want to make sure we only allow for repayment of pending,
-		 * cancelled, or abandoned payments
+		 * Pending and failed invoices can be paid again. Settled and cancelled
+		 * payments retain the membership-change behavior handled above.
 		 */
 		$allowed_status = apply_filters(
 			'wu_cart_set_payment_allowed_status',
 			[
 				'pending',
+				'failed',
 			]
 		);
 
@@ -770,20 +785,9 @@ class Cart implements \JsonSerializable {
 		}
 
 		/*
-		 * If the membership is active or is
-		 * already in trial this can't be a
-		 * retry, so we skip the rest.
-		 */
-		if ($membership->is_active() || ($membership->get_status() === Membership_Status::TRIALING && ! $this->has_trial())) {
-			return false;
-		}
-
-		/*
-		 * We got here, that means
-		 * the intend behind this cart was to actually
-		 * recover a payment.
-		 *
-		 * That means we can safely set the cart type to retry.
+		 * An outstanding invoice is a retry even when its membership is active.
+		 * Falling through to a new cart can cancel that invoice and membership
+		 * as a conflicting checkout. Preserve the existing payment and its items.
 		 */
 		$this->cart_type = 'retry';
 
@@ -2919,6 +2923,18 @@ class Cart implements \JsonSerializable {
 			);
 		}
 
+		/**
+		 * Filter the coupon rate before discounts and taxes are calculated.
+		 *
+		 * Currency addons can convert absolute amounts without changing the
+		 * persisted coupon. Percentage rates must remain percentages.
+		 *
+		 * @param float     $rate      Discount rate in the store's base currency.
+		 * @param Line_Item $line_item Item receiving the validated coupon.
+		 * @param Cart      $cart      Cart providing the target currency.
+		 */
+		$line_item->set_discount_rate(apply_filters('wu_cart_discount_rate', $line_item->get_discount_rate(), $line_item, $this));
+
 		$line_item->recalculate_totals();
 
 		return $line_item;
@@ -3107,6 +3123,7 @@ class Cart implements \JsonSerializable {
 			'errors'                 => $errors,
 			'url'                    => $this->get_cart_url(),
 			'type'                   => $this->get_cart_type(),
+			'currency'               => $this->get_currency(),
 			'valid'                  => $this->is_valid(),
 			'is_free'                => $this->is_free(),
 			'should_collect_payment' => $this->should_collect_payment(),

@@ -57,6 +57,40 @@ class Email_Manager extends Base_Manager {
 	protected $registered_default_system_emails = [];
 
 	/**
+	 * Payload models that delayed emails store by ID and rebuild when due.
+	 *
+	 * @since 2.18.0
+	 * @var array<string, string> Model name => getter function.
+	 */
+	const SCHEDULED_PAYLOAD_MODELS = [
+		'membership' => 'wu_get_membership',
+		'customer'   => 'wu_get_customer',
+		'payment'    => 'wu_get_payment',
+		'site'       => 'wu_get_site',
+		'domain'     => 'wu_get_domain',
+		'product'    => 'wu_get_product',
+	];
+
+	/**
+	 * Largest JSON length Action Scheduler accepts for action arguments.
+	 *
+	 * @since 2.18.0
+	 * @var int
+	 */
+	const SCHEDULED_ARGS_MAX_LENGTH = 8000;
+
+	/**
+	 * Key in a secondary network's setup state marking its default system emails as created.
+	 *
+	 * Stored in Table::NETWORK_TABLE_VERSIONS_OPTION, which is already loaded on
+	 * every secondary-network request, so the check costs no query.
+	 *
+	 * @since 2.18.0
+	 * @var string
+	 */
+	const SYSTEM_EMAILS_SETUP_KEY = '_system_emails';
+
+	/**
 	 * Instantiate the necessary hooks.
 	 *
 	 * @since 2.0.0
@@ -78,7 +112,7 @@ class Email_Manager extends Base_Manager {
 		/*
 		 * Registering a callback action to a schedule send.
 		 */
-		add_action('wu_send_schedule_system_email', [$this, 'send_schedule_system_email'], 10, 3);
+		add_action('wu_send_schedule_system_email', [$this, 'send_schedule_system_email'], 10, 2);
 
 		/*
 		 * Create a log when a mail send fails.
@@ -86,6 +120,75 @@ class Email_Manager extends Base_Manager {
 		add_action('wp_mail_failed', [$this, 'log_mailer_failure']);
 
 		add_action('wp_ajax_wu_get_event_payload_placeholders', [$this, 'get_event_placeholders']);
+
+		// Late init: default emails are translated, so text domains must be loaded.
+		add_action('init', [$this, 'maybe_create_secondary_network_system_emails'], 99);
+	}
+
+	/**
+	 * Creates the default system emails after a secondary network's posts table exists.
+	 *
+	 * A secondary network can finish setup after its tables have been created outside
+	 * the regular setup wizard. Creating the defaults here keeps its system emails
+	 * available without repeating the idempotent creation check on every request:
+	 * once created, the check reads only the network's already-loaded setup state.
+	 *
+	 * @since 2.18.0
+	 * @return void
+	 */
+	public function maybe_create_secondary_network_system_emails(): void {
+
+		if (is_main_network()) {
+			return;
+		}
+
+		$network_id = get_current_network_id();
+		$state      = \WP_Ultimo\Database\Engine\Table::get_network_setup_state($network_id);
+
+		if ( ! empty($state[ self::SYSTEM_EMAILS_SETUP_KEY ])) {
+			return;
+		}
+
+		// The posts table records its version in the same state once it is set up; no SHOW TABLES needed.
+		$post_table = \WP_Ultimo\Loaders\Table_Loader::get_instance()->post_table;
+
+		if (empty($state[ $post_table->prefixed_name ])) {
+			return;
+		}
+
+		// Site transients are per network, so a failure here never delays other networks.
+		$retry_key = 'wu_system_emails_failed';
+
+		if (get_site_transient($retry_key)) {
+			return;
+		}
+
+		global $wpdb;
+
+		// One request creates the defaults; others skip instead of duplicating them.
+		$lock = \WP_Ultimo\Database\Engine\Table::get_network_setup_lock($network_id);
+
+		if ('1' !== (string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', $lock))) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- named lock, never cached.
+			return;
+		}
+
+		try {
+			// Skips slugs a previous lock holder already created.
+			$this->create_all_system_emails();
+
+			foreach (wu_get_default_system_emails() as $email) {
+				if (empty($email['slug']) || ! $this->is_created($email['slug'])) {
+					// Retry at most hourly instead of rendering every template on each request.
+					set_site_transient($retry_key, 1, HOUR_IN_SECONDS);
+
+					return;
+				}
+			}
+
+			\WP_Ultimo\Database\Engine\Table::set_network_setup_state($network_id, self::SYSTEM_EMAILS_SETUP_KEY, '1');
+		} finally {
+			$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- named lock, never cached.
+		}
 	}
 
 	/**
@@ -102,11 +205,6 @@ class Email_Manager extends Base_Manager {
 				'event' => $slug,
 			]
 		);
-
-		$original_from = [
-			'name'  => wu_get_setting('from_name', ''),
-			'email' => wu_get_setting('from_email', ''),
-		];
 
 		if (empty($all_emails)) {
 			$every_email = wu_get_emails();
@@ -131,54 +229,184 @@ class Email_Manager extends Base_Manager {
 		 * Loop through all the emails registered.
 		 */
 		foreach ($all_emails as $email) {
-			if ($email->get_custom_sender()) {
-				$from = [
-					'name'  => $email->get_custom_sender_name(),
-					'email' => $email->get_custom_sender_email(),
-				];
-			} else {
-				$from = $original_from;
-			}
-
-			/*
-			 * Compiles the target list.
-			 */
-			$to = $email->get_target_list($payload);
-
-			if (empty($to)) {
-				wu_log_add('mailer', __('No targets found.', 'ultimate-multisite'));
-
-				return;
-			}
-
-			$args = [
-				'style'   => $email->get_style(),
-				'content' => $email->get_content(),
-				'subject' => get_network_option(null, 'site_name') . ' - ' . $email->get_title(),
-				'payload' => $payload,
-			];
-
-			/*
-			 * Add the invoice attachment, if need be.
-			 */
-			if (wu_get_isset($payload, 'payment_id') && wu_get_setting('attach_invoice_pdf', true) && (! isset($payload['payment_is_paid']) || $payload['payment_is_paid'])) {
-				$invoice_payment = wu_get_payment($payload['payment_id']);
-
-				if ($invoice_payment) {
-					$file_name = 'invoice-' . $invoice_payment->get_hash() . '.pdf';
-
-					$this->attach_invoice_pdf($invoice_payment, $file_name, $args['subject']);
-				}
+			if ( ! $email->is_active() || ! $email->applies_to_payload($payload)) {
+				continue;
 			}
 
 			$when_to_send = $email->get_when_to_send();
 
+			/*
+			 * Delayed emails are queued and re-evaluated when they are due,
+			 * so content edits, deactivation and plan changes made in the
+			 * meantime are respected.
+			 */
 			if ($when_to_send) {
-				$args['schedule'] = $when_to_send;
+				$this->schedule_system_email($email, $payload, $when_to_send);
+
+				continue;
 			}
 
-			Sender::send_mail($from, $to, $args);
+			$this->deliver_system_email($email, $payload);
 		}
+	}
+
+	/**
+	 * Queues a delayed system email.
+	 *
+	 * @since 2.18.0
+	 *
+	 * @param Email $email        The system email.
+	 * @param array $payload      The event payload.
+	 * @param int   $when_to_send Timestamp when the email is due.
+	 * @return int The scheduled action ID, or 0 on failure.
+	 */
+	public function schedule_system_email($email, $payload, $when_to_send) {
+
+		$args = [
+			'email_id' => (int) $email->get_id(),
+			'payload'  => $this->compact_scheduled_payload((array) $payload),
+		];
+
+		/*
+		 * Action Scheduler rejects arguments longer than 8000 JSON characters
+		 * and only logs the failure, so report it against this email.
+		 */
+		$size = strlen((string) wp_json_encode($args));
+
+		if ($size > self::SCHEDULED_ARGS_MAX_LENGTH) {
+			// translators: 1: email slug, 2: size in characters.
+			wu_log_add('mailer', sprintf(__('Could not schedule the system email %1$s: its event data is too large (%2$d characters).', 'ultimate-multisite'), $email->get_slug(), $size), LogLevel::ERROR);
+
+			return 0;
+		}
+
+		$action_id = (int) wu_schedule_single_action((int) $when_to_send, 'wu_send_schedule_system_email', $args, 'wu_system_emails');
+
+		if ( ! $action_id) {
+			// translators: %s: email slug.
+			wu_log_add('mailer', sprintf(__('Could not schedule the system email %s.', 'ultimate-multisite'), $email->get_slug()), LogLevel::ERROR);
+		}
+
+		return $action_id;
+	}
+
+	/**
+	 * Replaces model fields in a payload with their IDs for storage.
+	 *
+	 * Fields of models that still exist are rebuilt by refresh_scheduled_payload()
+	 * when the email is due; event-specific fields are kept as captured.
+	 *
+	 * @since 2.18.0
+	 *
+	 * @param array $payload The event payload.
+	 * @return array
+	 */
+	protected function compact_scheduled_payload(array $payload): array {
+
+		foreach (self::SCHEDULED_PAYLOAD_MODELS as $model => $getter) {
+			$id_key = "{$model}_id";
+
+			if ( ! wu_get_isset($payload, $id_key)) {
+				continue;
+			}
+
+			$object = call_user_func($getter, $payload[ $id_key ]);
+
+			if ( ! $object) {
+				continue;
+			}
+
+			$model_keys = array_diff(array_keys(wu_generate_event_payload($model, $object)), [$id_key]);
+
+			$payload = array_diff_key($payload, array_flip($model_keys));
+		}
+
+		return $payload;
+	}
+
+	/**
+	 * Builds a system email subject, optionally prefixed with the network name.
+	 *
+	 * @since 2.18.0
+	 *
+	 * @param Email $email   The system email.
+	 * @param array $payload The event payload.
+	 * @return string The subject before placeholders are replaced.
+	 */
+	public function get_system_email_subject($email, $payload = []): string {
+
+		$subject = $email->has_subject_prefix()
+			? get_network_option(null, 'site_name') . ' - ' . $email->get_title()
+			: $email->get_title();
+
+		/**
+		 * Filters the subject of a system email before placeholders are replaced.
+		 *
+		 * @since 2.18.0
+		 *
+		 * @param string $subject The subject, with the network name prefix if enabled.
+		 * @param Email  $email   The system email.
+		 * @param array  $payload The event payload.
+		 */
+		return (string) apply_filters('wu_system_email_subject', $subject, $email, (array) $payload);
+	}
+
+	/**
+	 * Sends a single system email now.
+	 *
+	 * @since 2.18.0
+	 *
+	 * @param Email $email   The system email.
+	 * @param array $payload The event payload.
+	 * @return bool Whether the mailer accepted the email.
+	 */
+	public function deliver_system_email($email, $payload): bool {
+
+		if ($email->get_custom_sender()) {
+			$from = [
+				'name'  => $email->get_custom_sender_name(),
+				'email' => $email->get_custom_sender_email(),
+			];
+		} else {
+			$from = [
+				'name'  => wu_get_setting('from_name', ''),
+				'email' => wu_get_setting('from_email', ''),
+			];
+		}
+
+		/*
+		 * Compiles the target list.
+		 */
+		$to = $email->get_target_list($payload);
+
+		if (empty($to)) {
+			// translators: %s: email slug.
+			wu_log_add('mailer', sprintf(__('No targets found for the system email %s.', 'ultimate-multisite'), $email->get_slug()));
+
+			return false;
+		}
+
+		$args = [
+			'style'   => $email->get_style(),
+			'content' => $email->get_content(),
+			'subject' => $this->get_system_email_subject($email, $payload),
+			'payload' => $payload,
+		];
+
+		/*
+		 * Add the invoice attachment, if need be.
+		 */
+		if (wu_get_isset($payload, 'payment_id') && wu_get_setting('attach_invoice_pdf', true) && (! isset($payload['payment_is_paid']) || $payload['payment_is_paid'])) {
+			$invoice_payment = wu_get_payment($payload['payment_id']);
+
+			if ($invoice_payment) {
+				$file_name = 'invoice-' . $invoice_payment->get_hash() . '.pdf';
+
+				$this->attach_invoice_pdf($invoice_payment, $file_name, $args['subject']);
+			}
+		}
+
+		return (bool) Sender::send_mail($from, $to, $args);
 	}
 
 	/**
@@ -201,9 +429,31 @@ class Email_Manager extends Base_Manager {
 					return;
 				}
 
-				$invoice = new \WP_Ultimo\Invoices\Invoice($payment);
+				/*
+				 * A PDF failure (e.g. a font that mPDF cannot parse) must not
+				 * abort wp_mail(). Log it and send the email without the attachment.
+				 * Only the exception class and a path-stripped message are logged,
+				 * never invoice content or customer data.
+				 */
+				try {
+					$invoice = new \WP_Ultimo\Invoices\Invoice($payment);
 
-				$mail->addStringAttachment($invoice->get_content(), $file_name);
+					$content = $invoice->get_content();
+				} catch (\Throwable $e) {
+					wu_log_add(
+						'mailer',
+						sprintf(
+							/* translators: %s: exception class and sanitized message. */
+							__('Could not attach the invoice PDF to the email, sending it without the attachment: %s', 'ultimate-multisite'),
+							\WP_Ultimo\Invoices\Invoice::get_loggable_error($e)
+						),
+						LogLevel::ERROR
+					);
+
+					return;
+				}
+
+				$mail->addStringAttachment($content, $file_name);
 			}
 		);
 	}
@@ -299,11 +549,13 @@ class Email_Manager extends Base_Manager {
 			'expiring_days',
 			[
 				'title'       => __('Days to Expire', 'ultimate-multisite'),
-				'desc'        => __('Select when we should send the notification email. If you select 3 days, for example, a notification email will be sent to every membership (or trial period) expiring in the next 3 days. Memberships are checked hourly.', 'ultimate-multisite'),
+				'desc'        => __('Select when the "Trial or Membership Expiring" event fires. If you select 3 days, for example, it fires once for every free trial, and every membership that does not renew automatically, ending in the next 3 days. Use 0 to fire when it ends. Memberships are checked hourly.', 'ultimate-multisite'),
 				'type'        => 'number',
+				'default'     => 3,
 				'placeholder' => __('e.g. 3', 'ultimate-multisite'),
 				'html_attr'   => [
 					'v-model' => 'expiring_days',
+					'min'     => 0,
 				],
 			]
 		);
@@ -535,6 +787,20 @@ class Email_Manager extends Base_Manager {
 		);
 
 		/*
+		 * Trial or Membership Expiring - Customer
+		 */
+		$this->register_default_system_email(
+			[
+				'event'              => 'membership_expiring',
+				'slug'               => 'membership_expiring_customer',
+				'target'             => 'customer',
+				'title'              => __('Your trial or membership is ending soon', 'ultimate-multisite'),
+				'content'            => wu_get_template_contents('emails/customer/membership-expiring'),
+				'send_copy_to_admin' => false,
+			]
+		);
+
+		/*
 		 * Demo Site Expiring - Customer
 		 */
 		$this->register_default_system_email(
@@ -631,18 +897,104 @@ class Email_Manager extends Base_Manager {
 	}
 
 	/**
-	 * Sends a schedule email.
+	 * Sends a delayed system email when it is due.
+	 *
+	 * The email is reloaded, so it uses its current content and is skipped if
+	 * it was deleted, deactivated, or no longer applies to the membership
+	 * (for example after the customer changed plans). Membership and customer
+	 * placeholders are refreshed with their current values.
 	 *
 	 * @since 2.0.0
+	 * @since 2.18.0 Receives the email ID and event payload.
 	 *
-	 * @param array  $to Email targets.
-	 * @param string $subject Email subject.
-	 * @param string $template Email content.
+	 * @param int   $email_id The system email ID.
+	 * @param array $payload  The payload captured when the event fired.
 	 * @return void
 	 */
-	public function send_schedule_system_email($to, $subject, $template): void {
+	public function send_schedule_system_email($email_id, $payload = []): void {
+		/*
+		 * Before 2.18.0 this hook was registered with (to, subject, template)
+		 * arguments. Never treat such a job's recipients as an email ID.
+		 */
+		if ( ! is_numeric($email_id) || ! is_array($payload)) {
+			wu_log_add('mailer', __('Skipped a scheduled system email queued in an unsupported format.', 'ultimate-multisite'), LogLevel::WARNING);
 
-		Sender::send_mail($to, $subject, $template);
+			return;
+		}
+
+		$email = wu_get_email((int) $email_id);
+
+		if ( ! $email || ! $email->is_active()) {
+			return;
+		}
+
+		$payload = $this->refresh_scheduled_payload($payload, $email);
+
+		if (false === $payload || ! $email->applies_to_payload($payload)) {
+			return;
+		}
+
+		/**
+		 * Filters whether a delayed system email should still be sent.
+		 *
+		 * @since 2.18.0
+		 *
+		 * @param bool  $send    Whether to send the email.
+		 * @param Email $email   The system email.
+		 * @param array $payload The refreshed event payload.
+		 */
+		if ( ! apply_filters('wu_send_scheduled_system_email', true, $email, $payload)) {
+			return;
+		}
+
+		$this->deliver_system_email($email, $payload);
+	}
+
+	/**
+	 * Rebuilds the model placeholders of a delayed email payload with current values.
+	 *
+	 * @since 2.18.0
+	 *
+	 * @param array $payload The stored payload.
+	 * @param Email $email   The system email being sent.
+	 * @return array|false The refreshed payload, or false if a referenced record no
+	 *                     longer exists or a trial/membership term has changed.
+	 */
+	protected function refresh_scheduled_payload(array $payload, $email) {
+
+		foreach (self::SCHEDULED_PAYLOAD_MODELS as $model => $getter) {
+			$id_key = "{$model}_id";
+
+			if ( ! wu_get_isset($payload, $id_key)) {
+				continue;
+			}
+
+			$object = call_user_func($getter, $payload[ $id_key ]);
+
+			if ( ! $object) {
+				return false;
+			}
+
+			$payload = array_merge($payload, wu_generate_event_payload($model, $object));
+		}
+
+		/*
+		 * A delayed expiring email must describe the term it was triggered
+		 * for. Skip it after a renewal or upgrade; otherwise refresh the
+		 * remaining days.
+		 */
+		if ('membership_expiring' === $email->get_event() && wu_get_isset($payload, 'expiring_end_date')) {
+			$membership = wu_get_isset($payload, 'membership_id') ? wu_get_membership((int) $payload['membership_id']) : false;
+			$fields     = $membership ? \WP_Ultimo\Cron::get_instance()->get_expiring_fields($membership) : null;
+
+			if (null === $fields || $fields['expiring_end_date'] !== $payload['expiring_end_date']) {
+				return false;
+			}
+
+			$payload = array_merge($payload, $fields);
+		}
+
+		return $payload;
 	}
 
 	/**

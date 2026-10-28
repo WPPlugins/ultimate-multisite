@@ -1904,6 +1904,8 @@ class Site extends Base_Model implements Limitable, Notable {
 	 */
 	private function profile_sovereign_provisioning_stage($blog_id, string $stage, float $seconds, array $context = []): void {
 
+		\WP_Ultimo\Provisioning\Provisioning_Progress::observe_stage($stage);
+
 		if (class_exists('\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider')) {
 			\Ultimate_Multisite_Multi_Tenancy\Providers\Local_Provider::profile_stage((int) $blog_id, $stage, $seconds, $context);
 		}
@@ -2370,41 +2372,62 @@ class Site extends Base_Model implements Limitable, Notable {
 		global $wpdb;
 
 		if ('pending' === $type) {
-			$table_name = "{$wpdb->base_prefix}wu_membershipmeta";
+			/*
+			 * Pending sites live in membership meta. Resolve the table through the
+			 * metadata API, like Membership::get_meta() does, so a secondary network
+			 * reads its own table instead of the main network's shared one.
+			 */
+			$table_name = _get_meta_table('wu_membership');
+
+			if ( ! $table_name) {
+				return [];
+			}
 
 			$customer_id = (int) wu_get_isset($query_args, 'customer_id');
 
 			$customer_id_query = '';
 
-			if ($customer_id) {
+			if (array_key_exists('customer_id', $query_args)) {
+				if ($customer_id <= 0) {
+					return [];
+				}
+
 				$memberships = wu_get_memberships(
 					[
 						'fields'      => ['id'],
 						'customer_id' => $customer_id,
+						'number'      => 0,
 					]
 				);
+
+				if (empty($memberships)) {
+					return [];
+				}
 
 				$memberships_str = '';
 
 				foreach ($memberships as $membership) {
-					$memberships_str = ! empty($memberships_str) ? $memberships_str . ', ' . $membership->id : $membership->id;
+					$memberships_str = ! empty($memberships_str) ? $memberships_str . ', ' . absint($membership->id) : absint($membership->id);
 				}
 
-				$customer_id_query = ! empty($memberships_str) ? "AND wu_membership_id IN ($memberships_str)" : '';
+				$customer_id_query = "AND wu_membership_id IN ($memberships_str)";
 			}
 
-			$sql = "SELECT meta_value FROM {$table_name} WHERE meta_key = 'pending_site' $customer_id_query ORDER BY meta_id DESC"; // phpcs:ignore
+			$sql = "SELECT wu_membership_id, meta_value FROM {$table_name} WHERE meta_key = 'pending_site' $customer_id_query ORDER BY meta_id DESC"; // phpcs:ignore
 
-			$results = array_column($wpdb->get_results($sql), 'meta_value'); // phpcs:ignore
+			$results = $wpdb->get_results($sql); // phpcs:ignore
 
 			$results = array_map(
 				function ($item) {
 
-					$pending_site = maybe_unserialize($item);
+					$pending_site = maybe_unserialize($item->meta_value);
 
 					if ( ! $pending_site instanceof self ) {
 						return null;
 					}
+
+					// The metadata owner is authoritative, even for legacy or orphaned sites.
+					$pending_site->set_membership_id((int) $item->wu_membership_id);
 
 					$pending_site->set_type('pending');
 

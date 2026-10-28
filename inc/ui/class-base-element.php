@@ -695,6 +695,64 @@ abstract class Base_Element {
 	}
 
 	/**
+	 * Builds a page search field without enumerating the site's pages.
+	 *
+	 * Forms hydrate only their saved selection; the block editor resolves it
+	 * through the WordPress REST API when the control is mounted.
+	 *
+	 * @param string               $default_label Label for the zero/default option.
+	 * @param array<string, mixed> $args          Field definition entries (title, desc, required...) merged over the defaults.
+	 * @return array
+	 */
+	protected function get_page_search_field($default_label, $args = []) {
+
+		$definition = [
+			'type'        => 'select',
+			'value'       => 0,
+			'page_search' => true,
+			'placeholder' => __('Search pages...', 'ultimate-multisite'),
+			'html_attr'   => [
+				'data-model'                => 'page',
+				'data-value-field'          => 'ID',
+				'data-label-field'          => 'post_title',
+				'data-search-field'         => 'post_title',
+				'data-max-items'            => 1,
+				'data-search-when-selected' => 1,
+				'data-exclude'              => get_the_ID() ?: '',
+			],
+			'options'     => static function ($field = null) use ($default_label) {
+				$options = [0 => $default_label];
+				$page_id = $field && is_scalar($field->value) ? absint($field->value) : 0;
+				$page    = $page_id ? get_post($page_id) : null;
+
+				if ($page_id) {
+					// Preserve a removed/unpublished selection without exposing its title.
+					$options[ $page_id ] = $page && 'page' === $page->post_type && 'publish' === $page->post_status
+						? $page->post_title
+						/* translators: %d: saved page ID. */
+						: sprintf(__('Page #%d (unavailable)', 'ultimate-multisite'), $page_id);
+				}
+
+				if ($field instanceof Field) {
+					/*
+					 * Intentional side effect: normalize the field value to the
+					 * integer page ID. Saved/requested values arrive as strings,
+					 * but views/admin-pages/fields/field-select.php compares them
+					 * strictly (===) against these integer option keys. That view
+					 * resolves options before reading the value, so normalizing
+					 * here keeps the saved choice selected.
+					 */
+					$field->set_attribute('value', $page_id);
+				}
+
+				return $options;
+			},
+		];
+
+		return array_merge($definition, $args);
+	}
+
+	/**
 	 * Adds the modal to copy the shortcode for this particular element.
 	 *
 	 * @since 2.0.0
@@ -739,9 +797,12 @@ abstract class Base_Element {
 			/*
 			 * Set v-model
 			 */
-			$field['html_attr'] = [
-				'v-model.lazy' => "attributes.{$field_slug}",
-			];
+			$field['html_attr'] = array_merge(
+				wu_get_isset($field, 'page_search') ? $field['html_attr'] : [],
+				[
+					'v-model.lazy' => "attributes.{$field_slug}",
+				]
+			);
 
 			$required = wu_get_isset($field, 'required');
 
@@ -766,6 +827,10 @@ abstract class Base_Element {
 			}
 
 			$state[ $field_slug ] = wu_request($field_slug, wu_get_isset($defaults, $field_slug));
+
+			if (wu_get_isset($field, 'page_search')) {
+				$field['value'] = $state[ $field_slug ];
+			}
 		}
 
 		$fields['shortcode_result'] = [
@@ -1244,6 +1309,12 @@ abstract class Base_Element {
 		$should_display = $this->should_display_customize_controls();
 
 		if ($should_display) {
+			// These links can open a form containing an asynchronous page selector.
+			wp_enqueue_script('wu-selectizer');
+
+			if ( ! is_admin()) {
+				add_action('wp_footer', [\WP_Ultimo\Ajax::get_instance(), 'render_selectize_templates']);
+			}
 			?>
 				<div class="wu-styling">
 						<div class="wu-widget-inset">

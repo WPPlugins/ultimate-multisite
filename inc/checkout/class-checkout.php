@@ -1853,6 +1853,40 @@ class Checkout {
 		$payment_data['gateway']       = $this->gateway_id;
 
 		/*
+		 * A trial payment must represent only the amount due today. The cart
+		 * includes recurring line items so it can retain the future renewal quote,
+		 * but persisting those values on the initial payment records revenue that
+		 * has not been collected yet.
+		 */
+		if ($this->order->has_trial()) {
+			$payment_data['tax_total']    = 0;
+			$payment_data['subtotal']     = 0;
+			$payment_data['refund_total'] = 0;
+			$payment_data['total']        = 0;
+
+			foreach ($this->order->get_line_items() as $line_item) {
+				if ($line_item->is_recurring()) {
+					continue;
+				}
+
+				$payment_data['tax_total'] += $line_item->get_tax_total();
+				if ( ! in_array($line_item->get_type(), ['discount', 'credit'], true)) {
+					$payment_data['subtotal'] += $line_item->get_subtotal();
+				}
+				$payment_data['total'] += $line_item->get_total();
+			}
+
+			$payment_data['tax_total'] = max(0, $payment_data['tax_total']);
+			$payment_data['subtotal']  = max(0, $payment_data['subtotal']);
+			$payment_data['total']     = max(0, $payment_data['total']);
+
+			/*
+			 * Keep the full line-item list. A retry must retain the selected plan
+			 * and its recurring price even though it is not payable today.
+			 */
+		}
+
+		/*
 		 * If this is a free order and a downgrade we need
 		 * to handle the status here as the payment is not
 		 * passed to process_checkout method in this case.
@@ -1878,23 +1912,6 @@ class Checkout {
 				\Psr\Log\LogLevel::ERROR
 			);
 			return $payment;
-		}
-
-		/*
-		 * Then, if this is a trial,
-		 * we need to set the payment value to zero.
-		 */
-		if ($this->order->has_trial()) {
-			$payment->attributes(
-				[
-					'tax_total'    => 0,
-					'subtotal'     => 0,
-					'refund_total' => 0,
-					'total'        => 0,
-				]
-			);
-
-			$payment->save();
 		}
 
 		return $payment;
@@ -2185,6 +2202,7 @@ class Checkout {
 			'cancel'               => __('Cancel', 'ultimate-multisite'),
 			'email_exists'         => __('A customer with the same email address or username already exists.', 'ultimate-multisite'),
 			'provisioning_site'    => __('Provisioning your site — this can take up to 60 seconds.', 'ultimate-multisite'),
+			'processing'           => __('Processing — please wait', 'ultimate-multisite'),
 			'recording_responses'  => __('Recording Your Responses...', 'ultimate-multisite'),
 			// Client-side validation messages (%s = field label, %d = numeric limit).
 			/* translators: %s: field label */
@@ -2284,6 +2302,16 @@ class Checkout {
 			'auto_renew'         => true,
 			'products'           => array_unique($products),
 			'is_last_step'       => $this->is_last_step(),
+			/**
+			 * Whether the site is created after checkout returns (the thank-you page
+			 * then shows step-by-step progress) rather than during the submit request.
+			 *
+			 * @since 2.18.0
+			 *
+			 * @param bool     $async    True unless sites are forced to publish synchronously.
+			 * @param Checkout $checkout Checkout.
+			 */
+			'provisioning_async' => (bool) apply_filters('wu_checkout_async_provisioning', ! wu_get_setting('force_publish_sites_sync', false), $this),
 		];
 
 		/*
@@ -3296,6 +3324,11 @@ class Checkout {
 					],
 					$redirect_url
 				);
+
+				// Land on the thank-you block (and its progress bar), not the page header.
+				if (false === strpos($redirect_url, '#')) {
+					$redirect_url .= '#wu-thank-you-element';
+				}
 			}
 
 			wp_safe_redirect($redirect_url);

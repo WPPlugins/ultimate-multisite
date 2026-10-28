@@ -100,20 +100,28 @@ class Requirements {
 	 */
 	public static function run_setup() {
 
-		global $wpdb;
-
 		if (self::is_unit_test()) {
-			// phpcs:disable
-
-			$tables = wu_array_flatten($wpdb->get_results(sprintf('SHOW TABLES FROM %s;', DB_NAME), ARRAY_N));
-
-			// phpcs:enable
-
-			if (! in_array("{$wpdb->prefix}wu_domain_mappings", $tables, true)) {
+			if (! Table_Loader::get_instance()->is_installed()) {
 				Core_Installer::get_instance()->_install_database_tables();
 			}
 
 			return true;
+		}
+
+		/*
+		 * Secondary networks read their table setup state on every request
+		 * (Table::maybe_install_network_table()). Load it in the same query as
+		 * the setup flag, so an up-to-date network costs no extra query. The
+		 * main network never reads it, so it is not primed there.
+		 */
+		if (function_exists('wp_prime_network_option_caches') && ! is_main_network()) {
+			wp_prime_network_option_caches(
+				null,
+				[
+					\WP_Ultimo::NETWORK_OPTION_SETUP_FINISHED,
+					\WP_Ultimo\Database\Engine\Table::NETWORK_TABLE_VERSIONS_OPTION,
+				]
+			);
 		}
 
 		return get_network_option(null, \WP_Ultimo::NETWORK_OPTION_SETUP_FINISHED, false);
