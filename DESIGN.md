@@ -36,6 +36,7 @@ in both the narrow editor sidebar and mobile forms; do not add fixed widths.
 Editor-only settings are resolved on the editor-assets hook, not on unrelated
 admin requests. See the block-editor widget manager and Base_Element page-search
 field helper for the shared implementation.
+
 ## Domain DNS lookup
 
 DNS lookup without a configured integration is a normal read-only state, not a
@@ -53,6 +54,19 @@ on separate lines and allow long hostnames to wrap without truncation. Hide the
 summary during loading or lookup errors; preserve the existing record table and
 provider-managed editing controls.
 
+## My Sites toolbar
+
+The WordPress My Sites toolbar keeps the current site and the full My Sites
+administration link available without JavaScript. Additional sites load only
+when the menu is opened, in bounded pages, with an explicit load-more action.
+Loading, empty, and failed states stay in the menu; failed requests provide a
+retry link that runs only when activated. Keyboard, hover, and touch can request
+the first page, while Escape returns focus to the menu trigger. Lazily loaded
+site entries open their Dashboard, New Post, Comments and Visit flyouts by
+hover, focus, Enter or first tap, matching core toolbar items. A keyboard
+load-more moves focus to the first newly loaded site. Lazy dashboard links
+retain the existing same-origin magic-link handoff.
+
 ## Cloudways integration setup
 
 Show the API v2 access-token checklist on the credentials step using the same
@@ -61,3 +75,36 @@ screen. Explain token permissions, legacy-key migration, SSL contact email,
 resource IDs, extra domains and wildcard limitations beside the relevant form.
 Reuse the existing stacked, wrapping layout on desktop and mobile; no new styles
 or wizard steps are needed. Keep the access token in a password field.
+
+## Frontend customer accounts
+
+Keep account-wide membership, billing and invoices separate from site-specific
+summary and limits. Account Summary must offer a sign-in link when logged out,
+an owner-scoped site chooser before site selection, and a neutral no-sites state
+instead of silently rendering nothing. Do not silently select the first site:
+customers may own several. Once a site is selected, omit self-referential
+"See More" links and show remaining trial days from the actual membership date.
+Use the existing stacked widget styles on desktop and mobile, with native links
+and wrapping site names; do not add fixed-width panels or a second design system.
+Frontend account pages belong on the main site; customer-site admin Account
+screens remain an alternative interface to the same membership.
+
+On combined pages, Manage must visibly land on the selected site's controls,
+using a keyboard-focusable native fragment target (Account Summary is the
+fallback). Your Sites clears selected-site context and returns to the page
+permalink. Successful frontend deletion returns to the account landing page,
+unless an explicit destination is configured; never retain a deleted-site URL.
+Sites without a template initialize the selector to numeric zero so their first
+selection exposes the same destructive-action confirmation as template changes.
+
+Payment-method changes must return from Stripe Billing Portal to the originating
+account page, using a validated local destination. Show the subscription's card
+override when present; otherwise show the customer's default payment method,
+including after the portal clears an override while replacing the default card.
+
+Native account blocks share shortcode renderers, settings and ownership checks.
+Load widget preview styles inside the block editor canvas, including iframe
+editors. Numeric controls save integers and toggle defaults use booleans. Group
+and Columns layouts must preserve nested element attributes during early setup,
+especially the Checkout form slug. Editor previews use sample data; verify real
+customer actions on the published page rather than treating a preview as proof.
