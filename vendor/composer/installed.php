@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'ultimate-multisite/ultimate-multisite',
-        'pretty_version' => '2.18.0',
-        'version' => '2.18.0.0',
-        'reference' => null,
+        'pretty_version' => 'v2.21.0',
+        'version' => '2.21.0.0',
+        'reference' => '431b3817b59fa32417e8670281f4afdc138d0666',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -621,9 +621,9 @@
             ),
         ),
         'ultimate-multisite/ultimate-multisite' => array(
-            'pretty_version' => '2.18.0',
-            'version' => '2.18.0.0',
-            'reference' => null,
+            'pretty_version' => 'v2.21.0',
+            'version' => '2.21.0.0',
+            'reference' => '431b3817b59fa32417e8670281f4afdc138d0666',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
