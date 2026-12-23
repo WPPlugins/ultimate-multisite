@@ -598,7 +598,41 @@ class Checkout {
 			$validation = $this->validate();
 
 			if (is_wp_error($validation)) {
+				/**
+				 * Fires when a non-final checkout step fails validation.
+				 * Final-step failures fire wu_checkout_transaction_rolled_back instead.
+				 *
+				 * @since 2.22.0
+				 * @param \WP_Error $validation The validation errors.
+				 * @param Checkout  $checkout   The checkout instance.
+				 */
+				try {
+					do_action('wu_checkout_step_validation_failed', $validation, $this);
+				} catch (\Throwable $e) {
+					/*
+					 * A listener must not prevent the visitor from seeing the
+					 * original validation errors.
+					 */
+					wu_maybe_log_error($e);
+				}
+
 				wp_send_json_error($validation);
+			}
+
+			/**
+			 * Fires when a non-final checkout step passes validation.
+			 *
+			 * @since 2.22.0
+			 * @param Checkout $checkout The checkout instance.
+			 */
+			try {
+				do_action('wu_checkout_step_validated', $this);
+			} catch (\Throwable $e) {
+				/*
+				 * A listener must not block persisting the validated step or
+				 * advancing the visitor to the next step.
+				 */
+				wu_maybe_log_error($e);
 			}
 
 			/*
@@ -3338,13 +3372,26 @@ class Checkout {
 			if (is_wp_error($results)) {
 				$redirect_url = wu_get_current_url();
 
-				$this->session->set('errors', $results);
-
 				/*
 				 * We attach the payment data
 				 * to the error, so we can retrieve it here.
 				 */
 				$payment = wu_get_isset($results->get_error_data(), 'payment');
+
+				/*
+				 * The error happened after the payment was completed, so
+				 * sending the customer back to the payment form would invite
+				 * a second payment. Show the completed state instead.
+				 */
+				$completed_url = $payment ? $this->get_completed_payment_redirect_url($payment) : false;
+
+				if ($completed_url) {
+					wp_safe_redirect($completed_url);
+
+					exit;
+				}
+
+				$this->session->set('errors', $results);
 
 				/*
 				 * If the payment exists,
@@ -3354,8 +3401,9 @@ class Checkout {
 				if ($payment) {
 					$redirect_url = add_query_arg(
 						[
-							'payment' => $payment->get_hash(),
-							'status'  => 'error',
+							'payment'      => $payment->get_hash(),
+							'status'       => 'error',
+							'wu_error_msg' => rawurlencode($results->get_error_message()),
 						],
 						$redirect_url
 					);
@@ -3392,6 +3440,46 @@ class Checkout {
 				exit;
 			}
 		}
+	}
+
+	/**
+	 * Returns the thank-you URL when a payment is already completed.
+	 *
+	 * Used when processing fails after the gateway has marked the payment as
+	 * completed: the customer has paid, so they must not be sent back to the
+	 * payment form. The failure itself is already in the checkout log.
+	 *
+	 * @since 2.22.0
+	 *
+	 * @param \WP_Ultimo\Models\Payment $payment The payment the error was raised for.
+	 * @return string|false The redirect URL, or false when the payment is not completed.
+	 */
+	protected function get_completed_payment_redirect_url($payment) {
+
+		// The gateway may have completed a different instance of the payment.
+		$fresh = wu_get_payment($payment->get_id());
+
+		$payment = $fresh ?: $payment;
+
+		if (Payment_Status::COMPLETED !== $payment->get_status()) {
+			return false;
+		}
+
+		$gateway = wu_get_gateway($payment->get_gateway());
+
+		if ($gateway) {
+			$gateway->set_payment($payment);
+
+			return $gateway->get_return_url();
+		}
+
+		return add_query_arg(
+			[
+				'payment' => $payment->get_hash(),
+				'status'  => 'done',
+			],
+			wu_get_current_url()
+		);
 	}
 
 	/**

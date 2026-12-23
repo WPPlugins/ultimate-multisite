@@ -813,8 +813,7 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		 * Clear them when the plan changes; they are persisted on save().
 		 */
 		if ($plan_changed) {
-			$this->meta['wu_limitations'] = [];
-			$this->limitations            = [];
+			$this->clear_limitation_overrides();
 		}
 
 		/*
@@ -836,6 +835,21 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 		 * Returns self for chaining.
 		 */
 		return $this;
+	}
+
+	/**
+	 * Clears the limitation overrides saved on the membership.
+	 *
+	 * Overrides take precedence over the plan, so they must be cleared when
+	 * the plan changes. The change is persisted on save().
+	 *
+	 * @since 2.22.0
+	 * @return void
+	 */
+	public function clear_limitation_overrides() {
+
+		$this->meta['wu_limitations'] = [];
+		$this->limitations            = [];
 	}
 
 	/**
@@ -3058,9 +3072,7 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 		$limitations_to_merge = [];
 
-		$product_ids = [$this->get_plan_id()];
-
-		$product_ids = array_merge($this->get_addon_ids(), $product_ids);
+		$product_ids = array_merge([$this->get_plan_id()], $this->get_addon_ids());
 
 		foreach ($product_ids as $product_id) {
 			$amount = 1;
@@ -3093,14 +3105,23 @@ class Membership extends Base_Model implements Limitable, Billable, Notable {
 
 		$original = $this->get_id() ? $this->_get_original() : [];
 
-		if (wu_request('preview-swap') || empty($original) || ! isset($original['plan_id']) || absint($original['plan_id']) === absint($this->get_plan_id())) {
+		if (wu_request('preview-swap') || empty($original) || ! isset($original['plan_id'])) {
+			return $this->normalize_limitations_baseline($this->get_limitations(true, true));
+		}
+
+		$original_addons = array_key_exists('addon_products', $original) ? maybe_unserialize($original['addon_products']) : $this->addon_products;
+
+		$addons_changed = (array) $original_addons != (array) $this->addon_products; // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual
+
+		if (absint($original['plan_id']) === absint($this->get_plan_id()) && ! $addons_changed) {
 			return $this->normalize_limitations_baseline($this->get_limitations(true, true));
 		}
 
 		$previous = clone $this;
 
-		$previous->plan_id     = absint($original['plan_id']);
-		$previous->limitations = [];
+		$previous->plan_id        = absint($original['plan_id']);
+		$previous->addon_products = $original_addons; // Restore removed add-ons in the baseline.
+		$previous->limitations    = [];
 
 		return $this->normalize_limitations_baseline($previous->get_limitations(true, true));
 	}

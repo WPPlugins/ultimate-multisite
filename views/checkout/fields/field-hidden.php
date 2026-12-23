@@ -1,4 +1,14 @@
 <?php
+/**
+ * Hidden checkout field view
+ *
+ * Template for the hidden checkout field.
+ *
+ * @package WP_Ultimo
+ * @subpackage Views
+ * @since 2.22.0
+ */
+
 defined('ABSPATH') || exit;
 ?>
 <?php if (is_array($field->value)) : ?>

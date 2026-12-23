@@ -1,4 +1,14 @@
 <?php
+/**
+ * Duplication options
+ *
+ * Option management used when duplicating sites.
+ *
+ * @package WP_Ultimo
+ * @subpackage Duplication
+ * @since 2.22.0
+ */
+
 defined('ABSPATH') || exit;
 
 /**

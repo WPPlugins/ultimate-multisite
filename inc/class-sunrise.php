@@ -487,33 +487,34 @@ class Sunrise {
 			[
 				'Sunrise Data' => [
 					'sunrise-status'           => [
-						'tooltip' => '',
-						'title'   => 'Active',
-						'value'   => $data['active'] ? 'Enabled' : 'Disabled',
+						'tooltip'   => '',
+						'title'     => __('Active', 'ultimate-multisite'),
+						'value'     => $data['active'] ? __('Enabled', 'ultimate-multisite') : __('Disabled', 'ultimate-multisite'),
+						'is_status' => true,
 					],
 					'sunrise-data'             => [
 						'tooltip' => '',
-						'title'   => 'Version',
+						'title'   => __('Version', 'ultimate-multisite'),
 						'value'   => self::$version,
 					],
 					'sunrise-created'          => [
 						'tooltip' => '',
-						'title'   => 'Created',
+						'title'   => __('Created', 'ultimate-multisite'),
 						'value'   => is_int($data['created']) ? gmdate('Y-m-d @ H:i:s', $data['created']) : $data['created'],
 					],
 					'sunrise-last-activated'   => [
 						'tooltip' => '',
-						'title'   => 'Last Activated',
+						'title'   => __('Last Activated', 'ultimate-multisite'),
 						'value'   => is_int($data['last_activated']) ? gmdate('Y-m-d @ H:i:s', $data['last_activated']) : $data['last_activated'],
 					],
 					'sunrise-last-deactivated' => [
 						'tooltip' => '',
-						'title'   => 'Last Deactivated',
+						'title'   => __('Last Deactivated', 'ultimate-multisite'),
 						'value'   => is_int($data['last_deactivated']) ? gmdate('Y-m-d @ H:i:s', $data['last_deactivated']) : $data['last_deactivated'],
 					],
 					'sunrise-last-modified'    => [
 						'tooltip' => '',
-						'title'   => 'Last Modified',
+						'title'   => __('Last Modified', 'ultimate-multisite'),
 						'value'   => is_int($data['last_modified']) ? gmdate('Y-m-d @ H:i:s', $data['last_modified']) : $data['last_modified'],
 					],
 				],

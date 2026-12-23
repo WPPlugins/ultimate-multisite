@@ -1,4 +1,14 @@
 <?php
+/**
+ * Checkout register form view
+ *
+ * Template for the checkout registration form.
+ *
+ * @package WP_Ultimo
+ * @subpackage Views
+ * @since 2.22.0
+ */
+
 defined('ABSPATH') || exit;
 ?>
 <form id="wu_form" method="post" class="wu-styling wu-relative">
